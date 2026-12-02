@@ -10,25 +10,15 @@ part of 'webview_environment_settings.dart';
 ///
 ///The [browserExecutableFolder], [userDataFolder] and [additionalBrowserArguments]
 ///may be overridden by values either specified in environment variables or in the registry.
-///
-///**Officially Supported Platforms/Implementations**:
-///- Windows WebView2
-///- Linux WPE WebKit
 class WebViewEnvironmentSettings {
   ///If there are multiple switches, there should be a space in between them.
   ///The one exception is if multiple features are being enabled/disabled for a single switch,
   ///in which case the features should be comma-seperated.
   ///Example: `"--disable-features=feature1,feature2 --some-other-switch --do-something"`
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - ICoreWebView2EnvironmentOptions.put_AdditionalBrowserArguments](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions?view=webview2-1.0.2210.55#put_additionalbrowserarguments))
   final String? additionalBrowserArguments;
 
   ///This property is used to enable single sign on with Azure Active Directory (AAD)
   ///and personal Microsoft Account (MSA) resources inside WebView.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - ICoreWebView2EnvironmentOptions.put_AllowSingleSignOnUsingOSPrimaryAccount](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions?view=webview2-1.0.2210.55#put_allowsinglesignonusingosprimaryaccount))
   final bool? allowSingleSignOnUsingOSPrimaryAccount;
 
   ///When this property is set to `true` new extensions can be added to user profile and used.
@@ -37,18 +27,12 @@ class WebViewEnvironmentSettings {
   ///and already installed extension won't be available to use in user profile.
   ///If connecting to an already running environment with a different value for
   ///[areBrowserExtensionsEnabled] property, it will fail with `HRESULT_FROM_WIN32(ERROR_INVALID_STATE)`.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.2210.55+ ([Official API - ICoreWebView2EnvironmentOptions6.put_AreBrowserExtensionsEnabled](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions6?view=webview2-1.0.2849.39#put_arebrowserextensionsenabled))
   final bool? areBrowserExtensionsEnabled;
 
   ///Enable or disable automation mode in the WebContext.
   ///
   ///When automation is allowed, web pages can use the WebDriver API to automate
   ///interaction with the WebView. This is useful for testing and automation scenarios.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_automation_allowed](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_automation_allowed.html))
   final bool? automationAllowed;
 
   ///Use [browserExecutableFolder] to specify whether WebView2 controls use a fixed
@@ -66,18 +50,12 @@ class WebViewEnvironmentSettings {
   ///The default channel search order is the WebView2 Runtime, Beta, Dev, and Canary.
   ///When an override `WEBVIEW2_RELEASE_CHANNEL_PREFERENCE` environment variable or
   ///applicable `releaseChannelPreference` registry value is set to `1`, the channel search order is reversed.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - CreateCoreWebView2EnvironmentWithOptions.browserExecutableFolder](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2210.55#createcorewebview2environmentwithoptions))
   final String? browserExecutableFolder;
 
   ///Set the cache model for the WebContext.
   ///
   ///Specifies the caching behavior. Different models optimize for different
   ///use cases like web browsing, document viewing, etc.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_cache_model](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_cache_model.html))
   final CacheModel? cacheModel;
 
   ///This property is [EnvironmentChannelSearchKind.MOST_STABLE] by default;
@@ -93,15 +71,9 @@ class WebViewEnvironmentSettings {
   ///This property can be overridden by the corresponding registry key [channelSearchKind]
   ///or the environment variable `WEBVIEW2_CHANNEL_SEARCH_KIND`.
   ///Set the value to `1` to set the search kind to [EnvironmentChannelSearchKind.LEAST_STABLE].
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.2478.35+ ([Official API - ICoreWebView2EnvironmentOptions7.put_ChannelSearchKind](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions7?view=webview2-1.0.2849.39#put_channelsearchkind))
   final EnvironmentChannelSearchKind? channelSearchKind;
 
   ///Set the array of custom scheme registrations to be used.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.1587.40+ ([Official API - ICoreWebView2EnvironmentOptions4.SetCustomSchemeRegistrations](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions4?view=webview2-1.0.2739.15#setcustomschemeregistrations))
   final List<CustomSchemeRegistration>? customSchemeRegistrations;
 
   ///This property is used to enable/disable tracking prevention feature in WebView2.
@@ -119,18 +91,12 @@ class WebViewEnvironmentSettings {
   ///Tracking prevention protects users from online tracking by restricting the ability
   ///of trackers to access browser-based storage as well as the network.
   ///See [Tracking prevention](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/tracking-prevention).
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.1661.34+ ([Official API - ICoreWebView2EnvironmentOptions5.put_EnableTrackingPrevention](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions5?view=webview2-1.0.2849.39#put_enabletrackingprevention))
   final bool? enableTrackingPrevention;
 
   ///Whether other processes can create WebView2 from WebView2Environment created
   ///with the same user data folder and therefore sharing the same WebView browser process instance.
   ///
   ///The default value is `false`.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.1185.39+ ([Official API - ICoreWebView2EnvironmentOptions2.put_ExclusiveUserDataFolderAccess](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions2?view=webview2-1.0.2849.39#put_exclusiveuserdatafolderaccess))
   final bool? exclusiveUserDataFolderAccess;
 
   ///When IsCustomCrashReportingEnabled is set to `true`,
@@ -138,15 +104,9 @@ class WebViewEnvironmentSettings {
   ///
   ///The default value is `false`.
   ///In this case, WebView will respect OS consent.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.1518.46+ ([Official API - ICoreWebView2EnvironmentOptions3.put_IsCustomCrashReportingEnabled](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions3?view=webview2-1.0.2849.39#put_iscustomcrashreportingenabled))
   final bool? isCustomCrashReportingEnabled;
 
   ///The default display language for WebView.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - ICoreWebView2EnvironmentOptions.put_Language](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions?view=webview2-1.0.2210.55#put_language))
   final String? language;
 
   ///Set the list of preferred languages for the WebContext.
@@ -154,9 +114,6 @@ class WebViewEnvironmentSettings {
   ///This will be used for the `Accept-Language` HTTP header and to set `navigator.language`.
   ///Languages should be specified in order of preference.
   ///For example, `["en-US", "en", "fr"]`.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_preferred_languages](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_preferred_languages.html))
   final List<String>? preferredLanguages;
 
   ///Sets the [releaseChannels], which is a mask of one or more [EnvironmentReleaseChannels]
@@ -193,18 +150,12 @@ class WebViewEnvironmentSettings {
   ///For example, the values "0,2" and "2,0" indicate that environment creation should only search for
   ///Dev channel and the WebView2 Runtime, using the order indicated by [channelSearchKind].
   ///[PlatformWebViewEnvironment] creation attempts to interpret each integer and treats any invalid entry as Stable channel.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.2478.35+ ([Official API - ICoreWebView2EnvironmentOptions7.put_ReleaseChannels](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions7?view=webview2-1.0.2849.39#put_releasechannels))
   final EnvironmentReleaseChannels? releaseChannels;
 
   ///Set additional paths that should be accessible when running in sandbox mode.
   ///
   ///Each path will be added to the sandbox to allow web processes to access those directories.
   ///This is useful when the WebView needs access to specific local files or directories.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_add_path_to_sandbox](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.add_path_to_sandbox.html))
   final List<String>? sandboxPaths;
 
   ///The ScrollBar style being set on the WebView2 Environment.
@@ -214,17 +165,11 @@ class WebViewEnvironmentSettings {
   ///page to allow ScrollBar to follow light or dark theme.
   ///Please see [color-scheme](https://developer.mozilla.org/docs/Web/CSS/color-scheme#declaring_color_scheme_preferences) for how `color-scheme` can be set.
   ///CSS styles that modify the ScrollBar applied on top of native ScrollBar styling that is selected with [scrollbarStyle].
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.2535.41+ ([Official API - ICoreWebView2EnvironmentOptions8.put_ScrollBarStyle](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions8?view=webview2-1.0.2849.39#put_scrollbarstyle))
   final EnvironmentScrollbarStyle? scrollbarStyle;
 
   ///Enable or disable spell checking in the WebContext.
   ///
   ///When enabled, text entered by the user will be checked for spelling errors.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_spell_checking_enabled](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_spell_checking_enabled.html))
   final bool? spellCheckingEnabled;
 
   ///Set the list of spell checking languages to use.
@@ -232,15 +177,9 @@ class WebViewEnvironmentSettings {
   ///The locale string typically has the form `lang_COUNTRY` where `lang` is an
   ///ISO-639 language code and `COUNTRY` is an ISO-3166 country code.
   ///For example, `"en_US"`, `"es_ES"`, or `"pt_BR"`.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_spell_checking_languages](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_spell_checking_languages.html))
   final List<String>? spellCheckingLanguages;
 
   ///Specifies the version of the WebView2 Runtime binaries required to be compatible with your app.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - ICoreWebView2EnvironmentOptions.put_TargetCompatibleBrowserVersion](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions?view=webview2-1.0.2210.55#put_targetcompatiblebrowserversion))
   final String? targetCompatibleBrowserVersion;
 
   ///Set a timezone override for web pages loaded in this WebContext.
@@ -248,10 +187,6 @@ class WebViewEnvironmentSettings {
   ///This allows overriding the system timezone for web content.
   ///The value should be a valid IANA timezone identifier like `"America/New_York"`,
   ///`"Europe/London"`, or `"Asia/Tokyo"`.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - time-zone-override](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/class.WebContext.html)):
-  ///    - This property must be set at WebContext construction time.
   final String? timeZoneOverride;
 
   ///You may specify the [userDataFolder] to change the default user data folder location for WebView2.
@@ -268,24 +203,13 @@ class WebViewEnvironmentSettings {
   ///WebView creation fails with `HRESULT_FROM_WIN32(ERROR_INVALID_STATE)` if the specified
   ///options does not match the options of the WebViews that are currently
   ///running in the shared browser process.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - CreateCoreWebView2EnvironmentWithOptions.userDataFolder](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2210.55#createcorewebview2environmentwithoptions))
   final String? userDataFolder;
 
   ///Set the directory where web process extension modules are located.
   ///
   ///Web process extensions allow extending the functionality of the web process
   ///with custom code. This is an advanced feature for specialized use cases.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_web_process_extensions_directory](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_web_process_extensions_directory.html))
   final String? webProcessExtensionsDirectory;
-
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
   WebViewEnvironmentSettings({
     this.additionalBrowserArguments,
     this.allowSingleSignOnUsingOSPrimaryAccount,
@@ -477,245 +401,90 @@ class WebViewEnvironmentSettings {
 enum WebViewEnvironmentSettingsProperty {
   ///Can be used to check if the [WebViewEnvironmentSettings.additionalBrowserArguments] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.additionalBrowserArguments.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - ICoreWebView2EnvironmentOptions.put_AdditionalBrowserArguments](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions?view=webview2-1.0.2210.55#put_additionalbrowserarguments))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   additionalBrowserArguments,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.allowSingleSignOnUsingOSPrimaryAccount] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.allowSingleSignOnUsingOSPrimaryAccount.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - ICoreWebView2EnvironmentOptions.put_AllowSingleSignOnUsingOSPrimaryAccount](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions?view=webview2-1.0.2210.55#put_allowsinglesignonusingosprimaryaccount))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   allowSingleSignOnUsingOSPrimaryAccount,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.areBrowserExtensionsEnabled] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.areBrowserExtensionsEnabled.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.2210.55+ ([Official API - ICoreWebView2EnvironmentOptions6.put_AreBrowserExtensionsEnabled](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions6?view=webview2-1.0.2849.39#put_arebrowserextensionsenabled))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   areBrowserExtensionsEnabled,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.automationAllowed] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.automationAllowed.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_automation_allowed](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_automation_allowed.html))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   automationAllowed,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.browserExecutableFolder] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.browserExecutableFolder.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - CreateCoreWebView2EnvironmentWithOptions.browserExecutableFolder](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2210.55#createcorewebview2environmentwithoptions))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   browserExecutableFolder,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.cacheModel] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.cacheModel.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_cache_model](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_cache_model.html))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   cacheModel,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.channelSearchKind] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.channelSearchKind.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.2478.35+ ([Official API - ICoreWebView2EnvironmentOptions7.put_ChannelSearchKind](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions7?view=webview2-1.0.2849.39#put_channelsearchkind))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   channelSearchKind,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.customSchemeRegistrations] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.customSchemeRegistrations.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.1587.40+ ([Official API - ICoreWebView2EnvironmentOptions4.SetCustomSchemeRegistrations](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions4?view=webview2-1.0.2739.15#setcustomschemeregistrations))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   customSchemeRegistrations,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.enableTrackingPrevention] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.enableTrackingPrevention.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.1661.34+ ([Official API - ICoreWebView2EnvironmentOptions5.put_EnableTrackingPrevention](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions5?view=webview2-1.0.2849.39#put_enabletrackingprevention))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   enableTrackingPrevention,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.exclusiveUserDataFolderAccess] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.exclusiveUserDataFolderAccess.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.1185.39+ ([Official API - ICoreWebView2EnvironmentOptions2.put_ExclusiveUserDataFolderAccess](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions2?view=webview2-1.0.2849.39#put_exclusiveuserdatafolderaccess))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   exclusiveUserDataFolderAccess,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.isCustomCrashReportingEnabled] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.isCustomCrashReportingEnabled.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.1518.46+ ([Official API - ICoreWebView2EnvironmentOptions3.put_IsCustomCrashReportingEnabled](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions3?view=webview2-1.0.2849.39#put_iscustomcrashreportingenabled))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   isCustomCrashReportingEnabled,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.language] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.language.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - ICoreWebView2EnvironmentOptions.put_Language](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions?view=webview2-1.0.2210.55#put_language))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   language,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.preferredLanguages] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.preferredLanguages.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_preferred_languages](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_preferred_languages.html))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   preferredLanguages,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.releaseChannels] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.releaseChannels.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.2478.35+ ([Official API - ICoreWebView2EnvironmentOptions7.put_ReleaseChannels](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions7?view=webview2-1.0.2849.39#put_releasechannels))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   releaseChannels,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.sandboxPaths] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.sandboxPaths.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_add_path_to_sandbox](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.add_path_to_sandbox.html))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   sandboxPaths,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.scrollbarStyle] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.scrollbarStyle.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 1.0.2535.41+ ([Official API - ICoreWebView2EnvironmentOptions8.put_ScrollBarStyle](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions8?view=webview2-1.0.2849.39#put_scrollbarstyle))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   scrollbarStyle,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.spellCheckingEnabled] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.spellCheckingEnabled.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_spell_checking_enabled](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_spell_checking_enabled.html))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   spellCheckingEnabled,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.spellCheckingLanguages] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.spellCheckingLanguages.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_spell_checking_languages](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_spell_checking_languages.html))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   spellCheckingLanguages,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.targetCompatibleBrowserVersion] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.targetCompatibleBrowserVersion.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - ICoreWebView2EnvironmentOptions.put_TargetCompatibleBrowserVersion](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions?view=webview2-1.0.2210.55#put_targetcompatiblebrowserversion))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   targetCompatibleBrowserVersion,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.timeZoneOverride] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.timeZoneOverride.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - time-zone-override](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/class.WebContext.html)):
-  ///    - This property must be set at WebContext construction time.
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   timeZoneOverride,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.userDataFolder] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.userDataFolder.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - CreateCoreWebView2EnvironmentWithOptions.userDataFolder](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2210.55#createcorewebview2environmentwithoptions))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   userDataFolder,
 
   ///Can be used to check if the [WebViewEnvironmentSettings.webProcessExtensionsDirectory] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.WebViewEnvironmentSettings.webProcessExtensionsDirectory.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - webkit_web_context_set_web_process_extensions_directory](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.WebContext.set_web_process_extensions_directory.html))
-  ///
-  ///Use the [WebViewEnvironmentSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   webProcessExtensionsDirectory,
 }
 
@@ -727,86 +496,50 @@ extension _WebViewEnvironmentSettingsPropertySupported
   }) {
     switch (property) {
       case WebViewEnvironmentSettingsProperty.additionalBrowserArguments:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty
           .allowSingleSignOnUsingOSPrimaryAccount:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.areBrowserExtensionsEnabled:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.automationAllowed:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.linux].contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.browserExecutableFolder:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.cacheModel:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.linux].contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.channelSearchKind:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.customSchemeRegistrations:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.enableTrackingPrevention:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.exclusiveUserDataFolderAccess:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.isCustomCrashReportingEnabled:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.language:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.preferredLanguages:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.linux].contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.releaseChannels:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.sandboxPaths:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.linux].contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.scrollbarStyle:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.spellCheckingEnabled:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.linux].contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.spellCheckingLanguages:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.linux].contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.targetCompatibleBrowserVersion:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.timeZoneOverride:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.linux].contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.userDataFolder:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.windows]
-                .contains(platform ?? defaultTargetPlatform);
+        return false;
       case WebViewEnvironmentSettingsProperty.webProcessExtensionsDirectory:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.linux].contains(platform ?? defaultTargetPlatform);
+        return false;
     }
   }
 }

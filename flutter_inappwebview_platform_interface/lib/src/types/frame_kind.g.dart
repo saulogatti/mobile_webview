@@ -18,72 +18,27 @@ class FrameKind {
   ) => FrameKind._internal(value, nativeValue());
 
   ///Indicates that the frame is an embed element.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - COREWEBVIEW2_FRAME_KIND_EMBED](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_frame_kind))
   static final EMBED = FrameKind._internalMultiPlatform('EMBED', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 3;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Indicates that the frame is an iframe.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - COREWEBVIEW2_FRAME_KIND_IFRAME](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_frame_kind))
   static final IFRAME = FrameKind._internalMultiPlatform('IFRAME', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 2;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Indicates that the frame is a primary main frame(webview).
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - COREWEBVIEW2_FRAME_KIND_MAIN_FRAME](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_frame_kind))
   static final MAIN_FRAME = FrameKind._internalMultiPlatform('MAIN_FRAME', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 1;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Indicates that the frame is an object element.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - COREWEBVIEW2_FRAME_KIND_OBJECT](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_frame_kind))
   static final OBJECT = FrameKind._internalMultiPlatform('OBJECT', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 4;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Indicates that the frame is an unknown type frame. We may extend this enum type to identify more frame kinds in the future.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - COREWEBVIEW2_FRAME_KIND_UNKNOWN](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_frame_kind))
   static final UNKNOWN = FrameKind._internalMultiPlatform('UNKNOWN', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 0;
-      default:
-        break;
-    }
     return null;
   });
 

@@ -9,15 +9,9 @@ part of 'browser_process_exited_detail.dart';
 ///An object that contains information for the [PlatformWebViewEnvironment.onBrowserProcessExited] event.
 class BrowserProcessExitedDetail {
   ///The kind of browser process exit that has occurred.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   BrowserProcessExitKind kind;
 
   ///The process ID of the browser process that has exited.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   int? processId;
   BrowserProcessExitedDetail({required this.kind, this.processId});
 

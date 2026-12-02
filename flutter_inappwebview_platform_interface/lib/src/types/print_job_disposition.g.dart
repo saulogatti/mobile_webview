@@ -18,64 +18,28 @@ class PrintJobDisposition {
   ) => PrintJobDisposition._internal(value, nativeValue());
 
   ///Cancel print job.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final CANCEL = PrintJobDisposition._internalMultiPlatform(
     'CANCEL',
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.macOS:
-          return 'cancel';
-        default:
-          break;
-      }
       return null;
     },
   );
 
   ///Send to Preview application.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final PREVIEW = PrintJobDisposition._internalMultiPlatform(
     'PREVIEW',
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.macOS:
-          return 'preview';
-        default:
-          break;
-      }
       return null;
     },
   );
 
   ///Save to a file.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final SAVE = PrintJobDisposition._internalMultiPlatform('SAVE', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return 'save';
-      default:
-        break;
-    }
     return null;
   });
 
   ///Normal print job.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final SPOOL = PrintJobDisposition._internalMultiPlatform('SPOOL', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return 'spool';
-      default:
-        break;
-    }
     return null;
   });
 

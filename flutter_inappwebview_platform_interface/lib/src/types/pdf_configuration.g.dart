@@ -14,15 +14,11 @@ class PDFConfiguration {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView
-  ///- macOS WKWebView
   InAppWebViewRect? rect;
 
   ///The print settings to use when generating the PDF.
   ///These settings control page size, orientation, margins, and other printing options.
   ///If not specified, default print settings will be used.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   PrintJobSettings? settings;
   PDFConfiguration({this.rect, this.settings});
 

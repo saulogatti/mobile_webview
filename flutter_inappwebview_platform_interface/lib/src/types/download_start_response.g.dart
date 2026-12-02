@@ -11,17 +11,11 @@ class DownloadStartResponse {
   ///Action to take for the download request.
   ///
   ///If canceled, the download save dialog is not displayed regardless of the [handled] property.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   DownloadStartResponseAction? action;
 
   ///Set this flag to `true` to hide the default download dialog for this download.
   ///
   ///The download will progress as normal if it is not canceled, there will just be no default UI shown.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   bool handled;
 
   ///The path to the file.
@@ -30,9 +24,6 @@ class DownloadStartResponse {
   ///including the file name, and that the path does not point to an existing file.
   ///If the path points to an existing file, the file will be overwritten.
   ///If the directory does not exist, it is created.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   String? resultFilePath;
   DownloadStartResponse({
     this.action,

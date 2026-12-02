@@ -200,8 +200,7 @@ extension _PlatformProcessGlobalConfigCreationParamsClassSupported
   ///Use the [PlatformProcessGlobalConfigCreationParams.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -215,8 +214,7 @@ extension _PlatformProcessGlobalConfigClassSupported
   ///Use the [PlatformProcessGlobalConfig.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -245,9 +243,8 @@ extension _PlatformProcessGlobalConfigMethodSupported
   }) {
     switch (method) {
       case PlatformProcessGlobalConfigMethod.apply:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
     }
   }
 }
@@ -262,8 +259,7 @@ extension _ProcessGlobalConfigSettingsClassSupported
   ///Use the [ProcessGlobalConfigSettings.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -302,13 +298,11 @@ extension _ProcessGlobalConfigSettingsPropertySupported
   }) {
     switch (property) {
       case ProcessGlobalConfigSettingsProperty.dataDirectorySuffix:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case ProcessGlobalConfigSettingsProperty.directoryBasePaths:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
     }
   }
 }

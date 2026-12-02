@@ -13,7 +13,6 @@ class URLCredential {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView
-  ///- macOS WKWebView
   List<X509Certificate>? certificates;
 
   ///Use [certificates] instead.
@@ -31,7 +30,6 @@ class URLCredential {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView
-  ///- macOS WKWebView
   URLCredentialPersistence? persistence;
 
   ///The credential’s user name.

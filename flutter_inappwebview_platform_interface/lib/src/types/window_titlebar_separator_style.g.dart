@@ -18,69 +18,33 @@ class WindowTitlebarSeparatorStyle {
   ) => WindowTitlebarSeparatorStyle._internal(value, nativeValue());
 
   ///A style indicating that the system determines the type of separator.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final AUTOMATIC = WindowTitlebarSeparatorStyle._internalMultiPlatform(
     0,
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.macOS:
-          return 0;
-        default:
-          break;
-      }
       return null;
     },
   );
 
   ///A style indicating that there’s no title bar separator.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final LINE = WindowTitlebarSeparatorStyle._internalMultiPlatform(
     2,
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.macOS:
-          return 2;
-        default:
-          break;
-      }
       return null;
     },
   );
 
   ///A style indicating that the title bar separator is a line.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final NONE = WindowTitlebarSeparatorStyle._internalMultiPlatform(
     1,
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.macOS:
-          return 1;
-        default:
-          break;
-      }
       return null;
     },
   );
 
   ///A style indicating that the title bar separator is a shadow.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final SHADOW = WindowTitlebarSeparatorStyle._internalMultiPlatform(
     3,
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.macOS:
-          return 3;
-        default:
-          break;
-      }
       return null;
     },
   );

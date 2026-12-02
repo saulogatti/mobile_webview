@@ -19,32 +19,14 @@ class EnvironmentChannelSearchKind {
   ) => EnvironmentChannelSearchKind._internal(value, nativeValue());
 
   ///Search for a release channel from least to most stable: Canary -> Dev -> Beta -> WebView2 Runtime.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final LEAST_STABLE =
       EnvironmentChannelSearchKind._internalMultiPlatform(1, () {
-        switch (defaultTargetPlatform) {
-          case TargetPlatform.windows:
-            return 1;
-          default:
-            break;
-        }
         return null;
       });
 
   ///Search for a release channel from most to least stable: WebView2 Runtime -> Beta -> Dev -> Canary. This is the default behavior.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final MOST_STABLE =
       EnvironmentChannelSearchKind._internalMultiPlatform(0, () {
-        switch (defaultTargetPlatform) {
-          case TargetPlatform.windows:
-            return 0;
-          default:
-            break;
-        }
         return null;
       });
 

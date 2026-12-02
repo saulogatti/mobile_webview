@@ -13,9 +13,6 @@ part of 'in_app_browser_settings.dart';
 ///**Officially Supported Platforms/Implementations**:
 ///- Android WebView
 ///- iOS WKWebView
-///- macOS WKWebView
-///- Windows WebView2
-///- Linux WPE WebKit ([Official API - GtkWindow](https://docs.gtk.org/gtk3/class.Window.html))
 class InAppBrowserSettings
     implements BrowserOptions, AndroidOptions, IosOptions {
   ///Set to `false` to block the InAppBrowser WebView going back when the user click on the Android back button. The default value is `true`.
@@ -48,9 +45,6 @@ class InAppBrowserSettings
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
   bool? hidden;
 
   ///Set to `true` to hide the close button. The default value is `false`.
@@ -64,8 +58,6 @@ class InAppBrowserSettings
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
   bool? hideDefaultMenuItems;
 
   ///Set to `true` to hide the progress bar when the WebView is loading a page. The default value is `false`.
@@ -73,8 +65,6 @@ class InAppBrowserSettings
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
   bool? hideProgressBar;
 
   ///Set to `true` if you want the title should be displayed. The default value is `false`.
@@ -94,8 +84,6 @@ class InAppBrowserSettings
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
   bool? hideToolbarTop;
 
   ///Set to `true` to hide the url bar on the toolbar at the top. The default value is `false`.
@@ -103,8 +91,6 @@ class InAppBrowserSettings
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
   bool? hideUrlBar;
 
   ///Set the custom color for the menu button.
@@ -148,8 +134,6 @@ class InAppBrowserSettings
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
   Color? toolbarTopBackgroundColor;
 
   ///Set the tint color to apply to the navigation bar background.
@@ -162,9 +146,6 @@ class InAppBrowserSettings
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
   String? toolbarTopFixedTitle;
 
   ///Set the tint color to apply to the navigation items and bar button items.
@@ -187,50 +168,26 @@ class InAppBrowserSettings
 
   ///The window’s alpha value.
   ///The default value is `1.0`.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
   double? windowAlphaValue;
 
   ///Sets the origin and size of the window’s frame rectangle according to a given frame rectangle,
   ///thereby setting its position and size onscreen.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
   InAppWebViewRect? windowFrame;
 
   ///Flags that describe the window’s current style, such as if it’s resizable or in full-screen mode.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   WindowStyleMask? windowStyleMask;
 
   ///The type of separator that the app displays between the title bar and content of a window.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView 11.0+
   WindowTitlebarSeparatorStyle? windowTitlebarSeparatorStyle;
 
   ///How the browser window should be added to the main window.
   ///The default value is [WindowType.WINDOW].
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
   WindowType? windowType;
 
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit ([Official API - GtkWindow](https://docs.gtk.org/gtk3/class.Window.html))
   InAppBrowserSettings({
     this.allowGoBackWithBackButton = true,
     this.closeButtonCaption,
@@ -503,9 +460,6 @@ enum InAppBrowserSettingsProperty {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
   ///
   ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
@@ -529,8 +483,6 @@ enum InAppBrowserSettingsProperty {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
   ///
   ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
@@ -543,8 +495,6 @@ enum InAppBrowserSettingsProperty {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
   ///
   ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
@@ -579,8 +529,6 @@ enum InAppBrowserSettingsProperty {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
   ///
   ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
@@ -593,8 +541,6 @@ enum InAppBrowserSettingsProperty {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
   ///
   ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
@@ -673,8 +619,6 @@ enum InAppBrowserSettingsProperty {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
   ///
   ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
@@ -697,9 +641,6 @@ enum InAppBrowserSettingsProperty {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
   ///
   ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
@@ -740,63 +681,22 @@ enum InAppBrowserSettingsProperty {
 
   ///Can be used to check if the [InAppBrowserSettings.windowAlphaValue] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.InAppBrowserSettings.windowAlphaValue.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
-  ///
-  ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   windowAlphaValue,
 
   ///Can be used to check if the [InAppBrowserSettings.windowFrame] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.InAppBrowserSettings.windowFrame.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
-  ///
-  ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   windowFrame,
 
   ///Can be used to check if the [InAppBrowserSettings.windowStyleMask] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.InAppBrowserSettings.windowStyleMask.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
-  ///
-  ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   windowStyleMask,
 
   ///Can be used to check if the [InAppBrowserSettings.windowTitlebarSeparatorStyle] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.InAppBrowserSettings.windowTitlebarSeparatorStyle.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView 11.0+
-  ///
-  ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   windowTitlebarSeparatorStyle,
 
   ///Can be used to check if the [InAppBrowserSettings.windowType] property is supported at runtime.
   ///
-  ///{@template flutter_inappwebview_platform_interface.InAppBrowserSettings.windowType.supported_platforms}
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
-  ///- Windows WebView2
-  ///- Linux WPE WebKit
-  ///
-  ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
   windowType,
 }
 
@@ -807,144 +707,86 @@ extension _InAppBrowserSettingsPropertySupported on InAppBrowserSettings {
   }) {
     switch (property) {
       case InAppBrowserSettingsProperty.allowGoBackWithBackButton:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.closeButtonCaption:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.closeButtonColor:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.closeOnCannotGoBack:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.hidden:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-              TargetPlatform.macOS,
-              TargetPlatform.windows,
-              TargetPlatform.linux,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.hideCloseButton:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.hideDefaultMenuItems:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-              TargetPlatform.macOS,
-              TargetPlatform.linux,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.hideProgressBar:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-              TargetPlatform.macOS,
-              TargetPlatform.linux,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.hideTitleBar:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.hideToolbarBottom:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.hideToolbarTop:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-              TargetPlatform.macOS,
-              TargetPlatform.linux,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.hideUrlBar:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-              TargetPlatform.macOS,
-              TargetPlatform.linux,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.menuButtonColor:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.presentationStyle:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.shouldCloseOnBackButtonPressed:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.toolbarBottomBackgroundColor:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.toolbarBottomTintColor:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.toolbarBottomTranslucent:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.toolbarTopBackgroundColor:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-              TargetPlatform.macOS,
-              TargetPlatform.linux,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.toolbarTopBarTintColor:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.toolbarTopFixedTitle:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.macOS,
-              TargetPlatform.windows,
-              TargetPlatform.linux,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.toolbarTopTintColor:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.toolbarTopTranslucent:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.transitionStyle:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.windowAlphaValue:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.macOS,
-              TargetPlatform.windows,
-              TargetPlatform.linux,
-            ].contains(platform ?? defaultTargetPlatform);
+        return false;
       case InAppBrowserSettingsProperty.windowFrame:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.macOS,
-              TargetPlatform.windows,
-              TargetPlatform.linux,
-            ].contains(platform ?? defaultTargetPlatform);
+        return false;
       case InAppBrowserSettingsProperty.windowStyleMask:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.macOS].contains(platform ?? defaultTargetPlatform);
+        return false;
       case InAppBrowserSettingsProperty.windowTitlebarSeparatorStyle:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.macOS].contains(platform ?? defaultTargetPlatform);
+        return false;
       case InAppBrowserSettingsProperty.windowType:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.macOS,
-              TargetPlatform.windows,
-              TargetPlatform.linux,
-            ].contains(platform ?? defaultTargetPlatform);
+        return false;
     }
   }
 }

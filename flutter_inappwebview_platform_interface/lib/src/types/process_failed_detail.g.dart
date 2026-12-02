@@ -11,9 +11,6 @@ class ProcessFailedDetail {
   ///The exit code of the failing process, for telemetry purposes.
   ///
   ///The exit code is always STILL_ACTIVE (259) when [ProcessFailedKind.RENDER_PROCESS_UNRESPONSIVE].
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   int? exitCode;
 
   ///This property is the full path of the module that caused the crash in cases of Windows Code Integrity failures.
@@ -26,9 +23,6 @@ class ProcessFailedDetail {
   ///- It has an invalid or missing signature that does not match the publisher or signer of the file.
   ///- It has been tampered with or corrupted by malware or other software.
   ///- It has been blocked by an administrator or a security policy. This property always will be the empty string if failure is not caused by STATUS_INVALID_IMAGE_HASH.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   String? failureSourceModulePath;
 
   ///The collection of [FrameInfo]s for frames in the WebView that were being rendered by the failed process.
@@ -37,15 +31,9 @@ class ProcessFailedDetail {
   ///This is only available when [ProcessFailedKind] is [ProcessFailedKind.FRAME_RENDER_PROCESS_EXITED];
   ///frames is null for all other process failure kinds, including the case in which the failed process was the renderer
   ///for the main frame and subframes within it, for which the failure kind is [ProcessFailedKind.RENDER_PROCESS_EXITED].
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   List<FrameInfo>? frameInfos;
 
   ///The kind of process failure that has occurred.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   ProcessFailedKind kind;
 
   ///Description of the process assigned by the WebView2 Runtime.
@@ -53,15 +41,9 @@ class ProcessFailedDetail {
   ///This is a technical English term appropriate for logging or development purposes, and not localized for the end user.
   ///It applies to utility processes (for example, "Audio Service", "Video Capture") and plugin processes (for example, "Flash").
   ///The returned [processDescription] is empty if the WebView2 Runtime did not assign a description to the process.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   String? processDescription;
 
   ///The reason for the process failure.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   ProcessFailedReason? reason;
   ProcessFailedDetail({
     this.exitCode,
