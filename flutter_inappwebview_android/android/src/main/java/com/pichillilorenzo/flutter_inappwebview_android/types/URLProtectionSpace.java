@@ -97,6 +97,11 @@ public class URLProtectionSpace {
     return port != null ? port : 0;
   }
 
+  @Nullable
+  public Integer getPortOrNull() {
+    return port;
+  }
+
   public void setPort(int port) {
     this.port = port;
   }

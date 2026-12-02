@@ -141,11 +141,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void clearAllAuthCredentials(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("clearAllAuthCredentials", target, arguments, result);
-    }
-
-    @Override
     public void clearAllCache(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("clearAllCache", target, arguments, result);
     }
@@ -181,11 +176,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void clearProxyOverride(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("clearProxyOverride", target, arguments, result);
-    }
-
-    @Override
     public void clearSslPreferences(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("clearSslPreferences", target, arguments, result);
     }
@@ -201,23 +191,8 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void deleteAllCookies(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("deleteAllCookies", target, arguments, result);
-    }
-
-    @Override
     public void deleteAllData(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("deleteAllData", target, arguments, result);
-    }
-
-    @Override
-    public void deleteCookie(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("deleteCookie", target, arguments, result);
-    }
-
-    @Override
-    public void deleteCookies(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("deleteCookies", target, arguments, result);
     }
 
     @Override
@@ -261,11 +236,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void flush(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("flush", target, arguments, result);
-    }
-
-    @Override
     public void formatDate(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("formatDate", target, arguments, result);
     }
@@ -273,11 +243,6 @@ final class AndroidRoutes {
     @Override
     public void getActiveFindSession(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getActiveFindSession", target, arguments, result);
-    }
-
-    @Override
-    public void getAllAuthCredentials(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getAllAuthCredentials", target, arguments, result);
     }
 
     @Override
@@ -316,11 +281,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void getCookies(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getCookies", target, arguments, result);
-    }
-
-    @Override
     public void getCopyBackForwardList(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getCopyBackForwardList", target, arguments, result);
     }
@@ -343,11 +303,6 @@ final class AndroidRoutes {
     @Override
     public void getHitTestResult(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getHitTestResult", target, arguments, result);
-    }
-
-    @Override
-    public void getHttpAuthCredentials(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getHttpAuthCredentials", target, arguments, result);
     }
 
     @Override
@@ -651,21 +606,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void removeHttpAuthCredential(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("removeHttpAuthCredential", target, arguments, result);
-    }
-
-    @Override
-    public void removeHttpAuthCredentials(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("removeHttpAuthCredentials", target, arguments, result);
-    }
-
-    @Override
-    public void removeSessionCookies(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("removeSessionCookies", target, arguments, result);
-    }
-
-    @Override
     public void removeUserScript(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("removeUserScript", target, arguments, result);
     }
@@ -776,11 +716,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void setCookie(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setCookie", target, arguments, result);
-    }
-
-    @Override
     public void setDistanceToTriggerSync(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("setDistanceToTriggerSync", target, arguments, result);
     }
@@ -791,18 +726,8 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void setHttpAuthCredential(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setHttpAuthCredential", target, arguments, result);
-    }
-
-    @Override
     public void setJavaScriptBridgeName(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("setJavaScriptBridgeName", target, arguments, result);
-    }
-
-    @Override
-    public void setProxyOverride(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setProxyOverride", target, arguments, result);
     }
 
     @Override

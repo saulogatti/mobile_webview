@@ -1,9 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import 'pigeon/android_pigeon_channel.dart';
+import 'pigeon/http_auth_credential_database_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidHttpAuthCredentialDatabase].
 ///
@@ -31,7 +31,7 @@ class AndroidHttpAuthCredentialDatabaseCreationParams
 ///{@macro flutter_inappwebview_platform_interface.PlatformHttpAuthCredentialDatabase}
 class AndroidHttpAuthCredentialDatabase
     extends PlatformHttpAuthCredentialDatabase
-    with ChannelController {
+    implements Disposable {
   /// Creates a new [AndroidHttpAuthCredentialDatabase].
   AndroidHttpAuthCredentialDatabase(
     PlatformHttpAuthCredentialDatabaseCreationParams params,
@@ -41,13 +41,10 @@ class AndroidHttpAuthCredentialDatabase
             : AndroidHttpAuthCredentialDatabaseCreationParams.fromPlatformHttpAuthCredentialDatabaseCreationParams(
                 params,
               ),
-      ) {
-    channel = const AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_credential_database',
-    );
-    handler = handleMethod;
-    initMethodCallHandler();
-  }
+      );
+
+  static final pigeon.HttpAuthCredentialDatabaseHostApi _hostApi =
+      pigeon.HttpAuthCredentialDatabaseHostApi();
 
   static AndroidHttpAuthCredentialDatabase? _instance;
 
@@ -76,104 +73,78 @@ class AndroidHttpAuthCredentialDatabase
     return _staticValue;
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {}
+  static pigeon.HttpAuthProtectionSpace _toApiSpace(URLProtectionSpace space) =>
+      pigeon.HttpAuthProtectionSpace(
+        host: space.host,
+        protocol: space.protocol,
+        realm: space.realm,
+        port: space.port,
+      );
+
+  static URLProtectionSpace _fromApiSpace(pigeon.HttpAuthProtectionSpace s) =>
+      URLProtectionSpace(
+        host: s.host,
+        protocol: s.protocol,
+        realm: s.realm,
+        port: s.port,
+      );
+
+  static URLCredential _fromApiCredential(pigeon.HttpAuthCredential c) =>
+      URLCredential(username: c.username, password: c.password);
 
   @override
   Future<List<URLProtectionSpaceHttpAuthCredentials>>
   getAllAuthCredentials() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    List<dynamic> allCredentials =
-        await channel?.invokeMethod<List>('getAllAuthCredentials', args) ?? [];
-
-    List<URLProtectionSpaceHttpAuthCredentials> result = [];
-
-    for (Map<dynamic, dynamic> map in allCredentials) {
-      var element = URLProtectionSpaceHttpAuthCredentials.fromMap(
-        map.cast<String, dynamic>(),
-      );
-      if (element != null) {
-        result.add(element);
-      }
-    }
-    return result;
+    final groups = await _hostApi.getAllAuthCredentials();
+    return [
+      for (final group in groups)
+        URLProtectionSpaceHttpAuthCredentials(
+          protectionSpace: _fromApiSpace(group.protectionSpace),
+          credentials: group.credentials.map(_fromApiCredential).toList(),
+        ),
+    ];
   }
 
   @override
   Future<List<URLCredential>> getHttpAuthCredentials({
     required URLProtectionSpace protectionSpace,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("host", () => protectionSpace.host);
-    args.putIfAbsent("protocol", () => protectionSpace.protocol);
-    args.putIfAbsent("realm", () => protectionSpace.realm);
-    args.putIfAbsent("port", () => protectionSpace.port);
-    List<dynamic> credentialList =
-        await channel?.invokeMethod<List>('getHttpAuthCredentials', args) ?? [];
-    List<URLCredential> credentials = [];
-    for (Map<dynamic, dynamic> map in credentialList) {
-      var credential = URLCredential.fromMap(map.cast<String, dynamic>());
-      if (credential != null) {
-        credentials.add(credential);
-      }
-    }
-    return credentials;
+    final credentials = await _hostApi.getHttpAuthCredentials(
+      _toApiSpace(protectionSpace),
+    );
+    return credentials.map(_fromApiCredential).toList();
   }
 
   @override
   Future<void> setHttpAuthCredential({
     required URLProtectionSpace protectionSpace,
     required URLCredential credential,
-  }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("host", () => protectionSpace.host);
-    args.putIfAbsent("protocol", () => protectionSpace.protocol);
-    args.putIfAbsent("realm", () => protectionSpace.realm);
-    args.putIfAbsent("port", () => protectionSpace.port);
-    args.putIfAbsent("username", () => credential.username);
-    args.putIfAbsent("password", () => credential.password);
-    await channel?.invokeMethod('setHttpAuthCredential', args);
-  }
+  }) => _hostApi.setHttpAuthCredential(
+    _toApiSpace(protectionSpace),
+    credential.username,
+    credential.password,
+  );
 
   @override
   Future<void> removeHttpAuthCredential({
     required URLProtectionSpace protectionSpace,
     required URLCredential credential,
-  }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("host", () => protectionSpace.host);
-    args.putIfAbsent("protocol", () => protectionSpace.protocol);
-    args.putIfAbsent("realm", () => protectionSpace.realm);
-    args.putIfAbsent("port", () => protectionSpace.port);
-    args.putIfAbsent("username", () => credential.username);
-    args.putIfAbsent("password", () => credential.password);
-    await channel?.invokeMethod('removeHttpAuthCredential', args);
-  }
+  }) => _hostApi.removeHttpAuthCredential(
+    _toApiSpace(protectionSpace),
+    credential.username,
+    credential.password,
+  );
 
   @override
   Future<void> removeHttpAuthCredentials({
     required URLProtectionSpace protectionSpace,
-  }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("host", () => protectionSpace.host);
-    args.putIfAbsent("protocol", () => protectionSpace.protocol);
-    args.putIfAbsent("realm", () => protectionSpace.realm);
-    args.putIfAbsent("port", () => protectionSpace.port);
-    await channel?.invokeMethod('removeHttpAuthCredentials', args);
-  }
+  }) => _hostApi.removeHttpAuthCredentials(_toApiSpace(protectionSpace));
 
   @override
-  Future<void> clearAllAuthCredentials() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('clearAllAuthCredentials', args);
-  }
+  Future<void> clearAllAuthCredentials() => _hostApi.clearAllAuthCredentials();
 
   @override
   void dispose() {
-    // empty
+    // The host API is shared by the plugin.
   }
-}
-
-extension InternalHttpAuthCredentialDatabase
-    on AndroidHttpAuthCredentialDatabase {
-  Future<dynamic> Function(MethodCall call) get handleMethod => _handleMethod;
 }

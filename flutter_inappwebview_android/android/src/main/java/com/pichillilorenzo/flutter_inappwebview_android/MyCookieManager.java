@@ -11,34 +11,27 @@ import androidx.annotation.Nullable;
 import androidx.webkit.CookieManagerCompat;
 import androidx.webkit.WebViewFeature;
 
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
-import com.pichillilorenzo.flutter_inappwebview_android.types.ChannelDelegateImpl;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.CookieManagerApi;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.TimeZone;
 
-import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel;
-
-public class MyCookieManager extends ChannelDelegateImpl {
+public class MyCookieManager implements CookieManagerApi.CookieManagerHostApi {
   protected static final String LOG_TAG = "MyCookieManager";
-  public static final String METHOD_CHANNEL_NAME = "com.pichillilorenzo/flutter_inappwebview_cookiemanager";
   @Nullable
   public static CookieManager cookieManager;
   @Nullable
   public InAppWebViewFlutterPlugin plugin;
 
   public MyCookieManager(@NonNull final InAppWebViewFlutterPlugin plugin) {
-    super(new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME));
     this.plugin = plugin;
+    CookieManagerApi.CookieManagerHostApi.setUp(plugin.messenger, this);
   }
 
   public static void init() {
@@ -48,67 +41,89 @@ public class MyCookieManager extends ChannelDelegateImpl {
   }
 
   @Override
-  public void onMethodCall(@NonNull MethodCall call, @NonNull MethodChannel.Result result) {
-    init();
+  public void setCookie(@NonNull CookieManagerApi.AndroidCookieWriteRequest request,
+                        @NonNull final CookieManagerApi.Result<Boolean> result) {
+    try {
+      init();
+      setCookie(request.getUrl(),
+              request.getName(),
+              request.getValue(),
+              request.getDomain(),
+              request.getPath(),
+              request.getExpiresDate(),
+              request.getMaxAge(),
+              request.getIsSecure(),
+              request.getIsHttpOnly(),
+              request.getSameSite(),
+              result);
+    } catch (RuntimeException e) {
+      result.error(new CookieManagerApi.FlutterError("error", e.getMessage(), null));
+    }
+  }
 
-    switch (call.method) {
-      case "setCookie":
-        {
-          String url = (String) call.argument("url");
-          String name = (String) call.argument("name");
-          String value = (String) call.argument("value");
-          String domain = (String) call.argument("domain");
-          String path = (String) call.argument("path");
-          String expiresDateString = (String) call.argument("expiresDate");
-          Long expiresDate = (expiresDateString != null ? new Long(expiresDateString) : null);
-          Integer maxAge = (Integer) call.argument("maxAge");
-          Boolean isSecure = (Boolean) call.argument("isSecure");
-          Boolean isHttpOnly = (Boolean) call.argument("isHttpOnly");
-          String sameSite = (String) call.argument("sameSite");
-          setCookie(url,
-                  name,
-                  value,
-                  domain,
-                  path,
-                  expiresDate,
-                  maxAge,
-                  isSecure,
-                  isHttpOnly,
-                  sameSite,
-                  result);
-        }
-        break;
-      case "getCookies":
-        result.success(getCookies((String) call.argument("url")));
-        break;
-      case "deleteCookie":
-        {
-          String url = (String) call.argument("url");
-          String name = (String) call.argument("name");
-          String domain = (String) call.argument("domain");
-          String path = (String) call.argument("path");
-          deleteCookie(url, name, domain, path, result);
-        }
-        break;
-      case "deleteCookies":
-        {
-          String url = (String) call.argument("url");
-          String domain = (String) call.argument("domain");
-          String path = (String) call.argument("path");
-          deleteCookies(url, domain, path, result);
-        }
-        break;
-      case "deleteAllCookies":
-        deleteAllCookies(result);
-        break;
-      case "removeSessionCookies":
-        removeSessionCookies(result);
-        break;
-      case "flush":
-        flush(result);
-        break;
-      default:
-        result.notImplemented();
+  @NonNull
+  @Override
+  public List<CookieManagerApi.AndroidCookie> getCookies(@NonNull String url) {
+    try {
+      init();
+      return getCookiesList(url);
+    } catch (RuntimeException e) {
+      throw new CookieManagerApi.FlutterError("error", e.getMessage(), null);
+    }
+  }
+
+  @Override
+  public void deleteCookie(@NonNull String url,
+                           @NonNull String name,
+                           @NonNull String path,
+                           @Nullable String domain,
+                           @NonNull final CookieManagerApi.Result<Boolean> result) {
+    try {
+      init();
+      deleteCookieAsync(url, name, domain, path, result);
+    } catch (RuntimeException e) {
+      result.error(new CookieManagerApi.FlutterError("error", e.getMessage(), null));
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean deleteCookies(@NonNull String url, @NonNull String path, @Nullable String domain) {
+    try {
+      init();
+      return deleteCookiesSync(url, domain, path);
+    } catch (RuntimeException e) {
+      throw new CookieManagerApi.FlutterError("error", e.getMessage(), null);
+    }
+  }
+
+  @Override
+  public void deleteAllCookies(@NonNull final CookieManagerApi.Result<Boolean> result) {
+    try {
+      init();
+      deleteAllCookiesAsync(result);
+    } catch (RuntimeException e) {
+      result.error(new CookieManagerApi.FlutterError("error", e.getMessage(), null));
+    }
+  }
+
+  @Override
+  public void removeSessionCookies(@NonNull final CookieManagerApi.Result<Boolean> result) {
+    try {
+      init();
+      removeSessionCookiesAsync(result);
+    } catch (RuntimeException e) {
+      result.error(new CookieManagerApi.FlutterError("error", e.getMessage(), null));
+    }
+  }
+
+  @Override
+  public void flush() {
+    try {
+      init();
+      flushCookies();
+    } catch (RuntimeException e) {
+      throw new CookieManagerApi.FlutterError("error", e.getMessage(), null);
     }
   }
 
@@ -152,11 +167,11 @@ public class MyCookieManager extends ChannelDelegateImpl {
                                String domain,
                                String path,
                                Long expiresDate,
-                               Integer maxAge,
+                               Long maxAge,
                                Boolean isSecure,
                                Boolean isHttpOnly,
                                String sameSite,
-                               final MethodChannel.Result result) {
+                               final CookieManagerApi.Result<Boolean> result) {
     cookieManager = getCookieManager();
     if (cookieManager == null) {
       result.success(false);
@@ -189,7 +204,7 @@ public class MyCookieManager extends ChannelDelegateImpl {
       cookieManager.setCookie(url, cookieValue, new ValueCallback<Boolean>() {
         @Override
         public void onReceiveValue(Boolean successful) {
-          result.success(successful);
+          result.success(Boolean.TRUE.equals(successful));
         }
       });
       cookieManager.flush();
@@ -207,12 +222,12 @@ public class MyCookieManager extends ChannelDelegateImpl {
     }
   }
 
-  public List<Map<String, Object>> getCookies(final String url) {
+  public List<CookieManagerApi.AndroidCookie> getCookiesList(final String url) {
 
-    final List<Map<String, Object>> cookieListMap = new ArrayList<>();
+    final List<CookieManagerApi.AndroidCookie> cookieList = new ArrayList<>();
 
     cookieManager = getCookieManager();
-    if (cookieManager == null) return cookieListMap;
+    if (cookieManager == null) return cookieList;
 
     List<String> cookies = new ArrayList<>();
     if (WebViewFeature.isFeatureSupported(WebViewFeature.GET_COOKIE_INFO)) {
@@ -232,20 +247,16 @@ public class MyCookieManager extends ChannelDelegateImpl {
       String name = nameValue[0].trim();
       String value = (nameValue.length > 1) ? nameValue[1].trim() : "";
 
-      Map<String, Object> cookieMap = new HashMap<>();
-      cookieMap.put("name", name);
-      cookieMap.put("value", value);
-      cookieMap.put("expiresDate", null);
-      cookieMap.put("isSessionOnly", null);
-      cookieMap.put("domain", null);
-      cookieMap.put("sameSite", null);
-      cookieMap.put("isSecure", null);
-      cookieMap.put("isHttpOnly", null);
-      cookieMap.put("path", null);
+      Long expiresDate = null;
+      String domain = null;
+      String sameSite = null;
+      Boolean isSecure = null;
+      Boolean isHttpOnly = null;
+      String path = null;
 
       if (WebViewFeature.isFeatureSupported(WebViewFeature.GET_COOKIE_INFO)) {
-        cookieMap.put("isSecure", false);
-        cookieMap.put("isHttpOnly", false);
+        isSecure = false;
+        isHttpOnly = false;
 
         for (int i = 1; i < cookieParams.length; i++) {
           String[] cookieParamNameValue = cookieParams[i].split("=", 2);
@@ -257,7 +268,7 @@ public class MyCookieManager extends ChannelDelegateImpl {
               final SimpleDateFormat sdf = new SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss z", Locale.US);
               Date expiryDate = sdf.parse(cookieParamValue);
               if (expiryDate != null) {
-                cookieMap.put("expiresDate", expiryDate.getTime());
+                expiresDate = expiryDate.getTime();
               }
             } catch (ParseException e) {
               Log.e(LOG_TAG, "", e);
@@ -265,31 +276,41 @@ public class MyCookieManager extends ChannelDelegateImpl {
           } else if (cookieParamName.equalsIgnoreCase("Max-Age")) {
             try {
               long maxAge = Long.parseLong(cookieParamValue);
-              cookieMap.put("expiresDate", System.currentTimeMillis() + maxAge);
+              expiresDate = System.currentTimeMillis() + maxAge;
             } catch (NumberFormatException e) {
               Log.e(LOG_TAG, "", e);
             }
           } else if (cookieParamName.equalsIgnoreCase("Domain")) {
-            cookieMap.put("domain", cookieParamValue);
+            domain = cookieParamValue;
           } else if (cookieParamName.equalsIgnoreCase("SameSite")) {
-            cookieMap.put("sameSite", cookieParamValue);
+            sameSite = cookieParamValue;
           } else if (cookieParamName.equalsIgnoreCase("Secure")) {
-            cookieMap.put("isSecure", true);
+            isSecure = true;
           } else if (cookieParamName.equalsIgnoreCase("HttpOnly")) {
-            cookieMap.put("isHttpOnly", true);
+            isHttpOnly = true;
           } else if (cookieParamName.equalsIgnoreCase("Path")) {
-            cookieMap.put("path", cookieParamValue);
+            path = cookieParamValue;
           }
         }
       }
 
-      cookieListMap.add(cookieMap);
+      cookieList.add(new CookieManagerApi.AndroidCookie.Builder()
+              .setName(name)
+              .setValue(value)
+              .setExpiresDate(expiresDate)
+              .setIsSessionOnly(null)
+              .setDomain(domain)
+              .setSameSite(sameSite)
+              .setIsSecure(isSecure)
+              .setIsHttpOnly(isHttpOnly)
+              .setPath(path)
+              .build());
     }
-    return cookieListMap;
+    return cookieList;
 
   }
 
-  public void deleteCookie(String url, String name, String domain, String path, final MethodChannel.Result result) {
+  public void deleteCookieAsync(String url, String name, String domain, String path, final CookieManagerApi.Result<Boolean> result) {
     cookieManager = getCookieManager();
     if (cookieManager == null) {
       result.success(false);
@@ -307,7 +328,7 @@ public class MyCookieManager extends ChannelDelegateImpl {
       cookieManager.setCookie(url, cookieValue, new ValueCallback<Boolean>() {
         @Override
         public void onReceiveValue(Boolean successful) {
-          result.success(successful);
+          result.success(Boolean.TRUE.equals(successful));
         }
       });
       cookieManager.flush();
@@ -325,11 +346,10 @@ public class MyCookieManager extends ChannelDelegateImpl {
     }
   }
 
-  public void deleteCookies(String url, String domain, String path, final MethodChannel.Result result) {
+  public boolean deleteCookiesSync(String url, String domain, String path) {
     cookieManager = getCookieManager();
     if (cookieManager == null) {
-      result.success(false);
-      return;
+      return false;
     }
 
     CookieSyncManager cookieSyncMngr = null;
@@ -366,10 +386,10 @@ public class MyCookieManager extends ChannelDelegateImpl {
       } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
         cookieManager.flush();
     }
-    result.success(true);
+    return true;
   }
 
-  public void deleteAllCookies(final MethodChannel.Result result) {
+  public void deleteAllCookiesAsync(final CookieManagerApi.Result<Boolean> result) {
     cookieManager = getCookieManager();
     if (cookieManager == null) {
       result.success(false);
@@ -380,7 +400,7 @@ public class MyCookieManager extends ChannelDelegateImpl {
       cookieManager.removeAllCookies(new ValueCallback<Boolean>() {
         @Override
         public void onReceiveValue(Boolean successful) {
-          result.success(successful);
+          result.success(Boolean.TRUE.equals(successful));
         }
       });
       cookieManager.flush();
@@ -398,7 +418,7 @@ public class MyCookieManager extends ChannelDelegateImpl {
     }
   }
 
-  public void removeSessionCookies(final MethodChannel.Result result) {
+  public void removeSessionCookiesAsync(final CookieManagerApi.Result<Boolean> result) {
     cookieManager = getCookieManager();
     if (cookieManager == null) {
       result.success(false);
@@ -409,7 +429,7 @@ public class MyCookieManager extends ChannelDelegateImpl {
       cookieManager.removeSessionCookies(new ValueCallback<Boolean>() {
         @Override
         public void onReceiveValue(Boolean successful) {
-          result.success(successful);
+          result.success(Boolean.TRUE.equals(successful));
         }
       });
       cookieManager.flush();
@@ -427,10 +447,9 @@ public class MyCookieManager extends ChannelDelegateImpl {
     }
   }
 
-  public void flush(MethodChannel.Result result) {
+  public void flushCookies() {
     cookieManager = getCookieManager();
     if (cookieManager == null) {
-      result.success(false);
       return;
     }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -447,9 +466,10 @@ public class MyCookieManager extends ChannelDelegateImpl {
     return sdf.format(new Date(timestamp));
   }
 
-  @Override
   public void dispose() {
-    super.dispose();
+    if (plugin != null) {
+      CookieManagerApi.CookieManagerHostApi.setUp(plugin.messenger, null);
+    }
     plugin = null;
   }
 }

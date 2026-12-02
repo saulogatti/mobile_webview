@@ -52,12 +52,6 @@ abstract class AndroidCommands {
   Object? cancel(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? clearAllAuthCredentials(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
   Object? clearAllCache(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -82,9 +76,6 @@ abstract class AndroidCommands {
   Object? clearMatches(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? clearProxyOverride(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? clearSslPreferences(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -97,16 +88,7 @@ abstract class AndroidCommands {
   );
 
   @asyncCallback
-  Object? deleteAllCookies(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? deleteAllData(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? deleteCookie(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? deleteCookies(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? deleteOrigin(String target, Map<String?, Object?>? arguments);
@@ -136,19 +118,10 @@ abstract class AndroidCommands {
   Object? findNext(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? flush(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? formatDate(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getActiveFindSession(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getAllAuthCredentials(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
 
   @asyncCallback
   Object? getAllowContentAccess(
@@ -175,9 +148,6 @@ abstract class AndroidCommands {
   Object? getContentWidth(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? getCookies(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? getCopyBackForwardList(
     String target,
     Map<String?, Object?>? arguments,
@@ -200,12 +170,6 @@ abstract class AndroidCommands {
 
   @asyncCallback
   Object? getHitTestResult(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getHttpAuthCredentials(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
 
   @asyncCallback
   Object? getInfo(String target, Map<String?, Object?>? arguments);
@@ -412,21 +376,6 @@ abstract class AndroidCommands {
   Object? removeAllUserScripts(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? removeHttpAuthCredential(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? removeHttpAuthCredentials(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? removeSessionCookies(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? removeUserScript(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -502,9 +451,6 @@ abstract class AndroidCommands {
   Object? setContextMenu(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? setCookie(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? setDistanceToTriggerSync(
     String target,
     Map<String?, Object?>? arguments,
@@ -514,19 +460,10 @@ abstract class AndroidCommands {
   Object? setEnabled(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? setHttpAuthCredential(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
   Object? setJavaScriptBridgeName(
     String target,
     Map<String?, Object?>? arguments,
   );
-
-  @asyncCallback
-  Object? setProxyOverride(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? setRefreshing(String target, Map<String?, Object?>? arguments);
