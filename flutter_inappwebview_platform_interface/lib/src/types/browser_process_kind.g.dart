@@ -18,103 +18,40 @@ class BrowserProcessKind {
   ) => BrowserProcessKind._internal(value, nativeValue());
 
   ///Indicates the browser process kind.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final BROWSER = BrowserProcessKind._internalMultiPlatform(0, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 0;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Indicates the GPU process kind.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final GPU = BrowserProcessKind._internalMultiPlatform(4, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 4;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Indicates the PPAPI plugin broker process kind.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final PPAPI_BROKER = BrowserProcessKind._internalMultiPlatform(6, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 6;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Indicates the PPAPI plugin process kind.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final PPAPI_PLUGIN = BrowserProcessKind._internalMultiPlatform(5, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 5;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Indicates the render process kind.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final RENDERER = BrowserProcessKind._internalMultiPlatform(1, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 1;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Indicates the sandbox helper process kind.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final SANDBOX_HELPER = BrowserProcessKind._internalMultiPlatform(
     3,
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.windows:
-          return 3;
-        default:
-          break;
-      }
       return null;
     },
   );
 
   ///Indicates the utility process kind.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final UTILITY = BrowserProcessKind._internalMultiPlatform(2, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 2;
-      default:
-        break;
-    }
     return null;
   });
 

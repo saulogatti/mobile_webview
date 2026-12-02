@@ -10,9 +10,6 @@ part of 'web_history_item.dart';
 ///Each [WebHistoryItem] is a snapshot of the requested history item.
 class WebHistoryItem {
   ///Unique id of the navigation history entry.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   int? entryId;
 
   ///0-based position index in the back-forward [WebHistory.list].

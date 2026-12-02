@@ -11,9 +11,6 @@ part of 'client_cert_challenge.dart';
 class ClientCertChallenge extends URLAuthenticationChallenge {
   ///The collection contains Base64 encoding of DER encoded distinguished names
   ///of certificate authorities allowed by the server.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   List<String>? allowedCertificateAuthorities;
 
   ///Use [keyTypes] instead.
@@ -25,9 +22,6 @@ class ClientCertChallenge extends URLAuthenticationChallenge {
   List<String>? androidPrincipals;
 
   ///If the server that issued this request is an http proxy.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   bool? isProxy;
 
   ///Returns the acceptable types of asymmetric keys.
@@ -37,9 +31,6 @@ class ClientCertChallenge extends URLAuthenticationChallenge {
   List<String>? keyTypes;
 
   ///The collection contains mutually trusted CA certificates.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   List<SslCertificate>? mutuallyTrustedCertificates;
 
   ///The acceptable certificate issuers for the certificate matching the private key.

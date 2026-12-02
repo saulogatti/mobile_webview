@@ -241,38 +241,31 @@ extension _PullToRefreshSettingsPropertySupported on PullToRefreshSettings {
   }) {
     switch (property) {
       case PullToRefreshSettingsProperty.attributedTitle:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PullToRefreshSettingsProperty.backgroundColor:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PullToRefreshSettingsProperty.color:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PullToRefreshSettingsProperty.distanceToTriggerSync:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PullToRefreshSettingsProperty.enabled:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PullToRefreshSettingsProperty.size:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PullToRefreshSettingsProperty.slingshotDistance:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
     }
   }
 }

@@ -20,7 +20,6 @@ class ClientCertResponse {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
   String? certificatePassword;
 
   ///The file path of the certificate to use.
@@ -28,7 +27,6 @@ class ClientCertResponse {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
   String certificatePath;
 
   ///An Android-specific property used by Java [KeyStore](https://developer.android.com/reference/java/security/KeyStore) class to get the instance.
@@ -38,9 +36,6 @@ class ClientCertResponse {
   String? keyStoreType;
 
   ///The index of the selected certificate.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   int selectedCertificate;
   ClientCertResponse({
     this.certificatePath = "",

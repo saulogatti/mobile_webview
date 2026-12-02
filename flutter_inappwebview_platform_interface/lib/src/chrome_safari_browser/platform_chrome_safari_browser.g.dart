@@ -19,11 +19,10 @@ extension _PlatformChromeSafariBrowserClassSupported
   ///Use the [PlatformChromeSafariBrowser.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [
-          TargetPlatform.android,
-          TargetPlatform.iOS,
-        ].contains(platform ?? defaultTargetPlatform);
+    return [
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    ].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -353,104 +352,82 @@ extension _PlatformChromeSafariBrowserMethodSupported
   }) {
     switch (method) {
       case PlatformChromeSafariBrowserMethod.addMenuItem:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.addMenuItems:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.clearWebsiteData:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.close:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.dispose:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.getMaxToolbarItems:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.getPackageName:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.invalidatePrewarmingToken:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.isAvailable:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.isEngagementSignalsApiAvailable:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.isOpened:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.launchUrl:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.mayLaunchUrl:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.open:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.postMessage:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.prewarmConnections:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.requestPostMessageChannel:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.setActionButton:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.setSecondaryToolbar:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.updateActionButton:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.updateSecondaryToolbar:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserMethod.validateRelationship:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
     }
   }
 }
@@ -639,63 +616,50 @@ extension _PlatformChromeSafariBrowserEventsMethodSupported
   }) {
     switch (method) {
       case PlatformChromeSafariBrowserEventsMethod.onClosed:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod.onCompletedInitialLoad:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod
           .onGreatestScrollPercentageIncreased:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod.onInitialLoadDidRedirect:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod.onMessageChannelReady:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod.onNavigationEvent:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod.onOpened:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod.onPostMessage:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod
           .onRelationshipValidationResult:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod.onServiceConnected:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod.onSessionEnded:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod.onVerticalScrollEvent:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformChromeSafariBrowserEventsMethod.onWillOpenInBrowser:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
     }
   }
 }

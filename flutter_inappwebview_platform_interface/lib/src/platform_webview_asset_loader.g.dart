@@ -104,8 +104,7 @@ extension _PlatformPathHandlerCreationParamsClassSupported
   ///Use the [PlatformPathHandlerCreationParams.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -119,8 +118,7 @@ extension _PlatformAssetsPathHandlerCreationParamsClassSupported
   ///Use the [PlatformAssetsPathHandlerCreationParams.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -134,8 +132,7 @@ extension _PlatformAssetsPathHandlerClassSupported
   ///Use the [PlatformAssetsPathHandler.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -149,8 +146,7 @@ extension _PlatformResourcesPathHandlerCreationParamsClassSupported
   ///Use the [PlatformResourcesPathHandlerCreationParams.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -164,8 +160,7 @@ extension _PlatformResourcesPathHandlerClassSupported
   ///Use the [PlatformResourcesPathHandler.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -179,8 +174,7 @@ extension _PlatformInternalStoragePathHandlerCreationParamsClassSupported
   ///Use the [PlatformInternalStoragePathHandlerCreationParams.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -194,8 +188,7 @@ extension _PlatformInternalStoragePathHandlerClassSupported
   ///Use the [PlatformInternalStoragePathHandler.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -209,8 +202,7 @@ extension _PlatformCustomPathHandlerCreationParamsClassSupported
   ///Use the [PlatformCustomPathHandlerCreationParams.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -224,7 +216,6 @@ extension _PlatformCustomPathHandlerClassSupported
   ///Use the [PlatformCustomPathHandler.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }

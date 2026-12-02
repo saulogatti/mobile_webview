@@ -19,18 +19,9 @@ class SslErrorType {
   ) => SslErrorType._internal(value, nativeValue());
 
   ///Indicates that the SSL certificate common name does not match the web address.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - COREWEBVIEW2_WEB_ERROR_STATUS_CERTIFICATE_COMMON_NAME_IS_INCORRECT](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_web_error_status))
   static final COMMON_NAME_IS_INCORRECT = SslErrorType._internalMultiPlatform(
     'COMMON_NAME_IS_INCORRECT',
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.windows:
-          return 1;
-        default:
-          break;
-      }
       return null;
     },
   );
@@ -61,12 +52,9 @@ class SslErrorType {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView ([Official API - SecTrustResultType.deny](https://developer.apple.com/documentation/security/sectrustresulttype/deny))
-  ///- macOS WKWebView ([Official API - SecTrustResultType.deny](https://developer.apple.com/documentation/security/sectrustresulttype/deny))
   static final DENY = SslErrorType._internalMultiPlatform('DENY', () {
     switch (defaultTargetPlatform) {
       case TargetPlatform.iOS:
-        return 3;
-      case TargetPlatform.macOS:
         return 3;
       default:
         break;
@@ -78,13 +66,10 @@ class SslErrorType {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView ([Official API - SslError.SSL_EXPIRED](https://developer.android.com/reference/android/net/http/SslError#SSL_EXPIRED))
-  ///- Windows WebView2 ([Official API - COREWEBVIEW2_WEB_ERROR_STATUS_CERTIFICATE_EXPIRED](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_web_error_status))
   static final EXPIRED = SslErrorType._internalMultiPlatform('EXPIRED', () {
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return 1;
-      case TargetPlatform.windows:
-        return 2;
       default:
         break;
     }
@@ -100,14 +85,11 @@ class SslErrorType {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView ([Official API - SecTrustResultType.fatalTrustFailure](https://developer.apple.com/documentation/security/sectrustresulttype/fataltrustfailure))
-  ///- macOS WKWebView ([Official API - SecTrustResultType.fatalTrustFailure](https://developer.apple.com/documentation/security/sectrustresulttype/fataltrustfailure))
   static final FATAL_TRUST_FAILURE = SslErrorType._internalMultiPlatform(
     'FATAL_TRUST_FAILURE',
     () {
       switch (defaultTargetPlatform) {
         case TargetPlatform.iOS:
-          return 6;
-        case TargetPlatform.macOS:
           return 6;
         default:
           break;
@@ -138,18 +120,12 @@ class SslErrorType {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView ([Official API - SslError.SSL_INVALID](https://developer.android.com/reference/android/net/http/SslError#SSL_INVALID))
   ///- iOS WKWebView ([Official API - SecTrustResultType.invalid](https://developer.apple.com/documentation/security/sectrustresulttype/invalid))
-  ///- macOS WKWebView ([Official API - SecTrustResultType.invalid](https://developer.apple.com/documentation/security/sectrustresulttype/invalid))
-  ///- Windows WebView2 ([Official API - COREWEBVIEW2_WEB_ERROR_STATUS_CERTIFICATE_IS_INVALID](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_web_error_status))
   static final INVALID = SslErrorType._internalMultiPlatform('INVALID', () {
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return 5;
       case TargetPlatform.iOS:
         return 0;
-      case TargetPlatform.macOS:
-        return 0;
-      case TargetPlatform.windows:
-        return 5;
       default:
         break;
     }
@@ -182,18 +158,12 @@ class SslErrorType {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView ([Official API - SecTrustResultType.otherError](https://developer.apple.com/documentation/security/sectrustresulttype/othererror))
-  ///- macOS WKWebView ([Official API - SecTrustResultType.otherError](https://developer.apple.com/documentation/security/sectrustresulttype/othererror))
-  ///- Windows WebView2 ([Official API - COREWEBVIEW2_WEB_ERROR_STATUS_CLIENT_CERTIFICATE_CONTAINS_ERRORS](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_web_error_status))
   static final OTHER_ERROR = SslErrorType._internalMultiPlatform(
     'OTHER_ERROR',
     () {
       switch (defaultTargetPlatform) {
         case TargetPlatform.iOS:
           return 7;
-        case TargetPlatform.macOS:
-          return 7;
-        case TargetPlatform.windows:
-          return 3;
         default:
           break;
       }
@@ -213,14 +183,11 @@ class SslErrorType {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView ([Official API - SecTrustResultType.recoverableTrustFailure](https://developer.apple.com/documentation/security/sectrustresulttype/recoverabletrustfailure))
-  ///- macOS WKWebView ([Official API - SecTrustResultType.recoverableTrustFailure](https://developer.apple.com/documentation/security/sectrustresulttype/recoverabletrustfailure))
   static final RECOVERABLE_TRUST_FAILURE = SslErrorType._internalMultiPlatform(
     'RECOVERABLE_TRUST_FAILURE',
     () {
       switch (defaultTargetPlatform) {
         case TargetPlatform.iOS:
-          return 5;
-        case TargetPlatform.macOS:
           return 5;
         default:
           break;
@@ -230,16 +197,7 @@ class SslErrorType {
   );
 
   ///Indicates that the SSL certificate has been revoked.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2 ([Official API - COREWEBVIEW2_WEB_ERROR_STATUS_CERTIFICATE_REVOKED](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_web_error_status))
   static final REVOKED = SslErrorType._internalMultiPlatform('REVOKED', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 4;
-      default:
-        break;
-    }
     return null;
   });
 
@@ -254,14 +212,11 @@ class SslErrorType {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView ([Official API - SecTrustResultType.unspecified](https://developer.apple.com/documentation/security/sectrustresulttype/unspecified))
-  ///- macOS WKWebView ([Official API - SecTrustResultType.unspecified](https://developer.apple.com/documentation/security/sectrustresulttype/unspecified))
   static final UNSPECIFIED = SslErrorType._internalMultiPlatform(
     'UNSPECIFIED',
     () {
       switch (defaultTargetPlatform) {
         case TargetPlatform.iOS:
-          return 4;
-        case TargetPlatform.macOS:
           return 4;
         default:
           break;

@@ -19,16 +19,7 @@ class CacheModel {
 
   ///A cache model optimized for viewing a series of local files, such as ebooks,
   ///without browsing a variety of online content.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - WEBKIT_CACHE_MODEL_DOCUMENT_BROWSER](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/enum.CacheModel.html))
   static final DOCUMENT_BROWSER = CacheModel._internalMultiPlatform(2, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.linux:
-        return 2;
-      default:
-        break;
-    }
     return null;
   });
 
@@ -36,31 +27,13 @@ class CacheModel {
   ///or applications without a persistent data storage.
   ///Using this cache model can have important security implications for your application.
   ///All pages are loaded from the server without caching.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - WEBKIT_CACHE_MODEL_DOCUMENT_VIEWER](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/enum.CacheModel.html))
   static final DOCUMENT_VIEWER = CacheModel._internalMultiPlatform(0, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.linux:
-        return 0;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Improves document load speed substantially by caching a very large number of resources
   ///and previously visited content. This mode is optimal for web browser applications.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Linux WPE WebKit ([Official API - WEBKIT_CACHE_MODEL_WEB_BROWSER](https://wpewebkit.org/reference/stable/wpe-webkit-2.0/enum.CacheModel.html))
   static final WEB_BROWSER = CacheModel._internalMultiPlatform(1, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.linux:
-        return 1;
-      default:
-        break;
-    }
     return null;
   });
 

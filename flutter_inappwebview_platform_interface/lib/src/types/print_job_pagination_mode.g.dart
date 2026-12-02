@@ -18,47 +18,20 @@ class PrintJobPaginationMode {
   ) => PrintJobPaginationMode._internal(value, nativeValue());
 
   ///
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final AUTOMATIC = PrintJobPaginationMode._internalMultiPlatform(
     'AUTOMATIC',
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.macOS:
-          return 0;
-        default:
-          break;
-      }
       return null;
     },
   );
 
   ///
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final CLIP = PrintJobPaginationMode._internalMultiPlatform('CLIP', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return 2;
-      default:
-        break;
-    }
     return null;
   });
 
   ///
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final FIT = PrintJobPaginationMode._internalMultiPlatform('FIT', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return 1;
-      default:
-        break;
-    }
     return null;
   });
 

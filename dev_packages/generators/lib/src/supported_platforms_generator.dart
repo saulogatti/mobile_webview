@@ -15,6 +15,18 @@ final _coreCheckerDeprecated = TypeChecker.typeNamedLiterally('Deprecated', inSd
 final _coreCheckerSupportedPlatforms =
     TypeChecker.typeNamedLiterally('SupportedPlatforms', inPackage: _annotationsPackage);
 
+/// Body of a generated `isXSupported` check for the given (already filtered)
+/// [platforms]: `false` when none of them is Android or iOS.
+String _supportedExpression(List<DartObject> platforms) {
+  if (platforms.isEmpty) {
+    return 'false';
+  }
+  final targetPlatforms = platforms
+      .map((e) => 'TargetPlatform.${e.getField("targetPlatformName")!.toStringValue()}')
+      .join(', ');
+  return '[$targetPlatforms].contains(platform ?? defaultTargetPlatform)';
+}
+
 class SupportedPlatformsGenerator
     extends GeneratorForAnnotation<SupportedPlatforms> {
   @override
@@ -105,27 +117,10 @@ class SupportedPlatformsGenerator
       }
 
       classBuffer.writeln("""static bool $isClassSupportedFunctionName({TargetPlatform? platform}) {""");
-      final classAnnotation = _coreCheckerSupportedPlatforms
-          .firstAnnotationOfExact(visitor.constructor.returnType.element);
-
-      final platforms =
-          classAnnotation!.getField('platforms')?.toListValue() ?? [];
-      if (platforms.isEmpty) {
-        classBuffer.writeln("return false;");
-      } else {
-        final targetPlatforms = platforms
-            .map((e) => e.getField("targetPlatformName")!.toStringValue())
-            .toList();
-        final hasWebSupport = targetPlatforms.contains("web");
-
-        classBuffer.writeln("return ");
-        if (hasWebSupport) {
-          classBuffer.writeln("kIsWeb && platform == null ? true :");
-        }
-        classBuffer.writeln(
-            "((kIsWeb && platform != null) || !kIsWeb) && [${targetPlatforms.where((e) => e != 'web').map((e) => "TargetPlatform.$e").join(', ')}].contains(platform ?? defaultTargetPlatform)");
-        classBuffer.writeln(";");
-      }
+      final platforms = Util.annotationPlatforms(
+              _coreCheckerSupportedPlatforms, visitor.constructor.returnType.element) ??
+          [];
+      classBuffer.writeln("return ${_supportedExpression(platforms)};");
       classBuffer.writeln("""
         }
       }
@@ -196,32 +191,12 @@ class SupportedPlatformsGenerator
       for (final entry in fieldEntriesSorted) {
         final fieldName = entry.key;
         final field = entry.value;
-        var fieldAnnotation =
-            _coreCheckerSupportedPlatforms.firstAnnotationOfExact(field);
-        if (fieldAnnotation == null && field.getter != null) {
-          fieldAnnotation = _coreCheckerSupportedPlatforms
-              .firstAnnotationOfExact(field.getter!);
-        }
-
         final platforms =
-            fieldAnnotation!.getField('platforms')?.toListValue() ?? [];
-        if (platforms.isEmpty) {
-          continue;
-        }
-
-        final targetPlatforms = platforms
-            .map((e) => e.getField("targetPlatformName")!.toStringValue())
-            .toList();
-        final hasWebSupport = targetPlatforms.contains("web");
+            Util.annotationPlatforms(_coreCheckerSupportedPlatforms, field) ??
+                Util.annotationPlatforms(_coreCheckerSupportedPlatforms, field.getter!)!;
 
         classBuffer.writeln("case $enumClassName.$fieldName:");
-        classBuffer.writeln("return ");
-        if (hasWebSupport) {
-          classBuffer.writeln("kIsWeb && platform == null ? true :");
-        }
-        classBuffer.writeln(
-            "((kIsWeb && platform != null) || !kIsWeb) && [${targetPlatforms.where((e) => e != 'web').map((e) => "TargetPlatform.$e").join(', ')}].contains(platform ?? defaultTargetPlatform)");
-        classBuffer.writeln(";");
+        classBuffer.writeln("return ${_supportedExpression(platforms)};");
       }
       classBuffer.writeln("""
           }
@@ -282,28 +257,11 @@ class SupportedPlatformsGenerator
       for (final entry in methodEntriesSorted) {
         final methodName = entry.key;
         final method = entry.value;
-        final methodAnnotation =
-            _coreCheckerSupportedPlatforms.firstAnnotationOfExact(method);
-
         final platforms =
-            methodAnnotation!.getField('platforms')?.toListValue() ?? [];
-        if (platforms.isEmpty) {
-          continue;
-        }
-
-        final targetPlatforms = platforms
-            .map((e) => e.getField("targetPlatformName")!.toStringValue())
-            .toList();
-        final hasWebSupport = targetPlatforms.contains("web");
+            Util.annotationPlatforms(_coreCheckerSupportedPlatforms, method)!;
 
         classBuffer.writeln("case $enumClassName.$methodName:");
-        classBuffer.writeln("return ");
-        if (hasWebSupport) {
-          classBuffer.writeln("kIsWeb && platform == null ? true :");
-        }
-        classBuffer.writeln(
-            "((kIsWeb && platform != null) || !kIsWeb) && [${targetPlatforms.where((e) => e != 'web').map((e) => "TargetPlatform.$e").join(', ')}].contains(platform ?? defaultTargetPlatform)");
-        classBuffer.writeln(";");
+        classBuffer.writeln("return ${_supportedExpression(platforms)};");
       }
       classBuffer.writeln("""
           }

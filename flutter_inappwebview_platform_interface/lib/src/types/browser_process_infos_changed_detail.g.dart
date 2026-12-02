@@ -9,9 +9,6 @@ part of 'browser_process_infos_changed_detail.dart';
 ///An object that contains information for the [PlatformWebViewEnvironment.onProcessInfosChanged] event.
 class BrowserProcessInfosChangedDetail {
   ///The kind of the process.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   List<BrowserProcessInfo> infos;
   BrowserProcessInfosChangedDetail({this.infos = const []});
 
