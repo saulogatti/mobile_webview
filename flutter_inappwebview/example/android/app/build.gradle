@@ -30,7 +30,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    compileSdkVersion flutter.compileSdkVersion
+    // permission_handler_android requires compileSdk 37; Flutter's default is still 36.
+    compileSdkVersion 37
     ndkVersion flutter.ndkVersion
 
     defaultConfig {
