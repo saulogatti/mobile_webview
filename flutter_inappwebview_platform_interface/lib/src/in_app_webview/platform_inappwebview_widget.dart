@@ -25,10 +25,6 @@ part 'platform_inappwebview_widget.g.dart';
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WebPlatform(requiresSameOrigin: false),
-    WindowsPlatform(),
-    LinuxPlatform(),
   ],
 )
 class PlatformInAppWebViewWidgetCreationParams
@@ -174,9 +170,6 @@ class PlatformInAppWebViewWidgetCreationParams
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WebPlatform(requiresSameOrigin: false),
-      WindowsPlatform(),
     ],
   )
   final PlatformHeadlessInAppWebView? headlessWebView;
@@ -192,8 +185,6 @@ class PlatformInAppWebViewWidgetCreationParams
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   final InAppWebViewKeepAlive? keepAlive;

@@ -21,7 +21,7 @@ part 'print_job_attributes.g.dart';
 @ExchangeableObject()
 class PrintJobAttributes_ {
   ///The color mode.
-  @SupportedPlatforms(platforms: [AndroidPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [AndroidPlatform()])
   PrintJobColorMode_? colorMode;
 
   ///The duplex mode to use for the print job.
@@ -29,14 +29,13 @@ class PrintJobAttributes_ {
     platforms: [
       AndroidPlatform(available: "23"),
       IOSPlatform(),
-      MacOSPlatform(),
     ],
   )
   PrintJobDuplexMode_? duplex;
 
   ///The orientation of the printed content, portrait or landscape.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   PrintJobOrientation_? orientation;
 
@@ -51,7 +50,7 @@ class PrintJobAttributes_ {
   ///The margins for each printed page.
   ///Margins define the white space around the content where the left margin defines
   ///the amount of white space on the left of the content and so on.
-  @SupportedPlatforms(platforms: [IOSPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [IOSPlatform()])
   EdgeInsets? margins;
 
   ///The height of the page footer.
@@ -72,14 +71,14 @@ class PrintJobAttributes_ {
   ///
   ///The value of this property is a rectangle that defines the area in which the printer can print content.
   ///Sometimes this is referred to as the imageable area of the paper.
-  @SupportedPlatforms(platforms: [IOSPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [IOSPlatform()])
   InAppWebViewRect_? printableRect;
 
   ///The size of the paper used for printing.
   ///
   ///The value of this property is a rectangle that defines the size of paper chosen for the print job.
   ///The origin is always (0,0).
-  @SupportedPlatforms(platforms: [IOSPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [IOSPlatform()])
   InAppWebViewRect_? paperRect;
 
   ///The maximum height of the content area.

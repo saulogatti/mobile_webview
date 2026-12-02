@@ -51,9 +51,6 @@ class PlatformWebMessagePortCreationParams {
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    LinuxPlatform(note: 'Implemented via JavaScript MessageChannel API.'),
-    WindowsPlatform(note: 'Implemented via JavaScript MessageChannel API.'),
   ],
 )
 abstract class PlatformWebMessagePort extends PlatformInterface
@@ -101,9 +98,6 @@ abstract class IWebMessagePort {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(note: 'Implemented via JavaScript MessageChannel API.'),
-      WindowsPlatform(note: 'Implemented via JavaScript MessageChannel API.'),
     ],
   )
   Future<void> setWebMessageCallback(WebMessageCallback? onMessage) {
@@ -121,9 +115,6 @@ abstract class IWebMessagePort {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(note: 'Implemented via JavaScript MessageChannel API.'),
-      WindowsPlatform(note: 'Implemented via JavaScript MessageChannel API.'),
     ],
   )
   Future<void> postMessage(WebMessage message) {
@@ -141,9 +132,6 @@ abstract class IWebMessagePort {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(note: 'Implemented via JavaScript MessageChannel API.'),
-      WindowsPlatform(note: 'Implemented via JavaScript MessageChannel API.'),
     ],
   )
   Future<void> close() {

@@ -78,13 +78,6 @@ class PlatformInAppBrowserCreationParams {
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WindowsPlatform(),
-    LinuxPlatform(
-      apiName: 'GtkWindow + WPE WebKit',
-      apiUrl:
-          'https://wpewebkit.org/reference/stable/wpe-webkit-2.0/class.WebView.html',
-    ),
   ],
 )
 abstract class PlatformInAppBrowser extends PlatformInterface
@@ -104,9 +97,6 @@ abstract class PlatformInAppBrowser extends PlatformInterface
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   String get id {
@@ -130,7 +120,7 @@ abstract class PlatformInAppBrowser extends PlatformInterface
   ///
   ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowser.findInteractionController.supported_platforms}
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   PlatformFindInteractionController? get findInteractionController =>
       params.findInteractionController;
@@ -147,14 +137,6 @@ abstract class PlatformInAppBrowser extends PlatformInterface
 There isn't any way to add/remove user scripts specific to iOS window WebViews.
 This is a limitation of the native WebKit APIs.""",
       ),
-      MacOSPlatform(
-        note:
-            """This property will be ignored if the [PlatformWebViewCreationParams.windowId] has been set.
-There isn't any way to add/remove user scripts specific to iOS window WebViews.
-This is a limitation of the native WebKit APIs.""",
-      ),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   UnmodifiableListView<UserScript>? get initialUserScripts =>
@@ -167,9 +149,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   int? get windowId => params.windowId;
@@ -242,9 +221,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> openUrlRequest({
@@ -302,9 +278,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> openFile({
@@ -336,9 +309,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> openData({
@@ -365,9 +335,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> openWithSystemBrowser({required WebUri url}) {
@@ -387,7 +354,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(available: '14.0'),
-      MacOSPlatform(available: '10.15'),
     ],
   )
   void addMenuItem(InAppBrowserMenuItem menuItem) {
@@ -407,7 +373,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(available: '14.0'),
-      MacOSPlatform(available: '10.15'),
     ],
   )
   void addMenuItems(List<InAppBrowserMenuItem> menuItems) {
@@ -428,7 +393,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(available: '14.0'),
-      MacOSPlatform(available: '10.15'),
     ],
   )
   bool removeMenuItem(InAppBrowserMenuItem menuItem) {
@@ -448,7 +412,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(available: '14.0'),
-      MacOSPlatform(available: '10.15'),
     ],
   )
   void removeMenuItems(List<InAppBrowserMenuItem> menuItems) {
@@ -468,7 +431,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(available: '14.0'),
-      MacOSPlatform(available: '10.15'),
     ],
   )
   void removeAllMenuItem() {
@@ -486,7 +448,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(available: '14.0'),
-      MacOSPlatform(available: '10.15'),
     ],
   )
   bool hasMenuItem(InAppBrowserMenuItem menuItem) {
@@ -504,9 +465,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> show() {
@@ -522,9 +480,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> hide() {
@@ -540,9 +495,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> close() {
@@ -560,9 +512,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<bool> isHidden() {
@@ -580,9 +529,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> setSettings({required InAppBrowserClassSettings settings}) {
@@ -600,9 +546,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<InAppBrowserClassSettings?> getSettings() {
@@ -620,9 +563,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   bool isOpened() {
@@ -640,9 +580,6 @@ This is a limitation of the native WebKit APIs.""",
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   @override
@@ -691,9 +628,6 @@ This is a limitation of the native WebKit APIs.""",
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WindowsPlatform(),
-    LinuxPlatform(),
   ],
 )
 abstract class PlatformInAppBrowserEvents {
@@ -706,9 +640,6 @@ abstract class PlatformInAppBrowserEvents {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   void onBrowserCreated() {}
@@ -722,9 +653,6 @@ abstract class PlatformInAppBrowserEvents {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   void onExit() {}
@@ -752,16 +680,6 @@ abstract class PlatformInAppBrowserEvents {
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455621-webview',
       ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455621-webview',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_NavigationStarting',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/iwebview2webview?view=webview2-0.8.355#add_navigationstarting',
-      ),
     ],
   )
   void onLoadStart(WebUri? url) {}
@@ -781,16 +699,6 @@ abstract class PlatformInAppBrowserEvents {
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455629-webview',
       ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455629-webview',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_NavigationCompleted',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/iwebview2webview?view=webview2-0.8.355#add_navigationcompleted',
-      ),
     ],
   )
   void onLoadStop(WebUri? url) {}
@@ -809,16 +717,6 @@ abstract class PlatformInAppBrowserEvents {
         apiName: 'WKNavigationDelegate.webView',
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455623-webview',
-      ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455623-webview',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_NavigationCompleted',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/iwebview2webview?view=webview2-0.8.355#add_navigationcompleted',
       ),
     ],
   )
@@ -840,16 +738,6 @@ abstract class PlatformInAppBrowserEvents {
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455643-webview',
       ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455643-webview',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_NavigationCompleted',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/iwebview2webview?view=webview2-0.8.355#add_navigationcompleted',
-      ),
     ],
   )
   void onReceivedHttpError(
@@ -868,8 +756,6 @@ abstract class PlatformInAppBrowserEvents {
             'https://developer.android.com/reference/android/webkit/WebChromeClient#onProgressChanged(android.webkit.WebView,%20int)',
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   void onProgressChanged(int progress) {}
@@ -885,9 +771,6 @@ abstract class PlatformInAppBrowserEvents {
             'https://developer.android.com/reference/android/webkit/WebChromeClient#onConsoleMessage(android.webkit.ConsoleMessage)',
       ),
       IOSPlatform(note: 'This event is implemented using JavaScript.'),
-      MacOSPlatform(note: 'This event is implemented using JavaScript.'),
-      WebPlatform(),
-      WindowsPlatform(),
     ],
   )
   void onConsoleMessage(ConsoleMessage consoleMessage) {}
@@ -916,12 +799,6 @@ Also, this event is not called for POST requests and is not called on the first 
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455641-webview',
       ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455641-webview',
-      ),
-      WindowsPlatform(),
     ],
   )
   FutureOr<NavigationActionPolicy?>? shouldOverrideUrlLoading(
@@ -955,7 +832,6 @@ Also, this event is not called for POST requests and is not called on the first 
     platforms: [
       AndroidPlatform(note: 'This event is implemented using JavaScript.'),
       IOSPlatform(note: 'This event is implemented using JavaScript.'),
-      MacOSPlatform(note: 'This event is implemented using JavaScript.'),
     ],
   )
   void onLoadResource(LoadedResource resource) {}
@@ -975,7 +851,6 @@ Also, this event is not called for POST requests and is not called on the first 
         apiUrl:
             'https://developer.apple.com/documentation/uikit/uiscrollviewdelegate/1619392-scrollviewdidscroll',
       ),
-      MacOSPlatform(note: 'This event is implemented using JavaScript.'),
     ],
   )
   void onScrollChanged(int x, int y) {}
@@ -991,12 +866,6 @@ Also, this event is not called for POST requests and is not called on the first 
             '(https://developer.android.com/reference/android/webkit/WebView#setDownloadListener(android.webkit.DownloadListener)',
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_4.add_DownloadStarting',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_4?view=webview2-1.0.2849.39#add_downloadstarting',
-      ),
     ],
   )
   FutureOr<DownloadStartResponse?>? onDownloadStarting(
@@ -1016,12 +885,6 @@ Also, this event is not called for POST requests and is not called on the first 
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wkurlschemehandler',
       ),
-      MacOSPlatform(
-        apiName: 'WKURLSchemeHandler',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkurlschemehandler',
-      ),
-      WindowsPlatform(),
     ],
   )
   FutureOr<CustomSchemeResponse?>? onLoadResourceWithCustomScheme(
@@ -1063,32 +926,6 @@ So, these options will be inherited from the caller WebView.
 Also, note that calling [InAppWebViewController.setSettings] method using the controller of the new created WebView,
 it will update also the WebView options of the caller WebView.""",
       ),
-      MacOSPlatform(
-        apiName: 'WKUIDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkuidelegate/1536907-webview',
-        note:
-            """Setting these initial settings [InAppWebViewSettings.supportZoom], [InAppWebViewSettings.useOnLoadResource], [InAppWebViewSettings.useShouldInterceptAjaxRequest],
-[InAppWebViewSettings.useShouldInterceptFetchRequest], [InAppWebViewSettings.applicationNameForUserAgent], [InAppWebViewSettings.javaScriptCanOpenWindowsAutomatically],
-[InAppWebViewSettings.javaScriptEnabled], [InAppWebViewSettings.minimumFontSize], [InAppWebViewSettings.preferredContentMode], [InAppWebViewSettings.incognito],
-[InAppWebViewSettings.cacheEnabled], [InAppWebViewSettings.mediaPlaybackRequiresUserGesture],
-[InAppWebViewSettings.resourceCustomSchemes], [InAppWebViewSettings.sharedCookiesEnabled],
-[InAppWebViewSettings.enableViewportScale], [InAppWebViewSettings.allowsAirPlayForMediaPlayback],
-[InAppWebViewSettings.allowsPictureInPictureMediaPlayback], [InAppWebViewSettings.isFraudulentWebsiteWarningEnabled],
-[InAppWebViewSettings.allowsInlineMediaPlayback], [InAppWebViewSettings.suppressesIncrementalRendering], [InAppWebViewSettings.selectionGranularity],
-[InAppWebViewSettings.ignoresViewportScaleLimits], [InAppWebViewSettings.limitsNavigationsToAppBoundDomains],
-[InAppWebViewSettings.upgradeKnownHostsToHTTPS],
-will have no effect due to a `WKWebView` limitation when creating the new window WebView: it's impossible to return the new `WKWebView`
-with a different `WKWebViewConfiguration` instance (see https://developer.apple.com/documentation/webkit/wkuidelegate/1536907-webview).
-So, these options will be inherited from the caller WebView.
-Also, note that calling [InAppWebViewController.setSettings] method using the controller of the new created WebView,
-it will update also the WebView options of the caller WebView.""",
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_NewWindowRequested',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2210.55#add_newwindowrequested',
-      ),
     ],
   )
   FutureOr<bool?>? onCreateWindow(CreateWindowAction createWindowAction) {
@@ -1110,17 +947,6 @@ it will update also the WebView options of the caller WebView.""",
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wkuidelegate/1537390-webviewdidclose',
       ),
-      MacOSPlatform(
-        apiName: 'WKUIDelegate.webViewDidClose',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkuidelegate/1537390-webviewdidclose',
-      ),
-      WebPlatform(),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_WindowCloseRequested',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2210.55#add_windowcloserequested',
-      ),
     ],
   )
   void onCloseWindow() {}
@@ -1129,7 +955,7 @@ it will update also the WebView options of the caller WebView.""",
   ///
   ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onWindowFocus.supported_platforms}
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   void onWindowFocus() {}
 
@@ -1137,7 +963,7 @@ it will update also the WebView options of the caller WebView.""",
   ///
   ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onWindowBlur.supported_platforms}
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   void onWindowBlur() {}
 
@@ -1152,11 +978,6 @@ it will update also the WebView options of the caller WebView.""",
             'https://developer.android.com/reference/android/webkit/WebChromeClient#onJsAlert(android.webkit.WebView,%20java.lang.String,%20java.lang.String,%20android.webkit.JsResult)',
       ),
       IOSPlatform(
-        apiName: 'WKUIDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkuidelegate/1537406-webview',
-      ),
-      MacOSPlatform(
         apiName: 'WKUIDelegate.webView',
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wkuidelegate/1537406-webview',
@@ -1182,11 +1003,6 @@ it will update also the WebView options of the caller WebView.""",
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wkuidelegate/1536489-webview',
       ),
-      MacOSPlatform(
-        apiName: 'WKUIDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkuidelegate/1536489-webview',
-      ),
     ],
   )
   FutureOr<JsConfirmResponse?>? onJsConfirm(JsConfirmRequest jsConfirmRequest) {
@@ -1204,11 +1020,6 @@ it will update also the WebView options of the caller WebView.""",
             'https://developer.android.com/reference/android/webkit/WebChromeClient#onJsPrompt(android.webkit.WebView,%20java.lang.String,%20java.lang.String,%20java.lang.String,%20android.webkit.JsPromptResult)',
       ),
       IOSPlatform(
-        apiName: 'WKUIDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkuidelegate/1538086-webview',
-      ),
-      MacOSPlatform(
         apiName: 'WKUIDelegate.webView',
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wkuidelegate/1538086-webview',
@@ -1233,16 +1044,6 @@ it will update also the WebView options of the caller WebView.""",
         apiName: 'WKNavigationDelegate.webView',
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455638-webview',
-      ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455638-webview',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_10.add_BasicAuthenticationRequested',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_10?view=webview2-1.0.2849.39#add_basicauthenticationrequested',
       ),
     ],
   )
@@ -1270,19 +1071,6 @@ it will update also the WebView options of the caller WebView.""",
             """To override the certificate verification logic, you have to provide ATS (App Transport Security) exceptions in your iOS/macOS `Info.plist`.
 See `NSAppTransportSecurity` in the [Information Property List Key Reference](https://developer.apple.com/library/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW1) for details.""",
       ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455638-webview',
-        note:
-            """To override the certificate verification logic, you have to provide ATS (App Transport Security) exceptions in your iOS/macOS `Info.plist`.
-See `NSAppTransportSecurity` in the [Information Property List Key Reference](https://developer.apple.com/library/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW1) for details.""",
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_14.add_ServerCertificateErrorDetected',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_14?view=webview2-1.0.2792.45#add_servercertificateerrordetected',
-      ),
     ],
   )
   FutureOr<ServerTrustAuthResponse?>? onReceivedServerTrustAuthRequest(
@@ -1306,16 +1094,6 @@ See `NSAppTransportSecurity` in the [Information Property List Key Reference](ht
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455638-webview',
       ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455638-webview',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_5.add_ClientCertificateRequested',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_5?view=webview2-1.0.2849.39#add_clientcertificaterequested',
-      ),
     ],
   )
   FutureOr<ClientCertResponse?>? onReceivedClientCertRequest(
@@ -1338,7 +1116,6 @@ used to intercept ajax requests is loaded as soon as possible so it won't be ins
 In that case, after the `window.addEventListener("flutterInAppWebViewPlatformReady")` event is dispatched, the ajax requests can be intercept for sure.""",
       ),
       IOSPlatform(),
-      MacOSPlatform(),
     ],
   )
   FutureOr<AjaxRequest?>? shouldInterceptAjaxRequest(AjaxRequest ajaxRequest) {
@@ -1359,7 +1136,6 @@ used to intercept ajax requests is loaded as soon as possible so it won't be ins
 In that case, after the `window.addEventListener("flutterInAppWebViewPlatformReady")` event is dispatched, the ajax requests can be intercept for sure.""",
       ),
       IOSPlatform(),
-      MacOSPlatform(),
     ],
   )
   FutureOr<AjaxRequestAction?>? onAjaxReadyStateChange(
@@ -1382,7 +1158,6 @@ used to intercept ajax requests is loaded as soon as possible so it won't be ins
 In that case, after the `window.addEventListener("flutterInAppWebViewPlatformReady")` event is dispatched, the ajax requests can be intercept for sure.""",
       ),
       IOSPlatform(),
-      MacOSPlatform(),
     ],
   )
   FutureOr<AjaxRequestAction?>? onAjaxProgress(AjaxRequest ajaxRequest) {
@@ -1403,7 +1178,6 @@ used to intercept ajax requests is loaded as soon as possible so it won't be ins
 In that case, after the `window.addEventListener("flutterInAppWebViewPlatformReady")` event is dispatched, the ajax requests can be intercept for sure.""",
       ),
       IOSPlatform(),
-      MacOSPlatform(),
     ],
   )
   FutureOr<FetchRequest?>? shouldInterceptFetchRequest(
@@ -1423,12 +1197,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
             'https://developer.android.com/reference/android/webkit/WebViewClient#doUpdateVisitedHistory(android.webkit.WebView,%20java.lang.String,%20boolean)',
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_HistoryChanged',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2210.55#add_historychanged',
-      ),
     ],
   )
   void onUpdateVisitedHistory(
@@ -1451,7 +1219,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiUrl:
             'https://developer.apple.com/documentation/uikit/uiscrollview/1619400-setcontentoffset',
       ),
-      MacOSPlatform(note: 'This method is implemented using JavaScript.'),
     ],
   )
   FutureOr<bool?>? onPrintRequest(
@@ -1495,16 +1262,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiUrl:
             'https://developer.apple.com/documentation/uikit/uiwindow/1621621-didbecomevisiblenotification',
       ),
-      MacOSPlatform(
-        apiName: 'NSWindow.didEnterFullScreenNotification',
-        apiUrl:
-            'https://developer.apple.com/documentation/appkit/nswindow/1419651-didenterfullscreennotification',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_ContainsFullScreenElementChanged',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2210.55#add_containsfullscreenelementchanged',
-      ),
     ],
   )
   void onEnterFullscreen() {}
@@ -1523,16 +1280,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiName: 'UIWindow.didBecomeHiddenNotification',
         apiUrl:
             'https://developer.apple.com/documentation/uikit/uiwindow/1621617-didbecomehiddennotification',
-      ),
-      MacOSPlatform(
-        apiName: 'NSWindow.didExitFullScreenNotification',
-        apiUrl:
-            'https://developer.apple.com/documentation/appkit/nswindow/1419177-didexitfullscreennotification',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_ContainsFullScreenElementChanged',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2210.55#add_containsfullscreenelementchanged',
       ),
     ],
   )
@@ -1581,11 +1328,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455635-webview',
       ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455635-webview',
-      ),
     ],
   )
   void onPageCommitVisible(WebUri? url) {}
@@ -1601,12 +1343,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
             'https://developer.android.com/reference/android/webkit/WebChromeClient#onReceivedTitle(android.webkit.WebView,%20java.lang.String)',
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_DocumentTitleChanged',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2210.55#add_documenttitlechanged',
-      ),
     ],
   )
   void onTitleChanged(String? title) {}
@@ -1640,11 +1376,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiName: 'UIScrollViewDelegate.scrollViewDidZoom',
         apiUrl:
             'https://developer.apple.com/documentation/uikit/uiscrollviewdelegate/1619409-scrollviewdidzoom',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2Controller.add_ZoomFactorChanged',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller?view=webview2-1.0.2849.39#add_zoomfactorchanged',
       ),
     ],
   )
@@ -1697,16 +1428,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         available: '15.0',
         note:
             'The default [PermissionResponse.action] is [PermissionResponseAction.PROMPT].',
-      ),
-      MacOSPlatform(
-        available: '12.0',
-        note:
-            'The default [PermissionResponse.action] is [PermissionResponseAction.PROMPT].',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_PermissionRequested',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2210.55#add_permissionrequested',
       ),
     ],
   )
@@ -1785,11 +1506,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiUrl:
             'https://developer.android.com/reference/android/webkit/WebViewClient#shouldInterceptRequest(android.webkit.WebView,%20android.webkit.WebResourceRequest)',
       ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_WebResourceRequested',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2478.35#add_webresourcerequested',
-      ),
     ],
   )
   FutureOr<WebResourceResponse?>? shouldInterceptRequest(
@@ -1819,11 +1535,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiUrl:
             'https://developer.android.com/reference/android/webkit/WebViewRenderProcessClient#onRenderProcessUnresponsive(android.webkit.WebView,%20android.webkit.WebViewRenderProcess)',
         available: '29',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_ProcessFailed',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2849.39#add_processfailed',
       ),
     ],
   )
@@ -1880,11 +1591,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiUrl:
             'https://developer.android.com/reference/android/webkit/WebViewClient#onRenderProcessGone(android.webkit.WebView,%20android.webkit.RenderProcessGoneDetail)',
         available: '26',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_ProcessFailed',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2849.39#add_processfailed',
       ),
     ],
   )
@@ -1946,11 +1652,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiName: 'WebChromeClient.onReceivedIcon',
         apiUrl:
             'https://developer.android.com/reference/android/webkit/WebChromeClient#onReceivedIcon(android.webkit.WebView,%20android.graphics.Bitmap)',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_15.add_FaviconChanged',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_15?view=webview2-1.0.2849.39#add_faviconchanged',
       ),
     ],
   )
@@ -2057,16 +1758,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455639-webviewwebcontentprocessdidtermi',
       ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webViewWebContentProcessDidTerminate',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455639-webviewwebcontentprocessdidtermi',
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_ProcessFailed',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2849.39#add_processfailed',
-      ),
     ],
   )
   void onWebContentProcessDidTerminate() {}
@@ -2081,11 +1772,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455627-webview',
       ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455627-webview',
-      ),
     ],
   )
   void onDidReceiveServerRedirectForProvisionalNavigation() {}
@@ -2096,11 +1782,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455643-webview',
-      ),
-      MacOSPlatform(
         apiName: 'WKNavigationDelegate.webView',
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/1455643-webview',
@@ -2124,12 +1805,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
             'https://developer.apple.com/documentation/webkit/wknavigationdelegate/3601237-webview',
         available: '14.0',
       ),
-      MacOSPlatform(
-        apiName: 'WKNavigationDelegate.webView',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wknavigationdelegate/3601237-webview',
-        available: '11.0',
-      ),
     ],
   )
   FutureOr<ShouldAllowDeprecatedTLSAction?>? shouldAllowDeprecatedTLS(
@@ -2144,7 +1819,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(available: '15.0'),
-      MacOSPlatform(available: '12.0'),
     ],
   )
   void onCameraCaptureStateChanged(
@@ -2158,7 +1832,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(available: '15.0'),
-      MacOSPlatform(available: '12.0'),
     ],
   )
   void onMicrophoneCaptureStateChanged(

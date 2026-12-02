@@ -12,13 +12,13 @@ part 'client_cert_response.g.dart';
 class ClientCertResponse_ {
   ///The file path of the certificate to use.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   String certificatePath;
 
   ///The certificate password.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   String? certificatePassword;
 

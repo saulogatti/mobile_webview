@@ -22,7 +22,6 @@ class UIImage_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(available: "13.0"),
-      MacOSPlatform(available: "11.0"),
     ],
   )
   String? systemName;

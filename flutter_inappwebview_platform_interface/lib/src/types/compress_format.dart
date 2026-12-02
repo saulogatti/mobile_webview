@@ -16,8 +16,6 @@ class CompressFormat_ {
     platforms: [
       EnumAndroidPlatform(),
       EnumIOSPlatform(),
-      EnumMacOSPlatform(),
-      EnumWindowsPlatform(),
     ],
   )
   static const PNG = CompressFormat_._internal("PNG");
@@ -29,8 +27,6 @@ class CompressFormat_ {
     platforms: [
       EnumAndroidPlatform(),
       EnumIOSPlatform(),
-      EnumMacOSPlatform(),
-      EnumWindowsPlatform(),
     ],
   )
   static const JPEG = CompressFormat_._internal("JPEG");
@@ -39,7 +35,7 @@ class CompressFormat_ {
   ///Quality of `0` means compress for the smallest size.
   ///`100` means compress for max visual quality.
   @EnumSupportedPlatforms(
-    platforms: [EnumAndroidPlatform(), EnumWindowsPlatform()],
+    platforms: [EnumAndroidPlatform()],
   )
   static const WEBP = CompressFormat_._internal("WEBP");
 

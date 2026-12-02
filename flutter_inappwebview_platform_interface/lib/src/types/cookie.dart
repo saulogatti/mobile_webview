@@ -14,10 +14,7 @@ class Cookie_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(),
-      MacOSPlatform(),
       AndroidPlatform(),
-      WebPlatform(),
-      WindowsPlatform(),
     ],
   )
   String name;
@@ -26,10 +23,7 @@ class Cookie_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(),
-      MacOSPlatform(),
       AndroidPlatform(),
-      WebPlatform(),
-      WindowsPlatform(),
     ],
   )
   dynamic value;
@@ -38,19 +32,17 @@ class Cookie_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(),
-      MacOSPlatform(),
       AndroidPlatform(
         note:
             "available on Android only if [WebViewFeature.GET_COOKIE_INFO] feature is supported.",
       ),
-      WindowsPlatform(),
     ],
   )
   int? expiresDate;
 
   ///Indicates if the cookie is a session only cookie.
   @SupportedPlatforms(
-    platforms: [IOSPlatform(), MacOSPlatform(), WindowsPlatform()],
+    platforms: [IOSPlatform()],
   )
   bool? isSessionOnly;
 
@@ -58,12 +50,10 @@ class Cookie_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(),
-      MacOSPlatform(),
       AndroidPlatform(
         note:
             "available on Android only if [WebViewFeature.GET_COOKIE_INFO] feature is supported.",
       ),
-      WindowsPlatform(),
     ],
   )
   String? domain;
@@ -72,12 +62,10 @@ class Cookie_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(),
-      MacOSPlatform(),
       AndroidPlatform(
         note:
             "available on Android only if [WebViewFeature.GET_COOKIE_INFO] feature is supported.",
       ),
-      WindowsPlatform(),
     ],
   )
   HTTPCookieSameSitePolicy_? sameSite;
@@ -86,12 +74,10 @@ class Cookie_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(),
-      MacOSPlatform(),
       AndroidPlatform(
         note:
             "available on Android only if [WebViewFeature.GET_COOKIE_INFO] feature is supported.",
       ),
-      WindowsPlatform(),
     ],
   )
   bool? isSecure;
@@ -100,12 +86,10 @@ class Cookie_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(),
-      MacOSPlatform(),
       AndroidPlatform(
         note:
             "available on Android only if [WebViewFeature.GET_COOKIE_INFO] feature is supported.",
       ),
-      WindowsPlatform(),
     ],
   )
   bool? isHttpOnly;
@@ -114,12 +98,10 @@ class Cookie_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(),
-      MacOSPlatform(),
       AndroidPlatform(
         note:
             "available on Android only if [WebViewFeature.GET_COOKIE_INFO] feature is supported.",
       ),
-      WindowsPlatform(),
     ],
   )
   String? path;

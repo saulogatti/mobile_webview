@@ -239,37 +239,34 @@ class InAppBrowserOptions implements BrowserOptions, AndroidOptions, IosOptions 
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WindowsPlatform(),
-    LinuxPlatform(apiName: 'GtkWindow', apiUrl: 'https://docs.gtk.org/gtk3/class.Window.html'),
   ],
 )
 class InAppBrowserSettings_ implements BrowserOptions, AndroidOptions, IosOptions {
   ///Set to `true` to create the browser and load the page, but not show it. Omit or set to `false` to have the browser open and load normally.
   ///The default value is `false`.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform(), WindowsPlatform(), LinuxPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? hidden;
 
   ///Set to `true` to hide the toolbar at the top of the WebView. The default value is `false`.
-  @SupportedPlatforms(platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform(), LinuxPlatform()])
+  @SupportedPlatforms(platforms: [AndroidPlatform(), IOSPlatform()])
   bool? hideToolbarTop;
 
   ///Set the custom background color of the toolbar at the top.
-  @SupportedPlatforms(platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform(), LinuxPlatform()])
+  @SupportedPlatforms(platforms: [AndroidPlatform(), IOSPlatform()])
   Color_? toolbarTopBackgroundColor;
 
   ///Set to `true` to hide the url bar on the toolbar at the top. The default value is `false`.
-  @SupportedPlatforms(platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform(), LinuxPlatform()])
+  @SupportedPlatforms(platforms: [AndroidPlatform(), IOSPlatform()])
   bool? hideUrlBar;
 
   ///Set to `true` to hide the progress bar when the WebView is loading a page. The default value is `false`.
-  @SupportedPlatforms(platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform(), LinuxPlatform()])
+  @SupportedPlatforms(platforms: [AndroidPlatform(), IOSPlatform()])
   bool? hideProgressBar;
 
   ///Set to `true` to hide the default menu items. The default value is `false`.
-  @SupportedPlatforms(platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform(), LinuxPlatform()])
+  @SupportedPlatforms(platforms: [AndroidPlatform(), IOSPlatform()])
   bool? hideDefaultMenuItems;
 
   ///Set to `true` if you want the title should be displayed. The default value is `false`.
@@ -277,7 +274,7 @@ class InAppBrowserSettings_ implements BrowserOptions, AndroidOptions, IosOption
   bool? hideTitleBar;
 
   ///Set the action bar's title.
-  @SupportedPlatforms(platforms: [AndroidPlatform(), MacOSPlatform(), WindowsPlatform(), LinuxPlatform()])
+  @SupportedPlatforms(platforms: [AndroidPlatform()])
   String? toolbarTopFixedTitle;
 
   ///Set to `false` to not close the InAppBrowser when the user click on the Android back button and the WebView cannot go back to the history. The default value is `true`.

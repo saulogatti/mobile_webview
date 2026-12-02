@@ -22,9 +22,6 @@ part 'platform_web_message_listener.g.dart';
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    LinuxPlatform(),
-    WindowsPlatform(),
   ],
 )
 @immutable
@@ -45,9 +42,6 @@ class PlatformWebMessageListenerCreationParams {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(),
-      WindowsPlatform(),
     ],
   )
   final String jsObjectName;
@@ -61,9 +55,6 @@ class PlatformWebMessageListenerCreationParams {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(),
-      WindowsPlatform(),
     ],
   )
   final Set<String>? allowedOriginRules;
@@ -88,9 +79,6 @@ class PlatformWebMessageListenerCreationParams {
             'https://developer.android.com/reference/androidx/webkit/WebViewCompat.WebMessageListener#onPostMessage(android.webkit.WebView,%20androidx.webkit.WebMessageCompat,%20android.net.Uri,%20boolean,%20androidx.webkit.JavaScriptReplyProxy)',
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(),
-      WindowsPlatform(),
     ],
   )
   final OnPostMessageCallback? onPostMessage;
@@ -130,9 +118,6 @@ class PlatformWebMessageListenerCreationParams {
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    LinuxPlatform(),
-    WindowsPlatform(),
   ],
 )
 abstract class PlatformWebMessageListener extends PlatformInterface
@@ -218,9 +203,6 @@ abstract class PlatformWebMessageListener extends PlatformInterface
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(),
-      WindowsPlatform(),
     ],
   )
   @override
@@ -288,9 +270,6 @@ class PlatformJavaScriptReplyProxyCreationParams {
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    LinuxPlatform(),
-    WindowsPlatform(),
   ],
 )
 abstract class PlatformJavaScriptReplyProxy extends PlatformInterface {
@@ -339,9 +318,6 @@ abstract class PlatformJavaScriptReplyProxy extends PlatformInterface {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(),
-      WindowsPlatform(),
     ],
   )
   Future<void> postMessage(WebMessage message) {

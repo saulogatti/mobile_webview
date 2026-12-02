@@ -23,8 +23,6 @@ part 'platform_proxy_controller.g.dart';
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    LinuxPlatform(),
   ],
 )
 @immutable
@@ -64,17 +62,6 @@ class PlatformProxyControllerCreationParams {
       apiUrl:
           'https://developer.apple.com/documentation/webkit/wkwebsitedatastore/4264546-proxyconfigurations',
       available: '17.0',
-    ),
-    MacOSPlatform(
-      apiName: 'WKWebsiteDataStore.proxyConfigurations',
-      apiUrl:
-          'https://developer.apple.com/documentation/webkit/wkwebsitedatastore/4264546-proxyconfigurations',
-      available: '14.0',
-    ),
-    LinuxPlatform(
-      apiName: 'WebKitNetworkProxySettings',
-      apiUrl:
-          'https://wpewebkit.org/reference/stable/wpe-webkit-2.0/struct.NetworkProxySettings.html',
     ),
   ],
 )
@@ -147,17 +134,6 @@ abstract class PlatformProxyController extends PlatformInterface {
             'https://developer.apple.com/documentation/webkit/wkwebsitedatastore/4264546-proxyconfigurations',
         available: '17.0',
       ),
-      MacOSPlatform(
-        apiName: 'WKWebsiteDataStore.proxyConfigurations',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkwebsitedatastore/4264546-proxyconfigurations',
-        available: '14.0',
-      ),
-      LinuxPlatform(
-        apiName: 'webkit_network_session_set_proxy_settings',
-        apiUrl:
-            'https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.NetworkSession.set_proxy_settings.html',
-      ),
     ],
   )
   Future<void> setProxyOverride({required ProxySettings settings}) {
@@ -185,17 +161,6 @@ abstract class PlatformProxyController extends PlatformInterface {
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wkwebsitedatastore/4264546-proxyconfigurations',
         available: '17.0',
-      ),
-      MacOSPlatform(
-        apiName: 'WKWebsiteDataStore.proxyConfigurations',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkwebsitedatastore/4264546-proxyconfigurations',
-        available: '14.0',
-      ),
-      LinuxPlatform(
-        apiName: 'webkit_network_session_set_proxy_settings',
-        apiUrl:
-            'https://wpewebkit.org/reference/stable/wpe-webkit-2.0/method.NetworkSession.set_proxy_settings.html',
       ),
     ],
   )
@@ -239,17 +204,6 @@ abstract class PlatformProxyController extends PlatformInterface {
           'https://developer.apple.com/documentation/network/proxyconfiguration',
       available: '17.0',
     ),
-    MacOSPlatform(
-      apiName: 'ProxyConfiguration',
-      apiUrl:
-          'https://developer.apple.com/documentation/network/proxyconfiguration',
-      available: '14.0',
-    ),
-    LinuxPlatform(
-      apiName: 'WebKitNetworkProxySettings',
-      apiUrl:
-          'https://wpewebkit.org/reference/stable/wpe-webkit-2.0/struct.NetworkProxySettings.html',
-    ),
   ],
 )
 @ExchangeableObject(copyMethod: true)
@@ -262,13 +216,6 @@ class ProxySettings_ {
   @SupportedPlatforms(
     platforms: [
       AndroidPlatform(),
-      LinuxPlatform(
-        apiName: 'webkit_network_proxy_settings_new (ignore_hosts)',
-        apiUrl:
-            'https://wpewebkit.org/reference/stable/wpe-webkit-2.0/ctor.NetworkProxySettings.new.html',
-        note:
-            'Mapped to ignore_hosts; bypass rules are passed as host patterns to WebKitNetworkProxySettings.',
-      ),
     ],
   )
   List<String> bypassRules;
@@ -291,8 +238,6 @@ class ProxySettings_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(),
     ],
   )
   List<ProxyRule_> proxyRules;

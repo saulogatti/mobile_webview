@@ -54,9 +54,6 @@ List<ContentBlocker> _deserializeContentBlockers(
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WebPlatform(requiresSameOrigin: false),
-    WindowsPlatform(),
   ],
 )
 class InAppWebViewSettings_ {
@@ -69,8 +66,6 @@ class InAppWebViewSettings_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   bool? useShouldOverrideUrlLoading;
@@ -84,8 +79,6 @@ class InAppWebViewSettings_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(),
     ],
   )
   bool? useOnLoadResource;
@@ -96,7 +89,7 @@ class InAppWebViewSettings_ {
   ///it will be automatically inferred as `true`, otherwise, the default value is `false`.
   ///This logic will not be applied for [PlatformInAppBrowser], where you must set the value manually.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? useOnDownloadStart;
 
@@ -113,16 +106,6 @@ class InAppWebViewSettings_ {
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebview/1414950-customuseragent",
       ),
-      MacOSPlatform(
-        apiName: "WKWebView.customUserAgent",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebview/1414950-customuseragent",
-      ),
-      WindowsPlatform(
-        apiName: 'ICoreWebView2Settings2.put_UserAgent',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings2?view=webview2-1.0.2210.55#put_useragent',
-      ),
     ],
   )
   String? userAgent;
@@ -132,11 +115,6 @@ class InAppWebViewSettings_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(
-        apiName: "WKWebViewConfiguration.applicationNameForUserAgent",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/1395665-applicationnameforuseragent",
-      ),
-      MacOSPlatform(
         apiName: "WKWebViewConfiguration.applicationNameForUserAgent",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/1395665-applicationnameforuseragent",
@@ -158,17 +136,6 @@ class InAppWebViewSettings_ {
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebpagepreferences/3552422-allowscontentjavascript/",
       ),
-      MacOSPlatform(
-        apiName: "WKWebpagePreferences.allowsContentJavaScript",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebpagepreferences/3552422-allowscontentjavascript/",
-      ),
-      WebPlatform(requiresSameOrigin: false),
-      WindowsPlatform(
-        apiName: "ICoreWebView2Settings.put_IsScriptEnabled",
-        apiUrl:
-            "https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings?view=webview2-1.0.2210.55#put_isscriptenabled",
-      ),
     ],
   )
   bool? javaScriptEnabled;
@@ -186,12 +153,6 @@ class InAppWebViewSettings_ {
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkpreferences/1536573-javascriptcanopenwindowsautomati/",
       ),
-      MacOSPlatform(
-        apiName: "WKPreferences.javaScriptCanOpenWindowsAutomatically",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkpreferences/1536573-javascriptcanopenwindowsautomati/",
-      ),
-      WebPlatform(),
     ],
   )
   bool? javaScriptCanOpenWindowsAutomatically;
@@ -205,13 +166,6 @@ class InAppWebViewSettings_ {
             "https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setMediaPlaybackRequiresUserGesture(boolean)",
       ),
       IOSPlatform(
-        apiName:
-            "WKWebViewConfiguration.mediaTypesRequiringUserActionForPlayback",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/1851524-mediatypesrequiringuseractionfor",
-      ),
-      MacOSPlatform(
-        available: "10.12",
         apiName:
             "WKWebViewConfiguration.mediaTypesRequiringUserActionForPlayback",
         apiUrl:
@@ -234,11 +188,6 @@ class InAppWebViewSettings_ {
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkpreferences/1537155-minimumfontsize/",
       ),
-      MacOSPlatform(
-        apiName: "WKPreferences.minimumFontSize",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkpreferences/1537155-minimumfontsize/",
-      ),
     ],
   )
   int? minimumFontSize;
@@ -255,10 +204,6 @@ class InAppWebViewSettings_ {
         apiName: "UIScrollView.showsVerticalScrollIndicator",
         apiUrl:
             "https://developer.apple.com/documentation/uikit/uiscrollview/1619405-showsverticalscrollindicator/",
-      ),
-      WebPlatform(
-        note:
-            "It must have the same value of [horizontalScrollBarEnabled] to take effect.",
       ),
     ],
   )
@@ -277,10 +222,6 @@ class InAppWebViewSettings_ {
         apiUrl:
             "https://developer.apple.com/documentation/uikit/uiscrollview/1619380-showshorizontalscrollindicator",
       ),
-      WebPlatform(
-        note:
-            "It must have the same value of [verticalScrollBarEnabled] to take effect.",
-      ),
     ],
   )
   bool? horizontalScrollBarEnabled;
@@ -290,7 +231,6 @@ class InAppWebViewSettings_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(available: "11.0"),
-      MacOSPlatform(available: "10.13"),
     ],
   )
   List<String>? resourceCustomSchemes;
@@ -300,12 +240,6 @@ class InAppWebViewSettings_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(available: "11.0"),
-      MacOSPlatform(available: "10.13"),
-      LinuxPlatform(
-        apiName: "WebKitUserContentFilter",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/class.UserContentFilter.html",
-      ),
     ],
   )
   @ExchangeableObjectProperty(deserializer: _deserializeContentBlockers)
@@ -317,12 +251,6 @@ class InAppWebViewSettings_ {
       AndroidPlatform(),
       IOSPlatform(
         available: "13.0",
-        apiName: "WKWebpagePreferences.preferredContentMode",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebpagepreferences/3194426-preferredcontentmode/",
-      ),
-      MacOSPlatform(
-        available: "10.15",
         apiName: "WKWebpagePreferences.preferredContentMode",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebpagepreferences/3194426-preferredcontentmode/",
@@ -343,7 +271,7 @@ class InAppWebViewSettings_ {
   ///it will be automatically inferred as `true`, otherwise, the default value is `false`.
   ///This logic will not be applied for [PlatformInAppBrowser], where you must set the value manually.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? useShouldInterceptAjaxRequest;
 
@@ -359,7 +287,7 @@ class InAppWebViewSettings_ {
   ///it will be automatically inferred as `true`, otherwise, the default value is `false`.
   ///This logic will not be applied for [PlatformInAppBrowser], where you must set the value manually.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? useOnAjaxReadyStateChange;
 
@@ -375,7 +303,7 @@ class InAppWebViewSettings_ {
   ///it will be automatically inferred as `true`, otherwise, the default value is `false`.
   ///This logic will not be applied for [PlatformInAppBrowser], where you must set the value manually.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? useOnAjaxProgress;
 
@@ -386,7 +314,7 @@ class InAppWebViewSettings_ {
   ///requests to not wait on the JavaScript code the response synchronously,
   ///as if it was an async `XMLHttpRequest`.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? interceptOnlyAsyncAjaxRequests;
 
@@ -396,7 +324,7 @@ class InAppWebViewSettings_ {
   ///it will be automatically inferred as `true`, otherwise, the default value is `false`.
   ///This logic will not be applied for [PlatformInAppBrowser], where you must set the value manually.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? useShouldInterceptFetchRequest;
 
@@ -409,24 +337,13 @@ class InAppWebViewSettings_ {
 because there isn't any way to make the website data store non-persistent for the specific WebView instance such as on iOS.""",
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(
-        apiName: "ICoreWebView2ControllerOptions.put_IsInPrivateModeEnabled",
-        apiUrl:
-            "https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions?view=webview2-1.0.2792.45#put_isinprivatemodeenabled",
-      ),
-      LinuxPlatform(
-        apiName: "webkit_network_session_new_ephemeral",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/ctor.NetworkSession.new_ephemeral.html",
-      ),
     ],
   )
   bool? incognito;
 
   ///Sets whether WebView should use browser caching. The default value is `true`.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? cacheEnabled;
 
@@ -435,26 +352,19 @@ because there isn't any way to make the website data store non-persistent for th
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(available: "12.0"),
-      WindowsPlatform(
-        available: '1.0.774.44',
-        apiName: 'ICoreWebView2Controller2.put_DefaultBackgroundColor',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller2?view=webview2-1.0.2210.55#put_defaultbackgroundcolor',
-      ),
     ],
   )
   bool? transparentBackground;
 
   ///Set to `true` to disable vertical scroll. The default value is `false`.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), WebPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? disableVerticalScroll;
 
   ///Set to `true` to disable horizontal scroll. The default value is `false`.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), WebPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? disableHorizontalScroll;
 
@@ -463,12 +373,6 @@ because there isn't any way to make the website data store non-persistent for th
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      WebPlatform(),
-      WindowsPlatform(
-        apiName: "ICoreWebView2Settings.put_AreDefaultContextMenusEnabled",
-        apiUrl:
-            "https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings?view=webview2-1.0.2210.55#put_aredefaultcontextmenusenabled",
-      ),
     ],
   )
   bool? disableContextMenu;
@@ -482,12 +386,6 @@ because there isn't any way to make the website data store non-persistent for th
             "https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setSupportZoom(boolean)",
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(
-        apiName: "ICoreWebView2Settings.put_IsZoomControlEnabled",
-        apiUrl:
-            "https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings?view=webview2-1.0.2210.55#put_iszoomcontrolenabled",
-      ),
     ],
   )
   bool? supportZoom;
@@ -509,13 +407,6 @@ because there isn't any way to make the website data store non-persistent for th
             "https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setAllowFileAccessFromFileURLs(boolean)",
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(
-        available: "2.10",
-        apiName: "WebKitSettings.allow-file-access-from-file-urls",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.allow-file-access-from-file-urls.html",
-      ),
     ],
   )
   bool? allowFileAccessFromFileURLs;
@@ -537,13 +428,6 @@ because there isn't any way to make the website data store non-persistent for th
             "https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setAllowUniversalAccessFromFileURLs(boolean)",
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(
-        available: "2.14",
-        apiName: "WebKitSettings.allow-universal-access-from-file-urls",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.allow-universal-access-from-file-urls.html",
-      ),
     ],
   )
   bool? allowUniversalAccessFromFileURLs;
@@ -613,11 +497,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setDatabaseEnabled(boolean)",
       ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.enable-html5-database",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.enable-html5-database.html",
-      ),
     ],
   )
   bool? databaseEnabled;
@@ -629,11 +508,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiName: "WebSettings.setDomStorageEnabled",
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setDomStorageEnabled(boolean)",
-      ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.enable-html5-local-storage",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.enable-html5-local-storage.html",
       ),
     ],
   )
@@ -758,11 +632,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings#setCursiveFontFamily(java.lang.String)",
       ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.cursive-font-family",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.cursive-font-family.html",
-      ),
     ],
   )
   String? cursiveFontFamily;
@@ -774,11 +643,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiName: "WebSettings.setDefaultFixedFontSize",
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings#setDefaultFixedFontSize(int)",
-      ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.default-monospace-font-size",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.default-monospace-font-size.html",
       ),
     ],
   )
@@ -792,11 +656,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings#setDefaultFontSize(int)",
       ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.default-font-size",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.default-font-size.html",
-      ),
     ],
   )
   int? defaultFontSize;
@@ -808,11 +667,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiName: "WebSettings.setDefaultTextEncodingName",
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings#setDefaultTextEncodingName(java.lang.String)",
-      ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.default-charset",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.default-charset.html",
       ),
     ],
   )
@@ -839,11 +693,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings#setFantasyFontFamily(java.lang.String)",
       ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.fantasy-font-family",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.fantasy-font-family.html",
-      ),
     ],
   )
   String? fantasyFontFamily;
@@ -855,11 +704,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiName: "WebSettings.setFixedFontFamily",
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings#setFixedFontFamily(java.lang.String)",
-      ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.monospace-font-family",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.monospace-font-family.html",
       ),
     ],
   )
@@ -965,11 +809,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setLoadsImagesAutomatically(boolean)",
       ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.auto-load-images",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.auto-load-images.html",
-      ),
     ],
   )
   bool? loadsImagesAutomatically;
@@ -1038,11 +877,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setSansSerifFontFamily(java.lang.String)",
       ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.sans-serif-font-family",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.sans-serif-font-family.html",
-      ),
     ],
   )
   String? sansSerifFontFamily;
@@ -1055,11 +889,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setSerifFontFamily(java.lang.String)",
       ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.serif-font-family",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.serif-font-family.html",
-      ),
     ],
   )
   String? serifFontFamily;
@@ -1071,11 +900,6 @@ because there isn't any way to make the website data store non-persistent for th
         apiName: "WebSettings.setStandardFontFamily",
         apiUrl:
             "https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setStandardFontFamily(java.lang.String)",
-      ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.default-font-family",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.default-font-family.html",
       ),
     ],
   )
@@ -1294,11 +1118,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
   @SupportedPlatforms(
     platforms: [
       AndroidPlatform(),
-      WindowsPlatform(
-        apiName: "ICoreWebView2Settings.put_IsBuiltInErrorPageEnabled",
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings?view=webview2-1.0.2849.39#put_isbuiltinerrorpageenabled',
-      ),
     ],
   )
   bool? disableDefaultErrorPage;
@@ -1430,18 +1249,13 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
   bool? disallowOverScroll;
 
   ///Set to `true` to allow a viewport meta tag to either disable or restrict the range of user scaling. The default value is `false`.
-  @SupportedPlatforms(platforms: [IOSPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [IOSPlatform()])
   bool? enableViewportScale;
 
   ///Set to `true` if you want the WebView suppresses content rendering until it is fully loaded into memory. The default value is `false`.
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(
-        apiName: "WKWebViewConfiguration.suppressesIncrementalRendering",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/1395663-suppressesincrementalrendering",
-      ),
-      MacOSPlatform(
         apiName: "WKWebViewConfiguration.suppressesIncrementalRendering",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/1395663-suppressesincrementalrendering",
@@ -1454,11 +1268,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(
-        apiName: "WKWebViewConfiguration.allowsAirPlayForMediaPlayback",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/1395673-allowsairplayformediaplayback",
-      ),
-      MacOSPlatform(
         apiName: "WKWebViewConfiguration.allowsAirPlayForMediaPlayback",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/1395673-allowsairplayformediaplayback",
@@ -1479,17 +1288,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebview/1414995-allowsbackforwardnavigationgestu",
       ),
-      MacOSPlatform(
-        apiName: "WKWebView.allowsBackForwardNavigationGestures",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebview/1414995-allowsbackforwardnavigationgestu",
-      ),
-      WindowsPlatform(
-        available: "1.0.992.28",
-        apiName: "ICoreWebView2Settings6.put_IsSwipeNavigationEnabled",
-        apiUrl:
-            "https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings6?view=webview2-1.0.2849.39#put_isswipenavigationenabled",
-      ),
     ],
   )
   bool? allowsBackForwardNavigationGestures;
@@ -1498,11 +1296,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(
-        apiName: "WKWebView.allowsLinkPreview",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebview/1415000-allowslinkpreview",
-      ),
-      MacOSPlatform(
         apiName: "WKWebView.allowsLinkPreview",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebview/1415000-allowslinkpreview",
@@ -1533,11 +1326,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/1614793-allowsinlinemediaplayback",
       ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.media-playback-allows-inline",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.media-playback-allows-inline.html",
-      ),
     ],
   )
   bool? allowsInlineMediaPlayback;
@@ -1561,12 +1349,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       IOSPlatform(
         available: "13.0",
-        apiName: "WKPreferences.isFraudulentWebsiteWarningEnabled",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkpreferences/3335219-isfraudulentwebsitewarningenable",
-      ),
-      MacOSPlatform(
-        available: "10.15",
         apiName: "WKPreferences.isFraudulentWebsiteWarningEnabled",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkpreferences/3335219-isfraudulentwebsitewarningenable",
@@ -1608,7 +1390,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(available: "11.0"),
-      MacOSPlatform(available: "10.13"),
     ],
   )
   bool? sharedCookiesEnabled;
@@ -1785,12 +1566,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebview/3516410-mediatype",
       ),
-      MacOSPlatform(
-        available: "11.0",
-        apiName: "WKWebView.mediaType",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebview/3516410-mediatype",
-      ),
     ],
   )
   String? mediaType;
@@ -1802,12 +1577,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       IOSPlatform(
         available: "14.0",
-        apiName: "WKWebView.pageZoom",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebview/3516411-pagezoom",
-      ),
-      MacOSPlatform(
-        available: "11.0",
         apiName: "WKWebView.pageZoom",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebview/3516411-pagezoom",
@@ -1827,12 +1596,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/3585117-limitsnavigationstoappbounddomai",
       ),
-      MacOSPlatform(
-        available: "11.0",
-        apiName: "WKWebViewConfiguration.limitsNavigationsToAppBoundDomains",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/3585117-limitsnavigationstoappbounddomai",
-      ),
     ],
   )
   bool? limitsNavigationsToAppBoundDomains;
@@ -1842,7 +1605,7 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
   ///If the [PlatformWebViewCreationParams.onNavigationResponse] event is implemented and this value is `null`,
   ///it will be automatically inferred as `true`, otherwise, the default value is `false`.
   ///This logic will not be applied for [PlatformInAppBrowser], where you must set the value manually.
-  @SupportedPlatforms(platforms: [IOSPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [IOSPlatform()])
   bool? useOnNavigationResponse;
 
   ///Set to `true` to enable Apple Pay API for the `WebView` at its first page load or on the next page load (using [PlatformInAppWebViewController.setOptions]). The default value is `false`.
@@ -1906,7 +1669,7 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
   ///Specify the same value as the [URLRequest.url] if you are using it with the [PlatformWebViewCreationParams.initialUrlRequest] parameter or
   ///the [InAppWebViewInitialData.baseUrl] if you are using it with the [PlatformWebViewCreationParams.initialData] parameter to prevent WebView from reading any other content.
   ///Specify a directory to give WebView permission to read additional files in the specified directory.
-  @SupportedPlatforms(platforms: [IOSPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [IOSPlatform()])
   WebUri? allowingReadAccessTo;
 
   ///Set to `true` to disable the context menu (copy, select, etc.) that is shown when the user emits a long press event on a HTML link.
@@ -1933,12 +1696,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebview/3850574-underpagebackgroundcolor",
       ),
-      MacOSPlatform(
-        available: "12.0",
-        apiName: "WKWebView.underPageBackgroundColor",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebview/3850574-underpagebackgroundcolor",
-      ),
     ],
   )
   Color_? underPageBackgroundColor;
@@ -1949,12 +1706,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       IOSPlatform(
         available: "15.0",
-        apiName: "WKPreferences.isTextInteractionEnabled",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkpreferences/3727362-istextinteractionenabled",
-      ),
-      MacOSPlatform(
-        available: "11.3",
         apiName: "WKPreferences.isTextInteractionEnabled",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkpreferences/3727362-istextinteractionenabled",
@@ -1974,12 +1725,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkpreferences/3916069-issitespecificquirksmodeenabled",
       ),
-      MacOSPlatform(
-        available: "12.3",
-        apiName: "WKPreferences.isSiteSpecificQuirksModeEnabled",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkpreferences/3916069-issitespecificquirksmodeenabled",
-      ),
     ],
   )
   bool? isSiteSpecificQuirksModeEnabled;
@@ -1990,12 +1735,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       IOSPlatform(
         available: "15.0",
-        apiName: "WKWebViewConfiguration.upgradeKnownHostsToHTTPS",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/3752243-upgradeknownhoststohttps",
-      ),
-      MacOSPlatform(
-        available: "11.3",
         apiName: "WKWebViewConfiguration.upgradeKnownHostsToHTTPS",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/3752243-upgradeknownhoststohttps",
@@ -2014,17 +1753,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
         apiName: "WKPreferences.isElementFullscreenEnabled",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkpreferences/3917769-iselementfullscreenenabled",
-      ),
-      MacOSPlatform(
-        available: "12.3",
-        apiName: "WKPreferences.isElementFullscreenEnabled",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkpreferences/3917769-iselementfullscreenenabled",
-      ),
-      LinuxPlatform(
-        apiName: "WebKitSettings.enable-fullscreen",
-        apiUrl:
-            "https://wpewebkit.org/reference/stable/wpe-webkit-2.0/property.Settings.enable-fullscreen.html",
       ),
     ],
   )
@@ -2084,17 +1812,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkwebview/4111163-isinspectable",
       ),
-      MacOSPlatform(
-        available: "13.3",
-        apiName: "WKWebView.isInspectable",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkwebview/4111163-isinspectable",
-      ),
-      WindowsPlatform(
-        apiName: "ICoreWebView2Settings.put_AreDevToolsEnabled",
-        apiUrl:
-            "https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings?view=webview2-1.0.2210.55#put_aredevtoolsenabled",
-      ),
     ],
   )
   bool? isInspectable;
@@ -2106,12 +1823,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       IOSPlatform(
         available: "16.4",
-        apiName: "WKWebView.shouldPrintBackgrounds",
-        apiUrl:
-            "https://developer.apple.com/documentation/webkit/wkpreferences/4104043-shouldprintbackgrounds",
-      ),
-      MacOSPlatform(
-        available: "13.3",
         apiName: "WKWebView.shouldPrintBackgrounds",
         apiUrl:
             "https://developer.apple.com/documentation/webkit/wkpreferences/4104043-shouldprintbackgrounds",
@@ -2131,9 +1842,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      WebPlatform(),
     ],
   )
   Set<String>? javaScriptHandlersOriginAllowList;
@@ -2145,8 +1853,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   bool? javaScriptHandlersForMainFrameOnly;
@@ -2163,9 +1869,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      WebPlatform(),
     ],
   )
   bool? javaScriptBridgeEnabled;
@@ -2192,9 +1895,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      WebPlatform(),
     ],
   )
   Set<String>? javaScriptBridgeOriginAllowList;
@@ -2211,8 +1911,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   bool? javaScriptBridgeForMainFrameOnly;
@@ -2236,8 +1934,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   Set<String>? pluginScriptsOriginAllowList;
@@ -2253,8 +1949,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   bool? pluginScriptsForMainFrameOnly;
@@ -2493,11 +2187,6 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
         apiName: "UIView.alpha",
         apiUrl:
             'https://developer.apple.com/documentation/uikit/uiview/1622417-alpha',
-      ),
-      MacOSPlatform(
-        apiName: "NSView.alphaValue",
-        apiUrl:
-            'https://developer.apple.com/documentation/appkit/nsview/1483560-alphavalue',
       ),
     ],
   )

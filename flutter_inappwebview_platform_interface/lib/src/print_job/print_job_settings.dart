@@ -26,8 +26,6 @@ part 'print_job_settings.g.dart';
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WindowsPlatform(),
   ],
 )
 class PrintJobSettings_ {
@@ -35,7 +33,7 @@ class PrintJobSettings_ {
   ///Otherwise, it will be handled and disposed automatically by the system.
   ///The default value is `false`.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   bool? handledByClient;
 
@@ -43,7 +41,7 @@ class PrintJobSettings_ {
   ///An application should set this property to a name appropriate to the content being printed.
   ///The default job name is the current webpage title concatenated with the "Document" word at the end.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   String? jobName;
 
@@ -66,14 +64,12 @@ class PrintJobSettings_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   PrintJobOrientation_? orientation;
 
   ///The number of pages to render.
-  @SupportedPlatforms(platforms: [IOSPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [IOSPlatform()])
   int? numberOfPages;
 
   ///Force rendering quality.
@@ -84,17 +80,17 @@ class PrintJobSettings_ {
   ///Margins define the white space around the content where the left margin defines
   ///the amount of white space on the left of the content and so on.
   @SupportedPlatforms(
-    platforms: [IOSPlatform(), MacOSPlatform(), WindowsPlatform()],
+    platforms: [IOSPlatform()],
   )
   EdgeInsets? margins;
 
   ///The media size.
-  @SupportedPlatforms(platforms: [AndroidPlatform(), WindowsPlatform()])
+  @SupportedPlatforms(platforms: [AndroidPlatform()])
   PrintJobMediaSize_? mediaSize;
 
   ///The color mode.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), MacOSPlatform(), WindowsPlatform()],
+    platforms: [AndroidPlatform()],
   )
   PrintJobColorMode_? colorMode;
 
@@ -103,7 +99,6 @@ class PrintJobSettings_ {
     platforms: [
       AndroidPlatform(available: "23"),
       IOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   PrintJobDuplexMode_? duplexMode;
@@ -118,7 +113,7 @@ class PrintJobSettings_ {
 
   ///A Boolean value that determines whether the printing options include the number of copies.
   ///The default value is `true`.
-  @SupportedPlatforms(platforms: [IOSPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [IOSPlatform()])
   bool? showsNumberOfCopies;
 
   ///A Boolean value that determines whether the paper selection menu displays.
@@ -133,7 +128,6 @@ class PrintJobSettings_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(available: '15.0'),
-      MacOSPlatform(),
     ],
   )
   bool? showsPaperOrientation;

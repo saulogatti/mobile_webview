@@ -28,19 +28,6 @@ class PermissionResourceType_ {
             'https://developer.apple.com/documentation/webkit/wkmediacapturetype/microphone',
         value: 1,
       ),
-      EnumMacOSPlatform(
-        available: "12.0",
-        apiName: 'WKMediaCaptureType.microphone',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkmediacapturetype/microphone',
-        value: 1,
-      ),
-      EnumWindowsPlatform(
-        apiName: 'COREWEBVIEW2_PERMISSION_KIND_MICROPHONE',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2792.45#corewebview2_permission_kind',
-        value: 1,
-      ),
     ],
   )
   static const MICROPHONE = PermissionResourceType_._internal('MICROPHONE');
@@ -56,12 +43,6 @@ class PermissionResourceType_ {
             'https://developer.android.com/reference/android/webkit/PermissionRequest#RESOURCE_MIDI_SYSEX',
         value: 'android.webkit.resource.MIDI_SYSEX',
       ),
-      EnumWindowsPlatform(
-        apiName: 'COREWEBVIEW2_PERMISSION_KIND_MIDI_SYSTEM_EXCLUSIVE_MESSAGES',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2792.45#corewebview2_permission_kind',
-        value: 11,
-      ),
     ],
   )
   static const MIDI_SYSEX = PermissionResourceType_._internal('MIDI_SYSEX');
@@ -74,11 +55,6 @@ class PermissionResourceType_ {
         apiUrl:
             'https://developer.android.com/reference/android/webkit/PermissionRequest#RESOURCE_PROTECTED_MEDIA_ID',
         value: 'android.webkit.resource.PROTECTED_MEDIA_ID',
-      ),
-      EnumLinuxPlatform(
-        apiName: 'WebKitMediaKeySystemPermissionRequest',
-        apiUrl:
-            'https://wpewebkit.org/reference/stable/wpe-webkit-2.0/class.MediaKeySystemPermissionRequest.html',
       ),
     ],
   )
@@ -102,19 +78,6 @@ class PermissionResourceType_ {
             'https://developer.apple.com/documentation/webkit/wkmediacapturetype/camera',
         value: 0,
       ),
-      EnumMacOSPlatform(
-        available: "12.0",
-        apiName: 'WKMediaCaptureType.camera',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkmediacapturetype/camera',
-        value: 0,
-      ),
-      EnumWindowsPlatform(
-        apiName: 'COREWEBVIEW2_PERMISSION_KIND_CAMERA',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2792.45#corewebview2_permission_kind',
-        value: 2,
-      ),
     ],
   )
   static const CAMERA = PermissionResourceType_._internal('CAMERA');
@@ -124,13 +87,6 @@ class PermissionResourceType_ {
     platforms: [
       EnumIOSPlatform(
         available: "15.0",
-        apiName: 'WKMediaCaptureType.cameraAndMicrophone',
-        apiUrl:
-            'https://developer.apple.com/documentation/webkit/wkmediacapturetype/cameraandmicrophone',
-        value: 2,
-      ),
-      EnumMacOSPlatform(
-        available: "12.0",
         apiName: 'WKMediaCaptureType.cameraAndMicrophone',
         apiUrl:
             'https://developer.apple.com/documentation/webkit/wkmediacapturetype/cameraandmicrophone',
@@ -146,7 +102,6 @@ class PermissionResourceType_ {
   @EnumSupportedPlatforms(
     platforms: [
       EnumIOSPlatform(available: "15.0", value: 'deviceOrientationAndMotion'),
-      EnumMacOSPlatform(available: "12.0", value: 'deviceOrientationAndMotion'),
     ],
   )
   static const DEVICE_ORIENTATION_AND_MOTION =

@@ -43,7 +43,7 @@ class URLCredential_ {
 
   ///The intermediate certificates of the credential, if it is a client certificate credential.
   @ExchangeableObjectProperty(deserializer: _certificatesDeserializer)
-  @SupportedPlatforms(platforms: [IOSPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [IOSPlatform()])
   List<X509Certificate>? certificates;
 
   ///Use [persistence] instead.
@@ -51,7 +51,7 @@ class URLCredential_ {
   IOSURLCredentialPersistence_? iosPersistence;
 
   ///The credential’s persistence setting.
-  @SupportedPlatforms(platforms: [IOSPlatform(), MacOSPlatform()])
+  @SupportedPlatforms(platforms: [IOSPlatform()])
   URLCredentialPersistence_? persistence;
 
   URLCredential_({

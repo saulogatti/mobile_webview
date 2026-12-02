@@ -11,7 +11,6 @@ part 'web_authenticate_session_settings.g.dart';
 @SupportedPlatforms(
   platforms: [
     IOSPlatform(available: '13.0'),
-    MacOSPlatform(available: '10.15'),
   ],
 )
 class WebAuthenticationSessionSettings_ {
@@ -28,7 +27,6 @@ class WebAuthenticationSessionSettings_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(available: '13.0'),
-      MacOSPlatform(available: '10.15'),
     ],
   )
   bool? prefersEphemeralWebBrowserSession;

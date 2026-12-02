@@ -12,19 +12,19 @@ part 'frame_info.g.dart';
 class FrameInfo_ {
   ///A Boolean value indicating whether the frame is the web site's main frame or a subframe.
   @SupportedPlatforms(
-    platforms: [IOSPlatform(), MacOSPlatform(), WindowsPlatform()],
+    platforms: [IOSPlatform()],
   )
   bool isMainFrame;
 
   ///The frame’s current request.
   @SupportedPlatforms(
-    platforms: [IOSPlatform(), MacOSPlatform(), WindowsPlatform()],
+    platforms: [IOSPlatform()],
   )
   URLRequest_? request;
 
   ///The frame’s security origin.
   @SupportedPlatforms(
-    platforms: [IOSPlatform(), MacOSPlatform(), WindowsPlatform()],
+    platforms: [IOSPlatform()],
   )
   SecurityOrigin_? securityOrigin;
 

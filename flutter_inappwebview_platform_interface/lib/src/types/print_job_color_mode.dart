@@ -16,7 +16,7 @@ class PrintJobColorMode_ {
 
   ///Monochrome color scheme, for example one color is used.
   @EnumSupportedPlatforms(
-    platforms: [EnumAndroidPlatform(value: 0), EnumWindowsPlatform(value: 0)],
+    platforms: [EnumAndroidPlatform(value: 0)],
   )
   static const DEFAULT = PrintJobColorMode_._internal(0);
 
@@ -24,8 +24,6 @@ class PrintJobColorMode_ {
   @EnumSupportedPlatforms(
     platforms: [
       EnumAndroidPlatform(value: 1),
-      EnumMacOSPlatform(value: "Gray"),
-      EnumWindowsPlatform(value: 2),
     ],
   )
   static const MONOCHROME = PrintJobColorMode_._internal(1);
@@ -34,8 +32,6 @@ class PrintJobColorMode_ {
   @EnumSupportedPlatforms(
     platforms: [
       EnumAndroidPlatform(value: 2),
-      EnumMacOSPlatform(value: "RGB"),
-      EnumWindowsPlatform(value: 1),
     ],
   )
   static const COLOR = PrintJobColorMode_._internal(2);
