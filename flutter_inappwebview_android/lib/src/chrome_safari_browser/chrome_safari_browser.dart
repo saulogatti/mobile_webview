@@ -237,14 +237,16 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser {
 
     _init();
 
-    List<Map<String, dynamic>> menuItemList = [];
-    _menuItems.forEach((key, value) {
-      menuItemList.add(value.toMap());
-    });
+    final menuItemList = <pigeon.AndroidChromeMenuItem>[
+      for (final menuItem in _menuItems.values)
+        pigeon.AndroidChromeMenuItem(id: menuItem.id, label: menuItem.label),
+    ];
 
     var initialSettings =
         settings?.toMap() ?? ChromeSafariBrowserSettings().toMap();
 
+    final actionButton = _actionButton;
+    final secondaryToolbar = _secondaryToolbar;
     await _managerApi.open(
       id,
       url?.toString(),
@@ -252,8 +254,17 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser {
       otherLikelyURLs?.map((e) => e.toString()).toList(),
       referrer?.toString(),
       initialSettings,
-      _actionButton?.toMap(),
-      _secondaryToolbar?.toMap(),
+      actionButton == null
+          ? null
+          : pigeon.AndroidChromeActionButton(
+              id: actionButton.id,
+              icon: actionButton.icon,
+              description: actionButton.description,
+              shouldTint: actionButton.shouldTint,
+            ),
+      secondaryToolbar == null
+          ? null
+          : _secondaryToolbarToApi(secondaryToolbar),
       menuItemList,
     );
   }
@@ -328,7 +339,9 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser {
   Future<void> updateSecondaryToolbar(
     ChromeSafariBrowserSecondaryToolbar secondaryToolbar,
   ) async {
-    await _hostApi?.updateSecondaryToolbar(secondaryToolbar.toMap());
+    await _hostApi?.updateSecondaryToolbar(
+      _secondaryToolbarToApi(secondaryToolbar),
+    );
     _secondaryToolbar = secondaryToolbar;
   }
 
@@ -404,6 +417,26 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser {
       _hostApi = null;
     }
   }
+}
+
+pigeon.AndroidChromeResource _resourceToApi(AndroidResource resource) {
+  return pigeon.AndroidChromeResource(
+    name: resource.name,
+    defType: resource.defType,
+    defPackage: resource.defPackage,
+  );
+}
+
+pigeon.AndroidChromeSecondaryToolbar _secondaryToolbarToApi(
+  ChromeSafariBrowserSecondaryToolbar secondaryToolbar,
+) {
+  return pigeon.AndroidChromeSecondaryToolbar(
+    layout: _resourceToApi(secondaryToolbar.layout),
+    clickableIDs: [
+      for (final clickable in secondaryToolbar.clickableIDs)
+        _resourceToApi(clickable.id),
+    ],
+  );
 }
 
 class _ChromeSafariBrowserEvents

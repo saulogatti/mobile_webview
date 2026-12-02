@@ -10,13 +10,60 @@ import 'package:pigeon/pigeon.dart';
     ),
   ),
 )
+/// The action button of the toolbar (`ChromeSafariBrowserActionButton`);
+/// `action` and `onClick` stay in Dart.
+class AndroidChromeActionButton {
+  AndroidChromeActionButton({
+    required this.id,
+    required this.icon,
+    required this.description,
+    required this.shouldTint,
+  });
+
+  int id;
+  Uint8List icon;
+  String description;
+  bool shouldTint;
+}
+
+/// An Android resource (`AndroidResource`): [name], [defType] and
+/// [defPackage] as passed to `Resources.getIdentifier`.
+class AndroidChromeResource {
+  AndroidChromeResource({required this.name, this.defType, this.defPackage});
+
+  String name;
+  String? defType;
+  String? defPackage;
+}
+
+/// The secondary toolbar (`ChromeSafariBrowserSecondaryToolbar`): the layout
+/// resource and the resources of the clickable views (the `onClick` callbacks
+/// stay in Dart).
+class AndroidChromeSecondaryToolbar {
+  AndroidChromeSecondaryToolbar({
+    required this.layout,
+    required this.clickableIDs,
+  });
+
+  AndroidChromeResource layout;
+  List<AndroidChromeResource> clickableIDs;
+}
+
+/// A menu item (`ChromeSafariBrowserMenuItem`). The `image` is an iOS only
+/// field that Android never read, so it is not sent.
+class AndroidChromeMenuItem {
+  AndroidChromeMenuItem({required this.id, required this.label});
+
+  int id;
+  String label;
+}
+
 /// Singleton manager of Chrome Custom Tabs (no suffix).
 ///
-/// [settings], [actionButton], [secondaryToolbar] and [menuItemList] keep the
-/// platform interface maps (they carry icon bytes, ids, descriptions and
-/// resource names) until those models become typed. The browser [id] is the
-/// suffix of [ChromeSafariBrowserHostApi] and [ChromeSafariBrowserFlutterApi],
-/// so Dart registers the FlutterApi before `open`.
+/// [settings] stays an untyped map (settings class, see `README.md`). The
+/// browser [id] is the suffix of [ChromeSafariBrowserHostApi] and
+/// [ChromeSafariBrowserFlutterApi], so Dart registers the FlutterApi before
+/// `open`.
 @HostApi()
 abstract class ChromeSafariBrowserManagerHostApi {
   /// Starts the Custom Tabs activity. Returns false when there is no
@@ -29,9 +76,9 @@ abstract class ChromeSafariBrowserManagerHostApi {
     List<String?>? otherLikelyURLs,
     String? referrer,
     Map<String?, Object?> settings,
-    Map<String?, Object?>? actionButton,
-    Map<String?, Object?>? secondaryToolbar,
-    List<Map<String?, Object?>?> menuItemList,
+    AndroidChromeActionButton? actionButton,
+    AndroidChromeSecondaryToolbar? secondaryToolbar,
+    List<AndroidChromeMenuItem> menuItemList,
   );
 
   bool isAvailable();
@@ -57,7 +104,7 @@ abstract class ChromeSafariBrowserHostApi {
 
   bool updateActionButton(Uint8List icon, String description);
 
-  bool updateSecondaryToolbar(Map<String?, Object?> secondaryToolbar);
+  bool updateSecondaryToolbar(AndroidChromeSecondaryToolbar secondaryToolbar);
 
   bool validateRelationship(int relation, String origin);
 

@@ -49,24 +49,30 @@ public class ChromeSafariBrowserManager implements Disposable, ChromeSafariBrows
   @Override
   public Boolean open(@NonNull String id, @Nullable String url, @Nullable Map<String, String> headers,
                       @Nullable List<String> otherLikelyURLs, @Nullable String referrer,
-                      @NonNull Map<String, Object> settings, @Nullable Map<String, Object> actionButton,
-                      @Nullable Map<String, Object> secondaryToolbar,
-                      @NonNull List<Map<String, Object>> menuItemList) {
+                      @NonNull Map<String, Object> settings,
+                      @Nullable ChromeSafariBrowserApi.AndroidChromeActionButton actionButton,
+                      @Nullable ChromeSafariBrowserApi.AndroidChromeSecondaryToolbar secondaryToolbar,
+                      @NonNull List<ChromeSafariBrowserApi.AndroidChromeMenuItem> menuItemList) {
     try {
       if (plugin != null && plugin.activity != null) {
-        // The settings, action button, toolbar and menu item parsers cast ints to
-        // Integer; Pigeon sends them as Long inside these untyped maps.
+        // The activity receives these as Serializable extras and parses them with
+        // CustomTabsActionButton/CustomTabsSecondaryToolbar/CustomTabsMenuItem.fromMap, which
+        // cast ids to Integer: the typed Long ids are converted here.
         List<Map<String, Object>> menuItems = new ArrayList<>(menuItemList.size());
-        for (Map<String, Object> menuItem : menuItemList) {
-          menuItems.add(PigeonValues.restoreMap(menuItem));
+        for (ChromeSafariBrowserApi.AndroidChromeMenuItem menuItem : menuItemList) {
+          Map<String, Object> menuItemMap = new HashMap<>();
+          menuItemMap.put("id", menuItem.getId().intValue());
+          menuItemMap.put("label", menuItem.getLabel());
+          menuItems.add(menuItemMap);
         }
+        // The settings parser casts ints to Integer; Pigeon sends them as Long.
         return open(plugin.activity, id, url,
                 headers != null ? new HashMap<>(headers) : null,
                 referrer,
                 otherLikelyURLs != null ? new ArrayList<>(otherLikelyURLs) : null,
                 PigeonValues.restoreMap(settings),
-                PigeonValues.restoreNullableMap(actionButton),
-                PigeonValues.restoreNullableMap(secondaryToolbar),
+                actionButton != null ? actionButtonToMap(actionButton) : null,
+                secondaryToolbar != null ? secondaryToolbarToMap(secondaryToolbar) : null,
                 menuItems);
       }
       return false;
@@ -166,6 +172,42 @@ public class ChromeSafariBrowserManager implements Disposable, ChromeSafariBrows
     browsers.clear();
     shared.remove(this.id);
     plugin = null;
+  }
+
+  @NonNull
+  private static HashMap<String, Object> actionButtonToMap(
+          @NonNull ChromeSafariBrowserApi.AndroidChromeActionButton actionButton) {
+    HashMap<String, Object> map = new HashMap<>();
+    map.put("id", actionButton.getId().intValue());
+    map.put("icon", actionButton.getIcon());
+    map.put("description", actionButton.getDescription());
+    map.put("shouldTint", actionButton.getShouldTint());
+    return map;
+  }
+
+  @NonNull
+  private static HashMap<String, Object> resourceToMap(
+          @NonNull ChromeSafariBrowserApi.AndroidChromeResource resource) {
+    HashMap<String, Object> map = new HashMap<>();
+    map.put("name", resource.getName());
+    map.put("defType", resource.getDefType());
+    map.put("defPackage", resource.getDefPackage());
+    return map;
+  }
+
+  @NonNull
+  private static HashMap<String, Object> secondaryToolbarToMap(
+          @NonNull ChromeSafariBrowserApi.AndroidChromeSecondaryToolbar secondaryToolbar) {
+    HashMap<String, Object> map = new HashMap<>();
+    map.put("layout", resourceToMap(secondaryToolbar.getLayout()));
+    ArrayList<Object> clickableIDs = new ArrayList<>();
+    for (ChromeSafariBrowserApi.AndroidChromeResource clickableID : secondaryToolbar.getClickableIDs()) {
+      HashMap<String, Object> clickableIDMap = new HashMap<>();
+      clickableIDMap.put("id", resourceToMap(clickableID));
+      clickableIDs.add(clickableIDMap);
+    }
+    map.put("clickableIDs", clickableIDs);
+    return map;
   }
 
   @NonNull

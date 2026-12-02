@@ -173,11 +173,48 @@ void main() {
     expect(args[3], ['https://example.com/b']);
     expect(args[4], 'https://ref.example');
     expect((args[5]! as Map)['showTitle'], isFalse);
-    expect((args[6]! as Map)['id'], 7);
+    final actionButton = args[6]! as pigeon.AndroidChromeActionButton;
+    expect(actionButton.id, 7);
+    expect(actionButton.icon, Uint8List.fromList([1, 2]));
+    expect(actionButton.description, 'share');
+    expect(actionButton.shouldTint, isFalse);
     expect(args[7], isNull);
     final menuItems = args[8]! as List<Object?>;
-    expect((menuItems.single! as Map)['id'], 3);
-    expect((menuItems.single! as Map)['label'], 'menu');
+    final menuItem = menuItems.single! as pigeon.AndroidChromeMenuItem;
+    expect(menuItem.id, 3);
+    expect(menuItem.label, 'menu');
+  });
+
+  test('open sends the typed secondary toolbar', () async {
+    final calls = <_Call>[];
+    _mockManager('open', calls, reply: () => true);
+    final browser = newBrowser();
+    browser.setSecondaryToolbar(
+      ChromeSafariBrowserSecondaryToolbar(
+        layout: AndroidResource(
+          name: 'toolbar',
+          defType: 'layout',
+          defPackage: 'com.example',
+        ),
+        clickableIDs: [
+          ChromeSafariBrowserSecondaryToolbarClickableID(
+            id: AndroidResource(name: 'button', defType: 'id'),
+          ),
+        ],
+      ),
+    );
+
+    await browser.open(url: WebUri('https://example.com'));
+
+    final toolbar =
+        calls.single.arguments[7]! as pigeon.AndroidChromeSecondaryToolbar;
+    expect(toolbar.layout.name, 'toolbar');
+    expect(toolbar.layout.defType, 'layout');
+    expect(toolbar.layout.defPackage, 'com.example');
+    expect(toolbar.clickableIDs.single.name, 'button');
+    expect(toolbar.clickableIDs.single.defType, 'id');
+    expect(toolbar.clickableIDs.single.defPackage, isNull);
+    expect(calls.single.arguments[6], isNull);
   });
 
   test('open fails with the native error code when unavailable', () async {
@@ -339,10 +376,12 @@ void main() {
       Uint8List.fromList([4, 5]),
       'new',
     ]);
-    expect(
-      ((byMethod['updateSecondaryToolbar']!.single)! as Map)['layout'],
-      isNotNull,
-    );
+    final toolbar =
+        byMethod['updateSecondaryToolbar']!.single!
+            as pigeon.AndroidChromeSecondaryToolbar;
+    expect(toolbar.layout.name, 'layout');
+    expect(toolbar.layout.defType, 'layout');
+    expect(toolbar.clickableIDs, isEmpty);
     expect(byMethod['validateRelationship'], [2, 'https://origin.example']);
     expect(
       calls

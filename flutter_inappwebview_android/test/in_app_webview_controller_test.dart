@@ -197,12 +197,8 @@ void main() {
 
       expect(result, isTrue);
       expect(calls[0].arguments[0], FocusDirection.DOWN.toNativeValue());
-      expect(calls[0].arguments[1], {
-        'x': 1.0,
-        'y': 2.0,
-        'width': 30.0,
-        'height': 40.0,
-      });
+      final rect = calls[0].arguments[1]! as pigeon.AndroidRect;
+      expect([rect.x, rect.y, rect.width, rect.height], [1.0, 2.0, 30.0, 40.0]);
       expect(calls[1].arguments, [null, null]);
     });
 
@@ -244,13 +240,41 @@ void main() {
         await controller.takeScreenshot();
 
         expect(bytes, Uint8List.fromList([9, 8, 7]));
-        final sent = calls[0].arguments.single! as Map<Object?, Object?>;
-        expect(sent['compressFormat'], 'JPEG');
-        expect(sent['quality'], 60);
-        expect(sent['snapshotWidth'], 120.0);
+        final sent =
+            calls[0].arguments.single! as pigeon.AndroidScreenshotConfiguration;
+        expect(sent.compressFormat, 'JPEG');
+        expect(sent.quality, 60);
+        expect(sent.snapshotWidth, 120.0);
+        expect(sent.rect, isNull);
+        expect(sent.afterScreenUpdates, isTrue);
         expect(calls[1].arguments, [null]);
       },
     );
+
+    test('takeScreenshot sends the rect of the configuration', () async {
+      final calls = <_Call>[];
+      _mock(suffix, 'takeScreenshot', calls);
+      final controller = newController();
+
+      await controller.takeScreenshot(
+        screenshotConfiguration: ScreenshotConfiguration(
+          rect: InAppWebViewRect(x: 1, y: 2, width: 30, height: 40),
+          afterScreenUpdates: false,
+        ),
+      );
+
+      final sent =
+          calls.single.arguments.single!
+              as pigeon.AndroidScreenshotConfiguration;
+      expect(sent.compressFormat, 'PNG');
+      expect(sent.quality, 100);
+      expect(sent.snapshotWidth, isNull);
+      expect(sent.afterScreenUpdates, isFalse);
+      expect(
+        [sent.rect?.x, sent.rect?.y, sent.rect?.width, sent.rect?.height],
+        [1.0, 2.0, 30.0, 40.0],
+      );
+    });
 
     test('takeScreenshot returns null when native returns null', () async {
       _mock(suffix, 'takeScreenshot', []);
@@ -545,25 +569,25 @@ void main() {
         suffix,
         'getCopyBackForwardList',
         [],
-        reply: () => <String?, Object?>{
-          'currentIndex': 1,
-          'list': <Object?>[
-            <String?, Object?>{
-              'originalUrl': 'https://a.invalid/',
-              'title': 'A',
-              'url': 'https://a.invalid/',
-              'index': 0,
-              'offset': -1,
-            },
-            <String?, Object?>{
-              'originalUrl': 'https://b.invalid/',
-              'title': 'B',
-              'url': 'https://b.invalid/',
-              'index': 1,
-              'offset': 0,
-            },
+        reply: () => pigeon.AndroidWebHistory(
+          currentIndex: 1,
+          list: [
+            pigeon.AndroidWebHistoryItem(
+              originalUrl: 'https://a.invalid/',
+              title: 'A',
+              url: 'https://a.invalid/',
+              index: 0,
+              offset: -1,
+            ),
+            pigeon.AndroidWebHistoryItem(
+              originalUrl: 'https://b.invalid/',
+              title: 'B',
+              url: 'https://b.invalid/',
+              index: 1,
+              offset: 0,
+            ),
           ],
-        },
+        ),
       );
       final controller = newController();
 
@@ -572,7 +596,28 @@ void main() {
       expect(history?.currentIndex, 1);
       expect(history?.list?.map((item) => item.title), ['A', 'B']);
       expect(history?.list?.last.offset, 0);
+      expect(history?.list?.first.index, 0);
       expect(history?.list?.first.url, WebUri('https://a.invalid/'));
+      expect(history?.list?.first.originalUrl, WebUri('https://a.invalid/'));
+    });
+
+    test('getCopyBackForwardList keeps null fields of an item', () async {
+      _mock(
+        suffix,
+        'getCopyBackForwardList',
+        [],
+        reply: () => pigeon.AndroidWebHistory(
+          list: [pigeon.AndroidWebHistoryItem(title: 'T')],
+        ),
+      );
+      final controller = newController();
+
+      final history = await controller.getCopyBackForwardList();
+
+      expect(history?.currentIndex, isNull);
+      expect(history?.list?.single.title, 'T');
+      expect(history?.list?.single.url, isNull);
+      expect(history?.list?.single.originalUrl, isNull);
     });
 
     test('getCopyBackForwardList keeps null', () async {
@@ -587,30 +632,36 @@ void main() {
         suffix,
         'getCertificate',
         [],
-        reply: () => <String?, Object?>{
-          'issuedBy': <String?, Object?>{
-            'CName': 'issuer',
-            'DName': 'CN=issuer',
-            'OName': 'org',
-            'UName': 'unit',
-          },
-          'issuedTo': <String?, Object?>{
-            'CName': 'subject',
-            'DName': 'CN=subject',
-            'OName': 'org2',
-            'UName': 'unit2',
-          },
-          'validNotAfterDate': 2000,
-          'validNotBeforeDate': 1000,
-          'x509Certificate': null,
-        },
+        reply: () => pigeon.AndroidSslCertificate(
+          issuedBy: pigeon.AndroidSslCertificateDName(
+            cName: 'issuer',
+            dName: 'CN=issuer',
+            oName: 'org',
+            uName: 'unit',
+          ),
+          issuedTo: pigeon.AndroidSslCertificateDName(
+            cName: 'subject',
+            dName: 'CN=subject',
+            oName: 'org2',
+            uName: 'unit2',
+          ),
+          validNotAfterDate: 2000,
+          validNotBeforeDate: 1000,
+        ),
       );
       final controller = newController();
 
       final certificate = await controller.getCertificate();
 
       expect(certificate?.issuedBy?.CName, 'issuer');
+      expect(certificate?.issuedBy?.DName, 'CN=issuer');
+      expect(certificate?.issuedBy?.OName, 'org');
+      expect(certificate?.issuedBy?.UName, 'unit');
+      expect(certificate?.issuedTo?.CName, 'subject');
       expect(certificate?.issuedTo?.DName, 'CN=subject');
+      expect(certificate?.issuedTo?.OName, 'org2');
+      expect(certificate?.issuedTo?.UName, 'unit2');
+      expect(certificate?.x509Certificate, isNull);
       expect(
         certificate?.validNotAfterDate,
         DateTime.fromMillisecondsSinceEpoch(2000),
@@ -679,10 +730,11 @@ void main() {
       );
 
       expect(calls[0].arguments, ['a()', null]);
-      expect(calls[1].arguments, [
-        'b()',
-        {'name': 'isolated'},
-      ]);
+      expect(calls[1].arguments[0], 'b()');
+      expect(
+        (calls[1].arguments[1]! as pigeon.AndroidContentWorld).name,
+        'isolated',
+      );
     });
 
     test('evaluateJavascript decodes JSON and keeps other text', () async {
@@ -729,14 +781,15 @@ void main() {
 
       expect(result?.value, 3);
       expect(result?.error, isNull);
-      expect(calls[0].arguments, [
-        'return a + 1;',
-        {
-          'a': 2,
-          'nested': {'k': 1},
-        },
-        {'name': 'page'},
-      ]);
+      expect(calls[0].arguments[0], 'return a + 1;');
+      expect(calls[0].arguments[1], {
+        'a': 2,
+        'nested': {'k': 1},
+      });
+      expect(
+        (calls[0].arguments[2]! as pigeon.AndroidContentWorld).name,
+        'page',
+      );
       expect(calls[1].arguments, ['return 1;', <String?, Object?>{}, null]);
     });
 
@@ -787,12 +840,41 @@ void main() {
             async: true,
           ),
         );
+        await controller.injectJavascriptFileFromUrl(
+          urlFile: WebUri('https://example.com/c.js'),
+          scriptHtmlTagAttributes: ScriptHtmlTagAttributes(
+            type: 'module',
+            id: 'c',
+            async: false,
+            defer: true,
+            crossOrigin: CrossOrigin.ANONYMOUS,
+            integrity: 'sha-1',
+            noModule: true,
+            nonce: 'n',
+            referrerPolicy: ReferrerPolicy.NO_REFERRER,
+          ),
+        );
 
         expect(calls[0].arguments, ['https://example.com/a.js', null]);
         expect(calls[1].arguments[0], 'https://example.com/b.js');
-        final attributes = calls[1].arguments[1]! as Map<Object?, Object?>;
-        expect(attributes['id'], 'b');
-        expect(attributes['async'], isTrue);
+        final attributes =
+            calls[1].arguments[1]! as pigeon.AndroidScriptHtmlTagAttributes;
+        expect(attributes.id, 'b');
+        expect(attributes.async, isTrue);
+        expect(attributes.type, 'text/javascript');
+        expect(attributes.defer, isNull);
+        expect(attributes.crossOrigin, isNull);
+        final full =
+            calls[2].arguments[1]! as pigeon.AndroidScriptHtmlTagAttributes;
+        expect(full.type, 'module');
+        expect(full.id, 'c');
+        expect(full.async, isFalse);
+        expect(full.defer, isTrue);
+        expect(full.crossOrigin, CrossOrigin.ANONYMOUS.toNativeValue());
+        expect(full.integrity, 'sha-1');
+        expect(full.noModule, isTrue);
+        expect(full.nonce, 'n');
+        expect(full.referrerPolicy, ReferrerPolicy.NO_REFERRER.toNativeValue());
       },
     );
 
@@ -810,11 +892,37 @@ void main() {
       await controller.injectCSSFileFromUrl(
         urlFile: WebUri('https://example.com/b.css'),
       );
+      await controller.injectCSSFileFromUrl(
+        urlFile: WebUri('https://example.com/c.css'),
+        cssLinkHtmlTagAttributes: CSSLinkHtmlTagAttributes(
+          alternate: true,
+          crossOrigin: CrossOrigin.USE_CREDENTIALS,
+          disabled: true,
+          id: 'c',
+          integrity: 'sha-2',
+          media: 'print',
+          referrerPolicy: ReferrerPolicy.ORIGIN,
+          title: 'T',
+        ),
+      );
 
       expect(calls[0].arguments, ['body{}']);
       expect(calls[1].arguments[0], 'https://example.com/a.css');
-      expect((calls[1].arguments[1]! as Map<Object?, Object?>)['id'], 'css');
+      final css =
+          calls[1].arguments[1]! as pigeon.AndroidCSSLinkHtmlTagAttributes;
+      expect(css.id, 'css');
+      expect(css.media, isNull);
       expect(calls[2].arguments, ['https://example.com/b.css', null]);
+      final full =
+          calls[3].arguments[1]! as pigeon.AndroidCSSLinkHtmlTagAttributes;
+      expect(full.alternate, isTrue);
+      expect(full.crossOrigin, CrossOrigin.USE_CREDENTIALS.toNativeValue());
+      expect(full.disabled, isTrue);
+      expect(full.id, 'c');
+      expect(full.integrity, 'sha-2');
+      expect(full.media, 'print');
+      expect(full.referrerPolicy, ReferrerPolicy.ORIGIN.toNativeValue());
+      expect(full.title, 'T');
     });
 
     test('getSelectedText returns the text and keeps null', () async {
@@ -845,15 +953,50 @@ void main() {
       await controller.addUserScript(userScript: first);
 
       expect(calls, hasLength(1));
-      final sent = calls.single.arguments.single! as Map<Object?, Object?>;
-      expect(sent['source'], 'a()');
-      expect(sent['groupName'], 'g');
+      final sent = calls.single.arguments.single! as pigeon.AndroidUserScript;
+      expect(sent.source, 'a()');
+      expect(sent.groupName, 'g');
       expect(
-        sent['injectionTime'],
+        sent.injectionTime,
         UserScriptInjectionTime.AT_DOCUMENT_END.toNativeValue(),
       );
-      expect(sent['forMainFrameOnly'], isTrue);
+      expect(sent.forMainFrameOnly, isTrue);
+      // The defaults of `UserScript`: every origin, the page world.
+      expect(sent.allowedOriginRules, ['*']);
+      expect(sent.contentWorld.name, 'page');
     });
+
+    test(
+      'addUserScript sends the content world and the origin rules',
+      () async {
+        final calls = <_Call>[];
+        _mock(suffix, 'addUserScript', calls);
+        final controller = newController();
+
+        await controller.addUserScript(
+          userScript: UserScript(
+            source: 's()',
+            injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+            contentWorld: ContentWorld.world(name: 'isolated'),
+            allowedOriginRules: {'https://a.invalid', 'https://b.invalid'},
+            forMainFrameOnly: false,
+          ),
+        );
+
+        final sent = calls.single.arguments.single! as pigeon.AndroidUserScript;
+        expect(sent.groupName, isNull);
+        expect(
+          sent.injectionTime,
+          UserScriptInjectionTime.AT_DOCUMENT_START.toNativeValue(),
+        );
+        expect(sent.contentWorld.name, 'isolated');
+        expect(sent.allowedOriginRules, [
+          'https://a.invalid',
+          'https://b.invalid',
+        ]);
+        expect(sent.forMainFrameOnly, isFalse);
+      },
+    );
 
     test('addUserScripts sends one command per script', () async {
       final calls = <_Call>[];
@@ -864,10 +1007,12 @@ void main() {
         userScripts: [script('a()'), script('b()')],
       );
 
-      expect(calls.map((call) => (call.arguments.single! as Map)['source']), [
-        'a()',
-        'b()',
-      ]);
+      expect(
+        calls.map(
+          (call) => (call.arguments.single! as pigeon.AndroidUserScript).source,
+        ),
+        ['a()', 'b()'],
+      );
     });
 
     test('removeUserScript sends the script and its index', () async {
@@ -886,7 +1031,10 @@ void main() {
       expect(removed, isTrue);
       expect(removedAgain, isFalse);
       expect(calls, hasLength(1));
-      expect((calls.single.arguments[0]! as Map)['source'], 'b()');
+      expect(
+        (calls.single.arguments[0]! as pigeon.AndroidUserScript).source,
+        'b()',
+      );
       expect(calls.single.arguments[1], 1);
     });
 
@@ -917,7 +1065,7 @@ void main() {
         suffix,
         'createWebMessageChannel',
         [],
-        reply: () => <String?, Object?>{'id': 'channel-1'},
+        reply: () => pigeon.AndroidWebMessageChannelInfo(id: 'channel-1'),
       );
       final controller = newController();
 
@@ -947,10 +1095,12 @@ void main() {
 
       await controller.addWebMessageListener(listener);
 
-      final sent = calls.single.arguments.single! as Map<Object?, Object?>;
-      expect(sent['jsObjectName'], 'bridge');
-      expect(sent['allowedOriginRules'], ['https://example.com']);
-      expect(sent['id'], isA<String>());
+      final sent =
+          calls.single.arguments.single!
+              as pigeon.AndroidWebMessageListenerParams;
+      expect(sent.jsObjectName, 'bridge');
+      expect(sent.allowedOriginRules, ['https://example.com']);
+      expect(sent.id, isNotEmpty);
     });
 
     test('postWebMessage sends the message and the origin', () async {
@@ -964,11 +1114,40 @@ void main() {
       );
       await controller.postWebMessage(message: WebMessage(data: 'x'));
 
-      final first = calls[0].arguments[0]! as Map<Object?, Object?>;
-      expect(first['data'], 'hello');
-      expect(first['type'], 0);
+      final first = calls[0].arguments[0]! as pigeon.AndroidWebMessage;
+      expect(first.data, 'hello');
+      expect(first.arrayBuffer, isNull);
+      expect(first.type, 0);
+      expect(first.ports, isEmpty);
       expect(calls[0].arguments[1], 'https://example.com');
       expect(calls[1].arguments[1], '');
+    });
+
+    test('postWebMessage sends the bytes and the ports', () async {
+      final calls = <_Call>[];
+      _mock(suffix, 'postWebMessage', calls);
+      final controller = newController();
+      final channel = AndroidWebMessageChannel.static().fromMap({
+        'id': 'channel-9',
+      })!;
+      addTearDown(channel.dispose);
+
+      await controller.postWebMessage(
+        message: WebMessage(
+          data: Uint8List.fromList([1, 2, 3]),
+          type: WebMessageType.ARRAY_BUFFER,
+          ports: [channel.port2],
+        ),
+        targetOrigin: WebUri('https://example.com'),
+      );
+
+      final sent = calls.single.arguments[0]! as pigeon.AndroidWebMessage;
+      expect(sent.data, isNull);
+      expect(sent.arrayBuffer, Uint8List.fromList([1, 2, 3]));
+      expect(sent.type, WebMessageType.ARRAY_BUFFER.toNativeValue());
+      expect(sent.ports, hasLength(1));
+      expect(sent.ports.single.index, 1);
+      expect(sent.ports.single.webMessageChannelId, 'channel-9');
     });
 
     test('postWebMessage turns a native error into an exception', () async {
@@ -1009,12 +1188,32 @@ void main() {
       );
       await controller.setContextMenu(null);
 
-      final sent = calls[0].arguments.single! as Map<Object?, Object?>;
-      expect(
-        (sent['settings']! as Map)['hideDefaultSystemContextMenuItems'],
-        isTrue,
-      );
+      final sent = calls[0].arguments.single! as pigeon.AndroidContextMenu;
+      expect(sent.settings?.hideDefaultSystemContextMenuItems, isTrue);
+      expect(sent.menuItems, isEmpty);
       expect(calls[1].arguments, [null]);
+    });
+
+    test('setContextMenu sends the items and a null settings', () async {
+      final calls = <_Call>[];
+      _mock(suffix, 'setContextMenu', calls);
+      final controller = newController();
+
+      await controller.setContextMenu(
+        ContextMenu(
+          menuItems: [
+            ContextMenuItem(id: 5, title: 'Five'),
+            ContextMenuItem(id: 6, title: 'Six'),
+          ],
+        ),
+      );
+
+      final sent = calls.single.arguments.single! as pigeon.AndroidContextMenu;
+      expect(sent.settings, isNull);
+      expect(sent.menuItems.map((item) => item.id), [5, 6]);
+      expect(sent.menuItems.map((item) => item.title), ['Five', 'Six']);
+      expect(sent.menuItems.first.androidId, isNull);
+      expect(sent.menuItems.first.iosId, isNull);
     });
 
     test('getHitTestResult parses the type and the extra', () async {

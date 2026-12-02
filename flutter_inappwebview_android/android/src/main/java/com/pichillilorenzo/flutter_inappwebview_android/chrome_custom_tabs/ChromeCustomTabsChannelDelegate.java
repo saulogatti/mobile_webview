@@ -11,10 +11,11 @@ import androidx.annotation.Nullable;
 import androidx.browser.customtabs.CustomTabsService;
 
 import com.pichillilorenzo.flutter_inappwebview_android.pigeon.ChromeSafariBrowserApi;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.PigeonValues;
+import com.pichillilorenzo.flutter_inappwebview_android.types.AndroidResource;
 import com.pichillilorenzo.flutter_inappwebview_android.types.CustomTabsSecondaryToolbar;
 import com.pichillilorenzo.flutter_inappwebview_android.types.Disposable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -89,11 +90,15 @@ public class ChromeCustomTabsChannelDelegate implements Disposable, ChromeSafari
 
   @NonNull
   @Override
-  public Boolean updateSecondaryToolbar(@NonNull Map<String, Object> secondaryToolbar) {
+  public Boolean updateSecondaryToolbar(@NonNull ChromeSafariBrowserApi.AndroidChromeSecondaryToolbar secondaryToolbar) {
     try {
       if (chromeCustomTabsActivity != null) {
-        CustomTabsSecondaryToolbar toolbar = CustomTabsSecondaryToolbar.fromMap(
-                PigeonValues.restoreMap(secondaryToolbar));
+        List<AndroidResource> clickableIDs = new ArrayList<>();
+        for (ChromeSafariBrowserApi.AndroidChromeResource clickableID : secondaryToolbar.getClickableIDs()) {
+          clickableIDs.add(toAndroidResource(clickableID));
+        }
+        CustomTabsSecondaryToolbar toolbar = new CustomTabsSecondaryToolbar(
+                toAndroidResource(secondaryToolbar.getLayout()), clickableIDs);
         chromeCustomTabsActivity.updateSecondaryToolbar(toolbar);
         return true;
       }
@@ -258,6 +263,11 @@ public class ChromeCustomTabsChannelDelegate implements Disposable, ChromeSafari
     }
     flutterApi = null;
     chromeCustomTabsActivity = null;
+  }
+
+  @NonNull
+  private static AndroidResource toAndroidResource(@NonNull ChromeSafariBrowserApi.AndroidChromeResource resource) {
+    return new AndroidResource(resource.getName(), resource.getDefType(), resource.getDefPackage());
   }
 
   @NonNull

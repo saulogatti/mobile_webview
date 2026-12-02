@@ -1035,6 +1035,784 @@ class AndroidJavaScriptHandlerFunctionData {
   }
 }
 
+/// A `WebResourceRequest` (`onReceivedError`, `onReceivedHttpError`,
+/// `shouldInterceptRequest` and `onLoadResourceWithCustomScheme`). [url] is
+/// never null in practice; it is nullable on the wire only so that a null from
+/// a legacy WebView callback fails in Dart (like the old map did) and not while
+/// Java builds the message.
+class AndroidWebResourceRequest {
+  AndroidWebResourceRequest({
+    this.url,
+    this.headers,
+    required this.isRedirect,
+    required this.hasGesture,
+    required this.isForMainFrame,
+    this.method,
+  });
+
+  String? url;
+
+  Map<String?, String?>? headers;
+
+  bool isRedirect;
+
+  bool hasGesture;
+
+  bool isForMainFrame;
+
+  String? method;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      url,
+      headers,
+      isRedirect,
+      hasGesture,
+      isForMainFrame,
+      method,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidWebResourceRequest decode(Object result) {
+    result as List<Object?>;
+    return AndroidWebResourceRequest(
+      url: result[0] as String?,
+      headers: (result[1] as Map<Object?, Object?>?)?.cast<String?, String?>(),
+      isRedirect: result[2]! as bool,
+      hasGesture: result[3]! as bool,
+      isForMainFrame: result[4]! as bool,
+      method: result[5] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidWebResourceRequest ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(url, other.url) &&
+        _deepEquals(headers, other.headers) &&
+        _deepEquals(isRedirect, other.isRedirect) &&
+        _deepEquals(hasGesture, other.hasGesture) &&
+        _deepEquals(isForMainFrame, other.isForMainFrame) &&
+        _deepEquals(method, other.method);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidWebResourceRequest(url: $url, headers: $headers, isRedirect: $isRedirect, hasGesture: $hasGesture, isForMainFrame: $isForMainFrame, method: $method)';
+  }
+}
+
+/// A `WebResourceResponse`: the `errorResponse` of `onReceivedHttpError` and the
+/// reply of `shouldInterceptRequest`.
+class AndroidWebResourceResponse {
+  AndroidWebResourceResponse({
+    this.contentType,
+    this.contentEncoding,
+    this.statusCode,
+    this.reasonPhrase,
+    this.headers,
+    this.data,
+  });
+
+  String? contentType;
+
+  String? contentEncoding;
+
+  int? statusCode;
+
+  String? reasonPhrase;
+
+  Map<String?, String?>? headers;
+
+  Uint8List? data;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      contentType,
+      contentEncoding,
+      statusCode,
+      reasonPhrase,
+      headers,
+      data,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidWebResourceResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidWebResourceResponse(
+      contentType: result[0] as String?,
+      contentEncoding: result[1] as String?,
+      statusCode: result[2] as int?,
+      reasonPhrase: result[3] as String?,
+      headers: (result[4] as Map<Object?, Object?>?)?.cast<String?, String?>(),
+      data: result[5] as Uint8List?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidWebResourceResponse ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(contentType, other.contentType) &&
+        _deepEquals(contentEncoding, other.contentEncoding) &&
+        _deepEquals(statusCode, other.statusCode) &&
+        _deepEquals(reasonPhrase, other.reasonPhrase) &&
+        _deepEquals(headers, other.headers) &&
+        _deepEquals(data, other.data);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidWebResourceResponse(contentType: $contentType, contentEncoding: $contentEncoding, statusCode: $statusCode, reasonPhrase: $reasonPhrase, headers: $headers, data: $data)';
+  }
+}
+
+/// The `DownloadStartRequest` of `onDownloadStarting`. The Android
+/// `DownloadListener` may pass a null user agent, content disposition or MIME
+/// type, like the old map did.
+class AndroidDownloadStartRequest {
+  AndroidDownloadStartRequest({
+    required this.url,
+    this.userAgent,
+    this.contentDisposition,
+    this.mimeType,
+    required this.contentLength,
+    this.suggestedFilename,
+    this.textEncodingName,
+  });
+
+  String url;
+
+  String? userAgent;
+
+  String? contentDisposition;
+
+  String? mimeType;
+
+  int contentLength;
+
+  String? suggestedFilename;
+
+  String? textEncodingName;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      url,
+      userAgent,
+      contentDisposition,
+      mimeType,
+      contentLength,
+      suggestedFilename,
+      textEncodingName,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidDownloadStartRequest decode(Object result) {
+    result as List<Object?>;
+    return AndroidDownloadStartRequest(
+      url: result[0]! as String,
+      userAgent: result[1] as String?,
+      contentDisposition: result[2] as String?,
+      mimeType: result[3] as String?,
+      contentLength: result[4]! as int,
+      suggestedFilename: result[5] as String?,
+      textEncodingName: result[6] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidDownloadStartRequest ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(url, other.url) &&
+        _deepEquals(userAgent, other.userAgent) &&
+        _deepEquals(contentDisposition, other.contentDisposition) &&
+        _deepEquals(mimeType, other.mimeType) &&
+        _deepEquals(contentLength, other.contentLength) &&
+        _deepEquals(suggestedFilename, other.suggestedFilename) &&
+        _deepEquals(textEncodingName, other.textEncodingName);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidDownloadStartRequest(url: $url, userAgent: $userAgent, contentDisposition: $contentDisposition, mimeType: $mimeType, contentLength: $contentLength, suggestedFilename: $suggestedFilename, textEncodingName: $textEncodingName)';
+  }
+}
+
+/// The `NavigationAction` of `shouldOverrideUrlLoading`. The iOS only fields
+/// (`navigationType`, frames, `shouldPerformDownload`) were always null on
+/// Android and are not sent.
+class AndroidNavigationAction {
+  AndroidNavigationAction({
+    required this.request,
+    required this.isForMainFrame,
+    required this.hasGesture,
+    required this.isRedirect,
+  });
+
+  AndroidURLRequest request;
+
+  bool isForMainFrame;
+
+  bool hasGesture;
+
+  bool isRedirect;
+
+  List<Object?> _toList() {
+    return <Object?>[request, isForMainFrame, hasGesture, isRedirect];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidNavigationAction decode(Object result) {
+    result as List<Object?>;
+    return AndroidNavigationAction(
+      request: result[0]! as AndroidURLRequest,
+      isForMainFrame: result[1]! as bool,
+      hasGesture: result[2]! as bool,
+      isRedirect: result[3]! as bool,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidNavigationAction || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(request, other.request) &&
+        _deepEquals(isForMainFrame, other.isForMainFrame) &&
+        _deepEquals(hasGesture, other.hasGesture) &&
+        _deepEquals(isRedirect, other.isRedirect);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidNavigationAction(request: $request, isForMainFrame: $isForMainFrame, hasGesture: $hasGesture, isRedirect: $isRedirect)';
+  }
+}
+
+/// The `CreateWindowAction` of `onCreateWindow` (a [AndroidNavigationAction]
+/// with the new window). `windowFeatures` was always null on Android.
+class AndroidCreateWindowAction {
+  AndroidCreateWindowAction({
+    required this.request,
+    required this.isForMainFrame,
+    required this.hasGesture,
+    required this.isRedirect,
+    required this.windowId,
+    required this.isDialog,
+  });
+
+  AndroidURLRequest request;
+
+  bool isForMainFrame;
+
+  bool hasGesture;
+
+  bool isRedirect;
+
+  int windowId;
+
+  bool isDialog;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      request,
+      isForMainFrame,
+      hasGesture,
+      isRedirect,
+      windowId,
+      isDialog,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidCreateWindowAction decode(Object result) {
+    result as List<Object?>;
+    return AndroidCreateWindowAction(
+      request: result[0]! as AndroidURLRequest,
+      isForMainFrame: result[1]! as bool,
+      hasGesture: result[2]! as bool,
+      isRedirect: result[3]! as bool,
+      windowId: result[4]! as int,
+      isDialog: result[5]! as bool,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidCreateWindowAction ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(request, other.request) &&
+        _deepEquals(isForMainFrame, other.isForMainFrame) &&
+        _deepEquals(hasGesture, other.hasGesture) &&
+        _deepEquals(isRedirect, other.isRedirect) &&
+        _deepEquals(windowId, other.windowId) &&
+        _deepEquals(isDialog, other.isDialog);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidCreateWindowAction(request: $request, isForMainFrame: $isForMainFrame, hasGesture: $hasGesture, isRedirect: $isRedirect, windowId: $windowId, isDialog: $isDialog)';
+  }
+}
+
+/// The `SslError` of a protection space: the native error code (null when
+/// negative) and its message.
+class AndroidSslError {
+  AndroidSslError({this.code, this.message});
+
+  int? code;
+
+  String? message;
+
+  List<Object?> _toList() {
+    return <Object?>[code, message];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidSslError decode(Object result) {
+    result as List<Object?>;
+    return AndroidSslError(
+      code: result[0] as int?,
+      message: result[1] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidSslError || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(code, other.code) && _deepEquals(message, other.message);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidSslError(code: $code, message: $message)';
+  }
+}
+
+/// The `URLProtectionSpace` of an authentication challenge. The iOS only fields
+/// were always null on Android and are not sent.
+class AndroidURLProtectionSpace {
+  AndroidURLProtectionSpace({
+    this.host,
+    this.protocol,
+    this.realm,
+    this.port,
+    this.sslCertificate,
+    this.sslError,
+  });
+
+  String? host;
+
+  String? protocol;
+
+  String? realm;
+
+  int? port;
+
+  AndroidSslCertificate? sslCertificate;
+
+  AndroidSslError? sslError;
+
+  List<Object?> _toList() {
+    return <Object?>[host, protocol, realm, port, sslCertificate, sslError];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidURLProtectionSpace decode(Object result) {
+    result as List<Object?>;
+    return AndroidURLProtectionSpace(
+      host: result[0] as String?,
+      protocol: result[1] as String?,
+      realm: result[2] as String?,
+      port: result[3] as int?,
+      sslCertificate: result[4] as AndroidSslCertificate?,
+      sslError: result[5] as AndroidSslError?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidURLProtectionSpace ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(host, other.host) &&
+        _deepEquals(protocol, other.protocol) &&
+        _deepEquals(realm, other.realm) &&
+        _deepEquals(port, other.port) &&
+        _deepEquals(sslCertificate, other.sslCertificate) &&
+        _deepEquals(sslError, other.sslError);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidURLProtectionSpace(host: $host, protocol: $protocol, realm: $realm, port: $port, sslCertificate: $sslCertificate, sslError: $sslError)';
+  }
+}
+
+/// The proposed `URLCredential` of an HTTP authentication challenge.
+class AndroidURLCredential {
+  AndroidURLCredential({this.username, this.password});
+
+  String? username;
+
+  String? password;
+
+  List<Object?> _toList() {
+    return <Object?>[username, password];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidURLCredential decode(Object result) {
+    result as List<Object?>;
+    return AndroidURLCredential(
+      username: result[0] as String?,
+      password: result[1] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidURLCredential || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(username, other.username) &&
+        _deepEquals(password, other.password);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidURLCredential(username: $username, password: $password)';
+  }
+}
+
+/// The challenge of `onReceivedHttpAuthRequest`.
+class AndroidHttpAuthenticationChallenge {
+  AndroidHttpAuthenticationChallenge({
+    required this.protectionSpace,
+    required this.previousFailureCount,
+    this.proposedCredential,
+  });
+
+  AndroidURLProtectionSpace protectionSpace;
+
+  int previousFailureCount;
+
+  AndroidURLCredential? proposedCredential;
+
+  List<Object?> _toList() {
+    return <Object?>[protectionSpace, previousFailureCount, proposedCredential];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidHttpAuthenticationChallenge decode(Object result) {
+    result as List<Object?>;
+    return AndroidHttpAuthenticationChallenge(
+      protectionSpace: result[0]! as AndroidURLProtectionSpace,
+      previousFailureCount: result[1]! as int,
+      proposedCredential: result[2] as AndroidURLCredential?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidHttpAuthenticationChallenge ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(protectionSpace, other.protectionSpace) &&
+        _deepEquals(previousFailureCount, other.previousFailureCount) &&
+        _deepEquals(proposedCredential, other.proposedCredential);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidHttpAuthenticationChallenge(protectionSpace: $protectionSpace, previousFailureCount: $previousFailureCount, proposedCredential: $proposedCredential)';
+  }
+}
+
+/// The challenge of `onReceivedServerTrustAuthRequest`.
+class AndroidServerTrustChallenge {
+  AndroidServerTrustChallenge({required this.protectionSpace});
+
+  AndroidURLProtectionSpace protectionSpace;
+
+  List<Object?> _toList() {
+    return <Object?>[protectionSpace];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidServerTrustChallenge decode(Object result) {
+    result as List<Object?>;
+    return AndroidServerTrustChallenge(
+      protectionSpace: result[0]! as AndroidURLProtectionSpace,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidServerTrustChallenge ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(protectionSpace, other.protectionSpace);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidServerTrustChallenge(protectionSpace: $protectionSpace)';
+  }
+}
+
+/// The challenge of `onReceivedClientCertRequest`: [principals] are the names
+/// of the acceptable certificate issuers.
+class AndroidClientCertChallenge {
+  AndroidClientCertChallenge({
+    required this.protectionSpace,
+    this.principals,
+    this.keyTypes,
+  });
+
+  AndroidURLProtectionSpace protectionSpace;
+
+  List<String?>? principals;
+
+  List<String?>? keyTypes;
+
+  List<Object?> _toList() {
+    return <Object?>[protectionSpace, principals, keyTypes];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidClientCertChallenge decode(Object result) {
+    result as List<Object?>;
+    return AndroidClientCertChallenge(
+      protectionSpace: result[0]! as AndroidURLProtectionSpace,
+      principals: (result[1] as List<Object?>?)?.cast<String?>(),
+      keyTypes: (result[2] as List<Object?>?)?.cast<String?>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidClientCertChallenge ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(protectionSpace, other.protectionSpace) &&
+        _deepEquals(principals, other.principals) &&
+        _deepEquals(keyTypes, other.keyTypes);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidClientCertChallenge(protectionSpace: $protectionSpace, principals: $principals, keyTypes: $keyTypes)';
+  }
+}
+
+/// The `ShowFileChooserRequest` of `onShowFileChooser`. [mode] is the native
+/// value of `ShowFileChooserRequestMode`.
+class AndroidShowFileChooserRequest {
+  AndroidShowFileChooserRequest({
+    required this.mode,
+    required this.acceptTypes,
+    required this.isCaptureEnabled,
+    this.title,
+    this.filenameHint,
+  });
+
+  int mode;
+
+  List<String?> acceptTypes;
+
+  bool isCaptureEnabled;
+
+  String? title;
+
+  String? filenameHint;
+
+  List<Object?> _toList() {
+    return <Object?>[mode, acceptTypes, isCaptureEnabled, title, filenameHint];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidShowFileChooserRequest decode(Object result) {
+    result as List<Object?>;
+    return AndroidShowFileChooserRequest(
+      mode: result[0]! as int,
+      acceptTypes: (result[1]! as List<Object?>).cast<String?>(),
+      isCaptureEnabled: result[2]! as bool,
+      title: result[3] as String?,
+      filenameHint: result[4] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidShowFileChooserRequest ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(mode, other.mode) &&
+        _deepEquals(acceptTypes, other.acceptTypes) &&
+        _deepEquals(isCaptureEnabled, other.isCaptureEnabled) &&
+        _deepEquals(title, other.title) &&
+        _deepEquals(filenameHint, other.filenameHint);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidShowFileChooserRequest(mode: $mode, acceptTypes: $acceptTypes, isCaptureEnabled: $isCaptureEnabled, title: $title, filenameHint: $filenameHint)';
+  }
+}
+
 /// The reply of `onLoadResourceWithCustomScheme`.
 class AndroidCustomSchemeResponse {
   AndroidCustomSchemeResponse({
@@ -1144,6 +1922,1059 @@ class AndroidShowFileChooserResponse {
   }
 }
 
+/// The `name` of a `ContentWorld`.
+class AndroidContentWorld {
+  AndroidContentWorld({required this.name});
+
+  String name;
+
+  List<Object?> _toList() {
+    return <Object?>[name];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidContentWorld decode(Object result) {
+    result as List<Object?>;
+    return AndroidContentWorld(name: result[0]! as String);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidContentWorld || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(name, other.name);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidContentWorld(name: $name)';
+  }
+}
+
+/// A `UserScript`. [injectionTime] is the native value of
+/// `UserScriptInjectionTime`. `iosForMainFrameOnly` is not sent: only
+/// [forMainFrameOnly] is read.
+class AndroidUserScript {
+  AndroidUserScript({
+    this.groupName,
+    required this.source,
+    required this.injectionTime,
+    required this.contentWorld,
+    required this.allowedOriginRules,
+    required this.forMainFrameOnly,
+  });
+
+  String? groupName;
+
+  String source;
+
+  int injectionTime;
+
+  AndroidContentWorld contentWorld;
+
+  List<String> allowedOriginRules;
+
+  bool forMainFrameOnly;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      groupName,
+      source,
+      injectionTime,
+      contentWorld,
+      allowedOriginRules,
+      forMainFrameOnly,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidUserScript decode(Object result) {
+    result as List<Object?>;
+    return AndroidUserScript(
+      groupName: result[0] as String?,
+      source: result[1]! as String,
+      injectionTime: result[2]! as int,
+      contentWorld: result[3]! as AndroidContentWorld,
+      allowedOriginRules: (result[4]! as List<Object?>).cast<String>(),
+      forMainFrameOnly: result[5]! as bool,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidUserScript || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(groupName, other.groupName) &&
+        _deepEquals(source, other.source) &&
+        _deepEquals(injectionTime, other.injectionTime) &&
+        _deepEquals(contentWorld, other.contentWorld) &&
+        _deepEquals(allowedOriginRules, other.allowedOriginRules) &&
+        _deepEquals(forMainFrameOnly, other.forMainFrameOnly);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidUserScript(groupName: $groupName, source: $source, injectionTime: $injectionTime, contentWorld: $contentWorld, allowedOriginRules: $allowedOriginRules, forMainFrameOnly: $forMainFrameOnly)';
+  }
+}
+
+/// The attributes of the `<script>` tag created by
+/// `injectJavascriptFileFromUrl`. [crossOrigin] and [referrerPolicy] are the
+/// native (string) values of `CrossOrigin` and `ReferrerPolicy`. `onLoad` and
+/// `onError` stay in Dart.
+class AndroidScriptHtmlTagAttributes {
+  AndroidScriptHtmlTagAttributes({
+    this.async,
+    this.crossOrigin,
+    this.defer,
+    this.id,
+    this.integrity,
+    this.noModule,
+    this.nonce,
+    this.referrerPolicy,
+    required this.type,
+  });
+
+  bool? async;
+
+  String? crossOrigin;
+
+  bool? defer;
+
+  String? id;
+
+  String? integrity;
+
+  bool? noModule;
+
+  String? nonce;
+
+  String? referrerPolicy;
+
+  String type;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      async,
+      crossOrigin,
+      defer,
+      id,
+      integrity,
+      noModule,
+      nonce,
+      referrerPolicy,
+      type,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidScriptHtmlTagAttributes decode(Object result) {
+    result as List<Object?>;
+    return AndroidScriptHtmlTagAttributes(
+      async: result[0] as bool?,
+      crossOrigin: result[1] as String?,
+      defer: result[2] as bool?,
+      id: result[3] as String?,
+      integrity: result[4] as String?,
+      noModule: result[5] as bool?,
+      nonce: result[6] as String?,
+      referrerPolicy: result[7] as String?,
+      type: result[8]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidScriptHtmlTagAttributes ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(async, other.async) &&
+        _deepEquals(crossOrigin, other.crossOrigin) &&
+        _deepEquals(defer, other.defer) &&
+        _deepEquals(id, other.id) &&
+        _deepEquals(integrity, other.integrity) &&
+        _deepEquals(noModule, other.noModule) &&
+        _deepEquals(nonce, other.nonce) &&
+        _deepEquals(referrerPolicy, other.referrerPolicy) &&
+        _deepEquals(type, other.type);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidScriptHtmlTagAttributes(async: $async, crossOrigin: $crossOrigin, defer: $defer, id: $id, integrity: $integrity, noModule: $noModule, nonce: $nonce, referrerPolicy: $referrerPolicy, type: $type)';
+  }
+}
+
+/// The attributes of the `<link>` tag created by `injectCSSFileFromUrl`.
+/// [crossOrigin] and [referrerPolicy] are the native (string) values of
+/// `CrossOrigin` and `ReferrerPolicy`.
+class AndroidCSSLinkHtmlTagAttributes {
+  AndroidCSSLinkHtmlTagAttributes({
+    this.alternate,
+    this.crossOrigin,
+    this.disabled,
+    this.id,
+    this.integrity,
+    this.media,
+    this.referrerPolicy,
+    this.title,
+  });
+
+  bool? alternate;
+
+  String? crossOrigin;
+
+  bool? disabled;
+
+  String? id;
+
+  String? integrity;
+
+  String? media;
+
+  String? referrerPolicy;
+
+  String? title;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      alternate,
+      crossOrigin,
+      disabled,
+      id,
+      integrity,
+      media,
+      referrerPolicy,
+      title,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidCSSLinkHtmlTagAttributes decode(Object result) {
+    result as List<Object?>;
+    return AndroidCSSLinkHtmlTagAttributes(
+      alternate: result[0] as bool?,
+      crossOrigin: result[1] as String?,
+      disabled: result[2] as bool?,
+      id: result[3] as String?,
+      integrity: result[4] as String?,
+      media: result[5] as String?,
+      referrerPolicy: result[6] as String?,
+      title: result[7] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidCSSLinkHtmlTagAttributes ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(alternate, other.alternate) &&
+        _deepEquals(crossOrigin, other.crossOrigin) &&
+        _deepEquals(disabled, other.disabled) &&
+        _deepEquals(id, other.id) &&
+        _deepEquals(integrity, other.integrity) &&
+        _deepEquals(media, other.media) &&
+        _deepEquals(referrerPolicy, other.referrerPolicy) &&
+        _deepEquals(title, other.title);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidCSSLinkHtmlTagAttributes(alternate: $alternate, crossOrigin: $crossOrigin, disabled: $disabled, id: $id, integrity: $integrity, media: $media, referrerPolicy: $referrerPolicy, title: $title)';
+  }
+}
+
+/// An item of the back/forward list (`WebHistoryItem`).
+class AndroidWebHistoryItem {
+  AndroidWebHistoryItem({
+    this.index,
+    this.offset,
+    this.originalUrl,
+    this.title,
+    this.url,
+  });
+
+  int? index;
+
+  int? offset;
+
+  String? originalUrl;
+
+  String? title;
+
+  String? url;
+
+  List<Object?> _toList() {
+    return <Object?>[index, offset, originalUrl, title, url];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidWebHistoryItem decode(Object result) {
+    result as List<Object?>;
+    return AndroidWebHistoryItem(
+      index: result[0] as int?,
+      offset: result[1] as int?,
+      originalUrl: result[2] as String?,
+      title: result[3] as String?,
+      url: result[4] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidWebHistoryItem || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(index, other.index) &&
+        _deepEquals(offset, other.offset) &&
+        _deepEquals(originalUrl, other.originalUrl) &&
+        _deepEquals(title, other.title) &&
+        _deepEquals(url, other.url);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidWebHistoryItem(index: $index, offset: $offset, originalUrl: $originalUrl, title: $title, url: $url)';
+  }
+}
+
+/// The result of `getCopyBackForwardList` (`WebHistory`).
+class AndroidWebHistory {
+  AndroidWebHistory({this.list, this.currentIndex});
+
+  List<AndroidWebHistoryItem>? list;
+
+  int? currentIndex;
+
+  List<Object?> _toList() {
+    return <Object?>[list, currentIndex];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidWebHistory decode(Object result) {
+    result as List<Object?>;
+    return AndroidWebHistory(
+      list: (result[0] as List<Object?>?)?.cast<AndroidWebHistoryItem>(),
+      currentIndex: result[1] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidWebHistory || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(list, other.list) &&
+        _deepEquals(currentIndex, other.currentIndex);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidWebHistory(list: $list, currentIndex: $currentIndex)';
+  }
+}
+
+/// The distinguished name of an `SslCertificate` (`SslCertificateDName`).
+class AndroidSslCertificateDName {
+  AndroidSslCertificateDName({this.cName, this.dName, this.oName, this.uName});
+
+  String? cName;
+
+  String? dName;
+
+  String? oName;
+
+  String? uName;
+
+  List<Object?> _toList() {
+    return <Object?>[cName, dName, oName, uName];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidSslCertificateDName decode(Object result) {
+    result as List<Object?>;
+    return AndroidSslCertificateDName(
+      cName: result[0] as String?,
+      dName: result[1] as String?,
+      oName: result[2] as String?,
+      uName: result[3] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidSslCertificateDName ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(cName, other.cName) &&
+        _deepEquals(dName, other.dName) &&
+        _deepEquals(oName, other.oName) &&
+        _deepEquals(uName, other.uName);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidSslCertificateDName(cName: $cName, dName: $dName, oName: $oName, uName: $uName)';
+  }
+}
+
+/// The result of `getCertificate`. The dates are milliseconds since the epoch
+/// and [x509Certificate] is the DER encoding of the certificate.
+class AndroidSslCertificate {
+  AndroidSslCertificate({
+    this.issuedBy,
+    this.issuedTo,
+    this.validNotAfterDate,
+    this.validNotBeforeDate,
+    this.x509Certificate,
+  });
+
+  AndroidSslCertificateDName? issuedBy;
+
+  AndroidSslCertificateDName? issuedTo;
+
+  int? validNotAfterDate;
+
+  int? validNotBeforeDate;
+
+  Uint8List? x509Certificate;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      issuedBy,
+      issuedTo,
+      validNotAfterDate,
+      validNotBeforeDate,
+      x509Certificate,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidSslCertificate decode(Object result) {
+    result as List<Object?>;
+    return AndroidSslCertificate(
+      issuedBy: result[0] as AndroidSslCertificateDName?,
+      issuedTo: result[1] as AndroidSslCertificateDName?,
+      validNotAfterDate: result[2] as int?,
+      validNotBeforeDate: result[3] as int?,
+      x509Certificate: result[4] as Uint8List?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidSslCertificate || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(issuedBy, other.issuedBy) &&
+        _deepEquals(issuedTo, other.issuedTo) &&
+        _deepEquals(validNotAfterDate, other.validNotAfterDate) &&
+        _deepEquals(validNotBeforeDate, other.validNotBeforeDate) &&
+        _deepEquals(x509Certificate, other.x509Certificate);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidSslCertificate(issuedBy: $issuedBy, issuedTo: $issuedTo, validNotAfterDate: $validNotAfterDate, validNotBeforeDate: $validNotBeforeDate, x509Certificate: $x509Certificate)';
+  }
+}
+
+/// The result of `createWebMessageChannel`: the [id] of the new channel, also
+/// the `messageChannelSuffix` of `WebMessageChannelHostApi`.
+class AndroidWebMessageChannelInfo {
+  AndroidWebMessageChannelInfo({required this.id});
+
+  String id;
+
+  List<Object?> _toList() {
+    return <Object?>[id];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidWebMessageChannelInfo decode(Object result) {
+    result as List<Object?>;
+    return AndroidWebMessageChannelInfo(id: result[0]! as String);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidWebMessageChannelInfo ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidWebMessageChannelInfo(id: $id)';
+  }
+}
+
+/// A `WebMessageListener` to add: [id] is the `messageChannelSuffix` of
+/// `WebMessageListenerHostApi`.
+class AndroidWebMessageListenerParams {
+  AndroidWebMessageListenerParams({
+    required this.id,
+    required this.jsObjectName,
+    required this.allowedOriginRules,
+  });
+
+  String id;
+
+  String jsObjectName;
+
+  List<String> allowedOriginRules;
+
+  List<Object?> _toList() {
+    return <Object?>[id, jsObjectName, allowedOriginRules];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidWebMessageListenerParams decode(Object result) {
+    result as List<Object?>;
+    return AndroidWebMessageListenerParams(
+      id: result[0]! as String,
+      jsObjectName: result[1]! as String,
+      allowedOriginRules: (result[2]! as List<Object?>).cast<String>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidWebMessageListenerParams ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) &&
+        _deepEquals(jsObjectName, other.jsObjectName) &&
+        _deepEquals(allowedOriginRules, other.allowedOriginRules);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidWebMessageListenerParams(id: $id, jsObjectName: $jsObjectName, allowedOriginRules: $allowedOriginRules)';
+  }
+}
+
+/// A port transferred with a message: [index] of the port inside the channel
+/// [webMessageChannelId].
+class AndroidWebMessagePortRef {
+  AndroidWebMessagePortRef({
+    required this.index,
+    required this.webMessageChannelId,
+  });
+
+  int index;
+
+  String webMessageChannelId;
+
+  List<Object?> _toList() {
+    return <Object?>[index, webMessageChannelId];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidWebMessagePortRef decode(Object result) {
+    result as List<Object?>;
+    return AndroidWebMessagePortRef(
+      index: result[0]! as int,
+      webMessageChannelId: result[1]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidWebMessagePortRef ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(index, other.index) &&
+        _deepEquals(webMessageChannelId, other.webMessageChannelId);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidWebMessagePortRef(index: $index, webMessageChannelId: $webMessageChannelId)';
+  }
+}
+
+/// The `WebMessage` of `postWebMessage`. [type] is the native value of
+/// `WebMessageType` (0 string, 1 array buffer). A string message carries
+/// [data]; an array buffer message carries [arrayBuffer].
+class AndroidWebMessage {
+  AndroidWebMessage({
+    this.data,
+    this.arrayBuffer,
+    required this.type,
+    required this.ports,
+  });
+
+  String? data;
+
+  Uint8List? arrayBuffer;
+
+  int type;
+
+  List<AndroidWebMessagePortRef> ports;
+
+  List<Object?> _toList() {
+    return <Object?>[data, arrayBuffer, type, ports];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidWebMessage decode(Object result) {
+    result as List<Object?>;
+    return AndroidWebMessage(
+      data: result[0] as String?,
+      arrayBuffer: result[1] as Uint8List?,
+      type: result[2]! as int,
+      ports: (result[3]! as List<Object?>).cast<AndroidWebMessagePortRef>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidWebMessage || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(data, other.data) &&
+        _deepEquals(arrayBuffer, other.arrayBuffer) &&
+        _deepEquals(type, other.type) &&
+        _deepEquals(ports, other.ports);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidWebMessage(data: $data, arrayBuffer: $arrayBuffer, type: $type, ports: $ports)';
+  }
+}
+
+/// An item of the `ContextMenu`. [id] is the native menu item id; [androidId]
+/// and [iosId] are the deprecated aliases that the old map also carried.
+class AndroidContextMenuItem {
+  AndroidContextMenuItem({
+    required this.id,
+    required this.title,
+    this.androidId,
+    this.iosId,
+  });
+
+  int id;
+
+  String title;
+
+  int? androidId;
+
+  String? iosId;
+
+  List<Object?> _toList() {
+    return <Object?>[id, title, androidId, iosId];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidContextMenuItem decode(Object result) {
+    result as List<Object?>;
+    return AndroidContextMenuItem(
+      id: result[0]! as int,
+      title: result[1]! as String,
+      androidId: result[2] as int?,
+      iosId: result[3] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidContextMenuItem || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) &&
+        _deepEquals(title, other.title) &&
+        _deepEquals(androidId, other.androidId) &&
+        _deepEquals(iosId, other.iosId);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidContextMenuItem(id: $id, title: $title, androidId: $androidId, iosId: $iosId)';
+  }
+}
+
+/// The `ContextMenuSettings`.
+class AndroidContextMenuSettings {
+  AndroidContextMenuSettings({required this.hideDefaultSystemContextMenuItems});
+
+  bool hideDefaultSystemContextMenuItems;
+
+  List<Object?> _toList() {
+    return <Object?>[hideDefaultSystemContextMenuItems];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidContextMenuSettings decode(Object result) {
+    result as List<Object?>;
+    return AndroidContextMenuSettings(
+      hideDefaultSystemContextMenuItems: result[0]! as bool,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidContextMenuSettings ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(
+      hideDefaultSystemContextMenuItems,
+      other.hideDefaultSystemContextMenuItems,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidContextMenuSettings(hideDefaultSystemContextMenuItems: $hideDefaultSystemContextMenuItems)';
+  }
+}
+
+/// The `ContextMenu` data that Java reads (the Dart callbacks stay in Dart).
+class AndroidContextMenu {
+  AndroidContextMenu({required this.menuItems, this.settings});
+
+  List<AndroidContextMenuItem> menuItems;
+
+  AndroidContextMenuSettings? settings;
+
+  List<Object?> _toList() {
+    return <Object?>[menuItems, settings];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidContextMenu decode(Object result) {
+    result as List<Object?>;
+    return AndroidContextMenu(
+      menuItems: (result[0]! as List<Object?>).cast<AndroidContextMenuItem>(),
+      settings: result[1] as AndroidContextMenuSettings?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidContextMenu || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(menuItems, other.menuItems) &&
+        _deepEquals(settings, other.settings);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidContextMenu(menuItems: $menuItems, settings: $settings)';
+  }
+}
+
+/// An `InAppWebViewRect`.
+class AndroidRect {
+  AndroidRect({
+    required this.x,
+    required this.y,
+    required this.width,
+    required this.height,
+  });
+
+  double x;
+
+  double y;
+
+  double width;
+
+  double height;
+
+  List<Object?> _toList() {
+    return <Object?>[x, y, width, height];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidRect decode(Object result) {
+    result as List<Object?>;
+    return AndroidRect(
+      x: result[0]! as double,
+      y: result[1]! as double,
+      width: result[2]! as double,
+      height: result[3]! as double,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidRect || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(x, other.x) &&
+        _deepEquals(y, other.y) &&
+        _deepEquals(width, other.width) &&
+        _deepEquals(height, other.height);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidRect(x: $x, y: $y, width: $width, height: $height)';
+  }
+}
+
+/// A `ScreenshotConfiguration`. [compressFormat] is the native (string) value
+/// of `CompressFormat`. [afterScreenUpdates] is iOS only and ignored by Java.
+class AndroidScreenshotConfiguration {
+  AndroidScreenshotConfiguration({
+    this.rect,
+    this.snapshotWidth,
+    required this.compressFormat,
+    required this.quality,
+    required this.afterScreenUpdates,
+  });
+
+  AndroidRect? rect;
+
+  double? snapshotWidth;
+
+  String compressFormat;
+
+  int quality;
+
+  bool afterScreenUpdates;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      rect,
+      snapshotWidth,
+      compressFormat,
+      quality,
+      afterScreenUpdates,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidScreenshotConfiguration decode(Object result) {
+    result as List<Object?>;
+    return AndroidScreenshotConfiguration(
+      rect: result[0] as AndroidRect?,
+      snapshotWidth: result[1] as double?,
+      compressFormat: result[2]! as String,
+      quality: result[3]! as int,
+      afterScreenUpdates: result[4]! as bool,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidScreenshotConfiguration ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(rect, other.rect) &&
+        _deepEquals(snapshotWidth, other.snapshotWidth) &&
+        _deepEquals(compressFormat, other.compressFormat) &&
+        _deepEquals(quality, other.quality) &&
+        _deepEquals(afterScreenUpdates, other.afterScreenUpdates);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidScreenshotConfiguration(rect: $rect, snapshotWidth: $snapshotWidth, compressFormat: $compressFormat, quality: $quality, afterScreenUpdates: $afterScreenUpdates)';
+  }
+}
+
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -1199,11 +3030,98 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is AndroidJavaScriptHandlerFunctionData) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is AndroidCustomSchemeResponse) {
+    } else if (value is AndroidWebResourceRequest) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is AndroidShowFileChooserResponse) {
+    } else if (value is AndroidWebResourceResponse) {
       buffer.putUint8(146);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidDownloadStartRequest) {
+      buffer.putUint8(147);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidNavigationAction) {
+      buffer.putUint8(148);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidCreateWindowAction) {
+      buffer.putUint8(149);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidSslError) {
+      buffer.putUint8(150);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidURLProtectionSpace) {
+      buffer.putUint8(151);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidURLCredential) {
+      buffer.putUint8(152);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidHttpAuthenticationChallenge) {
+      buffer.putUint8(153);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidServerTrustChallenge) {
+      buffer.putUint8(154);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidClientCertChallenge) {
+      buffer.putUint8(155);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidShowFileChooserRequest) {
+      buffer.putUint8(156);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidCustomSchemeResponse) {
+      buffer.putUint8(157);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidShowFileChooserResponse) {
+      buffer.putUint8(158);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidContentWorld) {
+      buffer.putUint8(159);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidUserScript) {
+      buffer.putUint8(160);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidScriptHtmlTagAttributes) {
+      buffer.putUint8(161);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidCSSLinkHtmlTagAttributes) {
+      buffer.putUint8(162);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidWebHistoryItem) {
+      buffer.putUint8(163);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidWebHistory) {
+      buffer.putUint8(164);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidSslCertificateDName) {
+      buffer.putUint8(165);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidSslCertificate) {
+      buffer.putUint8(166);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidWebMessageChannelInfo) {
+      buffer.putUint8(167);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidWebMessageListenerParams) {
+      buffer.putUint8(168);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidWebMessagePortRef) {
+      buffer.putUint8(169);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidWebMessage) {
+      buffer.putUint8(170);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidContextMenuItem) {
+      buffer.putUint8(171);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidContextMenuSettings) {
+      buffer.putUint8(172);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidContextMenu) {
+      buffer.putUint8(173);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidRect) {
+      buffer.putUint8(174);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidScreenshotConfiguration) {
+      buffer.putUint8(175);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1248,9 +3166,67 @@ class _PigeonCodec extends StandardMessageCodec {
       case 144:
         return AndroidJavaScriptHandlerFunctionData.decode(readValue(buffer)!);
       case 145:
-        return AndroidCustomSchemeResponse.decode(readValue(buffer)!);
+        return AndroidWebResourceRequest.decode(readValue(buffer)!);
       case 146:
+        return AndroidWebResourceResponse.decode(readValue(buffer)!);
+      case 147:
+        return AndroidDownloadStartRequest.decode(readValue(buffer)!);
+      case 148:
+        return AndroidNavigationAction.decode(readValue(buffer)!);
+      case 149:
+        return AndroidCreateWindowAction.decode(readValue(buffer)!);
+      case 150:
+        return AndroidSslError.decode(readValue(buffer)!);
+      case 151:
+        return AndroidURLProtectionSpace.decode(readValue(buffer)!);
+      case 152:
+        return AndroidURLCredential.decode(readValue(buffer)!);
+      case 153:
+        return AndroidHttpAuthenticationChallenge.decode(readValue(buffer)!);
+      case 154:
+        return AndroidServerTrustChallenge.decode(readValue(buffer)!);
+      case 155:
+        return AndroidClientCertChallenge.decode(readValue(buffer)!);
+      case 156:
+        return AndroidShowFileChooserRequest.decode(readValue(buffer)!);
+      case 157:
+        return AndroidCustomSchemeResponse.decode(readValue(buffer)!);
+      case 158:
         return AndroidShowFileChooserResponse.decode(readValue(buffer)!);
+      case 159:
+        return AndroidContentWorld.decode(readValue(buffer)!);
+      case 160:
+        return AndroidUserScript.decode(readValue(buffer)!);
+      case 161:
+        return AndroidScriptHtmlTagAttributes.decode(readValue(buffer)!);
+      case 162:
+        return AndroidCSSLinkHtmlTagAttributes.decode(readValue(buffer)!);
+      case 163:
+        return AndroidWebHistoryItem.decode(readValue(buffer)!);
+      case 164:
+        return AndroidWebHistory.decode(readValue(buffer)!);
+      case 165:
+        return AndroidSslCertificateDName.decode(readValue(buffer)!);
+      case 166:
+        return AndroidSslCertificate.decode(readValue(buffer)!);
+      case 167:
+        return AndroidWebMessageChannelInfo.decode(readValue(buffer)!);
+      case 168:
+        return AndroidWebMessageListenerParams.decode(readValue(buffer)!);
+      case 169:
+        return AndroidWebMessagePortRef.decode(readValue(buffer)!);
+      case 170:
+        return AndroidWebMessage.decode(readValue(buffer)!);
+      case 171:
+        return AndroidContextMenuItem.decode(readValue(buffer)!);
+      case 172:
+        return AndroidContextMenuSettings.decode(readValue(buffer)!);
+      case 173:
+        return AndroidContextMenu.decode(readValue(buffer)!);
+      case 174:
+        return AndroidRect.decode(readValue(buffer)!);
+      case 175:
+        return AndroidScreenshotConfiguration.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }
@@ -1265,20 +3241,20 @@ class _PigeonCodec extends StandardMessageCodec {
 /// WebView of an `InAppBrowser`, so a browser and a WebView with the same id
 /// never collide. The events of the WebView are in [InAppWebViewFlutterApi].
 ///
-/// [getCopyBackForwardList] and [getCertificate] keep the old maps (`list`,
-/// `currentIndex`; `issuedBy`, `issuedTo`, ...) that the platform interface
-/// parses with `fromMap`.
+/// The command payloads are typed (`AndroidUserScript`, `AndroidContentWorld`,
+/// `AndroidWebMessage`, ...); Dart converts them from and to the platform
+/// interface types. Three maps stay untyped: the WebView settings and the print
+/// settings (see below), and the `arguments` of [callAsyncJavaScript], whose
+/// values are whatever the app passes to the function. Java restores their ints
+/// with `PigeonValues`.
 ///
-/// Part B (scripts and messaging): the user script, content world, web message
-/// and tag attribute maps stay untyped until slice 4f; Java restores their
-/// ints with `PigeonValues` before the legacy parsers read them.
 /// [evaluateJavascript] and [callAsyncJavaScript] return the raw string that
 /// the WebView produced (a JSON text); Dart decodes it as it always did.
 ///
-/// Part C (view, scroll, zoom, input, print, screenshot, settings): the
-/// screenshot configuration, print settings, focus rect and WebView settings
-/// maps stay untyped until slice 4f; Java restores their ints with
-/// `PigeonValues`.
+/// The WebView settings (`getSettings`/`setSettings`) and the print settings
+/// stay untyped maps by design: they mirror the `PlatformView` creation params
+/// (a `StandardMessageCodec` map by Flutter design) and the ~100-key settings
+/// classes, whose typed shape will be decided together with iOS.
 class InAppWebViewHostApi {
   /// Constructor for [InAppWebViewHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -1611,7 +3587,7 @@ class InAppWebViewHostApi {
     return pigeonVar_replyValue as String?;
   }
 
-  Future<Map<String?, Object?>?> getCopyBackForwardList() async {
+  Future<AndroidWebHistory?> getCopyBackForwardList() async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.getCopyBackForwardList$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -1626,8 +3602,7 @@ class InAppWebViewHostApi {
       pigeonVar_channelName,
       isNullValid: true,
     );
-    return (pigeonVar_replyValue as Map<Object?, Object?>?)
-        ?.cast<String?, Object?>();
+    return pigeonVar_replyValue as AndroidWebHistory?;
   }
 
   Future<void> clearHistory() async {
@@ -1685,7 +3660,7 @@ class InAppWebViewHostApi {
     return pigeonVar_replyValue! as bool;
   }
 
-  Future<Map<String?, Object?>?> getCertificate() async {
+  Future<AndroidSslCertificate?> getCertificate() async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.getCertificate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -1700,8 +3675,7 @@ class InAppWebViewHostApi {
       pigeonVar_channelName,
       isNullValid: true,
     );
-    return (pigeonVar_replyValue as Map<Object?, Object?>?)
-        ?.cast<String?, Object?>();
+    return pigeonVar_replyValue as AndroidSslCertificate?;
   }
 
   Future<bool> isSecureContext() async {
@@ -1758,7 +3732,7 @@ class InAppWebViewHostApi {
 
   Future<String?> evaluateJavascript(
     String source,
-    Map<String?, Object?>? contentWorld,
+    AndroidContentWorld? contentWorld,
   ) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.evaluateJavascript$pigeonVar_messageChannelSuffix';
@@ -1779,10 +3753,12 @@ class InAppWebViewHostApi {
     return pigeonVar_replyValue as String?;
   }
 
+  /// [arguments] stays an untyped map: its values are whatever the app passes
+  /// to the function.
   Future<String?> callAsyncJavaScript(
     String functionBody,
     Map<String?, Object?> arguments,
-    Map<String?, Object?>? contentWorld,
+    AndroidContentWorld? contentWorld,
   ) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.callAsyncJavaScript$pigeonVar_messageChannelSuffix';
@@ -1805,7 +3781,7 @@ class InAppWebViewHostApi {
 
   Future<void> injectJavascriptFileFromUrl(
     String urlFile,
-    Map<String?, Object?>? scriptHtmlTagAttributes,
+    AndroidScriptHtmlTagAttributes? scriptHtmlTagAttributes,
   ) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.injectJavascriptFileFromUrl$pigeonVar_messageChannelSuffix';
@@ -1846,7 +3822,7 @@ class InAppWebViewHostApi {
 
   Future<void> injectCSSFileFromUrl(
     String urlFile,
-    Map<String?, Object?>? cssLinkHtmlTagAttributes,
+    AndroidCSSLinkHtmlTagAttributes? cssLinkHtmlTagAttributes,
   ) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.injectCSSFileFromUrl$pigeonVar_messageChannelSuffix';
@@ -1866,7 +3842,7 @@ class InAppWebViewHostApi {
     );
   }
 
-  Future<void> addUserScript(Map<String?, Object?> userScript) async {
+  Future<void> addUserScript(AndroidUserScript userScript) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.addUserScript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -1885,10 +3861,7 @@ class InAppWebViewHostApi {
     );
   }
 
-  Future<void> removeUserScript(
-    Map<String?, Object?> userScript,
-    int index,
-  ) async {
+  Future<void> removeUserScript(AndroidUserScript userScript, int index) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.removeUserScript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -1943,7 +3916,7 @@ class InAppWebViewHostApi {
     );
   }
 
-  Future<Map<String?, Object?>?> createWebMessageChannel() async {
+  Future<AndroidWebMessageChannelInfo?> createWebMessageChannel() async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.createWebMessageChannel$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -1958,12 +3931,11 @@ class InAppWebViewHostApi {
       pigeonVar_channelName,
       isNullValid: true,
     );
-    return (pigeonVar_replyValue as Map<Object?, Object?>?)
-        ?.cast<String?, Object?>();
+    return pigeonVar_replyValue as AndroidWebMessageChannelInfo?;
   }
 
   Future<void> addWebMessageListener(
-    Map<String?, Object?> webMessageListener,
+    AndroidWebMessageListenerParams webMessageListener,
   ) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.addWebMessageListener$pigeonVar_messageChannelSuffix';
@@ -1984,7 +3956,7 @@ class InAppWebViewHostApi {
   }
 
   Future<void> postWebMessage(
-    Map<String?, Object?> message,
+    AndroidWebMessage message,
     String targetOrigin,
   ) async {
     final pigeonVar_channelName =
@@ -2005,7 +3977,7 @@ class InAppWebViewHostApi {
     );
   }
 
-  Future<void> setContextMenu(Map<String?, Object?>? contextMenu) async {
+  Future<void> setContextMenu(AndroidContextMenu? contextMenu) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.setContextMenu$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -2424,7 +4396,7 @@ class InAppWebViewHostApi {
   }
 
   Future<Uint8List?> takeScreenshot(
-    Map<String?, Object?>? screenshotConfiguration,
+    AndroidScreenshotConfiguration? screenshotConfiguration,
   ) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.takeScreenshot$pigeonVar_messageChannelSuffix';
@@ -2504,7 +4476,7 @@ class InAppWebViewHostApi {
 
   Future<bool> requestFocus(
     int? direction,
-    Map<String?, Object?>? previouslyFocusedRect,
+    AndroidRect? previouslyFocusedRect,
   ) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewHostApi.requestFocus$pigeonVar_messageChannelSuffix';
@@ -2638,9 +4610,10 @@ class InAppWebViewHostApi {
 /// `messageChannelSuffix` as [InAppWebViewHostApi].
 ///
 /// Part A (notifications): none of these waits for a reply, except that Dart
-/// awaits the `onDownloadStarting` callback. The request, response and download
-/// maps keep the old keys that the platform interface parses with `fromMap`
-/// until slice 4f types them.
+/// awaits the `onDownloadStarting` callback. The request, response, download,
+/// navigation and challenge payloads are typed (`AndroidWebResourceRequest`,
+/// `AndroidNavigationAction`, ...); Dart converts them to the platform
+/// interface types.
 abstract class InAppWebViewFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
@@ -2657,13 +4630,13 @@ abstract class InAppWebViewFlutterApi {
   void onPageCommitVisible(String? url);
 
   void onReceivedError(
-    Map<String?, Object?> request,
+    AndroidWebResourceRequest request,
     AndroidWebResourceError error,
   );
 
   void onReceivedHttpError(
-    Map<String?, Object?> request,
-    Map<String?, Object?> errorResponse,
+    AndroidWebResourceRequest request,
+    AndroidWebResourceResponse errorResponse,
   );
 
   void onConsoleMessage(String? message, int messageLevel);
@@ -2696,7 +4669,9 @@ abstract class InAppWebViewFlutterApi {
 
   void onRenderProcessGone(bool didCrash, int rendererPriorityAtExit);
 
-  Future<void> onDownloadStarting(Map<String?, Object?> downloadStartRequest);
+  Future<void> onDownloadStarting(
+    AndroidDownloadStartRequest downloadStartRequest,
+  );
 
   /// Deprecated WebView-level find event; Dart ignores it (the
   /// `FindInteractionController` has its own event).
@@ -2730,7 +4705,7 @@ abstract class InAppWebViewFlutterApi {
     String? message,
   );
 
-  Future<bool?> onCreateWindow(Map<String?, Object?> createWindowAction);
+  Future<bool?> onCreateWindow(AndroidCreateWindowAction createWindowAction);
 
   Future<AndroidGeolocationPermissionShowPromptResponse?>
   onGeolocationPermissionsShowPrompt(String origin);
@@ -2741,18 +4716,20 @@ abstract class InAppWebViewFlutterApi {
   );
 
   /// The reply is the native value of `NavigationActionPolicy`.
-  Future<int?> shouldOverrideUrlLoading(Map<String?, Object?> navigationAction);
+  Future<int?> shouldOverrideUrlLoading(
+    AndroidNavigationAction navigationAction,
+  );
 
   Future<AndroidHttpAuthResponse?> onReceivedHttpAuthRequest(
-    Map<String?, Object?> challenge,
+    AndroidHttpAuthenticationChallenge challenge,
   );
 
   Future<AndroidServerTrustAuthResponse?> onReceivedServerTrustAuthRequest(
-    Map<String?, Object?> challenge,
+    AndroidServerTrustChallenge challenge,
   );
 
   Future<AndroidClientCertResponse?> onReceivedClientCertRequest(
-    Map<String?, Object?> challenge,
+    AndroidClientCertChallenge challenge,
   );
 
   Future<AndroidSafeBrowsingResponse?> onSafeBrowsingHit(
@@ -2780,16 +4757,16 @@ abstract class InAppWebViewFlutterApi {
     AndroidJavaScriptHandlerFunctionData data,
   );
 
-  /// The reply is the `WebResourceResponse` map. Java calls this from the
+  /// The reply is the `WebResourceResponse`. Java calls this from the
   /// WebView IO thread and blocks it until the reply (or an error) arrives; a
   /// null reply or an error lets the request continue.
-  Future<Map<String?, Object?>?> shouldInterceptRequest(
-    Map<String?, Object?> request,
+  Future<AndroidWebResourceResponse?> shouldInterceptRequest(
+    AndroidWebResourceRequest request,
   );
 
   /// Like [shouldInterceptRequest] for the schemes of `resourceCustomSchemes`.
   Future<AndroidCustomSchemeResponse?> onLoadResourceWithCustomScheme(
-    Map<String?, Object?> request,
+    AndroidWebResourceRequest request,
   );
 
   void onCreateContextMenu(AndroidHitTestResult hitTestResult);
@@ -2799,10 +4776,9 @@ abstract class InAppWebViewFlutterApi {
   /// [id] and [androidId] are the native menu item id.
   void onContextMenuActionItemClicked(int id, int androidId, String? title);
 
-  /// [request] has `mode`, `acceptTypes`, `isCaptureEnabled`, `title` and
-  /// `filenameHint`. A null reply opens the default file chooser.
+  /// A null reply opens the default file chooser.
   Future<AndroidShowFileChooserResponse?> onShowFileChooser(
-    Map<String?, Object?> request,
+    AndroidShowFileChooserRequest request,
   );
 
   static void setUp(
@@ -2975,8 +4951,8 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_request =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidWebResourceRequest arg_request =
+              args[0]! as AndroidWebResourceRequest;
           final AndroidWebResourceError arg_error =
               args[1]! as AndroidWebResourceError;
           try {
@@ -3003,10 +4979,10 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_request =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
-          final Map<String?, Object?> arg_errorResponse =
-              (args[1]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidWebResourceRequest arg_request =
+              args[0]! as AndroidWebResourceRequest;
+          final AndroidWebResourceResponse arg_errorResponse =
+              args[1]! as AndroidWebResourceResponse;
           try {
             api.onReceivedHttpError(arg_request, arg_errorResponse);
             return wrapResponse(empty: true);
@@ -3409,8 +5385,8 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_downloadStartRequest =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidDownloadStartRequest arg_downloadStartRequest =
+              args[0]! as AndroidDownloadStartRequest;
           try {
             await api.onDownloadStarting(arg_downloadStartRequest);
             return wrapResponse(empty: true);
@@ -3588,8 +5564,8 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_createWindowAction =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidCreateWindowAction arg_createWindowAction =
+              args[0]! as AndroidCreateWindowAction;
           try {
             final bool? output = await api.onCreateWindow(
               arg_createWindowAction,
@@ -3670,8 +5646,8 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_navigationAction =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidNavigationAction arg_navigationAction =
+              args[0]! as AndroidNavigationAction;
           try {
             final int? output = await api.shouldOverrideUrlLoading(
               arg_navigationAction,
@@ -3698,8 +5674,8 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_challenge =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidHttpAuthenticationChallenge arg_challenge =
+              args[0]! as AndroidHttpAuthenticationChallenge;
           try {
             final AndroidHttpAuthResponse? output = await api
                 .onReceivedHttpAuthRequest(arg_challenge);
@@ -3725,8 +5701,8 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_challenge =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidServerTrustChallenge arg_challenge =
+              args[0]! as AndroidServerTrustChallenge;
           try {
             final AndroidServerTrustAuthResponse? output = await api
                 .onReceivedServerTrustAuthRequest(arg_challenge);
@@ -3752,8 +5728,8 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_challenge =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidClientCertChallenge arg_challenge =
+              args[0]! as AndroidClientCertChallenge;
           try {
             final AndroidClientCertResponse? output = await api
                 .onReceivedClientCertRequest(arg_challenge);
@@ -3940,10 +5916,10 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_request =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidWebResourceRequest arg_request =
+              args[0]! as AndroidWebResourceRequest;
           try {
-            final Map<String?, Object?>? output = await api
+            final AndroidWebResourceResponse? output = await api
                 .shouldInterceptRequest(arg_request);
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
@@ -3967,8 +5943,8 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_request =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidWebResourceRequest arg_request =
+              args[0]! as AndroidWebResourceRequest;
           try {
             final AndroidCustomSchemeResponse? output = await api
                 .onLoadResourceWithCustomScheme(arg_request);
@@ -4074,8 +6050,8 @@ abstract class InAppWebViewFlutterApi {
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final Map<String?, Object?> arg_request =
-              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidShowFileChooserRequest arg_request =
+              args[0]! as AndroidShowFileChooserRequest;
           try {
             final AndroidShowFileChooserResponse? output = await api
                 .onShowFileChooser(arg_request);

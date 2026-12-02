@@ -3,6 +3,9 @@
 
 package com.pichillilorenzo.flutter_inappwebview_android.pigeon;
 
+import static java.lang.annotation.ElementType.METHOD;
+import static java.lang.annotation.RetentionPolicy.CLASS;
+
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -11,6 +14,8 @@ import io.flutter.plugin.common.BinaryMessenger;
 import io.flutter.plugin.common.MessageCodec;
 import io.flutter.plugin.common.StandardMessageCodec;
 import java.io.ByteArrayOutputStream;
+import java.lang.annotation.Retention;
+import java.lang.annotation.Target;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -211,6 +216,476 @@ public class ChromeSafariBrowserApi {
     return new FlutterError("channel-error",  "Unable to establish connection on channel: " + channelName + ".", "");
   }
 
+  @Target(METHOD)
+  @Retention(CLASS)
+  @interface CanIgnoreReturnValue {}
+
+  /**
+   * The action button of the toolbar (`ChromeSafariBrowserActionButton`);
+   * `action` and `onClick` stay in Dart.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidChromeActionButton {
+    private @NonNull Long id;
+
+    public @NonNull Long getId() {
+      return id;
+    }
+
+    public void setId(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"id\" is null.");
+      }
+      this.id = setterArg;
+    }
+
+    private @NonNull byte[] icon;
+
+    public @NonNull byte[] getIcon() {
+      return icon;
+    }
+
+    public void setIcon(@NonNull byte[] setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"icon\" is null.");
+      }
+      this.icon = setterArg;
+    }
+
+    private @NonNull String description;
+
+    public @NonNull String getDescription() {
+      return description;
+    }
+
+    public void setDescription(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"description\" is null.");
+      }
+      this.description = setterArg;
+    }
+
+    private @NonNull Boolean shouldTint;
+
+    public @NonNull Boolean getShouldTint() {
+      return shouldTint;
+    }
+
+    public void setShouldTint(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"shouldTint\" is null.");
+      }
+      this.shouldTint = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidChromeActionButton() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidChromeActionButton that = (AndroidChromeActionButton) o;
+      return pigeonDeepEquals(id, that.id) && pigeonDeepEquals(icon, that.icon) && pigeonDeepEquals(description, that.description) && pigeonDeepEquals(shouldTint, that.shouldTint);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), id, icon, description, shouldTint};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidChromeActionButton{" + "id=" + id + ", " + "icon=" + java.util.Arrays.toString(icon) + ", " + "description=" + description + ", " + "shouldTint=" + shouldTint + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Long id;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setId(@NonNull Long setterArg) {
+        this.id = setterArg;
+        return this;
+      }
+
+      private @Nullable byte[] icon;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIcon(@NonNull byte[] setterArg) {
+        this.icon = setterArg;
+        return this;
+      }
+
+      private @Nullable String description;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setDescription(@NonNull String setterArg) {
+        this.description = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean shouldTint;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setShouldTint(@NonNull Boolean setterArg) {
+        this.shouldTint = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidChromeActionButton build() {
+        AndroidChromeActionButton pigeonReturn = new AndroidChromeActionButton();
+        pigeonReturn.setId(id);
+        pigeonReturn.setIcon(icon);
+        pigeonReturn.setDescription(description);
+        pigeonReturn.setShouldTint(shouldTint);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(4);
+      toListResult.add(id);
+      toListResult.add(icon);
+      toListResult.add(description);
+      toListResult.add(shouldTint);
+      return toListResult;
+    }
+
+    static @NonNull AndroidChromeActionButton fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidChromeActionButton pigeonResult = new AndroidChromeActionButton();
+      Object id = pigeonVar_list.get(0);
+      pigeonResult.setId((Long) id);
+      Object icon = pigeonVar_list.get(1);
+      pigeonResult.setIcon((byte[]) icon);
+      Object description = pigeonVar_list.get(2);
+      pigeonResult.setDescription((String) description);
+      Object shouldTint = pigeonVar_list.get(3);
+      pigeonResult.setShouldTint((Boolean) shouldTint);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * An Android resource (`AndroidResource`): [name], [defType] and
+   * [defPackage] as passed to `Resources.getIdentifier`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidChromeResource {
+    private @NonNull String name;
+
+    public @NonNull String getName() {
+      return name;
+    }
+
+    public void setName(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"name\" is null.");
+      }
+      this.name = setterArg;
+    }
+
+    private @Nullable String defType;
+
+    public @Nullable String getDefType() {
+      return defType;
+    }
+
+    public void setDefType(@Nullable String setterArg) {
+      this.defType = setterArg;
+    }
+
+    private @Nullable String defPackage;
+
+    public @Nullable String getDefPackage() {
+      return defPackage;
+    }
+
+    public void setDefPackage(@Nullable String setterArg) {
+      this.defPackage = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidChromeResource() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidChromeResource that = (AndroidChromeResource) o;
+      return pigeonDeepEquals(name, that.name) && pigeonDeepEquals(defType, that.defType) && pigeonDeepEquals(defPackage, that.defPackage);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), name, defType, defPackage};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidChromeResource{" + "name=" + name + ", " + "defType=" + defType + ", " + "defPackage=" + defPackage + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String name;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setName(@NonNull String setterArg) {
+        this.name = setterArg;
+        return this;
+      }
+
+      private @Nullable String defType;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setDefType(@Nullable String setterArg) {
+        this.defType = setterArg;
+        return this;
+      }
+
+      private @Nullable String defPackage;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setDefPackage(@Nullable String setterArg) {
+        this.defPackage = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidChromeResource build() {
+        AndroidChromeResource pigeonReturn = new AndroidChromeResource();
+        pigeonReturn.setName(name);
+        pigeonReturn.setDefType(defType);
+        pigeonReturn.setDefPackage(defPackage);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(3);
+      toListResult.add(name);
+      toListResult.add(defType);
+      toListResult.add(defPackage);
+      return toListResult;
+    }
+
+    static @NonNull AndroidChromeResource fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidChromeResource pigeonResult = new AndroidChromeResource();
+      Object name = pigeonVar_list.get(0);
+      pigeonResult.setName((String) name);
+      Object defType = pigeonVar_list.get(1);
+      pigeonResult.setDefType((String) defType);
+      Object defPackage = pigeonVar_list.get(2);
+      pigeonResult.setDefPackage((String) defPackage);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The secondary toolbar (`ChromeSafariBrowserSecondaryToolbar`): the layout
+   * resource and the resources of the clickable views (the `onClick` callbacks
+   * stay in Dart).
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidChromeSecondaryToolbar {
+    private @NonNull AndroidChromeResource layout;
+
+    public @NonNull AndroidChromeResource getLayout() {
+      return layout;
+    }
+
+    public void setLayout(@NonNull AndroidChromeResource setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"layout\" is null.");
+      }
+      this.layout = setterArg;
+    }
+
+    private @NonNull List<AndroidChromeResource> clickableIDs;
+
+    public @NonNull List<AndroidChromeResource> getClickableIDs() {
+      return clickableIDs;
+    }
+
+    public void setClickableIDs(@NonNull List<AndroidChromeResource> setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"clickableIDs\" is null.");
+      }
+      this.clickableIDs = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidChromeSecondaryToolbar() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidChromeSecondaryToolbar that = (AndroidChromeSecondaryToolbar) o;
+      return pigeonDeepEquals(layout, that.layout) && pigeonDeepEquals(clickableIDs, that.clickableIDs);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), layout, clickableIDs};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidChromeSecondaryToolbar{" + "layout=" + layout + ", " + "clickableIDs=" + clickableIDs + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable AndroidChromeResource layout;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setLayout(@NonNull AndroidChromeResource setterArg) {
+        this.layout = setterArg;
+        return this;
+      }
+
+      private @Nullable List<AndroidChromeResource> clickableIDs;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setClickableIDs(@NonNull List<AndroidChromeResource> setterArg) {
+        this.clickableIDs = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidChromeSecondaryToolbar build() {
+        AndroidChromeSecondaryToolbar pigeonReturn = new AndroidChromeSecondaryToolbar();
+        pigeonReturn.setLayout(layout);
+        pigeonReturn.setClickableIDs(clickableIDs);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(layout);
+      toListResult.add(clickableIDs);
+      return toListResult;
+    }
+
+    static @NonNull AndroidChromeSecondaryToolbar fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidChromeSecondaryToolbar pigeonResult = new AndroidChromeSecondaryToolbar();
+      Object layout = pigeonVar_list.get(0);
+      pigeonResult.setLayout((AndroidChromeResource) layout);
+      Object clickableIDs = pigeonVar_list.get(1);
+      pigeonResult.setClickableIDs((List<AndroidChromeResource>) clickableIDs);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * A menu item (`ChromeSafariBrowserMenuItem`). The `image` is an iOS only
+   * field that Android never read, so it is not sent.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidChromeMenuItem {
+    private @NonNull Long id;
+
+    public @NonNull Long getId() {
+      return id;
+    }
+
+    public void setId(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"id\" is null.");
+      }
+      this.id = setterArg;
+    }
+
+    private @NonNull String label;
+
+    public @NonNull String getLabel() {
+      return label;
+    }
+
+    public void setLabel(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"label\" is null.");
+      }
+      this.label = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidChromeMenuItem() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidChromeMenuItem that = (AndroidChromeMenuItem) o;
+      return pigeonDeepEquals(id, that.id) && pigeonDeepEquals(label, that.label);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), id, label};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidChromeMenuItem{" + "id=" + id + ", " + "label=" + label + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Long id;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setId(@NonNull Long setterArg) {
+        this.id = setterArg;
+        return this;
+      }
+
+      private @Nullable String label;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setLabel(@NonNull String setterArg) {
+        this.label = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidChromeMenuItem build() {
+        AndroidChromeMenuItem pigeonReturn = new AndroidChromeMenuItem();
+        pigeonReturn.setId(id);
+        pigeonReturn.setLabel(label);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(id);
+      toListResult.add(label);
+      return toListResult;
+    }
+
+    static @NonNull AndroidChromeMenuItem fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidChromeMenuItem pigeonResult = new AndroidChromeMenuItem();
+      Object id = pigeonVar_list.get(0);
+      pigeonResult.setId((Long) id);
+      Object label = pigeonVar_list.get(1);
+      pigeonResult.setLabel((String) label);
+      return pigeonResult;
+    }
+  }
+
   private static class PigeonCodec extends StandardMessageCodec {
     public static final PigeonCodec INSTANCE = new PigeonCodec();
 
@@ -219,6 +694,14 @@ public class ChromeSafariBrowserApi {
     @Override
     protected Object readValueOfType(byte type, @NonNull ByteBuffer buffer) {
       switch (type) {
+        case (byte) 129:
+          return AndroidChromeActionButton.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 130:
+          return AndroidChromeResource.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 131:
+          return AndroidChromeSecondaryToolbar.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 132:
+          return AndroidChromeMenuItem.fromList((ArrayList<Object>) readValue(buffer));
         default:
           return super.readValueOfType(type, buffer);
       }
@@ -226,7 +709,19 @@ public class ChromeSafariBrowserApi {
 
     @Override
     protected void writeValue(@NonNull ByteArrayOutputStream stream, Object value) {
-      {
+      if (value instanceof AndroidChromeActionButton) {
+        stream.write(129);
+        writeValue(stream, ((AndroidChromeActionButton) value).toList());
+      } else if (value instanceof AndroidChromeResource) {
+        stream.write(130);
+        writeValue(stream, ((AndroidChromeResource) value).toList());
+      } else if (value instanceof AndroidChromeSecondaryToolbar) {
+        stream.write(131);
+        writeValue(stream, ((AndroidChromeSecondaryToolbar) value).toList());
+      } else if (value instanceof AndroidChromeMenuItem) {
+        stream.write(132);
+        writeValue(stream, ((AndroidChromeMenuItem) value).toList());
+      } else {
         super.writeValue(stream, value);
       }
     }
@@ -260,11 +755,10 @@ public class ChromeSafariBrowserApi {
   /**
    * Singleton manager of Chrome Custom Tabs (no suffix).
    *
-   * [settings], [actionButton], [secondaryToolbar] and [menuItemList] keep the
-   * platform interface maps (they carry icon bytes, ids, descriptions and
-   * resource names) until those models become typed. The browser [id] is the
-   * suffix of [ChromeSafariBrowserHostApi] and [ChromeSafariBrowserFlutterApi],
-   * so Dart registers the FlutterApi before `open`.
+   * [settings] stays an untyped map (settings class, see `README.md`). The
+   * browser [id] is the suffix of [ChromeSafariBrowserHostApi] and
+   * [ChromeSafariBrowserFlutterApi], so Dart registers the FlutterApi before
+   * `open`.
    *
    * Generated interface from Pigeon that represents a handler of messages from Flutter.
    */
@@ -275,7 +769,7 @@ public class ChromeSafariBrowserApi {
      * available.
      */
     @NonNull 
-    Boolean open(@NonNull String id, @Nullable String url, @Nullable Map<String, String> headers, @Nullable List<String> otherLikelyURLs, @Nullable String referrer, @NonNull Map<String, Object> settings, @Nullable Map<String, Object> actionButton, @Nullable Map<String, Object> secondaryToolbar, @NonNull List<Map<String, Object>> menuItemList);
+    Boolean open(@NonNull String id, @Nullable String url, @Nullable Map<String, String> headers, @Nullable List<String> otherLikelyURLs, @Nullable String referrer, @NonNull Map<String, Object> settings, @Nullable AndroidChromeActionButton actionButton, @Nullable AndroidChromeSecondaryToolbar secondaryToolbar, @NonNull List<AndroidChromeMenuItem> menuItemList);
 
     @NonNull 
     Boolean isAvailable();
@@ -311,9 +805,9 @@ public class ChromeSafariBrowserApi {
                 List<String> otherLikelyURLsArg = (List<String>) args.get(3);
                 String referrerArg = (String) args.get(4);
                 Map<String, Object> settingsArg = (Map<String, Object>) args.get(5);
-                Map<String, Object> actionButtonArg = (Map<String, Object>) args.get(6);
-                Map<String, Object> secondaryToolbarArg = (Map<String, Object>) args.get(7);
-                List<Map<String, Object>> menuItemListArg = (List<Map<String, Object>>) args.get(8);
+                AndroidChromeActionButton actionButtonArg = (AndroidChromeActionButton) args.get(6);
+                AndroidChromeSecondaryToolbar secondaryToolbarArg = (AndroidChromeSecondaryToolbar) args.get(7);
+                List<AndroidChromeMenuItem> menuItemListArg = (List<AndroidChromeMenuItem>) args.get(8);
                 try {
                   Boolean output = api.open(idArg, urlArg, headersArg, otherLikelyURLsArg, referrerArg, settingsArg, actionButtonArg, secondaryToolbarArg, menuItemListArg);
                   wrapped.add(0, output);
@@ -414,7 +908,7 @@ public class ChromeSafariBrowserApi {
     Boolean updateActionButton(@NonNull byte[] icon, @NonNull String description);
 
     @NonNull 
-    Boolean updateSecondaryToolbar(@NonNull Map<String, Object> secondaryToolbar);
+    Boolean updateSecondaryToolbar(@NonNull AndroidChromeSecondaryToolbar secondaryToolbar);
 
     @NonNull 
     Boolean validateRelationship(@NonNull Long relation, @NonNull String origin);
@@ -524,7 +1018,7 @@ public class ChromeSafariBrowserApi {
               (message, reply) -> {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
-                Map<String, Object> secondaryToolbarArg = (Map<String, Object>) args.get(0);
+                AndroidChromeSecondaryToolbar secondaryToolbarArg = (AndroidChromeSecondaryToolbar) args.get(0);
                 try {
                   Boolean output = api.updateSecondaryToolbar(secondaryToolbarArg);
                   wrapped.add(0, output);
