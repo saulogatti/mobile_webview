@@ -229,7 +229,6 @@ class PlatformInfoScreen extends StatelessWidget {
   Map<String, bool> _getAdvancedFeatures() {
     try {
       return {
-        '$WebViewEnvironment': WebViewEnvironment.isClassSupported(),
         '$ProcessGlobalConfig': ProcessGlobalConfig.isClassSupported(),
       };
     } catch (e) {

@@ -24,26 +24,6 @@ extension _PlatformCookieManagerCreationParamsClassSupported
   }
 }
 
-///List of [PlatformCookieManagerCreationParams]'s properties that can be used to check i they are supported or not by the current platform.
-enum PlatformCookieManagerCreationParamsProperty {
-  ///Can be used to check if the [PlatformCookieManagerCreationParams.webViewEnvironment] property is supported at runtime.
-  ///
-  webViewEnvironment,
-}
-
-extension _PlatformCookieManagerCreationParamsPropertySupported
-    on PlatformCookieManagerCreationParams {
-  static bool isPropertySupported(
-    PlatformCookieManagerCreationParamsProperty property, {
-    TargetPlatform? platform,
-  }) {
-    switch (property) {
-      case PlatformCookieManagerCreationParamsProperty.webViewEnvironment:
-        return false;
-    }
-  }
-}
-
 extension _PlatformCookieManagerClassSupported on PlatformCookieManager {
   ///{@template flutter_inappwebview_platform_interface.PlatformCookieManager.supported_platforms}
   ///

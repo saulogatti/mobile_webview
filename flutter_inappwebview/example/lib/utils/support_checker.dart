@@ -387,7 +387,6 @@ class SupportChecker {
     classNameOf(TracingController): TracingController.isClassSupported,
     classNameOf(HttpAuthCredentialDatabase):
         HttpAuthCredentialDatabase.isClassSupported,
-    classNameOf(WebViewEnvironment): WebViewEnvironment.isClassSupported,
     classNameOf(ProcessGlobalConfig): ProcessGlobalConfig.isClassSupported,
     classNameOf(WebMessageChannel): WebMessageChannel.isClassSupported,
   };
@@ -449,10 +448,6 @@ class SupportChecker {
       values: PlatformHttpAuthCredentialDatabaseMethod.values,
       checker: HttpAuthCredentialDatabase.isMethodSupported,
     ),
-    classNameOf(WebViewEnvironment): _buildMethodResolver(
-      values: PlatformWebViewEnvironmentMethod.values,
-      checker: WebViewEnvironment.isMethodSupported,
-    ),
     classNameOf(ProcessGlobalConfig): _buildMethodResolver(
       values: PlatformProcessGlobalConfigMethod.values,
       checker: ProcessGlobalConfig.isMethodSupported,
@@ -496,7 +491,6 @@ class SupportChecker {
       _getProxyControllerDefinition(),
       _getTracingControllerDefinition(),
       _getHttpAuthCredentialDatabaseDefinition(),
-      _getWebViewEnvironmentDefinition(),
       _getProcessGlobalConfigDefinition(),
       _getWebMessageChannelDefinition(),
     ];
@@ -2062,14 +2056,6 @@ class SupportChecker {
           category: 'iOS/macOS',
         ),
 
-        // Windows events
-        ApiEventDefinition(
-          name: PlatformWebViewCreationParamsProperty.onProcessFailed.name,
-          description: 'Called when a process failure occurs.',
-          className: className,
-          category: 'Windows',
-        ),
-
         // Other events
         ApiEventDefinition(
           name: PlatformWebViewCreationParamsProperty.onPageCommitVisible.name,
@@ -3061,71 +3047,6 @@ class SupportChecker {
               .name,
           signature: 'Future<void> clearAllAuthCredentials()',
           description: 'Clears all credentials.',
-          className: className,
-        ),
-      ],
-    );
-  }
-
-  static ApiClassDefinition _getWebViewEnvironmentDefinition() {
-    final className = classNameOf(WebViewEnvironment);
-    return ApiClassDefinition(
-      className: className,
-      description: 'WebView2 environment for Windows.',
-      isClassSupported: () => WebViewEnvironment.isClassSupported(),
-      methods: [
-        ApiMethodDefinition(
-          name: PlatformWebViewEnvironmentMethod.create.name,
-          signature:
-              'static Future<$WebViewEnvironment> ${PlatformWebViewEnvironmentMethod.create.name}({...})',
-          description: 'Creates a WebView environment.',
-          className: className,
-          isStatic: true,
-        ),
-        ApiMethodDefinition(
-          name: PlatformWebViewEnvironmentMethod.getAvailableVersion.name,
-          signature:
-              'static Future<String?> getAvailableVersion({String? browserExecutableFolder})',
-          description: 'Gets the available WebView2 version.',
-          className: className,
-          isStatic: true,
-        ),
-        ApiMethodDefinition(
-          name: PlatformWebViewEnvironmentMethod.getProcessInfos.name,
-          signature: 'Future<List<BrowserProcessInfo>> getProcessInfos()',
-          description: 'Gets running process information.',
-          className: className,
-        ),
-        ApiMethodDefinition(
-          name: PlatformWebViewEnvironmentMethod.compareBrowserVersions.name,
-          signature: 'static Future<int> compareBrowserVersions({...})',
-          description: 'Compares browser versions.',
-          className: className,
-          isStatic: true,
-        ),
-        ApiMethodDefinition(
-          name: PlatformWebViewEnvironmentMethod.dispose.name,
-          signature: 'Future<void> dispose()',
-          description: 'Disposes the environment.',
-          className: className,
-        ),
-      ],
-      events: [
-        ApiEventDefinition(
-          name: PlatformWebViewEnvironmentProperty.onBrowserProcessExited.name,
-          description: 'Called when the browser process exits.',
-          className: className,
-        ),
-        ApiEventDefinition(
-          name: PlatformWebViewEnvironmentProperty.onProcessInfosChanged.name,
-          description: 'Called when process info changes.',
-          className: className,
-        ),
-        ApiEventDefinition(
-          name: PlatformWebViewEnvironmentProperty
-              .onNewBrowserVersionAvailable
-              .name,
-          description: 'Called when a new browser version is available.',
           className: className,
         ),
       ],

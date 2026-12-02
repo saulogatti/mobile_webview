@@ -706,16 +706,6 @@ enum PlatformWebViewCreationParamsProperty {
   ///{@endtemplate}
   onNavigationResponse,
 
-  ///Can be used to check if the [PlatformWebViewCreationParams.onNotificationReceived] property is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onNotificationReceived.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [request]: all platforms
-  ///
-  ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
-  onNotificationReceived,
-
   ///Can be used to check if the [PlatformWebViewCreationParams.onOverScrolled] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onOverScrolled.supported_platforms}
@@ -796,16 +786,6 @@ enum PlatformWebViewCreationParamsProperty {
   ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   onPrintRequest,
-
-  ///Can be used to check if the [PlatformWebViewCreationParams.onProcessFailed] property is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onProcessFailed.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [detail]: all platforms
-  ///
-  ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
-  onProcessFailed,
 
   ///Can be used to check if the [PlatformWebViewCreationParams.onProgressChanged] property is supported at runtime.
   ///
@@ -1468,8 +1448,6 @@ extension _PlatformWebViewCreationParamsPropertySupported
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PlatformWebViewCreationParamsProperty.onNavigationResponse:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PlatformWebViewCreationParamsProperty.onNotificationReceived:
-        return false;
       case PlatformWebViewCreationParamsProperty.onOverScrolled:
         return [
           TargetPlatform.android,
@@ -1493,8 +1471,6 @@ extension _PlatformWebViewCreationParamsPropertySupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformWebViewCreationParamsProperty.onProcessFailed:
-        return false;
       case PlatformWebViewCreationParamsProperty.onProgressChanged:
         return [
           TargetPlatform.android,

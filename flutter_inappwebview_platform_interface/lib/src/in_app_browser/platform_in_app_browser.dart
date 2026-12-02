@@ -18,7 +18,6 @@ import '../pull_to_refresh/main.dart';
 import '../pull_to_refresh/platform_pull_to_refresh_controller.dart';
 import '../types/main.dart';
 import '../web_uri.dart';
-import '../webview_environment/platform_webview_environment.dart';
 import 'in_app_browser_menu_item.dart';
 import 'in_app_browser_settings.dart';
 
@@ -39,7 +38,6 @@ class PlatformInAppBrowserCreationParams {
     this.findInteractionController,
     this.initialUserScripts,
     this.windowId,
-    this.webViewEnvironment,
   });
 
   ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.contextMenu}
@@ -66,13 +64,6 @@ class PlatformInAppBrowserCreationParams {
   ///
   ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowser.windowId.supported_platforms}
   final int? windowId;
-
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserCreationParams.webViewEnvironment}
-  ///Used to create the [PlatformInAppBrowser] using the specified environment.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowser.webViewEnvironment.supported_platforms}
-  final PlatformWebViewEnvironment? webViewEnvironment;
 }
 
 ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowser}
@@ -182,13 +173,6 @@ This is a limitation of the native WebKit APIs.""",
     ],
   )
   int? get windowId => params.windowId;
-
-  ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowserCreationParams.webViewEnvironment}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowser.webViewEnvironment.supported_platforms}
-  @SupportedPlatforms(platforms: [WindowsPlatform()])
-  PlatformWebViewEnvironment? get webViewEnvironment =>
-      params.webViewEnvironment;
 
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowser.webViewController}
   ///WebView Controller that can be used to access the [PlatformInAppWebViewController] API.
@@ -2187,38 +2171,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
   ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onContentSizeChanged.supported_platforms}
   @SupportedPlatforms(platforms: [IOSPlatform()])
   void onContentSizeChanged(Size oldContentSize, Size newContentSize) {}
-
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onProcessFailed}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onProcessFailed.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_ProcessFailed',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2849.39#add_processfailed',
-      ),
-    ],
-  )
-  void onProcessFailed(ProcessFailedDetail detail) {}
-
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onNotificationReceived}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onNotificationReceived.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_24.add_NotificationReceived',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_24?view=webview2-1.0.2849.39#add_notificationreceived',
-      ),
-    ],
-  )
-  FutureOr<NotificationReceivedResponse?>? onNotificationReceived(
-    NotificationReceivedRequest request,
-  ) {
-    return null;
-  }
 
   ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onSaveAsUIShowing}
   ///

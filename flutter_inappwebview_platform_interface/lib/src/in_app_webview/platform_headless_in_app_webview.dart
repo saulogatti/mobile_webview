@@ -5,7 +5,6 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import '../inappwebview_platform.dart';
 import '../types/disposable.dart';
-import '../webview_environment/platform_webview_environment.dart';
 import 'platform_inappwebview_controller.dart';
 import 'platform_webview.dart';
 
@@ -36,7 +35,6 @@ class PlatformHeadlessInAppWebViewCreationParams
   ///{@macro flutter_inappwebview_platform_interface.PlatformHeadlessInAppWebViewCreationParams.supported_platforms}
   const PlatformHeadlessInAppWebViewCreationParams({
     this.initialSize = const Size(-1, -1),
-    this.webViewEnvironment,
     super.controllerFromPlatform,
     super.windowId,
     super.onWebViewCreated,
@@ -121,8 +119,6 @@ class PlatformHeadlessInAppWebViewCreationParams
     super.onCameraCaptureStateChanged,
     super.onMicrophoneCaptureStateChanged,
     super.onContentSizeChanged,
-    super.onProcessFailed,
-    super.onNotificationReceived,
     super.onSaveAsUIShowing,
     super.onSaveFileSecurityCheckStarting,
     super.onScreenCaptureStarting,
@@ -160,23 +156,6 @@ class PlatformHeadlessInAppWebViewCreationParams
     ],
   )
   final Size initialSize;
-
-  ///{@template flutter_inappwebview_platform_interface.PlatformHeadlessInAppWebViewCreationParams.webViewEnvironment}
-  ///Used to create the [PlatformHeadlessInAppWebView] using the specified environment.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformHeadlessInAppWebViewCreationParams.webViewEnvironment.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(),
-      LinuxPlatform(
-        apiName: 'WebKitWebContext',
-        apiUrl:
-            'https://wpewebkit.org/reference/stable/wpe-webkit-2.0/class.WebContext.html',
-      ),
-    ],
-  )
-  final PlatformWebViewEnvironment? webViewEnvironment;
 
   ///{@template flutter_inappwebview_platform_interface.PlatformHeadlessInAppWebViewCreationParams.isClassSupported}
   ///Check if the current class is supported by the [defaultTargetPlatform] or a specific [platform].

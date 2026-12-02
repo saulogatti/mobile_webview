@@ -40,39 +40,5 @@ void main() {
       expect(manager.currentProfileId, isNull);
       expect(manager.profiles, isEmpty);
     });
-
-    test('environment profile selection recreates environment state', () async {
-      var createCalls = 0;
-      final manager = SettingsManager(
-        environmentSupportChecker: () => true,
-        environmentFactory: (settings) async {
-          createCalls++;
-          return null;
-        },
-      );
-      await manager.init();
-
-      final profile = await manager.createEnvironmentProfile(
-        'Env',
-        settings: {'userDataFolder': 'test'},
-      );
-
-      final startRevision = manager.environmentRevision;
-      await manager.loadEnvironmentProfile(profile.id);
-
-      expect(manager.currentEnvironmentProfileId, profile.id);
-      expect(createCalls, 1);
-      expect(manager.environmentRevision, startRevision + 1);
-
-      await manager.updateEnvironmentProfile(
-        profile.id,
-        settings: {'userDataFolder': 'new'},
-      );
-
-      expect(createCalls, 2);
-
-      await manager.deleteEnvironmentProfile(profile.id);
-      expect(manager.currentEnvironmentProfileId, isNull);
-    });
   });
 }

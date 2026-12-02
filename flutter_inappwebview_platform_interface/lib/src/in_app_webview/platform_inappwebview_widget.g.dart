@@ -60,10 +60,6 @@ enum PlatformInAppWebViewWidgetCreationParamsProperty {
   ///Use the [PlatformInAppWebViewWidgetCreationParams.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   preventGestureDelay,
-
-  ///Can be used to check if the [PlatformInAppWebViewWidgetCreationParams.webViewEnvironment] property is supported at runtime.
-  ///
-  webViewEnvironment,
 }
 
 extension _PlatformInAppWebViewWidgetCreationParamsPropertySupported
@@ -85,8 +81,6 @@ extension _PlatformInAppWebViewWidgetCreationParamsPropertySupported
         ].contains(platform ?? defaultTargetPlatform);
       case PlatformInAppWebViewWidgetCreationParamsProperty.preventGestureDelay:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewWidgetCreationParamsProperty.webViewEnvironment:
-        return false;
     }
   }
 }

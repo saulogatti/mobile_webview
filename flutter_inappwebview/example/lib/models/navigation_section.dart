@@ -37,11 +37,6 @@ final List<NavigationSection> defaultNavigationSections = [
         routeName: '/settings',
       ),
       NavigationItem(
-        title: 'Environment Settings',
-        icon: Icons.memory,
-        routeName: '/environment-settings',
-      ),
-      NavigationItem(
         title: 'Platform Info',
         icon: Icons.info_outline,
         routeName: '/platform-info',

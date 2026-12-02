@@ -10,10 +10,7 @@ void main() {
 
   testWidgets('test_profile_card_mobile_padding', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    final settingsManager = SettingsManager(
-      environmentFactory: (_) async => null,
-      environmentSupportChecker: () => false,
-    );
+    final settingsManager = SettingsManager();
     await settingsManager.init();
 
     await tester.pumpWidget(
@@ -23,10 +20,7 @@ void main() {
           child: ChangeNotifierProvider<SettingsManager>.value(
             value: settingsManager,
             child: Scaffold(
-              body: ProfileSelectorCard(
-                onEditSettingsProfile: () {},
-                onEditEnvironmentProfile: () {},
-              ),
+              body: ProfileSelectorCard(onEditSettingsProfile: () {}),
             ),
           ),
         ),

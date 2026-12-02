@@ -414,15 +414,6 @@ class IOSInAppWebViewPlatform extends InAppWebViewPlatform {
   // exception.                                                               //
   // ************************************************************************ //
 
-  /// Creates a new empty [PlatformWebViewEnvironment] to access static methods.
-  ///
-  /// This function should only be called by the app-facing package.
-  /// Look at using [WebViewEnvironment] in `flutter_inappwebview` instead.
-  @override
-  PlatformWebViewEnvironment createPlatformWebViewEnvironmentStatic() {
-    return _PlatformWebViewEnvironment.static();
-  }
-
   /// Creates a new empty [PlatformProcessGlobalConfig] to access static methods.
   ///
   /// This function should only be called by the app-facing package.
@@ -449,16 +440,6 @@ class IOSInAppWebViewPlatform extends InAppWebViewPlatform {
   @override
   PlatformTracingController createPlatformTracingControllerStatic() {
     return _PlatformTracingController.static();
-  }
-
-  /// Creates a new empty [PlatformWebNotificationController] to access static methods.
-  ///
-  /// This function should only be called by the app-facing package.
-  /// Look at using [WebNotificationController] in `flutter_inappwebview` instead.
-  @override
-  PlatformWebNotificationController
-  createPlatformWebNotificationControllerStatic() {
-    return _PlatformWebNotificationController.static();
   }
 
   /// Creates a new empty [PlatformAssetsPathHandler] to access static methods.
@@ -563,34 +544,6 @@ class _PlatformTracingController extends PlatformTracingController {
       );
 
   factory _PlatformTracingController.static() => _staticValue;
-}
-
-class _PlatformWebViewEnvironment extends PlatformWebViewEnvironment {
-  _PlatformWebViewEnvironment(super.params)
-    : super.implementation();
-  static final _PlatformWebViewEnvironment _staticValue =
-      _PlatformWebViewEnvironment(
-        const PlatformWebViewEnvironmentCreationParams(),
-      );
-
-  factory _PlatformWebViewEnvironment.static() => _staticValue;
-}
-
-class _PlatformWebNotificationController
-    extends PlatformWebNotificationController {
-  _PlatformWebNotificationController(
-    super.params,
-  ) : super.implementation();
-
-  static final _PlatformWebNotificationController _staticValue =
-      _PlatformWebNotificationController(
-        PlatformWebNotificationControllerCreationParams(
-          id: '',
-          notification: WebNotification(),
-        ),
-      );
-
-  factory _PlatformWebNotificationController.static() => _staticValue;
 }
 
 class _PlatformWebViewFeature extends PlatformWebViewFeature {
