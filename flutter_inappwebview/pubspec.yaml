@@ -14,10 +14,8 @@ dependencies:
     path: ../flutter_inappwebview_platform_interface
   flutter_inappwebview_android: 
     path: ../flutter_inappwebview_android
-  flutter_inappwebview_ios: 
+  flutter_inappwebview_ios:
     path: ../flutter_inappwebview_ios
-  flutter_inappwebview_macos: 
-    path: ../flutter_inappwebview_macos
   material_ui: ^1.12.0
 dev_dependencies:
   flutter_test:
@@ -39,8 +37,6 @@ flutter:
         default_package: flutter_inappwebview_android
       ios:
         default_package: flutter_inappwebview_ios
-      macos:
-        default_package: flutter_inappwebview_macos
 
   assets:
     - packages/flutter_inappwebview/assets/t_rex_runner/t-rex.html
