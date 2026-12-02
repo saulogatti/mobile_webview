@@ -124,7 +124,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
    * Hands the typed reply of a Dart event to a legacy callback, whose {@code decodeResult} converts
    * it, and keeps the old channel semantics: a Dart side without a handler ({@code channel-error},
    * what a removed channel handler used to report as {@code notImplemented}) runs the default
-   * behaviour, and any other failure goes to {@code error}, like a MethodChannel error reply.
+   * behaviour, and any other failure goes to {@code error}, as the old channel error reply did.
    */
   private static final class ReplyResult<T> implements InAppWebViewApi.NullableResult<T> {
     @NonNull

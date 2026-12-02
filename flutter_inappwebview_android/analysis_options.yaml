@@ -18,5 +18,3 @@ analyzer:
   exclude:
     - build/**
     - android/**
-    # AndroidCommands has no method left, so Pigeon's reply helper is unused.
-    - lib/src/pigeon/android_api.g.dart

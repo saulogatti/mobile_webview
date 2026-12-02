@@ -91,7 +91,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   bool get disposed => _disposed;
 
   /// The typed command API, or `null` once the controller is disposed (the old
-  /// `channel?.invokeMethod` calls did nothing after dispose). In debug mode
+  /// channel calls did nothing after dispose). In debug mode
   /// using a disposed controller asserts, like the old channel getter did.
   pigeon.InAppWebViewHostApi? get _api {
     assert(() {
