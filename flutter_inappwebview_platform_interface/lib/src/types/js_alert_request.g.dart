@@ -16,7 +16,6 @@ class JsAlertRequest {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView
-  ///- macOS WKWebView
   bool? isMainFrame;
 
   ///Message to be displayed in the window.

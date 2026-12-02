@@ -18,50 +18,17 @@ class WindowType {
   ) => WindowType._internal(value, nativeValue());
 
   ///Adds the new browser window as a child window of the main window.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
-  ///- Windows WebView2
   static final CHILD = WindowType._internalMultiPlatform('CHILD', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return 'CHILD';
-      case TargetPlatform.windows:
-        return 'CHILD';
-      default:
-        break;
-    }
     return null;
   });
 
   ///Adds the new browser window as a new tab in a tabbed window of the main window.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView 10.12++
   static final TABBED = WindowType._internalMultiPlatform('TABBED', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return 'TABBED';
-      default:
-        break;
-    }
     return null;
   });
 
   ///Adds the new browser window as a separate new window from the main window.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
-  ///- Windows WebView2
   static final WINDOW = WindowType._internalMultiPlatform('WINDOW', () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return 'WINDOW';
-      case TargetPlatform.windows:
-        return 'WINDOW';
-      default:
-        break;
-    }
     return null;
   });
 

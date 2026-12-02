@@ -18,77 +18,32 @@ class EnvironmentReleaseChannels {
   ) => EnvironmentReleaseChannels._internal(value, nativeValue());
 
   ///The Beta release channel that is released every 4 weeks, a week before the stable release.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final BETA = EnvironmentReleaseChannels._internalMultiPlatform(2, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 2;
-      default:
-        break;
-    }
     return null;
   });
 
   ///The Canary release channel that is released daily.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final CANARY = EnvironmentReleaseChannels._internalMultiPlatform(
     8,
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.windows:
-          return 8;
-        default:
-          break;
-      }
       return null;
     },
   );
 
   ///The Dev release channel that is released weekly.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final DEV = EnvironmentReleaseChannels._internalMultiPlatform(4, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 4;
-      default:
-        break;
-    }
     return null;
   });
 
   ///No release channel. Passing only this value results in `HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)`.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final NONE = EnvironmentReleaseChannels._internalMultiPlatform(0, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.windows:
-        return 0;
-      default:
-        break;
-    }
     return null;
   });
 
   ///The stable WebView2 Runtime that is released every 4 weeks.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   static final STABLE = EnvironmentReleaseChannels._internalMultiPlatform(
     1,
     () {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.windows:
-          return 1;
-        default:
-          break;
-      }
       return null;
     },
   );

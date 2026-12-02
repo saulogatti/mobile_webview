@@ -1140,8 +1140,7 @@ extension _PlatformWebViewFeatureCreationParamsClassSupported
   ///Use the [PlatformWebViewFeatureCreationParams.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -1154,8 +1153,7 @@ extension _PlatformWebViewFeatureClassSupported on PlatformWebViewFeature {
   ///Use the [PlatformWebViewFeature.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -1197,13 +1195,11 @@ extension _PlatformWebViewFeatureMethodSupported on PlatformWebViewFeature {
   }) {
     switch (method) {
       case PlatformWebViewFeatureMethod.isFeatureSupported:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformWebViewFeatureMethod.isStartupFeatureSupported:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
     }
   }
 }

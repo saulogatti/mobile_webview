@@ -178,13 +178,12 @@ class ExchangeableEnumGenerator
               : null;
 
           var nativeValueBody = "() {";
-          nativeValueBody += "switch (defaultTargetPlatform) {";
-          final platforms =
-              fieldAnnotation.getField('platforms')?.toListValue() ??
-              <DartObject>[];
-          var hasWebSupport = false;
-          var webSupportValue = null;
+          final platforms = Util.mobilePlatforms(
+            fieldAnnotation.getField('platforms')?.toListValue() ??
+                <DartObject>[],
+          );
           if (platforms.isNotEmpty) {
+            nativeValueBody += "switch (defaultTargetPlatform) {";
             for (var platform in platforms) {
               final targetPlatformName = platform
                   .getField("targetPlatformName")!
@@ -195,21 +194,11 @@ class ExchangeableEnumGenerator
                   ? platformValueField.toIntValue() ??
                         "'${platformValueField.toStringValue()}'"
                   : constantValue;
-              if (targetPlatformName == "web") {
-                hasWebSupport = true;
-                webSupportValue = platformValue;
-                continue;
-              }
               nativeValueBody += "case TargetPlatform.$targetPlatformName:";
               nativeValueBody += "return $platformValue;";
             }
             nativeValueBody += "default:";
             nativeValueBody += "break;";
-          }
-          nativeValueBody += "}";
-          if (hasWebSupport) {
-            nativeValueBody += "if (kIsWeb) {";
-            nativeValueBody += "return $webSupportValue;";
             nativeValueBody += "}";
           }
           nativeValueBody += "return $defaultValue;";

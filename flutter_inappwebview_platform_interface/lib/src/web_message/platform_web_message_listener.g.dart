@@ -13,21 +13,14 @@ extension _PlatformWebMessageListenerCreationParamsClassSupported
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
-  ///- Windows WebView2
   ///
   ///Use the [PlatformWebMessageListenerCreationParams.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [
-          TargetPlatform.android,
-          TargetPlatform.iOS,
-          TargetPlatform.macOS,
-          TargetPlatform.linux,
-          TargetPlatform.windows,
-        ].contains(platform ?? defaultTargetPlatform);
+    return [
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    ].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -40,9 +33,6 @@ enum PlatformWebMessageListenerCreationParamsProperty {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
-  ///- Windows WebView2
   ///
   ///Use the [PlatformWebMessageListenerCreationParams.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
@@ -55,9 +45,6 @@ enum PlatformWebMessageListenerCreationParamsProperty {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
-  ///- Windows WebView2
   ///
   ///Use the [PlatformWebMessageListenerCreationParams.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
@@ -70,9 +57,6 @@ enum PlatformWebMessageListenerCreationParamsProperty {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView ([Official API - WebViewCompat.WebMessageListener.onPostMessage](https://developer.android.com/reference/androidx/webkit/WebViewCompat.WebMessageListener#onPostMessage(android.webkit.WebView,%20androidx.webkit.WebMessageCompat,%20android.net.Uri,%20boolean,%20androidx.webkit.JavaScriptReplyProxy)))
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
-  ///- Windows WebView2
   ///
   ///**Parameters - Officially Supported Platforms/Implementations**:
   ///- [message]: all platforms
@@ -93,32 +77,20 @@ extension _PlatformWebMessageListenerCreationParamsPropertySupported
   }) {
     switch (property) {
       case PlatformWebMessageListenerCreationParamsProperty.allowedOriginRules:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-              TargetPlatform.macOS,
-              TargetPlatform.linux,
-              TargetPlatform.windows,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformWebMessageListenerCreationParamsProperty.jsObjectName:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-              TargetPlatform.macOS,
-              TargetPlatform.linux,
-              TargetPlatform.windows,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
       case PlatformWebMessageListenerCreationParamsProperty.onPostMessage:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-              TargetPlatform.macOS,
-              TargetPlatform.linux,
-              TargetPlatform.windows,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
     }
   }
 }
@@ -130,21 +102,14 @@ extension _PlatformWebMessageListenerClassSupported
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
-  ///- Windows WebView2
   ///
   ///Use the [PlatformWebMessageListener.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [
-          TargetPlatform.android,
-          TargetPlatform.iOS,
-          TargetPlatform.macOS,
-          TargetPlatform.linux,
-          TargetPlatform.windows,
-        ].contains(platform ?? defaultTargetPlatform);
+    return [
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    ].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -157,9 +122,6 @@ enum PlatformWebMessageListenerMethod {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
-  ///- macOS WKWebView
-  ///- Linux WPE WebKit
-  ///- Windows WebView2
   ///
   ///Use the [PlatformWebMessageListener.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
@@ -174,14 +136,10 @@ extension _PlatformWebMessageListenerMethodSupported
   }) {
     switch (method) {
       case PlatformWebMessageListenerMethod.dispose:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [
-              TargetPlatform.android,
-              TargetPlatform.iOS,
-              TargetPlatform.macOS,
-              TargetPlatform.linux,
-              TargetPlatform.windows,
-            ].contains(platform ?? defaultTargetPlatform);
+        return [
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ].contains(platform ?? defaultTargetPlatform);
     }
   }
 }

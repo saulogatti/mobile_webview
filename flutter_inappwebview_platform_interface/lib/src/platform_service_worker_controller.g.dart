@@ -16,8 +16,7 @@ extension _PlatformServiceWorkerControllerCreationParamsClassSupported
   ///Use the [PlatformServiceWorkerControllerCreationParams.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -31,8 +30,7 @@ extension _PlatformServiceWorkerControllerClassSupported
   ///Use the [PlatformServiceWorkerController.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -161,41 +159,32 @@ extension _PlatformServiceWorkerControllerMethodSupported
   }) {
     switch (method) {
       case PlatformServiceWorkerControllerMethod.getAllowContentAccess:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformServiceWorkerControllerMethod.getAllowFileAccess:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformServiceWorkerControllerMethod.getBlockNetworkLoads:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformServiceWorkerControllerMethod.getCacheMode:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformServiceWorkerControllerMethod.setAllowContentAccess:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformServiceWorkerControllerMethod.setAllowFileAccess:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformServiceWorkerControllerMethod.setBlockNetworkLoads:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformServiceWorkerControllerMethod.setCacheMode:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
       case PlatformServiceWorkerControllerMethod.setServiceWorkerClient:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
     }
   }
 }
@@ -209,8 +198,7 @@ extension _ServiceWorkerClientClassSupported on ServiceWorkerClient {
   ///Use the [ServiceWorkerClient.isClassSupported] method to check if this class is supported at runtime.
   ///{@endtemplate}
   static bool isClassSupported({TargetPlatform? platform}) {
-    return ((kIsWeb && platform != null) || !kIsWeb) &&
-        [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
+    return [TargetPlatform.android].contains(platform ?? defaultTargetPlatform);
   }
 }
 
@@ -238,9 +226,8 @@ extension _ServiceWorkerClientPropertySupported on ServiceWorkerClient {
   }) {
     switch (property) {
       case ServiceWorkerClientProperty.shouldInterceptRequest:
-        return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.android]
-                .contains(platform ?? defaultTargetPlatform);
+        return [TargetPlatform.android]
+            .contains(platform ?? defaultTargetPlatform);
     }
   }
 }

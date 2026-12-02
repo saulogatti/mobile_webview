@@ -11,7 +11,35 @@ const _annotationsPackage = 'flutter_inappwebview_internal_annotations';
 final _coreCheckerObjectMethod =
     TypeChecker.typeNamedLiterally('ExchangeableObjectMethod', inPackage: _annotationsPackage);
 
+/// This fork ships only the Android and iOS implementations. Platform entries
+/// for macOS, Windows, Linux and Web that are still in the annotations are
+/// ignored, so they never reach the generated docs, support checks or native
+/// values.
+const _mobileTargetPlatformNames = {
+  kTargetPlatformNameAndroid,
+  kTargetPlatformNameIOS,
+};
+
 abstract class Util {
+  /// Keeps only the Android and iOS entries of an annotation's `platforms`.
+  static List<DartObject> mobilePlatforms(Iterable<DartObject> platforms) {
+    return platforms
+        .where((p) => _mobileTargetPlatformNames
+            .contains(p.getField('targetPlatformName')?.toStringValue()))
+        .toList();
+  }
+
+  /// Returns the `platforms` of [checker]'s annotation on [element], already
+  /// filtered by [mobilePlatforms]. `null` when [element] has no annotation.
+  static List<DartObject>? annotationPlatforms(
+      TypeChecker checker, Element element) {
+    final platforms = checker
+        .firstAnnotationOfExact(element)
+        ?.getField('platforms')
+        ?.toListValue();
+    return platforms == null ? null : mobilePlatforms(platforms);
+  }
+
   static bool typeIsNullable(DartType type) {
     return type.nullabilitySuffix != NullabilitySuffix.none ||
         type.toString() == 'dynamic';
@@ -37,20 +65,13 @@ abstract class Util {
 
   static String? getSupportedDocs(TypeChecker checker, Element element) {
     final platformSupportedList = <String>[];
-    final platforms = checker
-            .firstAnnotationOfExact(element)
-            ?.getField('platforms')
-            ?.toListValue() ??
-        <DartObject>[];
+    final platforms = annotationPlatforms(checker, element) ?? <DartObject>[];
 
     final classElement = getClassElement(element);
     List<DartObject> classElementPlatforms = [];
     if (classElement != null) {
-      classElementPlatforms = checker
-              .firstAnnotationOfExact(classElement)
-              ?.getField('platforms')
-              ?.toListValue() ??
-          <DartObject>[];
+      classElementPlatforms =
+          annotationPlatforms(checker, classElement) ?? <DartObject>[];
     }
     for (var platform in platforms) {
       final classElementPlatform = classElementPlatforms
@@ -116,25 +137,24 @@ abstract class Util {
     final classElement = getClassElement(nonDeprecatedParameters.first);
     List<DartObject> classElementPlatforms = [];
     if (classElement != null) {
-      classElementPlatforms = checker
-              .firstAnnotationOfExact(classElement)
-              ?.getField('platforms')
-              ?.toListValue() ??
-          <DartObject>[];
+      classElementPlatforms =
+          annotationPlatforms(checker, classElement) ?? <DartObject>[];
     }
 
     var docs =
         "///**Parameters - Officially Supported Platforms/Implementations**:";
     for (final parameter in nonDeprecatedParameters) {
-      var platforms = checker
+      final annotated = checker
               .firstAnnotationOfExact(parameter)
               ?.getField('platforms')
               ?.toListValue() ??
-          (workaroundPlatforms?[parameter.name] != null
-              ? workaroundPlatforms![parameter.name]!
-              : <DartObject>[]);
-      if (platforms.isEmpty) {
+          workaroundPlatforms?[parameter.name] ??
+          <DartObject>[];
+      final platforms = mobilePlatforms(annotated);
+      if (annotated.isEmpty) {
         docs += "\n///- [${parameter.name}]: all platforms";
+      } else if (platforms.isEmpty) {
+        docs += "\n///- [${parameter.name}]: not supported on Android or iOS";
       } else {
         docs += "\n///- [${parameter.name}]: ";
 

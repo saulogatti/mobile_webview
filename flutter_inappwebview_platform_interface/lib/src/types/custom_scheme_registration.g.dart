@@ -7,9 +7,6 @@ part of 'custom_scheme_registration.dart';
 // **************************************************************************
 
 ///Class that represents the registration of a custom scheme for [WebViewEnvironmentSettings] method.
-///
-///**Officially Supported Platforms/Implementations**:
-///- Windows WebView2
 class CustomSchemeRegistration {
   ///List of origins that are allowed to issue requests with the custom scheme, such as XHRs and subresource requests that have an Origin header.
   List<String>? allowedOrigins;
@@ -24,10 +21,6 @@ class CustomSchemeRegistration {
   ///Whether the sites with this scheme will be treated as a Secure Context like an HTTPS site.
   ///This flag is only effective when [hasAuthorityComponent] is also set to `true`. `false` by default.
   bool? treatAsSecure;
-
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- Windows WebView2
   CustomSchemeRegistration({
     this.allowedOrigins,
     this.hasAuthorityComponent,

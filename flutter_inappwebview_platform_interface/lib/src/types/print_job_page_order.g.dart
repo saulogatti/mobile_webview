@@ -18,58 +18,22 @@ class PrintJobPageOrder {
   ) => PrintJobPageOrder._internal(value, nativeValue());
 
   ///Ascending (back to front) page order.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final ASCENDING = PrintJobPageOrder._internalMultiPlatform(1, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return 1;
-      default:
-        break;
-    }
     return null;
   });
 
   ///Descending (front to back) page order.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final DESCENDING = PrintJobPageOrder._internalMultiPlatform(-1, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return -1;
-      default:
-        break;
-    }
     return null;
   });
 
   ///The spooler does not rearrange pages—they are printed in the order received by the spooler.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final SPECIAL = PrintJobPageOrder._internalMultiPlatform(0, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return 0;
-      default:
-        break;
-    }
     return null;
   });
 
   ///No page order specified.
-  ///
-  ///**Officially Supported Platforms/Implementations**:
-  ///- macOS WKWebView
   static final UNKNOWN = PrintJobPageOrder._internalMultiPlatform(2, () {
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.macOS:
-        return 2;
-      default:
-        break;
-    }
     return null;
   });
 
