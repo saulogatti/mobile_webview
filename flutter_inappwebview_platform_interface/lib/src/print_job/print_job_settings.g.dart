@@ -18,27 +18,11 @@ class PrintJobSettings {
   ///- iOS WKWebView
   bool? animated;
 
-  ///Whether the print operation should spawn a separate thread in which to run itself.
-  ///The default value is `true`.
-  bool? canSpawnSeparateThread;
-
-  ///Whether printed pages should be collated.
-  ///The default value is `true`.
-  bool? collate;
-
   ///The color mode.
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   PrintJobColorMode? colorMode;
-
-  ///How many copies to print.
-  ///The default value is `1`.
-  int? copies;
-
-  ///If `true`, produce detailed reports when an error occurs.
-  ///The default value is `false`.
-  bool? detailedErrorReporting;
 
   ///The duplex mode to use for the print job.
   ///
@@ -46,12 +30,6 @@ class PrintJobSettings {
   ///- Android WebView 23+
   ///- iOS WKWebView
   PrintJobDuplexMode? duplexMode;
-
-  ///A fax number.
-  String? faxNumber;
-
-  ///An integer value that specifies the first page in the print job.
-  int? firstPage;
 
   ///The height of the page footer.
   ///
@@ -61,10 +39,6 @@ class PrintJobSettings {
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView
   double? footerHeight;
-
-  ///The URI in the footer when [shouldPrintHeaderAndFooter] is `true`.
-  ///The default value is the current URI.
-  String? footerUri;
 
   ///Force rendering quality.
   ///
@@ -81,10 +55,6 @@ class PrintJobSettings {
   ///- iOS WKWebView
   bool? handledByClient;
 
-  ///If `true`, a standard header and footer are added outside the margins of each page.
-  ///The default value is `true`.
-  bool? headerAndFooter;
-
   ///The height of the page header.
   ///
   ///The header is measured in points from the top of [printableRect] and is above the content area.
@@ -94,24 +64,6 @@ class PrintJobSettings {
   ///- iOS WKWebView
   double? headerHeight;
 
-  ///The title in the header when [shouldPrintHeaderAndFooter] is `true`.
-  ///The default value is the title of the current document.
-  String? headerTitle;
-
-  ///The horizontal pagination mode.
-  PrintJobPaginationMode? horizontalPagination;
-
-  ///Indicates whether the image is centered horizontally.
-  ///The default value is `true`.
-  bool? isHorizontallyCentered;
-
-  ///Indicates whether the image is centered vertically.
-  ///The default value is `true`.
-  bool? isVerticallyCentered;
-
-  ///The action specified for the job.
-  PrintJobDisposition? jobDisposition;
-
   ///The name of the print job.
   ///An application should set this property to a name appropriate to the content being printed.
   ///The default job name is the current webpage title concatenated with the "Document" word at the end.
@@ -120,12 +72,6 @@ class PrintJobSettings {
   ///- Android WebView
   ///- iOS WKWebView
   String? jobName;
-
-  ///An URL containing the location to which the job file will be saved when the [jobDisposition] is [PrintJobDisposition.SAVE].
-  WebUri? jobSavingURL;
-
-  ///An integer value that specifies the last page in the print job.
-  int? lastPage;
 
   ///The margins for each printed page.
   ///Margins define the white space around the content where the left margin defines
@@ -162,9 +108,6 @@ class PrintJobSettings {
   ///- Android WebView
   PrintJobMediaSize? mediaSize;
 
-  ///If `true`, collates output.
-  bool? mustCollate;
-
   ///The number of pages to render.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -184,70 +127,11 @@ class PrintJobSettings {
   ///- iOS WKWebView
   PrintJobOutputType? outputType;
 
-  ///The page height in inches.
-  ///The default height is 11 inches.
-  double? pageHeight;
-
-  ///The print order for the pages of the operation.
-  PrintJobPageOrder? pageOrder;
-
-  ///The page ranges to print.
-  ///Pages are specified as a comma-separated list of page ranges where each page range specifies
-  ///a start and end inclusive page numbers. For example "1-5, 13, 17-19".
-  ///Use an empty string to specify printing all the pages.
-  ///The default value is empty string.
-  String? pageRanges;
-
-  ///The page width in inches.
-  ///The default width is 8.5 inches.
-  double? pageWidth;
-
-  ///The number of logical pages to be tiled horizontally on a physical sheet of paper.
-  int? pagesAcross;
-
-  ///The number of logical pages to be tiled vertically on a physical sheet of paper.
-  int? pagesDown;
-
-  ///The number of pages to print on each sheet.
-  ///The value must be 1, 2, 4, 6, 9, or 16.
-  ///The default value is `1`.
-  int? pagesPerSide;
-
-  ///The name of the currently selected paper size.
-  String? paperName;
-
-  ///The print dialog kind to show when [showUI] is `true`.
-  ///The default value is [PrintJobDialogKind.BROWSER].
-  PrintJobDialogKind? printDialogKind;
-
-  ///The name of the printer to use.
-  ///Defaults to the user default printer.
-  String? printerName;
-
   ///The supported resolution in DPI (dots per inch).
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   PrintJobResolution? resolution;
-
-  ///The current scaling factor. From `0.0` to `1.0`.
-  double? scalingFactor;
-
-  ///`true` if background colors and images should be printed.
-  ///The default is `false`.
-  bool? shouldPrintBackgrounds;
-
-  ///`true` if header and footer should be printed.
-  ///The default is `false`.
-  bool? shouldPrintHeaderAndFooter;
-
-  ///`true` if only the current selection of HTML in the document should be printed.
-  ///The default is `false`.
-  bool? shouldPrintSelectionOnly;
-
-  ///A Boolean value that determines whether the print UI should be shown.
-  ///The default value is `true`.
-  bool? showUI;
 
   ///A Boolean value that determines whether the printing options include the number of copies.
   ///The default value is `true`.
@@ -255,14 +139,6 @@ class PrintJobSettings {
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView
   bool? showsNumberOfCopies;
-
-  ///A Boolean value that determines whether the Print panel includes a set of fields for manipulating the range of pages being printed.
-  ///The default value is `true`.
-  bool? showsPageRange;
-
-  ///A Boolean value that determines whether the Print panel includes a separate accessory view for manipulating the paper size, orientation, and scaling attributes.
-  ///The default value is `true`.
-  bool? showsPageSetupAccessory;
 
   ///A Boolean value that determines whether the printing options include the paper orientation control when available.
   ///The default value is `true`.
@@ -280,110 +156,31 @@ class PrintJobSettings {
   ///- iOS WKWebView
   bool? showsPaperSelectionForLoadedPapers;
 
-  ///A Boolean value that determines whether the print panel includes a control for manipulating the paper size of the printer.
-  ///The default value is `true`.
-  bool? showsPaperSize;
-
-  ///A Boolean value that determines whether the Print panel displays a built-in preview of the document contents.
-  ///The default value is `true`.
-  bool? showsPreview;
-
-  ///A Boolean value that determines whether the print operation displays a print panel.
-  ///The default value is `true`.
-  ///
-  ///This property does not affect the display of a progress panel;
-  ///that operation is controlled by the [showsProgressPanel] property.
-  ///Operations that generate EPS or PDF data do no display a progress panel, regardless of the value in the flag parameter.
-  bool? showsPrintPanel;
-
-  ///A Boolean value that determines whether the Print panel includes an additional selection option for paper range.
-  ///The default value is `true`.
-  bool? showsPrintSelection;
-
-  ///A Boolean value that determines whether the print operation displays a progress panel.
-  ///The default value is `true`.
-  ///
-  ///This property does not affect the display of a print panel;
-  ///that operation is controlled by the [showsPrintPanel] property.
-  ///Operations that generate EPS or PDF data do no display a progress panel, regardless of the value in the flag parameter.
-  bool? showsProgressPanel;
-
-  ///A Boolean value that determines whether the Print panel includes a control for scaling the printed output.
-  ///The default value is `true`.
-  bool? showsScaling;
-
-  ///A timestamp that specifies the time at which printing should begin.
-  int? time;
-
-  ///The vertical pagination to the specified mode.
-  PrintJobPaginationMode? verticalPagination;
-
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
   PrintJobSettings({
     this.animated = true,
-    this.canSpawnSeparateThread = true,
-    this.collate,
     this.colorMode,
-    this.copies = 1,
-    this.detailedErrorReporting = false,
     this.duplexMode,
-    this.faxNumber,
-    this.firstPage,
     this.footerHeight,
-    this.footerUri,
     this.forceRenderingQuality,
     this.handledByClient = false,
-    this.headerAndFooter = true,
     this.headerHeight,
-    this.headerTitle,
-    this.horizontalPagination,
-    this.isHorizontallyCentered = true,
-    this.isVerticallyCentered = true,
-    this.jobDisposition,
     this.jobName,
-    this.jobSavingURL,
-    this.lastPage,
     this.margins,
     this.maximumContentHeight,
     this.maximumContentWidth,
     this.mediaSize,
-    this.mustCollate,
     this.numberOfPages,
     this.orientation,
     this.outputType,
-    this.pageHeight,
-    this.pageOrder,
-    this.pageRanges,
-    this.pageWidth,
-    this.pagesAcross,
-    this.pagesDown,
-    this.pagesPerSide,
-    this.paperName,
-    PrintJobDialogKind? printDialogKind,
-    this.printerName,
     this.resolution,
-    this.scalingFactor,
-    this.shouldPrintBackgrounds,
-    this.shouldPrintHeaderAndFooter,
-    this.shouldPrintSelectionOnly,
-    this.showUI = true,
     this.showsNumberOfCopies = true,
-    this.showsPageRange = true,
-    this.showsPageSetupAccessory = true,
     this.showsPaperOrientation = true,
     this.showsPaperSelectionForLoadedPapers = false,
-    this.showsPaperSize = true,
-    this.showsPreview = true,
-    this.showsPrintPanel = true,
-    this.showsPrintSelection = true,
-    this.showsProgressPanel = true,
-    this.showsScaling = true,
-    this.time,
-    this.verticalPagination,
-  }) : printDialogKind = printDialogKind ?? PrintJobDialogKind.BROWSER;
+  });
 
   ///Gets a possible [PrintJobSettings] instance from a [Map] value.
   static PrintJobSettings? fromMap(
@@ -394,7 +191,6 @@ class PrintJobSettings {
       return null;
     }
     final instance = PrintJobSettings(
-      collate: map['collate'],
       colorMode: switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => PrintJobColorMode.fromNativeValue(
           map['colorMode'],
@@ -409,10 +205,7 @@ class PrintJobSettings {
         EnumMethod.value => PrintJobDuplexMode.fromValue(map['duplexMode']),
         EnumMethod.name => PrintJobDuplexMode.byName(map['duplexMode']),
       },
-      faxNumber: map['faxNumber'],
-      firstPage: map['firstPage'],
       footerHeight: map['footerHeight'],
-      footerUri: map['footerUri'],
       forceRenderingQuality: switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => PrintJobRenderingQuality.fromNativeValue(
           map['forceRenderingQuality'],
@@ -425,32 +218,7 @@ class PrintJobSettings {
         ),
       },
       headerHeight: map['headerHeight'],
-      headerTitle: map['headerTitle'],
-      horizontalPagination: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => PrintJobPaginationMode.fromNativeValue(
-          map['horizontalPagination'],
-        ),
-        EnumMethod.value => PrintJobPaginationMode.fromValue(
-          map['horizontalPagination'],
-        ),
-        EnumMethod.name => PrintJobPaginationMode.byName(
-          map['horizontalPagination'],
-        ),
-      },
-      jobDisposition: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => PrintJobDisposition.fromNativeValue(
-          map['jobDisposition'],
-        ),
-        EnumMethod.value => PrintJobDisposition.fromValue(
-          map['jobDisposition'],
-        ),
-        EnumMethod.name => PrintJobDisposition.byName(map['jobDisposition']),
-      },
       jobName: map['jobName'],
-      jobSavingURL: map['jobSavingURL'] != null
-          ? WebUri(map['jobSavingURL'])
-          : null,
-      lastPage: map['lastPage'],
       margins: MapEdgeInsets.fromMap(map['margins']?.cast<String, dynamic>()),
       maximumContentHeight: map['maximumContentHeight'],
       maximumContentWidth: map['maximumContentWidth'],
@@ -458,7 +226,6 @@ class PrintJobSettings {
         map['mediaSize']?.cast<String, dynamic>(),
         enumMethod: enumMethod,
       ),
-      mustCollate: map['mustCollate'],
       numberOfPages: map['numberOfPages'],
       orientation: switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => PrintJobOrientation.fromNativeValue(
@@ -474,70 +241,17 @@ class PrintJobSettings {
         EnumMethod.value => PrintJobOutputType.fromValue(map['outputType']),
         EnumMethod.name => PrintJobOutputType.byName(map['outputType']),
       },
-      pageHeight: map['pageHeight'],
-      pageOrder: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => PrintJobPageOrder.fromNativeValue(
-          map['pageOrder'],
-        ),
-        EnumMethod.value => PrintJobPageOrder.fromValue(map['pageOrder']),
-        EnumMethod.name => PrintJobPageOrder.byName(map['pageOrder']),
-      },
-      pageRanges: map['pageRanges'],
-      pageWidth: map['pageWidth'],
-      pagesAcross: map['pagesAcross'],
-      pagesDown: map['pagesDown'],
-      pagesPerSide: map['pagesPerSide'],
-      paperName: map['paperName'],
-      printerName: map['printerName'],
       resolution: PrintJobResolution.fromMap(
         map['resolution']?.cast<String, dynamic>(),
         enumMethod: enumMethod,
       ),
-      scalingFactor: map['scalingFactor'],
-      shouldPrintBackgrounds: map['shouldPrintBackgrounds'],
-      shouldPrintHeaderAndFooter: map['shouldPrintHeaderAndFooter'],
-      shouldPrintSelectionOnly: map['shouldPrintSelectionOnly'],
-      time: map['time'],
-      verticalPagination: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => PrintJobPaginationMode.fromNativeValue(
-          map['verticalPagination'],
-        ),
-        EnumMethod.value => PrintJobPaginationMode.fromValue(
-          map['verticalPagination'],
-        ),
-        EnumMethod.name => PrintJobPaginationMode.byName(
-          map['verticalPagination'],
-        ),
-      },
     );
     instance.animated = map['animated'];
-    instance.canSpawnSeparateThread = map['canSpawnSeparateThread'];
-    instance.copies = map['copies'];
-    instance.detailedErrorReporting = map['detailedErrorReporting'];
     instance.handledByClient = map['handledByClient'];
-    instance.headerAndFooter = map['headerAndFooter'];
-    instance.isHorizontallyCentered = map['isHorizontallyCentered'];
-    instance.isVerticallyCentered = map['isVerticallyCentered'];
-    instance.printDialogKind = switch (enumMethod ?? EnumMethod.nativeValue) {
-      EnumMethod.nativeValue => PrintJobDialogKind.fromNativeValue(
-        map['printDialogKind'],
-      ),
-      EnumMethod.value => PrintJobDialogKind.fromValue(map['printDialogKind']),
-      EnumMethod.name => PrintJobDialogKind.byName(map['printDialogKind']),
-    };
-    instance.showUI = map['showUI'];
     instance.showsNumberOfCopies = map['showsNumberOfCopies'];
-    instance.showsPageRange = map['showsPageRange'];
-    instance.showsPageSetupAccessory = map['showsPageSetupAccessory'];
     instance.showsPaperOrientation = map['showsPaperOrientation'];
     instance.showsPaperSelectionForLoadedPapers =
         map['showsPaperSelectionForLoadedPapers'];
-    instance.showsPaperSize = map['showsPaperSize'];
-    instance.showsPreview = map['showsPreview'];
-    instance.showsPrintPanel = map['showsPrintPanel'];
-    instance.showsPrintSelection = map['showsPrintSelection'];
-    instance.showsProgressPanel = map['showsProgressPanel'];
-    instance.showsScaling = map['showsScaling'];
     return instance;
   }
 
@@ -554,53 +268,29 @@ class PrintJobSettings {
   Map<String, dynamic> toMap({EnumMethod? enumMethod}) {
     return {
       "animated": animated,
-      "canSpawnSeparateThread": canSpawnSeparateThread,
-      "collate": collate,
       "colorMode": switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => colorMode?.toNativeValue(),
         EnumMethod.value => colorMode?.toValue(),
         EnumMethod.name => colorMode?.name(),
       },
-      "copies": copies,
-      "detailedErrorReporting": detailedErrorReporting,
       "duplexMode": switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => duplexMode?.toNativeValue(),
         EnumMethod.value => duplexMode?.toValue(),
         EnumMethod.name => duplexMode?.name(),
       },
-      "faxNumber": faxNumber,
-      "firstPage": firstPage,
       "footerHeight": footerHeight,
-      "footerUri": footerUri,
       "forceRenderingQuality": switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => forceRenderingQuality?.toNativeValue(),
         EnumMethod.value => forceRenderingQuality?.toValue(),
         EnumMethod.name => forceRenderingQuality?.name(),
       },
       "handledByClient": handledByClient,
-      "headerAndFooter": headerAndFooter,
       "headerHeight": headerHeight,
-      "headerTitle": headerTitle,
-      "horizontalPagination": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => horizontalPagination?.toNativeValue(),
-        EnumMethod.value => horizontalPagination?.toValue(),
-        EnumMethod.name => horizontalPagination?.name(),
-      },
-      "isHorizontallyCentered": isHorizontallyCentered,
-      "isVerticallyCentered": isVerticallyCentered,
-      "jobDisposition": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => jobDisposition?.toNativeValue(),
-        EnumMethod.value => jobDisposition?.toValue(),
-        EnumMethod.name => jobDisposition?.name(),
-      },
       "jobName": jobName,
-      "jobSavingURL": jobSavingURL?.toString(),
-      "lastPage": lastPage,
       "margins": margins?.toMap(),
       "maximumContentHeight": maximumContentHeight,
       "maximumContentWidth": maximumContentWidth,
       "mediaSize": mediaSize?.toMap(enumMethod: enumMethod),
-      "mustCollate": mustCollate,
       "numberOfPages": numberOfPages,
       "orientation": switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => orientation?.toNativeValue(),
@@ -612,47 +302,10 @@ class PrintJobSettings {
         EnumMethod.value => outputType?.toValue(),
         EnumMethod.name => outputType?.name(),
       },
-      "pageHeight": pageHeight,
-      "pageOrder": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => pageOrder?.toNativeValue(),
-        EnumMethod.value => pageOrder?.toValue(),
-        EnumMethod.name => pageOrder?.name(),
-      },
-      "pageRanges": pageRanges,
-      "pageWidth": pageWidth,
-      "pagesAcross": pagesAcross,
-      "pagesDown": pagesDown,
-      "pagesPerSide": pagesPerSide,
-      "paperName": paperName,
-      "printDialogKind": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => printDialogKind?.toNativeValue(),
-        EnumMethod.value => printDialogKind?.toValue(),
-        EnumMethod.name => printDialogKind?.name(),
-      },
-      "printerName": printerName,
       "resolution": resolution?.toMap(enumMethod: enumMethod),
-      "scalingFactor": scalingFactor,
-      "shouldPrintBackgrounds": shouldPrintBackgrounds,
-      "shouldPrintHeaderAndFooter": shouldPrintHeaderAndFooter,
-      "shouldPrintSelectionOnly": shouldPrintSelectionOnly,
-      "showUI": showUI,
       "showsNumberOfCopies": showsNumberOfCopies,
-      "showsPageRange": showsPageRange,
-      "showsPageSetupAccessory": showsPageSetupAccessory,
       "showsPaperOrientation": showsPaperOrientation,
       "showsPaperSelectionForLoadedPapers": showsPaperSelectionForLoadedPapers,
-      "showsPaperSize": showsPaperSize,
-      "showsPreview": showsPreview,
-      "showsPrintPanel": showsPrintPanel,
-      "showsPrintSelection": showsPrintSelection,
-      "showsProgressPanel": showsProgressPanel,
-      "showsScaling": showsScaling,
-      "time": time,
-      "verticalPagination": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => verticalPagination?.toNativeValue(),
-        EnumMethod.value => verticalPagination?.toValue(),
-        EnumMethod.name => verticalPagination?.name(),
-      },
     };
   }
 
@@ -668,7 +321,7 @@ class PrintJobSettings {
 
   @override
   String toString() {
-    return 'PrintJobSettings{animated: $animated, canSpawnSeparateThread: $canSpawnSeparateThread, collate: $collate, colorMode: $colorMode, copies: $copies, detailedErrorReporting: $detailedErrorReporting, duplexMode: $duplexMode, faxNumber: $faxNumber, firstPage: $firstPage, footerHeight: $footerHeight, footerUri: $footerUri, forceRenderingQuality: $forceRenderingQuality, handledByClient: $handledByClient, headerAndFooter: $headerAndFooter, headerHeight: $headerHeight, headerTitle: $headerTitle, horizontalPagination: $horizontalPagination, isHorizontallyCentered: $isHorizontallyCentered, isVerticallyCentered: $isVerticallyCentered, jobDisposition: $jobDisposition, jobName: $jobName, jobSavingURL: $jobSavingURL, lastPage: $lastPage, margins: $margins, maximumContentHeight: $maximumContentHeight, maximumContentWidth: $maximumContentWidth, mediaSize: $mediaSize, mustCollate: $mustCollate, numberOfPages: $numberOfPages, orientation: $orientation, outputType: $outputType, pageHeight: $pageHeight, pageOrder: $pageOrder, pageRanges: $pageRanges, pageWidth: $pageWidth, pagesAcross: $pagesAcross, pagesDown: $pagesDown, pagesPerSide: $pagesPerSide, paperName: $paperName, printDialogKind: $printDialogKind, printerName: $printerName, resolution: $resolution, scalingFactor: $scalingFactor, shouldPrintBackgrounds: $shouldPrintBackgrounds, shouldPrintHeaderAndFooter: $shouldPrintHeaderAndFooter, shouldPrintSelectionOnly: $shouldPrintSelectionOnly, showUI: $showUI, showsNumberOfCopies: $showsNumberOfCopies, showsPageRange: $showsPageRange, showsPageSetupAccessory: $showsPageSetupAccessory, showsPaperOrientation: $showsPaperOrientation, showsPaperSelectionForLoadedPapers: $showsPaperSelectionForLoadedPapers, showsPaperSize: $showsPaperSize, showsPreview: $showsPreview, showsPrintPanel: $showsPrintPanel, showsPrintSelection: $showsPrintSelection, showsProgressPanel: $showsProgressPanel, showsScaling: $showsScaling, time: $time, verticalPagination: $verticalPagination}';
+    return 'PrintJobSettings{animated: $animated, colorMode: $colorMode, duplexMode: $duplexMode, footerHeight: $footerHeight, forceRenderingQuality: $forceRenderingQuality, handledByClient: $handledByClient, headerHeight: $headerHeight, jobName: $jobName, margins: $margins, maximumContentHeight: $maximumContentHeight, maximumContentWidth: $maximumContentWidth, mediaSize: $mediaSize, numberOfPages: $numberOfPages, orientation: $orientation, outputType: $outputType, resolution: $resolution, showsNumberOfCopies: $showsNumberOfCopies, showsPaperOrientation: $showsPaperOrientation, showsPaperSelectionForLoadedPapers: $showsPaperSelectionForLoadedPapers}';
   }
 }
 
@@ -689,14 +342,6 @@ enum PrintJobSettingsProperty {
   ///{@endtemplate}
   animated,
 
-  ///Can be used to check if the [PrintJobSettings.canSpawnSeparateThread] property is supported at runtime.
-  ///
-  canSpawnSeparateThread,
-
-  ///Can be used to check if the [PrintJobSettings.collate] property is supported at runtime.
-  ///
-  collate,
-
   ///Can be used to check if the [PrintJobSettings.colorMode] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PrintJobSettings.colorMode.supported_platforms}
@@ -707,14 +352,6 @@ enum PrintJobSettingsProperty {
   ///Use the [PrintJobSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   colorMode,
-
-  ///Can be used to check if the [PrintJobSettings.copies] property is supported at runtime.
-  ///
-  copies,
-
-  ///Can be used to check if the [PrintJobSettings.detailedErrorReporting] property is supported at runtime.
-  ///
-  detailedErrorReporting,
 
   ///Can be used to check if the [PrintJobSettings.duplexMode] property is supported at runtime.
   ///
@@ -728,14 +365,6 @@ enum PrintJobSettingsProperty {
   ///{@endtemplate}
   duplexMode,
 
-  ///Can be used to check if the [PrintJobSettings.faxNumber] property is supported at runtime.
-  ///
-  faxNumber,
-
-  ///Can be used to check if the [PrintJobSettings.firstPage] property is supported at runtime.
-  ///
-  firstPage,
-
   ///Can be used to check if the [PrintJobSettings.footerHeight] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PrintJobSettings.footerHeight.supported_platforms}
@@ -746,10 +375,6 @@ enum PrintJobSettingsProperty {
   ///Use the [PrintJobSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   footerHeight,
-
-  ///Can be used to check if the [PrintJobSettings.footerUri] property is supported at runtime.
-  ///
-  footerUri,
 
   ///Can be used to check if the [PrintJobSettings.forceRenderingQuality] property is supported at runtime.
   ///
@@ -774,10 +399,6 @@ enum PrintJobSettingsProperty {
   ///{@endtemplate}
   handledByClient,
 
-  ///Can be used to check if the [PrintJobSettings.headerAndFooter] property is supported at runtime.
-  ///
-  headerAndFooter,
-
   ///Can be used to check if the [PrintJobSettings.headerHeight] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PrintJobSettings.headerHeight.supported_platforms}
@@ -788,26 +409,6 @@ enum PrintJobSettingsProperty {
   ///Use the [PrintJobSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   headerHeight,
-
-  ///Can be used to check if the [PrintJobSettings.headerTitle] property is supported at runtime.
-  ///
-  headerTitle,
-
-  ///Can be used to check if the [PrintJobSettings.horizontalPagination] property is supported at runtime.
-  ///
-  horizontalPagination,
-
-  ///Can be used to check if the [PrintJobSettings.isHorizontallyCentered] property is supported at runtime.
-  ///
-  isHorizontallyCentered,
-
-  ///Can be used to check if the [PrintJobSettings.isVerticallyCentered] property is supported at runtime.
-  ///
-  isVerticallyCentered,
-
-  ///Can be used to check if the [PrintJobSettings.jobDisposition] property is supported at runtime.
-  ///
-  jobDisposition,
 
   ///Can be used to check if the [PrintJobSettings.jobName] property is supported at runtime.
   ///
@@ -820,14 +421,6 @@ enum PrintJobSettingsProperty {
   ///Use the [PrintJobSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   jobName,
-
-  ///Can be used to check if the [PrintJobSettings.jobSavingURL] property is supported at runtime.
-  ///
-  jobSavingURL,
-
-  ///Can be used to check if the [PrintJobSettings.lastPage] property is supported at runtime.
-  ///
-  lastPage,
 
   ///Can be used to check if the [PrintJobSettings.margins] property is supported at runtime.
   ///
@@ -873,10 +466,6 @@ enum PrintJobSettingsProperty {
   ///{@endtemplate}
   mediaSize,
 
-  ///Can be used to check if the [PrintJobSettings.mustCollate] property is supported at runtime.
-  ///
-  mustCollate,
-
   ///Can be used to check if the [PrintJobSettings.numberOfPages] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PrintJobSettings.numberOfPages.supported_platforms}
@@ -911,46 +500,6 @@ enum PrintJobSettingsProperty {
   ///{@endtemplate}
   outputType,
 
-  ///Can be used to check if the [PrintJobSettings.pageHeight] property is supported at runtime.
-  ///
-  pageHeight,
-
-  ///Can be used to check if the [PrintJobSettings.pageOrder] property is supported at runtime.
-  ///
-  pageOrder,
-
-  ///Can be used to check if the [PrintJobSettings.pageRanges] property is supported at runtime.
-  ///
-  pageRanges,
-
-  ///Can be used to check if the [PrintJobSettings.pageWidth] property is supported at runtime.
-  ///
-  pageWidth,
-
-  ///Can be used to check if the [PrintJobSettings.pagesAcross] property is supported at runtime.
-  ///
-  pagesAcross,
-
-  ///Can be used to check if the [PrintJobSettings.pagesDown] property is supported at runtime.
-  ///
-  pagesDown,
-
-  ///Can be used to check if the [PrintJobSettings.pagesPerSide] property is supported at runtime.
-  ///
-  pagesPerSide,
-
-  ///Can be used to check if the [PrintJobSettings.paperName] property is supported at runtime.
-  ///
-  paperName,
-
-  ///Can be used to check if the [PrintJobSettings.printDialogKind] property is supported at runtime.
-  ///
-  printDialogKind,
-
-  ///Can be used to check if the [PrintJobSettings.printerName] property is supported at runtime.
-  ///
-  printerName,
-
   ///Can be used to check if the [PrintJobSettings.resolution] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PrintJobSettings.resolution.supported_platforms}
@@ -962,26 +511,6 @@ enum PrintJobSettingsProperty {
   ///{@endtemplate}
   resolution,
 
-  ///Can be used to check if the [PrintJobSettings.scalingFactor] property is supported at runtime.
-  ///
-  scalingFactor,
-
-  ///Can be used to check if the [PrintJobSettings.shouldPrintBackgrounds] property is supported at runtime.
-  ///
-  shouldPrintBackgrounds,
-
-  ///Can be used to check if the [PrintJobSettings.shouldPrintHeaderAndFooter] property is supported at runtime.
-  ///
-  shouldPrintHeaderAndFooter,
-
-  ///Can be used to check if the [PrintJobSettings.shouldPrintSelectionOnly] property is supported at runtime.
-  ///
-  shouldPrintSelectionOnly,
-
-  ///Can be used to check if the [PrintJobSettings.showUI] property is supported at runtime.
-  ///
-  showUI,
-
   ///Can be used to check if the [PrintJobSettings.showsNumberOfCopies] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PrintJobSettings.showsNumberOfCopies.supported_platforms}
@@ -992,14 +521,6 @@ enum PrintJobSettingsProperty {
   ///Use the [PrintJobSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   showsNumberOfCopies,
-
-  ///Can be used to check if the [PrintJobSettings.showsPageRange] property is supported at runtime.
-  ///
-  showsPageRange,
-
-  ///Can be used to check if the [PrintJobSettings.showsPageSetupAccessory] property is supported at runtime.
-  ///
-  showsPageSetupAccessory,
 
   ///Can be used to check if the [PrintJobSettings.showsPaperOrientation] property is supported at runtime.
   ///
@@ -1022,38 +543,6 @@ enum PrintJobSettingsProperty {
   ///Use the [PrintJobSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   showsPaperSelectionForLoadedPapers,
-
-  ///Can be used to check if the [PrintJobSettings.showsPaperSize] property is supported at runtime.
-  ///
-  showsPaperSize,
-
-  ///Can be used to check if the [PrintJobSettings.showsPreview] property is supported at runtime.
-  ///
-  showsPreview,
-
-  ///Can be used to check if the [PrintJobSettings.showsPrintPanel] property is supported at runtime.
-  ///
-  showsPrintPanel,
-
-  ///Can be used to check if the [PrintJobSettings.showsPrintSelection] property is supported at runtime.
-  ///
-  showsPrintSelection,
-
-  ///Can be used to check if the [PrintJobSettings.showsProgressPanel] property is supported at runtime.
-  ///
-  showsProgressPanel,
-
-  ///Can be used to check if the [PrintJobSettings.showsScaling] property is supported at runtime.
-  ///
-  showsScaling,
-
-  ///Can be used to check if the [PrintJobSettings.time] property is supported at runtime.
-  ///
-  time,
-
-  ///Can be used to check if the [PrintJobSettings.verticalPagination] property is supported at runtime.
-  ///
-  verticalPagination,
 }
 
 extension _PrintJobSettingsPropertySupported on PrintJobSettings {
@@ -1064,30 +553,16 @@ extension _PrintJobSettingsPropertySupported on PrintJobSettings {
     switch (property) {
       case PrintJobSettingsProperty.animated:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.canSpawnSeparateThread:
-        return false;
-      case PrintJobSettingsProperty.collate:
-        return false;
       case PrintJobSettingsProperty.colorMode:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.copies:
-        return false;
-      case PrintJobSettingsProperty.detailedErrorReporting:
-        return false;
       case PrintJobSettingsProperty.duplexMode:
         return [
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.faxNumber:
-        return false;
-      case PrintJobSettingsProperty.firstPage:
-        return false;
       case PrintJobSettingsProperty.footerHeight:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.footerUri:
-        return false;
       case PrintJobSettingsProperty.forceRenderingQuality:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PrintJobSettingsProperty.handledByClient:
@@ -1095,29 +570,13 @@ extension _PrintJobSettingsPropertySupported on PrintJobSettings {
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.headerAndFooter:
-        return false;
       case PrintJobSettingsProperty.headerHeight:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.headerTitle:
-        return false;
-      case PrintJobSettingsProperty.horizontalPagination:
-        return false;
-      case PrintJobSettingsProperty.isHorizontallyCentered:
-        return false;
-      case PrintJobSettingsProperty.isVerticallyCentered:
-        return false;
-      case PrintJobSettingsProperty.jobDisposition:
-        return false;
       case PrintJobSettingsProperty.jobName:
         return [
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.jobSavingURL:
-        return false;
-      case PrintJobSettingsProperty.lastPage:
-        return false;
       case PrintJobSettingsProperty.margins:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PrintJobSettingsProperty.maximumContentHeight:
@@ -1127,8 +586,6 @@ extension _PrintJobSettingsPropertySupported on PrintJobSettings {
       case PrintJobSettingsProperty.mediaSize:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.mustCollate:
-        return false;
       case PrintJobSettingsProperty.numberOfPages:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PrintJobSettingsProperty.orientation:
@@ -1138,65 +595,15 @@ extension _PrintJobSettingsPropertySupported on PrintJobSettings {
         ].contains(platform ?? defaultTargetPlatform);
       case PrintJobSettingsProperty.outputType:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.pageHeight:
-        return false;
-      case PrintJobSettingsProperty.pageOrder:
-        return false;
-      case PrintJobSettingsProperty.pageRanges:
-        return false;
-      case PrintJobSettingsProperty.pageWidth:
-        return false;
-      case PrintJobSettingsProperty.pagesAcross:
-        return false;
-      case PrintJobSettingsProperty.pagesDown:
-        return false;
-      case PrintJobSettingsProperty.pagesPerSide:
-        return false;
-      case PrintJobSettingsProperty.paperName:
-        return false;
-      case PrintJobSettingsProperty.printDialogKind:
-        return false;
-      case PrintJobSettingsProperty.printerName:
-        return false;
       case PrintJobSettingsProperty.resolution:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.scalingFactor:
-        return false;
-      case PrintJobSettingsProperty.shouldPrintBackgrounds:
-        return false;
-      case PrintJobSettingsProperty.shouldPrintHeaderAndFooter:
-        return false;
-      case PrintJobSettingsProperty.shouldPrintSelectionOnly:
-        return false;
-      case PrintJobSettingsProperty.showUI:
-        return false;
       case PrintJobSettingsProperty.showsNumberOfCopies:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.showsPageRange:
-        return false;
-      case PrintJobSettingsProperty.showsPageSetupAccessory:
-        return false;
       case PrintJobSettingsProperty.showsPaperOrientation:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PrintJobSettingsProperty.showsPaperSelectionForLoadedPapers:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PrintJobSettingsProperty.showsPaperSize:
-        return false;
-      case PrintJobSettingsProperty.showsPreview:
-        return false;
-      case PrintJobSettingsProperty.showsPrintPanel:
-        return false;
-      case PrintJobSettingsProperty.showsPrintSelection:
-        return false;
-      case PrintJobSettingsProperty.showsProgressPanel:
-        return false;
-      case PrintJobSettingsProperty.showsScaling:
-        return false;
-      case PrintJobSettingsProperty.time:
-        return false;
-      case PrintJobSettingsProperty.verticalPagination:
-        return false;
     }
   }
 }

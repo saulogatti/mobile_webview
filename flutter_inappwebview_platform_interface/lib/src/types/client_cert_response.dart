@@ -30,10 +30,6 @@ class ClientCertResponse_ {
   @SupportedPlatforms(platforms: [AndroidPlatform()])
   String? keyStoreType;
 
-  ///The index of the selected certificate.
-  @SupportedPlatforms(platforms: [WindowsPlatform()])
-  int selectedCertificate;
-
   ///Indicate the [ClientCertResponseAction] to take in response of the client certificate challenge.
   ClientCertResponseAction_? action;
 
@@ -43,7 +39,6 @@ class ClientCertResponse_ {
     this.certificatePassword = "",
     @Deprecated('Use keyStoreType instead') this.androidKeyStoreType = "PKCS12",
     this.keyStoreType = "PKCS12",
-    this.selectedCertificate = -1,
     this.action = ClientCertResponseAction_.CANCEL,
   }) {
     if (action == ClientCertResponseAction_.PROCEED && !Util.isWindows) {

@@ -11,10 +11,10 @@ const _annotationsPackage = 'flutter_inappwebview_internal_annotations';
 final _coreCheckerObjectMethod =
     TypeChecker.typeNamedLiterally('ExchangeableObjectMethod', inPackage: _annotationsPackage);
 
-/// This fork ships only the Android and iOS implementations. Platform entries
-/// for macOS, Windows, Linux and Web that are still in the annotations are
-/// ignored, so they never reach the generated docs, support checks or native
-/// values.
+/// This fork ships only the Android and iOS implementations, and the
+/// annotations package only defines those two platforms. The filter stays as
+/// a guard: any other platform entry never reaches the generated docs,
+/// support checks or native values.
 const _mobileTargetPlatformNames = {
   kTargetPlatformNameAndroid,
   kTargetPlatformNameIOS,

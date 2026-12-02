@@ -34,15 +34,11 @@ class ClientCertResponse {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   String? keyStoreType;
-
-  ///The index of the selected certificate.
-  int selectedCertificate;
   ClientCertResponse({
     this.certificatePath = "",
     this.certificatePassword = "",
     @Deprecated('Use keyStoreType instead') this.androidKeyStoreType = "PKCS12",
     this.keyStoreType = "PKCS12",
-    this.selectedCertificate = -1,
     this.action = ClientCertResponseAction.CANCEL,
   }) {
     if (action == ClientCertResponseAction.PROCEED && !Util.isWindows) {
@@ -74,9 +70,6 @@ class ClientCertResponse {
       instance.certificatePath = map['certificatePath'];
     }
     instance.keyStoreType = map['keyStoreType'];
-    if (map['selectedCertificate'] != null) {
-      instance.selectedCertificate = map['selectedCertificate'];
-    }
     return instance;
   }
 
@@ -91,7 +84,6 @@ class ClientCertResponse {
       "certificatePassword": certificatePassword,
       "certificatePath": certificatePath,
       "keyStoreType": keyStoreType,
-      "selectedCertificate": selectedCertificate,
     };
   }
 
@@ -102,6 +94,6 @@ class ClientCertResponse {
 
   @override
   String toString() {
-    return 'ClientCertResponse{action: $action, certificatePassword: $certificatePassword, certificatePath: $certificatePath, keyStoreType: $keyStoreType, selectedCertificate: $selectedCertificate}';
+    return 'ClientCertResponse{action: $action, certificatePassword: $certificatePassword, certificatePath: $certificatePath, keyStoreType: $keyStoreType}';
   }
 }

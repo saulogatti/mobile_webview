@@ -15,18 +15,12 @@ class PrintJobAttributes {
   ///- Android WebView
   PrintJobColorMode? colorMode;
 
-  ///If `true`, produce detailed reports when an error occurs.
-  bool? detailedErrorReporting;
-
   ///The duplex mode to use for the print job.
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView 23+
   ///- iOS WKWebView
   PrintJobDuplexMode? duplex;
-
-  ///A fax number.
-  String? faxNumber;
 
   ///The height of the page footer.
   ///
@@ -37,9 +31,6 @@ class PrintJobAttributes {
   ///- iOS WKWebView
   double? footerHeight;
 
-  ///If `true`, a standard header and footer are added outside the margins of each page.
-  bool? headerAndFooter;
-
   ///The height of the page header.
   ///
   ///The header is measured in points from the top of [printableRect] and is above the content area.
@@ -48,27 +39,6 @@ class PrintJobAttributes {
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView
   double? headerHeight;
-
-  ///The horizontal pagination mode.
-  PrintJobPaginationMode? horizontalPagination;
-
-  ///Indicates whether the image is centered horizontally.
-  bool? isHorizontallyCentered;
-
-  ///Indicates whether only the currently selected contents should be printed.
-  bool? isSelectionOnly;
-
-  ///Indicates whether the image is centered vertically.
-  bool? isVerticallyCentered;
-
-  ///The action specified for the job.
-  PrintJobDisposition? jobDisposition;
-
-  ///An URL containing the location to which the job file will be saved when the [jobDisposition] is [PrintJobDisposition.SAVE].
-  WebUri? jobSavingURL;
-
-  ///The human-readable name of the currently selected paper size, suitable for presentation in user interfaces.
-  String? localizedPaperName;
 
   ///The margins for each printed page.
   ///Margins define the white space around the content where the left margin defines
@@ -105,24 +75,12 @@ class PrintJobAttributes {
   ///- Android WebView
   PrintJobMediaSize? mediaSize;
 
-  ///If `true`, collates output.
-  bool? mustCollate;
-
   ///The orientation of the printed content, portrait or landscape.
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   ///- iOS WKWebView
   PrintJobOrientation? orientation;
-
-  ///The number of logical pages to be tiled horizontally on a physical sheet of paper.
-  int? pagesAcross;
-
-  ///The number of logical pages to be tiled vertically on a physical sheet of paper.
-  int? pagesDown;
-
-  ///The name of the currently selected paper size.
-  String? paperName;
 
   ///The size of the paper used for printing.
   ///
@@ -147,45 +105,19 @@ class PrintJobAttributes {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
   PrintJobResolution? resolution;
-
-  ///The current scaling factor.
-  double? scalingFactor;
-
-  ///A timestamp that specifies the time at which printing should begin.
-  int? time;
-
-  ///The vertical pagination to the specified mode.
-  PrintJobPaginationMode? verticalPagination;
   PrintJobAttributes({
     this.colorMode,
-    this.detailedErrorReporting,
     this.duplex,
-    this.faxNumber,
     this.footerHeight,
-    this.headerAndFooter,
     this.headerHeight,
-    this.horizontalPagination,
-    this.isHorizontallyCentered,
-    this.isSelectionOnly,
-    this.isVerticallyCentered,
-    this.jobDisposition,
-    this.jobSavingURL,
-    this.localizedPaperName,
     this.margins,
     this.maximumContentHeight,
     this.maximumContentWidth,
     this.mediaSize,
-    this.mustCollate,
     this.orientation,
-    this.pagesAcross,
-    this.pagesDown,
-    this.paperName,
     this.paperRect,
     this.printableRect,
     this.resolution,
-    this.scalingFactor,
-    this.time,
-    this.verticalPagination,
   });
 
   ///Gets a possible [PrintJobAttributes] instance from a [Map] value.
@@ -204,7 +136,6 @@ class PrintJobAttributes {
         EnumMethod.value => PrintJobColorMode.fromValue(map['colorMode']),
         EnumMethod.name => PrintJobColorMode.byName(map['colorMode']),
       },
-      detailedErrorReporting: map['detailedErrorReporting'],
       duplex: switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => PrintJobDuplexMode.fromNativeValue(
           map['duplex'],
@@ -212,37 +143,8 @@ class PrintJobAttributes {
         EnumMethod.value => PrintJobDuplexMode.fromValue(map['duplex']),
         EnumMethod.name => PrintJobDuplexMode.byName(map['duplex']),
       },
-      faxNumber: map['faxNumber'],
       footerHeight: map['footerHeight'],
-      headerAndFooter: map['headerAndFooter'],
       headerHeight: map['headerHeight'],
-      horizontalPagination: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => PrintJobPaginationMode.fromNativeValue(
-          map['horizontalPagination'],
-        ),
-        EnumMethod.value => PrintJobPaginationMode.fromValue(
-          map['horizontalPagination'],
-        ),
-        EnumMethod.name => PrintJobPaginationMode.byName(
-          map['horizontalPagination'],
-        ),
-      },
-      isHorizontallyCentered: map['isHorizontallyCentered'],
-      isSelectionOnly: map['isSelectionOnly'],
-      isVerticallyCentered: map['isVerticallyCentered'],
-      jobDisposition: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => PrintJobDisposition.fromNativeValue(
-          map['jobDisposition'],
-        ),
-        EnumMethod.value => PrintJobDisposition.fromValue(
-          map['jobDisposition'],
-        ),
-        EnumMethod.name => PrintJobDisposition.byName(map['jobDisposition']),
-      },
-      jobSavingURL: map['jobSavingURL'] != null
-          ? WebUri(map['jobSavingURL'])
-          : null,
-      localizedPaperName: map['localizedPaperName'],
       margins: MapEdgeInsets.fromMap(map['margins']?.cast<String, dynamic>()),
       maximumContentHeight: map['maximumContentHeight'],
       maximumContentWidth: map['maximumContentWidth'],
@@ -250,7 +152,6 @@ class PrintJobAttributes {
         map['mediaSize']?.cast<String, dynamic>(),
         enumMethod: enumMethod,
       ),
-      mustCollate: map['mustCollate'],
       orientation: switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => PrintJobOrientation.fromNativeValue(
           map['orientation'],
@@ -258,9 +159,6 @@ class PrintJobAttributes {
         EnumMethod.value => PrintJobOrientation.fromValue(map['orientation']),
         EnumMethod.name => PrintJobOrientation.byName(map['orientation']),
       },
-      pagesAcross: map['pagesAcross'],
-      pagesDown: map['pagesDown'],
-      paperName: map['paperName'],
       paperRect: InAppWebViewRect.fromMap(
         map['paperRect']?.cast<String, dynamic>(),
         enumMethod: enumMethod,
@@ -273,19 +171,6 @@ class PrintJobAttributes {
         map['resolution']?.cast<String, dynamic>(),
         enumMethod: enumMethod,
       ),
-      scalingFactor: map['scalingFactor'],
-      time: map['time'],
-      verticalPagination: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => PrintJobPaginationMode.fromNativeValue(
-          map['verticalPagination'],
-        ),
-        EnumMethod.value => PrintJobPaginationMode.fromValue(
-          map['verticalPagination'],
-        ),
-        EnumMethod.name => PrintJobPaginationMode.byName(
-          map['verticalPagination'],
-        ),
-      },
     );
     return instance;
   }
@@ -298,54 +183,25 @@ class PrintJobAttributes {
         EnumMethod.value => colorMode?.toValue(),
         EnumMethod.name => colorMode?.name(),
       },
-      "detailedErrorReporting": detailedErrorReporting,
       "duplex": switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => duplex?.toNativeValue(),
         EnumMethod.value => duplex?.toValue(),
         EnumMethod.name => duplex?.name(),
       },
-      "faxNumber": faxNumber,
       "footerHeight": footerHeight,
-      "headerAndFooter": headerAndFooter,
       "headerHeight": headerHeight,
-      "horizontalPagination": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => horizontalPagination?.toNativeValue(),
-        EnumMethod.value => horizontalPagination?.toValue(),
-        EnumMethod.name => horizontalPagination?.name(),
-      },
-      "isHorizontallyCentered": isHorizontallyCentered,
-      "isSelectionOnly": isSelectionOnly,
-      "isVerticallyCentered": isVerticallyCentered,
-      "jobDisposition": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => jobDisposition?.toNativeValue(),
-        EnumMethod.value => jobDisposition?.toValue(),
-        EnumMethod.name => jobDisposition?.name(),
-      },
-      "jobSavingURL": jobSavingURL?.toString(),
-      "localizedPaperName": localizedPaperName,
       "margins": margins?.toMap(),
       "maximumContentHeight": maximumContentHeight,
       "maximumContentWidth": maximumContentWidth,
       "mediaSize": mediaSize?.toMap(enumMethod: enumMethod),
-      "mustCollate": mustCollate,
       "orientation": switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => orientation?.toNativeValue(),
         EnumMethod.value => orientation?.toValue(),
         EnumMethod.name => orientation?.name(),
       },
-      "pagesAcross": pagesAcross,
-      "pagesDown": pagesDown,
-      "paperName": paperName,
       "paperRect": paperRect?.toMap(enumMethod: enumMethod),
       "printableRect": printableRect?.toMap(enumMethod: enumMethod),
       "resolution": resolution?.toMap(enumMethod: enumMethod),
-      "scalingFactor": scalingFactor,
-      "time": time,
-      "verticalPagination": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => verticalPagination?.toNativeValue(),
-        EnumMethod.value => verticalPagination?.toValue(),
-        EnumMethod.name => verticalPagination?.name(),
-      },
     };
   }
 
@@ -356,6 +212,6 @@ class PrintJobAttributes {
 
   @override
   String toString() {
-    return 'PrintJobAttributes{colorMode: $colorMode, detailedErrorReporting: $detailedErrorReporting, duplex: $duplex, faxNumber: $faxNumber, footerHeight: $footerHeight, headerAndFooter: $headerAndFooter, headerHeight: $headerHeight, horizontalPagination: $horizontalPagination, isHorizontallyCentered: $isHorizontallyCentered, isSelectionOnly: $isSelectionOnly, isVerticallyCentered: $isVerticallyCentered, jobDisposition: $jobDisposition, jobSavingURL: $jobSavingURL, localizedPaperName: $localizedPaperName, margins: $margins, maximumContentHeight: $maximumContentHeight, maximumContentWidth: $maximumContentWidth, mediaSize: $mediaSize, mustCollate: $mustCollate, orientation: $orientation, pagesAcross: $pagesAcross, pagesDown: $pagesDown, paperName: $paperName, paperRect: $paperRect, printableRect: $printableRect, resolution: $resolution, scalingFactor: $scalingFactor, time: $time, verticalPagination: $verticalPagination}';
+    return 'PrintJobAttributes{colorMode: $colorMode, duplex: $duplex, footerHeight: $footerHeight, headerHeight: $headerHeight, margins: $margins, maximumContentHeight: $maximumContentHeight, maximumContentWidth: $maximumContentWidth, mediaSize: $mediaSize, orientation: $orientation, paperRect: $paperRect, printableRect: $printableRect, resolution: $resolution}';
   }
 }

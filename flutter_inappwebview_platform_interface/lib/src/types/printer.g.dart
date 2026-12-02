@@ -14,39 +14,20 @@ class Printer {
   ///- Android WebView
   ///- iOS WKWebView
   String? id;
-
-  ///The PostScript language level recognized by the printer.
-  int? languageLevel;
-
-  ///The printer’s name.
-  String? name;
-
-  ///A description of the printer’s make and model.
-  String? type;
-  Printer({this.id, this.languageLevel, this.name, this.type});
+  Printer({this.id});
 
   ///Gets a possible [Printer] instance from a [Map] value.
   static Printer? fromMap(Map<String, dynamic>? map, {EnumMethod? enumMethod}) {
     if (map == null) {
       return null;
     }
-    final instance = Printer(
-      id: map['id'],
-      languageLevel: map['languageLevel'],
-      name: map['name'],
-      type: map['type'],
-    );
+    final instance = Printer(id: map['id']);
     return instance;
   }
 
   ///Converts instance to a map.
   Map<String, dynamic> toMap({EnumMethod? enumMethod}) {
-    return {
-      "id": id,
-      "languageLevel": languageLevel,
-      "name": name,
-      "type": type,
-    };
+    return {"id": id};
   }
 
   ///Converts instance to a map.
@@ -56,6 +37,6 @@ class Printer {
 
   @override
   String toString() {
-    return 'Printer{id: $id, languageLevel: $languageLevel, name: $name, type: $type}';
+    return 'Printer{id: $id}';
   }
 }

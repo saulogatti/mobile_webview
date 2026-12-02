@@ -78,18 +78,6 @@ class InAppWebViewSettings {
   ///- iOS WKWebView
   bool? allowFileAccessFromFileURLs;
 
-  ///Sets whether modal dialogs are allowed.
-  ///When enabled, modal dialogs (such as `window.showModalDialog()`) are allowed.
-  ///
-  ///The default value is `false`.
-  bool? allowModalDialogs;
-
-  ///Sets whether top-level navigation to data: URLs is allowed.
-  ///When disabled, navigating to data: URLs in the top frame is blocked.
-  ///
-  ///The default value is `false`.
-  bool? allowTopNavigationToDataUrls;
-
   ///Sets whether cross-origin requests in the context of a file scheme URL should be allowed to access content from any origin.
   ///This includes access to content from other file scheme URLs or web contexts.
   ///Note that some access such as image HTML elements doesn't follow same-origin rules and isn't affected by this setting.
@@ -267,23 +255,6 @@ class InAppWebViewSettings {
   ///- Android WebView ([Official API - WebSettings.setBlockNetworkLoads](https://developer.android.com/reference/android/webkit/WebSettings#setBlockNetworkLoads(boolean)))
   bool? blockNetworkLoads;
 
-  ///When this setting is set to `false`, it disables all accelerator keys
-  ///that access features specific to a web browser, including but not limited to:
-  ///- Ctrl-F and F3 for Find on Page
-  ///- Ctrl-P for Print
-  ///- Ctrl-R and F5 for Reload
-  ///- Ctrl-Plus and Ctrl-Minus for zooming
-  ///- Ctrl-Shift-C and F12 for DevTools
-  ///Special keys for browser functions, such as Back, Forward, and Search
-  ///It does not disable accelerator keys related to movement and text editing, such as:
-  ///- Home, End, Page Up, and Page Down
-  ///- Ctrl-X, Ctrl-C, Ctrl-V
-  ///- Ctrl-A for Select All
-  ///- Ctrl-Z for Undo
-  ///
-  ///The default value is `true`.
-  bool? browserAcceleratorKeysEnabled;
-
   ///Set to `true` if the WebView should use its built-in zoom mechanisms. The default value is `true`.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -325,46 +296,11 @@ class InAppWebViewSettings {
   ///- iOS WKWebView 11.0+ ([Official API - UIScrollView.contentInsetAdjustmentBehavior](https://developer.apple.com/documentation/uikit/uiscrollview/2902261-contentinsetadjustmentbehavior))
   ScrollViewContentInsetAdjustmentBehavior? contentInsetAdjustmentBehavior;
 
-  ///Sets the CORS allowlist for this WebView.
-  ///
-  ///URI patterns must be of the form `[protocol]://[host]:[port]`, where each
-  ///component may contain the wildcard character (`*`) to match zero or more
-  ///characters. All three components are required.
-  ///
-  ///Disabling CORS checks permits resources from other origins to load
-  ///allowlisted resources. It does NOT permit the allowlisted resources
-  ///to load resources from other origins.
-  ///
-  ///Setting to `null` or an empty list clears the allowlist.
-  ///
-  ///Example patterns:
-  ///- `https://example.com:*` - All ports on example.com over HTTPS
-  ///- `*://api.myservice.com:*` - Any protocol on api.myservice.com
-  ///- `https://*.example.com:443` - HTTPS port 443 on any subdomain
-  List<String>? corsAllowlist;
-
   ///Sets the cursive font family name. The default value is `"cursive"`.
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView ([Official API - WebSettings.setCursiveFontFamily](https://developer.android.com/reference/android/webkit/WebSettings#setCursiveFontFamily(java.lang.String)))
   String? cursiveFontFamily;
-
-  ///Sets the cursor blink time in milliseconds.
-  ///This controls how frequently the text cursor blinks in input fields.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (uses system default, typically 1200ms).
-  int? cursorBlinkTime;
-
-  ///Sets whether dark mode is enabled for web content.
-  ///When enabled, websites that support the `prefers-color-scheme: dark` CSS media query
-  ///will render in dark mode.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (follows system default).
-  bool? darkMode;
 
   ///Specifying a dataDetectoryTypes value adds interactivity to web content that matches the value.
   ///For example, Safari adds a link to “apple.com” in the text “Visit apple.com” if the dataDetectorTypes property is set to [DataDetectorTypes.LINK].
@@ -414,15 +350,6 @@ class InAppWebViewSettings {
   ///- Android WebView
   Uint8List? defaultVideoPoster;
 
-  ///Sets whether animations are disabled for accessibility.
-  ///When enabled, CSS animations and transitions may be reduced or disabled
-  ///for users with motion sensitivity.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (follows system default).
-  bool? disableAnimations;
-
   ///Set to `true` to disable context menu. The default value is `false`.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -466,13 +393,6 @@ class InAppWebViewSettings {
   ///- iOS WKWebView
   bool? disableVerticalScroll;
 
-  ///Disables web security. When disabled, same-origin policy is not enforced.
-  ///
-  ///**NOTE**: Setting this to `true` is extremely dangerous and should only be used for testing.
-  ///
-  ///The default value is `false`.
-  bool? disableWebSecurity;
-
   ///Disables the action mode menu items according to menuItems flag.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -497,129 +417,11 @@ class InAppWebViewSettings {
   ///- Android WebView ([Official API - WebSettings.setDomStorageEnabled](https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setDomStorageEnabled(boolean)))
   bool? domStorageEnabled;
 
-  ///Sets the double-click distance threshold in pixels.
-  ///Two clicks within this distance are considered a double-click.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (uses system default, typically 5 pixels).
-  int? doubleClickDistance;
-
-  ///Sets the double-click time threshold in milliseconds.
-  ///Two clicks within this time are considered a double-click.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (uses system default, typically 400ms).
-  int? doubleClickTime;
-
-  ///Sets the drag threshold in pixels.
-  ///The pointer must move at least this many pixels to start a drag operation.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (uses system default, typically 8 pixels).
-  int? dragThreshold;
-
-  ///Sets whether compositing indicators are drawn.
-  ///When enabled, visual indicators are shown for compositing layers.
-  ///This is primarily useful for debugging rendering performance.
-  ///
-  ///The default value is `false`.
-  bool? drawCompositingIndicators;
-
-  ///Sets whether 2D canvas hardware acceleration is enabled.
-  ///When enabled, 2D canvas operations are accelerated using the GPU.
-  ///
-  ///The default value is `false`.
-  bool? enable2DCanvasAcceleration;
-
-  ///Sets whether caret browsing mode is enabled.
-  ///Caret browsing mode allows users to navigate through web pages using the keyboard,
-  ///with a visible caret (text cursor) that can be moved through the content.
-  ///
-  ///The default value is `false`.
-  bool? enableCaretBrowsing;
-
-  ///Sets whether Encrypted Media Extensions (EME) are enabled.
-  ///EME provides APIs for playing protected (DRM) content.
-  ///
-  ///The default value is `true` (since WPE WebKit 2.38).
-  bool? enableEncryptedMedia;
-
-  ///Sets whether JavaScript markup (<script> tags) is enabled.
-  ///When disabled, scripts embedded in HTML will not be executed.
-  ///
-  ///The default value is `true`.
-  bool? enableJavaScriptMarkup;
-
-  ///Sets whether media (audio/video) is enabled.
-  ///When disabled, media elements will not be able to play.
-  ///
-  ///The default value is `true`.
-  bool? enableMedia;
-
-  ///Sets whether the Media Capabilities API is enabled.
-  ///The Media Capabilities API provides information about the decoding abilities of the device.
-  ///
-  ///The default value is `true`.
-  bool? enableMediaCapabilities;
-
-  ///Sets whether mock capture devices are enabled.
-  ///When enabled, the browser will use mock devices for getUserMedia() instead of real hardware.
-  ///This is useful for testing.
-  ///
-  ///The default value is `false`.
-  bool? enableMockCaptureDevices;
-
-  ///Sets whether the page cache is enabled.
-  ///The page cache allows for faster back/forward navigation by keeping pages in memory.
-  ///
-  ///The default value is `true`.
-  bool? enablePageCache;
-
-  ///Sets whether text areas are resizable.
-  ///When enabled, text areas can be resized by the user.
-  ///
-  ///The default value is `true`.
-  bool? enableResizableTextAreas;
-
-  ///Sets whether smooth scrolling is enabled.
-  ///When enabled, scrolling animations are smooth instead of jumping instantly.
-  ///
-  ///The default value is `true`.
-  bool? enableSmoothScrolling;
-
-  ///Sets whether spatial navigation is enabled.
-  ///Spatial navigation allows users to navigate between focusable elements
-  ///using arrow keys instead of Tab.
-  ///
-  ///The default value is `false`.
-  bool? enableSpatialNavigation;
-
-  ///Sets whether tab key can be used to navigate to links.
-  ///When enabled, pressing Tab will focus on links in the page.
-  ///
-  ///The default value is `true`.
-  bool? enableTabsToLinks;
-
   ///Set to `true` to allow a viewport meta tag to either disable or restrict the range of user scaling. The default value is `false`.
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView
   bool? enableViewportScale;
-
-  ///Enables WebRTC support for real-time communication features.
-  ///
-  ///The default value is `true`.
-  bool? enableWebRTC;
-
-  ///Sets whether console messages are written to stdout.
-  ///When enabled, console messages from the web page will be written to the standard output.
-  ///This is useful for debugging purposes.
-  ///
-  ///The default value is `false`.
-  bool? enableWriteConsoleMessagesToStdout;
 
   ///Sets whether EnterpriseAuthenticationAppLinkPolicy if set by admin is allowed to have any
   ///effect on WebView.
@@ -646,39 +448,6 @@ class InAppWebViewSettings {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView ([Official API - WebSettings.setFixedFontFamily](https://developer.android.com/reference/android/webkit/WebSettings#setFixedFontFamily(java.lang.String)))
   String? fixedFontFamily;
-
-  ///Sets whether font antialiasing is enabled.
-  ///When enabled, fonts are rendered with antialiasing for smoother edges.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (follows system default).
-  bool? fontAntialias;
-
-  ///Sets the font DPI (dots per inch) for text rendering.
-  ///This affects the size at which fonts are rendered.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (uses system default, typically 96.0).
-  double? fontDPI;
-
-  ///Sets the font hinting style.
-  ///Hinting adjusts font outlines to improve rendering at small sizes.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (follows system default).
-  FontHintingStyle? fontHintingStyle;
-
-  ///Sets the font subpixel layout for LCD rendering.
-  ///This determines how subpixel rendering is performed based on the
-  ///physical arrangement of the display's RGB subpixels.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (follows system default).
-  FontSubpixelLayout? fontSubpixelLayout;
 
   ///Use [algorithmicDarkeningAllowed] instead.
   ///
@@ -712,17 +481,6 @@ class InAppWebViewSettings {
   @Deprecated('Use algorithmicDarkeningAllowed instead')
   ForceDarkStrategy? forceDarkStrategy;
 
-  ///Specifies whether autofill for information like names, street and email addresses, phone numbers, and arbitrary input is enabled.
-  ///
-  ///This excludes password and credit card information.
-  ///When [generalAutofillEnabled] is `false`, no suggestions appear, and no new information is saved.
-  ///When [generalAutofillEnabled] is `true`, information is saved, suggestions appear
-  ///and clicking on one will populate the form fields.
-  ///It will take effect immediately after setting.
-  ///
-  ///The default value is `true`.
-  bool? generalAutofillEnabled;
-
   ///Sets whether Geolocation is enabled. The default is `true`.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -730,25 +488,12 @@ class InAppWebViewSettings {
   ///    - Please note that in order for the Geolocation API to be usable by a page in the WebView, the following requirements must be met: - an application must have permission to access the device location, see [Manifest.permission.ACCESS_COARSE_LOCATION](https://developer.android.com/reference/android/Manifest.permission#ACCESS_COARSE_LOCATION), [Manifest.permission.ACCESS_FINE_LOCATION](https://developer.android.com/reference/android/Manifest.permission#ACCESS_FINE_LOCATION); - an application must provide an implementation of the [PlatformWebViewCreationParams.onGeolocationPermissionsShowPrompt] callback to receive notifications that a page is requesting access to location via the JavaScript Geolocation API.
   bool? geolocationEnabled;
 
-  ///A Boolean value that determines whether to listen and handle the
-  ///[PlatformWebViewCreationParams.onAcceleratorKeyPressed] event.
-  ///
-  ///The default value is `false`.
-  bool? handleAcceleratorKeyPressed;
-
   ///Boolean value to enable Hardware Acceleration in the WebView.
   ///The default value is `true`.
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView ([Official API - WebView.setLayerType](https://developer.android.com/reference/android/webkit/WebView#setLayerType(int,%20android.graphics.Paint)))
   bool? hardwareAcceleration;
-
-  ///This property is used to customize the PDF toolbar items.
-  ///
-  ///By default, it is [PdfToolbarItems.NONE] and so it displays all of the items.
-  ///Changes to this property apply to all CoreWebView2s in the same environment and using the same profile.
-  ///Changes to this setting apply only after the next navigation.
-  PdfToolbarItems? hiddenPdfToolbarItems;
 
   ///Define whether the horizontal scrollbar should be drawn or not. The default value is `true`.
   ///
@@ -768,32 +513,6 @@ class InAppWebViewSettings {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView 29+ ([Official API - View.setHorizontalScrollbarTrackDrawable](https://developer.android.com/reference/android/view/View#setHorizontalScrollbarTrackDrawable(android.graphics.drawable.Drawable)))
   Color? horizontalScrollbarTrackColor;
-
-  ///Specifies a feature policy for the `<iframe>`.
-  ///The policy defines what features are available to the `<iframe>` based on the origin of the request
-  ///(e.g. access to the microphone, camera, battery, web-share API, etc.).
-  String? iframeAllow;
-
-  ///Set to true if the `<iframe>` can activate fullscreen mode by calling the `requestFullscreen()` method.
-  bool? iframeAllowFullscreen;
-
-  ///A string that reflects the `aria-hidden` HTML attribute, indicating whether the element is exposed to an accessibility API.
-  String? iframeAriaHidden;
-
-  ///A Content Security Policy enforced for the embedded resource.
-  String? iframeCsp;
-
-  ///A string that reflects the `name` HTML attribute, containing a name by which to refer to the frame.
-  String? iframeName;
-
-  ///A string that reflects the `referrerpolicy` HTML attribute indicating which referrer to use when fetching the linked resource.
-  ReferrerPolicy? iframeReferrerPolicy;
-
-  ///A string that reflects the `role` HTML attribute, containing a WAI-ARIA role for the element.
-  String? iframeRole;
-
-  ///Applies extra restrictions to the content in the frame.
-  Set<Sandbox>? iframeSandbox;
 
   ///Set to `true` if you want that the WebView should always allow scaling of the webpage, regardless of the author's intent.
   ///The ignoresViewportScaleLimits property overrides the `user-scalable` HTML property in a webpage. The default value is `false`.
@@ -908,21 +627,6 @@ class InAppWebViewSettings {
   ///- iOS WKWebView ([Official API - UIView.isUserInteractionEnabled](https://developer.apple.com/documentation/uikit/uiview/1622577-isuserinteractionenabled))
   bool? isUserInteractionEnabled;
 
-  ///Sets whether Intelligent Tracking Prevention (ITP) is enabled.
-  ///
-  ///When ITP is enabled, resource load statistics are collected and used to decide
-  ///whether to allow or block third-party cookies and prevent user tracking.
-  ///This is similar to Safari's tracking prevention feature.
-  ///
-  ///**IMPORTANT NOTE**: When ITP is enabled, the cookie accept policy
-  ///`WEBKIT_COOKIE_POLICY_ACCEPT_NO_THIRD_PARTY` is ignored and
-  ///`WEBKIT_COOKIE_POLICY_ACCEPT_ALWAYS` is used instead.
-  ///
-  ///This is a session-level setting that should be set during WebView initialization.
-  ///
-  ///The default value is `false`.
-  bool? itpEnabled;
-
   ///Set to `false` to disable the JavaScript Bridge completely.
   ///This will affect also all the internal plugin [UserScript]s
   ///that are using the JavaScript Bridge to work.
@@ -975,12 +679,6 @@ class InAppWebViewSettings {
   ///- iOS WKWebView
   Set<String>? javaScriptBridgeOriginAllowList;
 
-  ///Sets whether JavaScript can access the clipboard.
-  ///When enabled, JavaScript can read from and write to the system clipboard.
-  ///
-  ///The default value is `false`.
-  bool? javaScriptCanAccessClipboard;
-
   ///Set to `true` to allow JavaScript open windows without user interaction. The default value is `false`.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -1016,22 +714,6 @@ class InAppWebViewSettings {
   ///- Android WebView
   ///- iOS WKWebView
   Set<String>? javaScriptHandlersOriginAllowList;
-
-  ///Sets the key repeat delay in milliseconds.
-  ///This is the time a key must be held before it starts repeating.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (uses system default, typically 400ms).
-  int? keyRepeatDelay;
-
-  ///Sets the key repeat interval in milliseconds.
-  ///This is the time between repeated key events when a key is held down.
-  ///
-  ///This is a WPE Platform setting that affects the entire display.
-  ///
-  ///The default value is `null` (uses system default, typically 80ms).
-  int? keyRepeatInterval;
 
   ///Sets the underlying layout algorithm. This will cause a re-layout of the WebView.
   ///
@@ -1078,12 +760,6 @@ class InAppWebViewSettings {
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView ([Official API - UIScrollView.maximumZoomScale](https://developer.apple.com/documentation/uikit/uiscrollview/1619408-maximumzoomscale))
   double? maximumZoomScale;
-
-  ///Sets the media content types that require hardware support.
-  ///This is a comma-separated list of media content types.
-  ///
-  ///The default value is `null` (uses system default).
-  String? mediaContentTypesRequiringHardwareSupport;
 
   ///Set to `true` to prevent HTML5 audio or video from autoplaying. The default value is `true`.
   ///
@@ -1148,22 +824,6 @@ class InAppWebViewSettings {
   ///- Android WebView ([Official API - WebView.setNetworkAvailable](https://developer.android.com/reference/android/webkit/WebView#setNetworkAvailable(boolean)))
   bool? networkAvailable;
 
-  ///Enables web pages to use the `app-region` CSS style.
-  ///
-  ///Disabling/Enabling the [nonClientRegionSupportEnabled] takes effect after the next navigation.
-  ///
-  ///When this property is `true`, then all the non-client region features will be enabled:
-  ///Draggable Regions will be enabled, they are regions on a webpage that are marked with the CSS attribute `app-region: drag/no-drag`.
-  ///When set to drag, these regions will be treated like the window's title bar,
-  ///supporting dragging of the entire WebView and its host app window;
-  ///the system menu shows upon right click, and a double click will trigger maximizing/restoration of the window size.
-  ///
-  ///When set to `false`, all non-client region support will be disabled.
-  ///The `app-region` CSS style will be ignored on web pages.
-  ///
-  ///The default value is `false`.
-  bool? nonClientRegionSupportEnabled;
-
   ///Sets whether this WebView should raster tiles when it is offscreen but attached to a window.
   ///Turning this on can avoid rendering artifacts when animating an offscreen WebView on-screen.
   ///Offscreen WebViews in this mode use more memory. The default value is `false`.
@@ -1187,42 +847,6 @@ class InAppWebViewSettings {
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS WKWebView 14.0+ ([Official API - WKWebView.pageZoom](https://developer.apple.com/documentation/webkit/wkwebview/3516411-pagezoom))
   double? pageZoom;
-
-  ///Specifies whether autosave for password information is enabled.
-  ///
-  ///The [passwordAutosaveEnabled] property behaves independently of the IsGeneralAutofillEnabled property.
-  ///When [passwordAutosaveEnabled] is `false`, no new password data is saved and no Save/Update Password prompts are displayed.
-  ///However, if there was password data already saved before disabling this setting, then that password
-  ///information is auto-populated, suggestions are shown and clicking on one will populate the fields.
-  ///When [passwordAutosaveEnabled] is `true`, password information is auto-populated,
-  ///suggestions are shown and clicking on one will populate the fields,
-  ///new data is saved, and a Save/Update Password prompt is displayed.
-  ///It will take effect immediately after setting.
-  ///
-  ///The default value is `false`.
-  bool? passwordAutosaveEnabled;
-
-  ///Sets the pictograph font family name.
-  ///The pictograph font family is used for rendering pictograph characters (emoji).
-  String? pictographFontFamily;
-
-  ///Pinch-zoom, referred to as "Page Scale" zoom, is performed as a post-rendering step,
-  ///it changes the page scale factor property and scales the surface the web page
-  ///is rendered onto when user performs a pinch zooming action.
-  ///
-  ///It does not change the layout but rather changes the viewport and clips the
-  ///web content, the content outside of the viewport isn't visible onscreen and users can't reach this content using mouse.
-  ///
-  ///The [pinchZoomEnabled] property enables or disables the ability of the end user
-  ///to use a pinching motion on touch input enabled devices to scale the web content in the WebView2.
-  ///When set to `false`, the end user cannot pinch zoom after the next navigation.
-  ///Disabling/Enabling [pinchZoomEnabled] only affects the end user's ability to
-  ///use pinch motions and does not change the page scale factor.
-  ///This API only affects the Page Scale zoom and has no effect on the existing
-  ///browser zoom properties or other end user mechanisms for zooming.
-  ///
-  ///The default value is `true`.
-  bool? pinchZoomEnabled;
 
   ///Set to `true` to allow internal plugin [UserScript]s only on the main frame.
   ///
@@ -1287,25 +911,6 @@ class InAppWebViewSettings {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView ([Official API - WebView.setRendererPriorityPolicy](https://developer.android.com/reference/android/webkit/WebView#setRendererPriorityPolicy(int,%20boolean)))
   RendererPriorityPolicy? rendererPriorityPolicy;
-
-  ///[reputationCheckingRequired] is used to control whether SmartScreen enabled or not.
-  ///
-  ///SmartScreen helps webviews identify reported phishing and malware websites and also helps users make informed decisions about downloads.
-  ///SmartScreen is enabled or disabled for all CoreWebView2s using the same user data folder.
-  ///If [reputationCheckingRequired] is true for any CoreWebView2 using the same user data folder, then SmartScreen is enabled.
-  ///If [reputationCheckingRequired] is false for all CoreWebView2 using the same user data folder, then SmartScreen is disabled.
-  ///When it is changed, the change will be applied to all WebViews using the same user data folder on the next navigation or download.
-  ///If the newly created CoreWebview2 does not set SmartScreen to `false`,
-  ///when navigating(Such as Navigate(), LoadDataUrl(), ExecuteScript(), etc.), the default value will be applied to all CoreWebview2 using the same user data folder.
-  ///SmartScreen of WebView2 apps can be controlled by Windows system setting "SmartScreen for Microsoft Edge", specially,
-  ///for WebView2 in Windows Store apps, SmartScreen is controlled by another Windows system setting "SmartScreen for Microsoft Store apps".
-  ///When the Windows setting is enabled, the SmartScreen operates under the control of the [reputationCheckingRequired].
-  ///When the Windows setting is disabled, the SmartScreen will be disabled regardless of the [reputationCheckingRequired] value set in WebView2 apps.
-  ///In other words, under this circumstance the value of [reputationCheckingRequired] will be saved but overridden by system setting.
-  ///Upon re-enabling the Windows setting, the CoreWebview2 will reference the [reputationCheckingRequired] to determine the SmartScreen status.
-  ///
-  ///The default value is `true`.
-  bool? reputationCheckingRequired;
 
   ///Set an allow-list of origins to receive the X-Requested-With HTTP header from the WebView owning the passed [InAppWebViewSettings].
   ///
@@ -1372,14 +977,6 @@ class InAppWebViewSettings {
   ///- Android WebView ([Official API - WebView.setScrollBarStyle](https://developer.android.com/reference/android/webkit/WebView#setScrollBarStyle(int)))
   ScrollBarStyle? scrollBarStyle;
 
-  ///The multiplier applied to the scroll amount for the WebView.
-  ///
-  ///This value determines how much the content will scroll in response to user input.
-  ///A higher value means faster scrolling, while a lower value means slower scrolling.
-  ///
-  ///The default value is `1`.
-  int? scrollMultiplier;
-
   ///Defines whether scrollbars will fade when the view is not scrolling.
   ///The default value is `true`.
   ///
@@ -1429,15 +1026,6 @@ class InAppWebViewSettings {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView ([Official API - WebSettings.setStandardFontFamily](https://developer.android.com/reference/android/webkit/WebSettings?hl=en#setStandardFontFamily(java.lang.String)))
   String? standardFontFamily;
-
-  ///Specifies whether the status bar is displayed.
-  ///
-  ///The status bar is usually displayed in the lower left of the WebView and
-  ///shows things such as the URI of a link when the user hovers over it and other information.
-  ///The status bar UI can be altered by web content and should not be considered secure.
-  ///
-  ///The default value is `true`.
-  bool? statusBarEnabled;
 
   ///Sets whether the WebView supports multiple windows.
   ///If set to `true`, [PlatformWebViewCreationParams.onCreateWindow] event must be implemented by the host application. The default value is `false`.
@@ -1682,13 +1270,6 @@ class InAppWebViewSettings {
   ///- Android WebView 29+ ([Official API - View.setVerticalScrollbarTrackDrawable](https://developer.android.com/reference/android/view/View#setVerticalScrollbarTrackDrawable(android.graphics.drawable.Drawable)))
   Color? verticalScrollbarTrackColor;
 
-  ///Sets the range of UDP ports for WebRTC connections.
-  ///
-  ///The format is "minPort:maxPort", for example "10000:10100".
-  ///
-  ///The default value is `null` (uses system default).
-  String? webRTCUdpPortsRange;
-
   ///Use a [WebViewAssetLoader] instance to load local files including application's static assets and resources using http(s):// URLs.
   ///Loading local files using web-like URLs instead of `file://` is desirable as it is compatible with the Same-Origin policy.
   ///
@@ -1845,63 +1426,9 @@ class InAppWebViewSettings {
     this.javaScriptBridgeForMainFrameOnly,
     this.pluginScriptsOriginAllowList,
     this.pluginScriptsForMainFrameOnly = false,
-    this.scrollMultiplier = 1,
-    this.statusBarEnabled = true,
-    this.browserAcceleratorKeysEnabled = true,
-    this.generalAutofillEnabled = true,
-    this.passwordAutosaveEnabled = false,
-    this.pinchZoomEnabled = true,
-    this.hiddenPdfToolbarItems = PdfToolbarItems.NONE,
-    this.reputationCheckingRequired = true,
-    this.nonClientRegionSupportEnabled = false,
     this.isUserInteractionEnabled = true,
-    this.handleAcceleratorKeyPressed = false,
     this.alpha,
     this.useOnShowFileChooser,
-    this.iframeAllow,
-    this.iframeAllowFullscreen,
-    this.iframeSandbox,
-    this.iframeReferrerPolicy,
-    this.iframeName,
-    this.iframeCsp,
-    this.iframeRole,
-    this.iframeAriaHidden,
-    this.enableWriteConsoleMessagesToStdout = false,
-    this.enableSmoothScrolling = true,
-    this.enableCaretBrowsing = false,
-    this.enablePageCache = true,
-    this.drawCompositingIndicators = false,
-    this.enableResizableTextAreas = true,
-    this.enableTabsToLinks = true,
-    this.enableSpatialNavigation = false,
-    this.pictographFontFamily,
-    this.corsAllowlist,
-    this.itpEnabled = false,
-    this.darkMode,
-    this.disableAnimations,
-    this.fontAntialias,
-    this.fontHintingStyle,
-    this.fontSubpixelLayout,
-    this.fontDPI,
-    this.cursorBlinkTime,
-    this.doubleClickDistance,
-    this.doubleClickTime,
-    this.dragThreshold,
-    this.keyRepeatDelay,
-    this.keyRepeatInterval,
-    this.javaScriptCanAccessClipboard = false,
-    this.allowModalDialogs = false,
-    this.disableWebSecurity = false,
-    this.enableWebRTC = true,
-    this.webRTCUdpPortsRange,
-    this.enableMedia = true,
-    this.enableEncryptedMedia = true,
-    this.enableMediaCapabilities = true,
-    this.enableMockCaptureDevices = false,
-    this.mediaContentTypesRequiringHardwareSupport,
-    this.enableJavaScriptMarkup = true,
-    this.enable2DCanvasAcceleration = false,
-    this.allowTopNavigationToDataUrls = false,
   }) {
     minimumFontSize ??= Util.isAndroid ? 8 : 0;
     assert(
@@ -1941,15 +1468,9 @@ class InAppWebViewSettings {
           : null,
       alpha: map['alpha'],
       appCachePath: map['appCachePath'],
-      corsAllowlist: map['corsAllowlist'] != null
-          ? List<String>.from(map['corsAllowlist']!.cast<String>())
-          : null,
-      cursorBlinkTime: map['cursorBlinkTime'],
-      darkMode: map['darkMode'],
       defaultVideoPoster: map['defaultVideoPoster'] != null
           ? Uint8List.fromList(map['defaultVideoPoster'].cast<int>())
           : null,
-      disableAnimations: map['disableAnimations'],
       disabledActionModeMenuItems: switch (enumMethod ??
           EnumMethod.nativeValue) {
         EnumMethod.nativeValue => ActionModeMenuItem.fromNativeValue(
@@ -1961,27 +1482,6 @@ class InAppWebViewSettings {
         EnumMethod.name => ActionModeMenuItem.byName(
           map['disabledActionModeMenuItems'],
         ),
-      },
-      doubleClickDistance: map['doubleClickDistance'],
-      doubleClickTime: map['doubleClickTime'],
-      dragThreshold: map['dragThreshold'],
-      fontAntialias: map['fontAntialias'],
-      fontDPI: map['fontDPI'],
-      fontHintingStyle: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => FontHintingStyle.fromNativeValue(
-          map['fontHintingStyle'],
-        ),
-        EnumMethod.value => FontHintingStyle.fromValue(map['fontHintingStyle']),
-        EnumMethod.name => FontHintingStyle.byName(map['fontHintingStyle']),
-      },
-      fontSubpixelLayout: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => FontSubpixelLayout.fromNativeValue(
-          map['fontSubpixelLayout'],
-        ),
-        EnumMethod.value => FontSubpixelLayout.fromValue(
-          map['fontSubpixelLayout'],
-        ),
-        EnumMethod.name => FontSubpixelLayout.byName(map['fontSubpixelLayout']),
       },
       forceDark: switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => ForceDark.fromNativeValue(map['forceDark']),
@@ -2009,32 +1509,6 @@ class InAppWebViewSettings {
               map['horizontalScrollbarTrackColor'],
             )
           : null,
-      iframeAllow: map['iframeAllow'],
-      iframeAllowFullscreen: map['iframeAllowFullscreen'],
-      iframeAriaHidden: map['iframeAriaHidden'],
-      iframeCsp: map['iframeCsp'],
-      iframeName: map['iframeName'],
-      iframeReferrerPolicy: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => ReferrerPolicy.fromNativeValue(
-          map['iframeReferrerPolicy'],
-        ),
-        EnumMethod.value => ReferrerPolicy.fromValue(
-          map['iframeReferrerPolicy'],
-        ),
-        EnumMethod.name => ReferrerPolicy.byName(map['iframeReferrerPolicy']),
-      },
-      iframeRole: map['iframeRole'],
-      iframeSandbox: map['iframeSandbox'] != null
-          ? Set<Sandbox>.from(
-              map['iframeSandbox'].map(
-                (e) => switch (enumMethod ?? EnumMethod.nativeValue) {
-                  EnumMethod.nativeValue => Sandbox.fromNativeValue(e),
-                  EnumMethod.value => Sandbox.fromValue(e),
-                  EnumMethod.name => Sandbox.byName(e),
-                }!,
-              ),
-            )
-          : null,
       javaScriptBridgeForMainFrameOnly: map['javaScriptBridgeForMainFrameOnly'],
       javaScriptBridgeOriginAllowList:
           map['javaScriptBridgeOriginAllowList'] != null
@@ -2050,8 +1524,6 @@ class InAppWebViewSettings {
               map['javaScriptHandlersOriginAllowList']!.cast<String>(),
             )
           : null,
-      keyRepeatDelay: map['keyRepeatDelay'],
-      keyRepeatInterval: map['keyRepeatInterval'],
       layoutAlgorithm: switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => LayoutAlgorithm.fromNativeValue(
           map['layoutAlgorithm'],
@@ -2062,8 +1534,6 @@ class InAppWebViewSettings {
       maximumViewportInset: MapEdgeInsets.fromMap(
         map['maximumViewportInset']?.cast<String, dynamic>(),
       ),
-      mediaContentTypesRequiringHardwareSupport:
-          map['mediaContentTypesRequiringHardwareSupport'],
       mediaType: map['mediaType'],
       minimumFontSize: map['minimumFontSize'],
       minimumViewportInset: MapEdgeInsets.fromMap(
@@ -2077,7 +1547,6 @@ class InAppWebViewSettings {
         EnumMethod.name => MixedContentMode.byName(map['mixedContentMode']),
       },
       networkAvailable: map['networkAvailable'],
-      pictographFontFamily: map['pictographFontFamily'],
       pluginScriptsOriginAllowList: map['pluginScriptsOriginAllowList'] != null
           ? Set<String>.from(
               map['pluginScriptsOriginAllowList']!.cast<String>(),
@@ -2122,7 +1591,6 @@ class InAppWebViewSettings {
               map['verticalScrollbarTrackColor'],
             )
           : null,
-      webRTCUdpPortsRange: map['webRTCUdpPortsRange'],
       webViewAssetLoader: WebViewAssetLoader.fromMap(
         map['webViewAssetLoader']?.cast<String, dynamic>(),
         enumMethod: enumMethod,
@@ -2135,8 +1603,6 @@ class InAppWebViewSettings {
     instance.allowContentAccess = map['allowContentAccess'];
     instance.allowFileAccess = map['allowFileAccess'];
     instance.allowFileAccessFromFileURLs = map['allowFileAccessFromFileURLs'];
-    instance.allowModalDialogs = map['allowModalDialogs'];
-    instance.allowTopNavigationToDataUrls = map['allowTopNavigationToDataUrls'];
     instance.allowUniversalAccessFromFileURLs =
         map['allowUniversalAccessFromFileURLs'];
     instance.allowsAirPlayForMediaPlayback =
@@ -2155,8 +1621,6 @@ class InAppWebViewSettings {
         map['automaticallyAdjustsScrollIndicatorInsets'];
     instance.blockNetworkImage = map['blockNetworkImage'];
     instance.blockNetworkLoads = map['blockNetworkLoads'];
-    instance.browserAcceleratorKeysEnabled =
-        map['browserAcceleratorKeysEnabled'];
     instance.builtInZoomControls = map['builtInZoomControls'];
     instance.cacheEnabled = map['cacheEnabled'];
     instance.cacheMode = switch (enumMethod ?? EnumMethod.nativeValue) {
@@ -2216,45 +1680,16 @@ class InAppWebViewSettings {
     instance.disableLongPressContextMenuOnLinks =
         map['disableLongPressContextMenuOnLinks'];
     instance.disableVerticalScroll = map['disableVerticalScroll'];
-    instance.disableWebSecurity = map['disableWebSecurity'];
     instance.disallowOverScroll = map['disallowOverScroll'];
     instance.displayZoomControls = map['displayZoomControls'];
     instance.domStorageEnabled = map['domStorageEnabled'];
-    instance.drawCompositingIndicators = map['drawCompositingIndicators'];
-    instance.enable2DCanvasAcceleration = map['enable2DCanvasAcceleration'];
-    instance.enableCaretBrowsing = map['enableCaretBrowsing'];
-    instance.enableEncryptedMedia = map['enableEncryptedMedia'];
-    instance.enableJavaScriptMarkup = map['enableJavaScriptMarkup'];
-    instance.enableMedia = map['enableMedia'];
-    instance.enableMediaCapabilities = map['enableMediaCapabilities'];
-    instance.enableMockCaptureDevices = map['enableMockCaptureDevices'];
-    instance.enablePageCache = map['enablePageCache'];
-    instance.enableResizableTextAreas = map['enableResizableTextAreas'];
-    instance.enableSmoothScrolling = map['enableSmoothScrolling'];
-    instance.enableSpatialNavigation = map['enableSpatialNavigation'];
-    instance.enableTabsToLinks = map['enableTabsToLinks'];
     instance.enableViewportScale = map['enableViewportScale'];
-    instance.enableWebRTC = map['enableWebRTC'];
-    instance.enableWriteConsoleMessagesToStdout =
-        map['enableWriteConsoleMessagesToStdout'];
     instance.enterpriseAuthenticationAppLinkPolicyEnabled =
         map['enterpriseAuthenticationAppLinkPolicyEnabled'];
     instance.fantasyFontFamily = map['fantasyFontFamily'];
     instance.fixedFontFamily = map['fixedFontFamily'];
-    instance.generalAutofillEnabled = map['generalAutofillEnabled'];
     instance.geolocationEnabled = map['geolocationEnabled'];
-    instance.handleAcceleratorKeyPressed = map['handleAcceleratorKeyPressed'];
     instance.hardwareAcceleration = map['hardwareAcceleration'];
-    instance.hiddenPdfToolbarItems = switch (enumMethod ??
-        EnumMethod.nativeValue) {
-      EnumMethod.nativeValue => PdfToolbarItems.fromNativeValue(
-        map['hiddenPdfToolbarItems'],
-      ),
-      EnumMethod.value => PdfToolbarItems.fromValue(
-        map['hiddenPdfToolbarItems'],
-      ),
-      EnumMethod.name => PdfToolbarItems.byName(map['hiddenPdfToolbarItems']),
-    };
     instance.horizontalScrollBarEnabled = map['horizontalScrollBarEnabled'];
     instance.ignoresViewportScaleLimits = map['ignoresViewportScaleLimits'];
     instance.incognito = map['incognito'];
@@ -2272,9 +1707,7 @@ class InAppWebViewSettings {
         map['isSiteSpecificQuirksModeEnabled'];
     instance.isTextInteractionEnabled = map['isTextInteractionEnabled'];
     instance.isUserInteractionEnabled = map['isUserInteractionEnabled'];
-    instance.itpEnabled = map['itpEnabled'];
     instance.javaScriptBridgeEnabled = map['javaScriptBridgeEnabled'];
-    instance.javaScriptCanAccessClipboard = map['javaScriptCanAccessClipboard'];
     instance.javaScriptCanOpenWindowsAutomatically =
         map['javaScriptCanOpenWindowsAutomatically'];
     instance.javaScriptEnabled = map['javaScriptEnabled'];
@@ -2288,8 +1721,6 @@ class InAppWebViewSettings {
     instance.minimumLogicalFontSize = map['minimumLogicalFontSize'];
     instance.minimumZoomScale = map['minimumZoomScale'];
     instance.needInitialFocus = map['needInitialFocus'];
-    instance.nonClientRegionSupportEnabled =
-        map['nonClientRegionSupportEnabled'];
     instance.offscreenPreRaster = map['offscreenPreRaster'];
     instance.overScrollMode = switch (enumMethod ?? EnumMethod.nativeValue) {
       EnumMethod.nativeValue => OverScrollMode.fromNativeValue(
@@ -2299,8 +1730,6 @@ class InAppWebViewSettings {
       EnumMethod.name => OverScrollMode.byName(map['overScrollMode']),
     };
     instance.pageZoom = map['pageZoom'];
-    instance.passwordAutosaveEnabled = map['passwordAutosaveEnabled'];
-    instance.pinchZoomEnabled = map['pinchZoomEnabled'];
     instance.pluginScriptsForMainFrameOnly =
         map['pluginScriptsForMainFrameOnly'];
     instance.preferredContentMode = switch (enumMethod ??
@@ -2315,7 +1744,6 @@ class InAppWebViewSettings {
         map['preferredContentMode'],
       ),
     };
-    instance.reputationCheckingRequired = map['reputationCheckingRequired'];
     instance.resourceCustomSchemes = map['resourceCustomSchemes'] != null
         ? List<String>.from(map['resourceCustomSchemes']!.cast<String>())
         : null;
@@ -2329,7 +1757,6 @@ class InAppWebViewSettings {
       EnumMethod.value => ScrollBarStyle.fromValue(map['scrollBarStyle']),
       EnumMethod.name => ScrollBarStyle.byName(map['scrollBarStyle']),
     };
-    instance.scrollMultiplier = map['scrollMultiplier'];
     instance.scrollbarFadingEnabled = map['scrollbarFadingEnabled'];
     instance.scrollsToTop = map['scrollsToTop'];
     instance.selectionGranularity = switch (enumMethod ??
@@ -2348,7 +1775,6 @@ class InAppWebViewSettings {
     instance.sharedCookiesEnabled = map['sharedCookiesEnabled'];
     instance.shouldPrintBackgrounds = map['shouldPrintBackgrounds'];
     instance.standardFontFamily = map['standardFontFamily'];
-    instance.statusBarEnabled = map['statusBarEnabled'];
     instance.supportMultipleWindows = map['supportMultipleWindows'];
     instance.supportZoom = map['supportZoom'];
     instance.suppressesIncrementalRendering =
@@ -2393,8 +1819,6 @@ class InAppWebViewSettings {
       "allowContentAccess": allowContentAccess,
       "allowFileAccess": allowFileAccess,
       "allowFileAccessFromFileURLs": allowFileAccessFromFileURLs,
-      "allowModalDialogs": allowModalDialogs,
-      "allowTopNavigationToDataUrls": allowTopNavigationToDataUrls,
       "allowUniversalAccessFromFileURLs": allowUniversalAccessFromFileURLs,
       "allowingReadAccessTo": allowingReadAccessTo?.toString(),
       "allowsAirPlayForMediaPlayback": allowsAirPlayForMediaPlayback,
@@ -2414,7 +1838,6 @@ class InAppWebViewSettings {
           automaticallyAdjustsScrollIndicatorInsets,
       "blockNetworkImage": blockNetworkImage,
       "blockNetworkLoads": blockNetworkLoads,
-      "browserAcceleratorKeysEnabled": browserAcceleratorKeysEnabled,
       "builtInZoomControls": builtInZoomControls,
       "cacheEnabled": cacheEnabled,
       "cacheMode": switch (enumMethod ?? EnumMethod.nativeValue) {
@@ -2433,10 +1856,7 @@ class InAppWebViewSettings {
         EnumMethod.value => contentInsetAdjustmentBehavior?.toValue(),
         EnumMethod.name => contentInsetAdjustmentBehavior?.name(),
       },
-      "corsAllowlist": corsAllowlist,
       "cursiveFontFamily": cursiveFontFamily,
-      "cursorBlinkTime": cursorBlinkTime,
-      "darkMode": darkMode,
       "dataDetectorTypes": dataDetectorTypes
           ?.map(
             (e) => switch (enumMethod ?? EnumMethod.nativeValue) {
@@ -2456,14 +1876,12 @@ class InAppWebViewSettings {
       "defaultFontSize": defaultFontSize,
       "defaultTextEncodingName": defaultTextEncodingName,
       "defaultVideoPoster": defaultVideoPoster,
-      "disableAnimations": disableAnimations,
       "disableContextMenu": disableContextMenu,
       "disableDefaultErrorPage": disableDefaultErrorPage,
       "disableHorizontalScroll": disableHorizontalScroll,
       "disableInputAccessoryView": disableInputAccessoryView,
       "disableLongPressContextMenuOnLinks": disableLongPressContextMenuOnLinks,
       "disableVerticalScroll": disableVerticalScroll,
-      "disableWebSecurity": disableWebSecurity,
       "disabledActionModeMenuItems": switch (enumMethod ??
           EnumMethod.nativeValue) {
         EnumMethod.nativeValue => disabledActionModeMenuItems?.toNativeValue(),
@@ -2473,41 +1891,11 @@ class InAppWebViewSettings {
       "disallowOverScroll": disallowOverScroll,
       "displayZoomControls": displayZoomControls,
       "domStorageEnabled": domStorageEnabled,
-      "doubleClickDistance": doubleClickDistance,
-      "doubleClickTime": doubleClickTime,
-      "dragThreshold": dragThreshold,
-      "drawCompositingIndicators": drawCompositingIndicators,
-      "enable2DCanvasAcceleration": enable2DCanvasAcceleration,
-      "enableCaretBrowsing": enableCaretBrowsing,
-      "enableEncryptedMedia": enableEncryptedMedia,
-      "enableJavaScriptMarkup": enableJavaScriptMarkup,
-      "enableMedia": enableMedia,
-      "enableMediaCapabilities": enableMediaCapabilities,
-      "enableMockCaptureDevices": enableMockCaptureDevices,
-      "enablePageCache": enablePageCache,
-      "enableResizableTextAreas": enableResizableTextAreas,
-      "enableSmoothScrolling": enableSmoothScrolling,
-      "enableSpatialNavigation": enableSpatialNavigation,
-      "enableTabsToLinks": enableTabsToLinks,
       "enableViewportScale": enableViewportScale,
-      "enableWebRTC": enableWebRTC,
-      "enableWriteConsoleMessagesToStdout": enableWriteConsoleMessagesToStdout,
       "enterpriseAuthenticationAppLinkPolicyEnabled":
           enterpriseAuthenticationAppLinkPolicyEnabled,
       "fantasyFontFamily": fantasyFontFamily,
       "fixedFontFamily": fixedFontFamily,
-      "fontAntialias": fontAntialias,
-      "fontDPI": fontDPI,
-      "fontHintingStyle": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => fontHintingStyle?.toNativeValue(),
-        EnumMethod.value => fontHintingStyle?.toValue(),
-        EnumMethod.name => fontHintingStyle?.name(),
-      },
-      "fontSubpixelLayout": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => fontSubpixelLayout?.toNativeValue(),
-        EnumMethod.value => fontSubpixelLayout?.toValue(),
-        EnumMethod.name => fontSubpixelLayout?.name(),
-      },
       "forceDark": switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => forceDark?.toNativeValue(),
         EnumMethod.value => forceDark?.toValue(),
@@ -2518,38 +1906,11 @@ class InAppWebViewSettings {
         EnumMethod.value => forceDarkStrategy?.toValue(),
         EnumMethod.name => forceDarkStrategy?.name(),
       },
-      "generalAutofillEnabled": generalAutofillEnabled,
       "geolocationEnabled": geolocationEnabled,
-      "handleAcceleratorKeyPressed": handleAcceleratorKeyPressed,
       "hardwareAcceleration": hardwareAcceleration,
-      "hiddenPdfToolbarItems": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => hiddenPdfToolbarItems?.toNativeValue(),
-        EnumMethod.value => hiddenPdfToolbarItems?.toValue(),
-        EnumMethod.name => hiddenPdfToolbarItems?.name(),
-      },
       "horizontalScrollBarEnabled": horizontalScrollBarEnabled,
       "horizontalScrollbarThumbColor": horizontalScrollbarThumbColor?.toHex(),
       "horizontalScrollbarTrackColor": horizontalScrollbarTrackColor?.toHex(),
-      "iframeAllow": iframeAllow,
-      "iframeAllowFullscreen": iframeAllowFullscreen,
-      "iframeAriaHidden": iframeAriaHidden,
-      "iframeCsp": iframeCsp,
-      "iframeName": iframeName,
-      "iframeReferrerPolicy": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => iframeReferrerPolicy?.toNativeValue(),
-        EnumMethod.value => iframeReferrerPolicy?.toValue(),
-        EnumMethod.name => iframeReferrerPolicy?.name(),
-      },
-      "iframeRole": iframeRole,
-      "iframeSandbox": iframeSandbox
-          ?.map(
-            (e) => switch (enumMethod ?? EnumMethod.nativeValue) {
-              EnumMethod.nativeValue => e.toNativeValue(),
-              EnumMethod.value => e.toValue(),
-              EnumMethod.name => e.name(),
-            },
-          )
-          .toList(),
       "ignoresViewportScaleLimits": ignoresViewportScaleLimits,
       "incognito": incognito,
       "initialScale": initialScale,
@@ -2563,20 +1924,16 @@ class InAppWebViewSettings {
       "isSiteSpecificQuirksModeEnabled": isSiteSpecificQuirksModeEnabled,
       "isTextInteractionEnabled": isTextInteractionEnabled,
       "isUserInteractionEnabled": isUserInteractionEnabled,
-      "itpEnabled": itpEnabled,
       "javaScriptBridgeEnabled": javaScriptBridgeEnabled,
       "javaScriptBridgeForMainFrameOnly": javaScriptBridgeForMainFrameOnly,
       "javaScriptBridgeOriginAllowList": javaScriptBridgeOriginAllowList
           ?.toList(),
-      "javaScriptCanAccessClipboard": javaScriptCanAccessClipboard,
       "javaScriptCanOpenWindowsAutomatically":
           javaScriptCanOpenWindowsAutomatically,
       "javaScriptEnabled": javaScriptEnabled,
       "javaScriptHandlersForMainFrameOnly": javaScriptHandlersForMainFrameOnly,
       "javaScriptHandlersOriginAllowList": javaScriptHandlersOriginAllowList
           ?.toList(),
-      "keyRepeatDelay": keyRepeatDelay,
-      "keyRepeatInterval": keyRepeatInterval,
       "layoutAlgorithm": switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => layoutAlgorithm?.toNativeValue(),
         EnumMethod.value => layoutAlgorithm?.toValue(),
@@ -2587,8 +1944,6 @@ class InAppWebViewSettings {
       "loadsImagesAutomatically": loadsImagesAutomatically,
       "maximumViewportInset": maximumViewportInset?.toMap(),
       "maximumZoomScale": maximumZoomScale,
-      "mediaContentTypesRequiringHardwareSupport":
-          mediaContentTypesRequiringHardwareSupport,
       "mediaPlaybackRequiresUserGesture": mediaPlaybackRequiresUserGesture,
       "mediaType": mediaType,
       "minimumFontSize": minimumFontSize,
@@ -2602,7 +1957,6 @@ class InAppWebViewSettings {
       },
       "needInitialFocus": needInitialFocus,
       "networkAvailable": networkAvailable,
-      "nonClientRegionSupportEnabled": nonClientRegionSupportEnabled,
       "offscreenPreRaster": offscreenPreRaster,
       "overScrollMode": switch (enumMethod ?? EnumMethod.nativeValue) {
         EnumMethod.nativeValue => overScrollMode?.toNativeValue(),
@@ -2610,9 +1964,6 @@ class InAppWebViewSettings {
         EnumMethod.name => overScrollMode?.name(),
       },
       "pageZoom": pageZoom,
-      "passwordAutosaveEnabled": passwordAutosaveEnabled,
-      "pictographFontFamily": pictographFontFamily,
-      "pinchZoomEnabled": pinchZoomEnabled,
       "pluginScriptsForMainFrameOnly": pluginScriptsForMainFrameOnly,
       "pluginScriptsOriginAllowList": pluginScriptsOriginAllowList?.toList(),
       "preferredContentMode": switch (enumMethod ?? EnumMethod.nativeValue) {
@@ -2625,7 +1976,6 @@ class InAppWebViewSettings {
       "rendererPriorityPolicy": rendererPriorityPolicy?.toMap(
         enumMethod: enumMethod,
       ),
-      "reputationCheckingRequired": reputationCheckingRequired,
       "requestedWithHeaderOriginAllowList": requestedWithHeaderOriginAllowList
           ?.toList(),
       "resourceCustomSchemes": resourceCustomSchemes,
@@ -2639,7 +1989,6 @@ class InAppWebViewSettings {
         EnumMethod.value => scrollBarStyle?.toValue(),
         EnumMethod.name => scrollBarStyle?.name(),
       },
-      "scrollMultiplier": scrollMultiplier,
       "scrollbarFadingEnabled": scrollbarFadingEnabled,
       "scrollsToTop": scrollsToTop,
       "selectionGranularity": switch (enumMethod ?? EnumMethod.nativeValue) {
@@ -2651,7 +2000,6 @@ class InAppWebViewSettings {
       "sharedCookiesEnabled": sharedCookiesEnabled,
       "shouldPrintBackgrounds": shouldPrintBackgrounds,
       "standardFontFamily": standardFontFamily,
-      "statusBarEnabled": statusBarEnabled,
       "supportMultipleWindows": supportMultipleWindows,
       "supportZoom": supportZoom,
       "suppressesIncrementalRendering": suppressesIncrementalRendering,
@@ -2683,7 +2031,6 @@ class InAppWebViewSettings {
       },
       "verticalScrollbarThumbColor": verticalScrollbarThumbColor?.toHex(),
       "verticalScrollbarTrackColor": verticalScrollbarTrackColor?.toHex(),
-      "webRTCUdpPortsRange": webRTCUdpPortsRange,
       "webViewAssetLoader": webViewAssetLoader?.toMap(enumMethod: enumMethod),
     };
   }
@@ -2700,7 +2047,7 @@ class InAppWebViewSettings {
 
   @override
   String toString() {
-    return 'InAppWebViewSettings{accessibilityIgnoresInvertColors: $accessibilityIgnoresInvertColors, algorithmicDarkeningAllowed: $algorithmicDarkeningAllowed, allowBackgroundAudioPlaying: $allowBackgroundAudioPlaying, allowContentAccess: $allowContentAccess, allowFileAccess: $allowFileAccess, allowFileAccessFromFileURLs: $allowFileAccessFromFileURLs, allowModalDialogs: $allowModalDialogs, allowTopNavigationToDataUrls: $allowTopNavigationToDataUrls, allowUniversalAccessFromFileURLs: $allowUniversalAccessFromFileURLs, allowingReadAccessTo: $allowingReadAccessTo, allowsAirPlayForMediaPlayback: $allowsAirPlayForMediaPlayback, allowsBackForwardNavigationGestures: $allowsBackForwardNavigationGestures, allowsInlineMediaPlayback: $allowsInlineMediaPlayback, allowsLinkPreview: $allowsLinkPreview, allowsPictureInPictureMediaPlayback: $allowsPictureInPictureMediaPlayback, alpha: $alpha, alwaysBounceHorizontal: $alwaysBounceHorizontal, alwaysBounceVertical: $alwaysBounceVertical, appCachePath: $appCachePath, applePayAPIEnabled: $applePayAPIEnabled, applicationNameForUserAgent: $applicationNameForUserAgent, automaticallyAdjustsScrollIndicatorInsets: $automaticallyAdjustsScrollIndicatorInsets, blockNetworkImage: $blockNetworkImage, blockNetworkLoads: $blockNetworkLoads, browserAcceleratorKeysEnabled: $browserAcceleratorKeysEnabled, builtInZoomControls: $builtInZoomControls, cacheEnabled: $cacheEnabled, cacheMode: $cacheMode, contentBlockers: $contentBlockers, contentInsetAdjustmentBehavior: $contentInsetAdjustmentBehavior, corsAllowlist: $corsAllowlist, cursiveFontFamily: $cursiveFontFamily, cursorBlinkTime: $cursorBlinkTime, darkMode: $darkMode, dataDetectorTypes: $dataDetectorTypes, databaseEnabled: $databaseEnabled, decelerationRate: $decelerationRate, defaultFixedFontSize: $defaultFixedFontSize, defaultFontSize: $defaultFontSize, defaultTextEncodingName: $defaultTextEncodingName, defaultVideoPoster: $defaultVideoPoster, disableAnimations: $disableAnimations, disableContextMenu: $disableContextMenu, disableDefaultErrorPage: $disableDefaultErrorPage, disableHorizontalScroll: $disableHorizontalScroll, disableInputAccessoryView: $disableInputAccessoryView, disableLongPressContextMenuOnLinks: $disableLongPressContextMenuOnLinks, disableVerticalScroll: $disableVerticalScroll, disableWebSecurity: $disableWebSecurity, disabledActionModeMenuItems: $disabledActionModeMenuItems, disallowOverScroll: $disallowOverScroll, displayZoomControls: $displayZoomControls, domStorageEnabled: $domStorageEnabled, doubleClickDistance: $doubleClickDistance, doubleClickTime: $doubleClickTime, dragThreshold: $dragThreshold, drawCompositingIndicators: $drawCompositingIndicators, enable2DCanvasAcceleration: $enable2DCanvasAcceleration, enableCaretBrowsing: $enableCaretBrowsing, enableEncryptedMedia: $enableEncryptedMedia, enableJavaScriptMarkup: $enableJavaScriptMarkup, enableMedia: $enableMedia, enableMediaCapabilities: $enableMediaCapabilities, enableMockCaptureDevices: $enableMockCaptureDevices, enablePageCache: $enablePageCache, enableResizableTextAreas: $enableResizableTextAreas, enableSmoothScrolling: $enableSmoothScrolling, enableSpatialNavigation: $enableSpatialNavigation, enableTabsToLinks: $enableTabsToLinks, enableViewportScale: $enableViewportScale, enableWebRTC: $enableWebRTC, enableWriteConsoleMessagesToStdout: $enableWriteConsoleMessagesToStdout, enterpriseAuthenticationAppLinkPolicyEnabled: $enterpriseAuthenticationAppLinkPolicyEnabled, fantasyFontFamily: $fantasyFontFamily, fixedFontFamily: $fixedFontFamily, fontAntialias: $fontAntialias, fontDPI: $fontDPI, fontHintingStyle: $fontHintingStyle, fontSubpixelLayout: $fontSubpixelLayout, generalAutofillEnabled: $generalAutofillEnabled, geolocationEnabled: $geolocationEnabled, handleAcceleratorKeyPressed: $handleAcceleratorKeyPressed, hardwareAcceleration: $hardwareAcceleration, hiddenPdfToolbarItems: $hiddenPdfToolbarItems, horizontalScrollBarEnabled: $horizontalScrollBarEnabled, horizontalScrollbarThumbColor: $horizontalScrollbarThumbColor, horizontalScrollbarTrackColor: $horizontalScrollbarTrackColor, iframeAllow: $iframeAllow, iframeAllowFullscreen: $iframeAllowFullscreen, iframeAriaHidden: $iframeAriaHidden, iframeCsp: $iframeCsp, iframeName: $iframeName, iframeReferrerPolicy: $iframeReferrerPolicy, iframeRole: $iframeRole, iframeSandbox: $iframeSandbox, ignoresViewportScaleLimits: $ignoresViewportScaleLimits, incognito: $incognito, initialScale: $initialScale, interceptOnlyAsyncAjaxRequests: $interceptOnlyAsyncAjaxRequests, isDirectionalLockEnabled: $isDirectionalLockEnabled, isElementFullscreenEnabled: $isElementFullscreenEnabled, isFindInteractionEnabled: $isFindInteractionEnabled, isFraudulentWebsiteWarningEnabled: $isFraudulentWebsiteWarningEnabled, isInspectable: $isInspectable, isPagingEnabled: $isPagingEnabled, isSiteSpecificQuirksModeEnabled: $isSiteSpecificQuirksModeEnabled, isTextInteractionEnabled: $isTextInteractionEnabled, isUserInteractionEnabled: $isUserInteractionEnabled, itpEnabled: $itpEnabled, javaScriptBridgeEnabled: $javaScriptBridgeEnabled, javaScriptBridgeForMainFrameOnly: $javaScriptBridgeForMainFrameOnly, javaScriptBridgeOriginAllowList: $javaScriptBridgeOriginAllowList, javaScriptCanAccessClipboard: $javaScriptCanAccessClipboard, javaScriptCanOpenWindowsAutomatically: $javaScriptCanOpenWindowsAutomatically, javaScriptEnabled: $javaScriptEnabled, javaScriptHandlersForMainFrameOnly: $javaScriptHandlersForMainFrameOnly, javaScriptHandlersOriginAllowList: $javaScriptHandlersOriginAllowList, keyRepeatDelay: $keyRepeatDelay, keyRepeatInterval: $keyRepeatInterval, layoutAlgorithm: $layoutAlgorithm, limitsNavigationsToAppBoundDomains: $limitsNavigationsToAppBoundDomains, loadWithOverviewMode: $loadWithOverviewMode, loadsImagesAutomatically: $loadsImagesAutomatically, maximumViewportInset: $maximumViewportInset, maximumZoomScale: $maximumZoomScale, mediaContentTypesRequiringHardwareSupport: $mediaContentTypesRequiringHardwareSupport, mediaPlaybackRequiresUserGesture: $mediaPlaybackRequiresUserGesture, mediaType: $mediaType, minimumFontSize: $minimumFontSize, minimumLogicalFontSize: $minimumLogicalFontSize, minimumViewportInset: $minimumViewportInset, minimumZoomScale: $minimumZoomScale, mixedContentMode: $mixedContentMode, needInitialFocus: $needInitialFocus, networkAvailable: $networkAvailable, nonClientRegionSupportEnabled: $nonClientRegionSupportEnabled, offscreenPreRaster: $offscreenPreRaster, overScrollMode: $overScrollMode, pageZoom: $pageZoom, passwordAutosaveEnabled: $passwordAutosaveEnabled, pictographFontFamily: $pictographFontFamily, pinchZoomEnabled: $pinchZoomEnabled, pluginScriptsForMainFrameOnly: $pluginScriptsForMainFrameOnly, pluginScriptsOriginAllowList: $pluginScriptsOriginAllowList, preferredContentMode: $preferredContentMode, regexToAllowSyncUrlLoading: $regexToAllowSyncUrlLoading, regexToCancelSubFramesLoading: $regexToCancelSubFramesLoading, rendererPriorityPolicy: $rendererPriorityPolicy, reputationCheckingRequired: $reputationCheckingRequired, requestedWithHeaderOriginAllowList: $requestedWithHeaderOriginAllowList, resourceCustomSchemes: $resourceCustomSchemes, safeBrowsingEnabled: $safeBrowsingEnabled, sansSerifFontFamily: $sansSerifFontFamily, scrollBarDefaultDelayBeforeFade: $scrollBarDefaultDelayBeforeFade, scrollBarFadeDuration: $scrollBarFadeDuration, scrollBarStyle: $scrollBarStyle, scrollMultiplier: $scrollMultiplier, scrollbarFadingEnabled: $scrollbarFadingEnabled, scrollsToTop: $scrollsToTop, selectionGranularity: $selectionGranularity, serifFontFamily: $serifFontFamily, sharedCookiesEnabled: $sharedCookiesEnabled, shouldPrintBackgrounds: $shouldPrintBackgrounds, standardFontFamily: $standardFontFamily, statusBarEnabled: $statusBarEnabled, supportMultipleWindows: $supportMultipleWindows, supportZoom: $supportZoom, suppressesIncrementalRendering: $suppressesIncrementalRendering, textZoom: $textZoom, thirdPartyCookiesEnabled: $thirdPartyCookiesEnabled, transparentBackground: $transparentBackground, underPageBackgroundColor: $underPageBackgroundColor, upgradeKnownHostsToHTTPS: $upgradeKnownHostsToHTTPS, useHybridComposition: $useHybridComposition, useOnAjaxProgress: $useOnAjaxProgress, useOnAjaxReadyStateChange: $useOnAjaxReadyStateChange, useOnDownloadStart: $useOnDownloadStart, useOnLoadResource: $useOnLoadResource, useOnNavigationResponse: $useOnNavigationResponse, useOnRenderProcessGone: $useOnRenderProcessGone, useOnShowFileChooser: $useOnShowFileChooser, useShouldInterceptAjaxRequest: $useShouldInterceptAjaxRequest, useShouldInterceptFetchRequest: $useShouldInterceptFetchRequest, useShouldInterceptRequest: $useShouldInterceptRequest, useShouldOverrideUrlLoading: $useShouldOverrideUrlLoading, useWideViewPort: $useWideViewPort, userAgent: $userAgent, verticalScrollBarEnabled: $verticalScrollBarEnabled, verticalScrollbarPosition: $verticalScrollbarPosition, verticalScrollbarThumbColor: $verticalScrollbarThumbColor, verticalScrollbarTrackColor: $verticalScrollbarTrackColor, webRTCUdpPortsRange: $webRTCUdpPortsRange, webViewAssetLoader: $webViewAssetLoader}';
+    return 'InAppWebViewSettings{accessibilityIgnoresInvertColors: $accessibilityIgnoresInvertColors, algorithmicDarkeningAllowed: $algorithmicDarkeningAllowed, allowBackgroundAudioPlaying: $allowBackgroundAudioPlaying, allowContentAccess: $allowContentAccess, allowFileAccess: $allowFileAccess, allowFileAccessFromFileURLs: $allowFileAccessFromFileURLs, allowUniversalAccessFromFileURLs: $allowUniversalAccessFromFileURLs, allowingReadAccessTo: $allowingReadAccessTo, allowsAirPlayForMediaPlayback: $allowsAirPlayForMediaPlayback, allowsBackForwardNavigationGestures: $allowsBackForwardNavigationGestures, allowsInlineMediaPlayback: $allowsInlineMediaPlayback, allowsLinkPreview: $allowsLinkPreview, allowsPictureInPictureMediaPlayback: $allowsPictureInPictureMediaPlayback, alpha: $alpha, alwaysBounceHorizontal: $alwaysBounceHorizontal, alwaysBounceVertical: $alwaysBounceVertical, appCachePath: $appCachePath, applePayAPIEnabled: $applePayAPIEnabled, applicationNameForUserAgent: $applicationNameForUserAgent, automaticallyAdjustsScrollIndicatorInsets: $automaticallyAdjustsScrollIndicatorInsets, blockNetworkImage: $blockNetworkImage, blockNetworkLoads: $blockNetworkLoads, builtInZoomControls: $builtInZoomControls, cacheEnabled: $cacheEnabled, cacheMode: $cacheMode, contentBlockers: $contentBlockers, contentInsetAdjustmentBehavior: $contentInsetAdjustmentBehavior, cursiveFontFamily: $cursiveFontFamily, dataDetectorTypes: $dataDetectorTypes, databaseEnabled: $databaseEnabled, decelerationRate: $decelerationRate, defaultFixedFontSize: $defaultFixedFontSize, defaultFontSize: $defaultFontSize, defaultTextEncodingName: $defaultTextEncodingName, defaultVideoPoster: $defaultVideoPoster, disableContextMenu: $disableContextMenu, disableDefaultErrorPage: $disableDefaultErrorPage, disableHorizontalScroll: $disableHorizontalScroll, disableInputAccessoryView: $disableInputAccessoryView, disableLongPressContextMenuOnLinks: $disableLongPressContextMenuOnLinks, disableVerticalScroll: $disableVerticalScroll, disabledActionModeMenuItems: $disabledActionModeMenuItems, disallowOverScroll: $disallowOverScroll, displayZoomControls: $displayZoomControls, domStorageEnabled: $domStorageEnabled, enableViewportScale: $enableViewportScale, enterpriseAuthenticationAppLinkPolicyEnabled: $enterpriseAuthenticationAppLinkPolicyEnabled, fantasyFontFamily: $fantasyFontFamily, fixedFontFamily: $fixedFontFamily, geolocationEnabled: $geolocationEnabled, hardwareAcceleration: $hardwareAcceleration, horizontalScrollBarEnabled: $horizontalScrollBarEnabled, horizontalScrollbarThumbColor: $horizontalScrollbarThumbColor, horizontalScrollbarTrackColor: $horizontalScrollbarTrackColor, ignoresViewportScaleLimits: $ignoresViewportScaleLimits, incognito: $incognito, initialScale: $initialScale, interceptOnlyAsyncAjaxRequests: $interceptOnlyAsyncAjaxRequests, isDirectionalLockEnabled: $isDirectionalLockEnabled, isElementFullscreenEnabled: $isElementFullscreenEnabled, isFindInteractionEnabled: $isFindInteractionEnabled, isFraudulentWebsiteWarningEnabled: $isFraudulentWebsiteWarningEnabled, isInspectable: $isInspectable, isPagingEnabled: $isPagingEnabled, isSiteSpecificQuirksModeEnabled: $isSiteSpecificQuirksModeEnabled, isTextInteractionEnabled: $isTextInteractionEnabled, isUserInteractionEnabled: $isUserInteractionEnabled, javaScriptBridgeEnabled: $javaScriptBridgeEnabled, javaScriptBridgeForMainFrameOnly: $javaScriptBridgeForMainFrameOnly, javaScriptBridgeOriginAllowList: $javaScriptBridgeOriginAllowList, javaScriptCanOpenWindowsAutomatically: $javaScriptCanOpenWindowsAutomatically, javaScriptEnabled: $javaScriptEnabled, javaScriptHandlersForMainFrameOnly: $javaScriptHandlersForMainFrameOnly, javaScriptHandlersOriginAllowList: $javaScriptHandlersOriginAllowList, layoutAlgorithm: $layoutAlgorithm, limitsNavigationsToAppBoundDomains: $limitsNavigationsToAppBoundDomains, loadWithOverviewMode: $loadWithOverviewMode, loadsImagesAutomatically: $loadsImagesAutomatically, maximumViewportInset: $maximumViewportInset, maximumZoomScale: $maximumZoomScale, mediaPlaybackRequiresUserGesture: $mediaPlaybackRequiresUserGesture, mediaType: $mediaType, minimumFontSize: $minimumFontSize, minimumLogicalFontSize: $minimumLogicalFontSize, minimumViewportInset: $minimumViewportInset, minimumZoomScale: $minimumZoomScale, mixedContentMode: $mixedContentMode, needInitialFocus: $needInitialFocus, networkAvailable: $networkAvailable, offscreenPreRaster: $offscreenPreRaster, overScrollMode: $overScrollMode, pageZoom: $pageZoom, pluginScriptsForMainFrameOnly: $pluginScriptsForMainFrameOnly, pluginScriptsOriginAllowList: $pluginScriptsOriginAllowList, preferredContentMode: $preferredContentMode, regexToAllowSyncUrlLoading: $regexToAllowSyncUrlLoading, regexToCancelSubFramesLoading: $regexToCancelSubFramesLoading, rendererPriorityPolicy: $rendererPriorityPolicy, requestedWithHeaderOriginAllowList: $requestedWithHeaderOriginAllowList, resourceCustomSchemes: $resourceCustomSchemes, safeBrowsingEnabled: $safeBrowsingEnabled, sansSerifFontFamily: $sansSerifFontFamily, scrollBarDefaultDelayBeforeFade: $scrollBarDefaultDelayBeforeFade, scrollBarFadeDuration: $scrollBarFadeDuration, scrollBarStyle: $scrollBarStyle, scrollbarFadingEnabled: $scrollbarFadingEnabled, scrollsToTop: $scrollsToTop, selectionGranularity: $selectionGranularity, serifFontFamily: $serifFontFamily, sharedCookiesEnabled: $sharedCookiesEnabled, shouldPrintBackgrounds: $shouldPrintBackgrounds, standardFontFamily: $standardFontFamily, supportMultipleWindows: $supportMultipleWindows, supportZoom: $supportZoom, suppressesIncrementalRendering: $suppressesIncrementalRendering, textZoom: $textZoom, thirdPartyCookiesEnabled: $thirdPartyCookiesEnabled, transparentBackground: $transparentBackground, underPageBackgroundColor: $underPageBackgroundColor, upgradeKnownHostsToHTTPS: $upgradeKnownHostsToHTTPS, useHybridComposition: $useHybridComposition, useOnAjaxProgress: $useOnAjaxProgress, useOnAjaxReadyStateChange: $useOnAjaxReadyStateChange, useOnDownloadStart: $useOnDownloadStart, useOnLoadResource: $useOnLoadResource, useOnNavigationResponse: $useOnNavigationResponse, useOnRenderProcessGone: $useOnRenderProcessGone, useOnShowFileChooser: $useOnShowFileChooser, useShouldInterceptAjaxRequest: $useShouldInterceptAjaxRequest, useShouldInterceptFetchRequest: $useShouldInterceptFetchRequest, useShouldInterceptRequest: $useShouldInterceptRequest, useShouldOverrideUrlLoading: $useShouldOverrideUrlLoading, useWideViewPort: $useWideViewPort, userAgent: $userAgent, verticalScrollBarEnabled: $verticalScrollBarEnabled, verticalScrollbarPosition: $verticalScrollbarPosition, verticalScrollbarThumbColor: $verticalScrollbarThumbColor, verticalScrollbarTrackColor: $verticalScrollbarTrackColor, webViewAssetLoader: $webViewAssetLoader}';
   }
 }
 
@@ -2777,14 +2124,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   allowFileAccessFromFileURLs,
-
-  ///Can be used to check if the [InAppWebViewSettings.allowModalDialogs] property is supported at runtime.
-  ///
-  allowModalDialogs,
-
-  ///Can be used to check if the [InAppWebViewSettings.allowTopNavigationToDataUrls] property is supported at runtime.
-  ///
-  allowTopNavigationToDataUrls,
 
   ///Can be used to check if the [InAppWebViewSettings.allowUniversalAccessFromFileURLs] property is supported at runtime.
   ///
@@ -2965,10 +2304,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   blockNetworkLoads,
 
-  ///Can be used to check if the [InAppWebViewSettings.browserAcceleratorKeysEnabled] property is supported at runtime.
-  ///
-  browserAcceleratorKeysEnabled,
-
   ///Can be used to check if the [InAppWebViewSettings.builtInZoomControls] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.builtInZoomControls.supported_platforms}
@@ -3038,10 +2373,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   contentInsetAdjustmentBehavior,
 
-  ///Can be used to check if the [InAppWebViewSettings.corsAllowlist] property is supported at runtime.
-  ///
-  corsAllowlist,
-
   ///Can be used to check if the [InAppWebViewSettings.cursiveFontFamily] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.cursiveFontFamily.supported_platforms}
@@ -3052,14 +2383,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   cursiveFontFamily,
-
-  ///Can be used to check if the [InAppWebViewSettings.cursorBlinkTime] property is supported at runtime.
-  ///
-  cursorBlinkTime,
-
-  ///Can be used to check if the [InAppWebViewSettings.darkMode] property is supported at runtime.
-  ///
-  darkMode,
 
   ///Can be used to check if the [InAppWebViewSettings.dataDetectorTypes] property is supported at runtime.
   ///
@@ -3138,10 +2461,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   defaultVideoPoster,
 
-  ///Can be used to check if the [InAppWebViewSettings.disableAnimations] property is supported at runtime.
-  ///
-  disableAnimations,
-
   ///Can be used to check if the [InAppWebViewSettings.disableContextMenu] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.disableContextMenu.supported_platforms}
@@ -3211,10 +2530,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   disableVerticalScroll,
 
-  ///Can be used to check if the [InAppWebViewSettings.disableWebSecurity] property is supported at runtime.
-  ///
-  disableWebSecurity,
-
   ///Can be used to check if the [InAppWebViewSettings.disabledActionModeMenuItems] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.disabledActionModeMenuItems.supported_platforms}
@@ -3259,70 +2574,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   domStorageEnabled,
 
-  ///Can be used to check if the [InAppWebViewSettings.doubleClickDistance] property is supported at runtime.
-  ///
-  doubleClickDistance,
-
-  ///Can be used to check if the [InAppWebViewSettings.doubleClickTime] property is supported at runtime.
-  ///
-  doubleClickTime,
-
-  ///Can be used to check if the [InAppWebViewSettings.dragThreshold] property is supported at runtime.
-  ///
-  dragThreshold,
-
-  ///Can be used to check if the [InAppWebViewSettings.drawCompositingIndicators] property is supported at runtime.
-  ///
-  drawCompositingIndicators,
-
-  ///Can be used to check if the [InAppWebViewSettings.enable2DCanvasAcceleration] property is supported at runtime.
-  ///
-  enable2DCanvasAcceleration,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableCaretBrowsing] property is supported at runtime.
-  ///
-  enableCaretBrowsing,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableEncryptedMedia] property is supported at runtime.
-  ///
-  enableEncryptedMedia,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableJavaScriptMarkup] property is supported at runtime.
-  ///
-  enableJavaScriptMarkup,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableMedia] property is supported at runtime.
-  ///
-  enableMedia,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableMediaCapabilities] property is supported at runtime.
-  ///
-  enableMediaCapabilities,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableMockCaptureDevices] property is supported at runtime.
-  ///
-  enableMockCaptureDevices,
-
-  ///Can be used to check if the [InAppWebViewSettings.enablePageCache] property is supported at runtime.
-  ///
-  enablePageCache,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableResizableTextAreas] property is supported at runtime.
-  ///
-  enableResizableTextAreas,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableSmoothScrolling] property is supported at runtime.
-  ///
-  enableSmoothScrolling,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableSpatialNavigation] property is supported at runtime.
-  ///
-  enableSpatialNavigation,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableTabsToLinks] property is supported at runtime.
-  ///
-  enableTabsToLinks,
-
   ///Can be used to check if the [InAppWebViewSettings.enableViewportScale] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.enableViewportScale.supported_platforms}
@@ -3333,14 +2584,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   enableViewportScale,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableWebRTC] property is supported at runtime.
-  ///
-  enableWebRTC,
-
-  ///Can be used to check if the [InAppWebViewSettings.enableWriteConsoleMessagesToStdout] property is supported at runtime.
-  ///
-  enableWriteConsoleMessagesToStdout,
 
   ///Can be used to check if the [InAppWebViewSettings.enterpriseAuthenticationAppLinkPolicyEnabled] property is supported at runtime.
   ///
@@ -3376,22 +2619,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   fixedFontFamily,
 
-  ///Can be used to check if the [InAppWebViewSettings.fontAntialias] property is supported at runtime.
-  ///
-  fontAntialias,
-
-  ///Can be used to check if the [InAppWebViewSettings.fontDPI] property is supported at runtime.
-  ///
-  fontDPI,
-
-  ///Can be used to check if the [InAppWebViewSettings.fontHintingStyle] property is supported at runtime.
-  ///
-  fontHintingStyle,
-
-  ///Can be used to check if the [InAppWebViewSettings.fontSubpixelLayout] property is supported at runtime.
-  ///
-  fontSubpixelLayout,
-
   ///Can be used to check if the [InAppWebViewSettings.forceDark] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.forceDark.supported_platforms}
@@ -3417,10 +2644,6 @@ enum InAppWebViewSettingsProperty {
   @Deprecated('Use algorithmicDarkeningAllowed instead')
   forceDarkStrategy,
 
-  ///Can be used to check if the [InAppWebViewSettings.generalAutofillEnabled] property is supported at runtime.
-  ///
-  generalAutofillEnabled,
-
   ///Can be used to check if the [InAppWebViewSettings.geolocationEnabled] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.geolocationEnabled.supported_platforms}
@@ -3433,10 +2656,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   geolocationEnabled,
 
-  ///Can be used to check if the [InAppWebViewSettings.handleAcceleratorKeyPressed] property is supported at runtime.
-  ///
-  handleAcceleratorKeyPressed,
-
   ///Can be used to check if the [InAppWebViewSettings.hardwareAcceleration] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.hardwareAcceleration.supported_platforms}
@@ -3447,10 +2666,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   hardwareAcceleration,
-
-  ///Can be used to check if the [InAppWebViewSettings.hiddenPdfToolbarItems] property is supported at runtime.
-  ///
-  hiddenPdfToolbarItems,
 
   ///Can be used to check if the [InAppWebViewSettings.horizontalScrollBarEnabled] property is supported at runtime.
   ///
@@ -3485,38 +2700,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   horizontalScrollbarTrackColor,
-
-  ///Can be used to check if the [InAppWebViewSettings.iframeAllow] property is supported at runtime.
-  ///
-  iframeAllow,
-
-  ///Can be used to check if the [InAppWebViewSettings.iframeAllowFullscreen] property is supported at runtime.
-  ///
-  iframeAllowFullscreen,
-
-  ///Can be used to check if the [InAppWebViewSettings.iframeAriaHidden] property is supported at runtime.
-  ///
-  iframeAriaHidden,
-
-  ///Can be used to check if the [InAppWebViewSettings.iframeCsp] property is supported at runtime.
-  ///
-  iframeCsp,
-
-  ///Can be used to check if the [InAppWebViewSettings.iframeName] property is supported at runtime.
-  ///
-  iframeName,
-
-  ///Can be used to check if the [InAppWebViewSettings.iframeReferrerPolicy] property is supported at runtime.
-  ///
-  iframeReferrerPolicy,
-
-  ///Can be used to check if the [InAppWebViewSettings.iframeRole] property is supported at runtime.
-  ///
-  iframeRole,
-
-  ///Can be used to check if the [InAppWebViewSettings.iframeSandbox] property is supported at runtime.
-  ///
-  iframeSandbox,
 
   ///Can be used to check if the [InAppWebViewSettings.ignoresViewportScaleLimits] property is supported at runtime.
   ///
@@ -3665,10 +2848,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   isUserInteractionEnabled,
 
-  ///Can be used to check if the [InAppWebViewSettings.itpEnabled] property is supported at runtime.
-  ///
-  itpEnabled,
-
   ///Can be used to check if the [InAppWebViewSettings.javaScriptBridgeEnabled] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.javaScriptBridgeEnabled.supported_platforms}
@@ -3704,10 +2883,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   javaScriptBridgeOriginAllowList,
-
-  ///Can be used to check if the [InAppWebViewSettings.javaScriptCanAccessClipboard] property is supported at runtime.
-  ///
-  javaScriptCanAccessClipboard,
 
   ///Can be used to check if the [InAppWebViewSettings.javaScriptCanOpenWindowsAutomatically] property is supported at runtime.
   ///
@@ -3756,14 +2931,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   javaScriptHandlersOriginAllowList,
-
-  ///Can be used to check if the [InAppWebViewSettings.keyRepeatDelay] property is supported at runtime.
-  ///
-  keyRepeatDelay,
-
-  ///Can be used to check if the [InAppWebViewSettings.keyRepeatInterval] property is supported at runtime.
-  ///
-  keyRepeatInterval,
 
   ///Can be used to check if the [InAppWebViewSettings.layoutAlgorithm] property is supported at runtime.
   ///
@@ -3830,10 +2997,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   maximumZoomScale,
-
-  ///Can be used to check if the [InAppWebViewSettings.mediaContentTypesRequiringHardwareSupport] property is supported at runtime.
-  ///
-  mediaContentTypesRequiringHardwareSupport,
 
   ///Can be used to check if the [InAppWebViewSettings.mediaPlaybackRequiresUserGesture] property is supported at runtime.
   ///
@@ -3936,10 +3099,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   networkAvailable,
 
-  ///Can be used to check if the [InAppWebViewSettings.nonClientRegionSupportEnabled] property is supported at runtime.
-  ///
-  nonClientRegionSupportEnabled,
-
   ///Can be used to check if the [InAppWebViewSettings.offscreenPreRaster] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.offscreenPreRaster.supported_platforms}
@@ -3972,18 +3131,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   pageZoom,
-
-  ///Can be used to check if the [InAppWebViewSettings.passwordAutosaveEnabled] property is supported at runtime.
-  ///
-  passwordAutosaveEnabled,
-
-  ///Can be used to check if the [InAppWebViewSettings.pictographFontFamily] property is supported at runtime.
-  ///
-  pictographFontFamily,
-
-  ///Can be used to check if the [InAppWebViewSettings.pinchZoomEnabled] property is supported at runtime.
-  ///
-  pinchZoomEnabled,
 
   ///Can be used to check if the [InAppWebViewSettings.pluginScriptsForMainFrameOnly] property is supported at runtime.
   ///
@@ -4053,10 +3200,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   rendererPriorityPolicy,
-
-  ///Can be used to check if the [InAppWebViewSettings.reputationCheckingRequired] property is supported at runtime.
-  ///
-  reputationCheckingRequired,
 
   ///Can be used to check if the [InAppWebViewSettings.requestedWithHeaderOriginAllowList] property is supported at runtime.
   ///
@@ -4149,10 +3292,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   scrollBarStyle,
 
-  ///Can be used to check if the [InAppWebViewSettings.scrollMultiplier] property is supported at runtime.
-  ///
-  scrollMultiplier,
-
   ///Can be used to check if the [InAppWebViewSettings.scrollbarFadingEnabled] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.scrollbarFadingEnabled.supported_platforms}
@@ -4229,10 +3368,6 @@ enum InAppWebViewSettingsProperty {
   ///Use the [InAppWebViewSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   standardFontFamily,
-
-  ///Can be used to check if the [InAppWebViewSettings.statusBarEnabled] property is supported at runtime.
-  ///
-  statusBarEnabled,
 
   ///Can be used to check if the [InAppWebViewSettings.supportMultipleWindows] property is supported at runtime.
   ///
@@ -4532,10 +3667,6 @@ enum InAppWebViewSettingsProperty {
   ///{@endtemplate}
   verticalScrollbarTrackColor,
 
-  ///Can be used to check if the [InAppWebViewSettings.webRTCUdpPortsRange] property is supported at runtime.
-  ///
-  webRTCUdpPortsRange,
-
   ///Can be used to check if the [InAppWebViewSettings.webViewAssetLoader] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.InAppWebViewSettings.webViewAssetLoader.supported_platforms}
@@ -4573,10 +3704,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.allowModalDialogs:
-        return false;
-      case InAppWebViewSettingsProperty.allowTopNavigationToDataUrls:
-        return false;
       case InAppWebViewSettingsProperty.allowUniversalAccessFromFileURLs:
         return [
           TargetPlatform.android,
@@ -4622,8 +3749,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
       case InAppWebViewSettingsProperty.blockNetworkLoads:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.browserAcceleratorKeysEnabled:
-        return false;
       case InAppWebViewSettingsProperty.builtInZoomControls:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
@@ -4645,15 +3770,9 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
         ].contains(platform ?? defaultTargetPlatform);
       case InAppWebViewSettingsProperty.contentInsetAdjustmentBehavior:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.corsAllowlist:
-        return false;
       case InAppWebViewSettingsProperty.cursiveFontFamily:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.cursorBlinkTime:
-        return false;
-      case InAppWebViewSettingsProperty.darkMode:
-        return false;
       case InAppWebViewSettingsProperty.dataDetectorTypes:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppWebViewSettingsProperty.databaseEnabled:
@@ -4673,8 +3792,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
       case InAppWebViewSettingsProperty.defaultVideoPoster:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.disableAnimations:
-        return false;
       case InAppWebViewSettingsProperty.disableContextMenu:
         return [
           TargetPlatform.android,
@@ -4697,8 +3814,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.disableWebSecurity:
-        return false;
       case InAppWebViewSettingsProperty.disabledActionModeMenuItems:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
@@ -4710,44 +3825,8 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
       case InAppWebViewSettingsProperty.domStorageEnabled:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.doubleClickDistance:
-        return false;
-      case InAppWebViewSettingsProperty.doubleClickTime:
-        return false;
-      case InAppWebViewSettingsProperty.dragThreshold:
-        return false;
-      case InAppWebViewSettingsProperty.drawCompositingIndicators:
-        return false;
-      case InAppWebViewSettingsProperty.enable2DCanvasAcceleration:
-        return false;
-      case InAppWebViewSettingsProperty.enableCaretBrowsing:
-        return false;
-      case InAppWebViewSettingsProperty.enableEncryptedMedia:
-        return false;
-      case InAppWebViewSettingsProperty.enableJavaScriptMarkup:
-        return false;
-      case InAppWebViewSettingsProperty.enableMedia:
-        return false;
-      case InAppWebViewSettingsProperty.enableMediaCapabilities:
-        return false;
-      case InAppWebViewSettingsProperty.enableMockCaptureDevices:
-        return false;
-      case InAppWebViewSettingsProperty.enablePageCache:
-        return false;
-      case InAppWebViewSettingsProperty.enableResizableTextAreas:
-        return false;
-      case InAppWebViewSettingsProperty.enableSmoothScrolling:
-        return false;
-      case InAppWebViewSettingsProperty.enableSpatialNavigation:
-        return false;
-      case InAppWebViewSettingsProperty.enableTabsToLinks:
-        return false;
       case InAppWebViewSettingsProperty.enableViewportScale:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.enableWebRTC:
-        return false;
-      case InAppWebViewSettingsProperty.enableWriteConsoleMessagesToStdout:
-        return false;
       case InAppWebViewSettingsProperty
           .enterpriseAuthenticationAppLinkPolicyEnabled:
         return [TargetPlatform.android]
@@ -4758,32 +3837,18 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
       case InAppWebViewSettingsProperty.fixedFontFamily:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.fontAntialias:
-        return false;
-      case InAppWebViewSettingsProperty.fontDPI:
-        return false;
-      case InAppWebViewSettingsProperty.fontHintingStyle:
-        return false;
-      case InAppWebViewSettingsProperty.fontSubpixelLayout:
-        return false;
       case InAppWebViewSettingsProperty.forceDark:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
       case InAppWebViewSettingsProperty.forceDarkStrategy:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.generalAutofillEnabled:
-        return false;
       case InAppWebViewSettingsProperty.geolocationEnabled:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.handleAcceleratorKeyPressed:
-        return false;
       case InAppWebViewSettingsProperty.hardwareAcceleration:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.hiddenPdfToolbarItems:
-        return false;
       case InAppWebViewSettingsProperty.horizontalScrollBarEnabled:
         return [
           TargetPlatform.android,
@@ -4795,22 +3860,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
       case InAppWebViewSettingsProperty.horizontalScrollbarTrackColor:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.iframeAllow:
-        return false;
-      case InAppWebViewSettingsProperty.iframeAllowFullscreen:
-        return false;
-      case InAppWebViewSettingsProperty.iframeAriaHidden:
-        return false;
-      case InAppWebViewSettingsProperty.iframeCsp:
-        return false;
-      case InAppWebViewSettingsProperty.iframeName:
-        return false;
-      case InAppWebViewSettingsProperty.iframeReferrerPolicy:
-        return false;
-      case InAppWebViewSettingsProperty.iframeRole:
-        return false;
-      case InAppWebViewSettingsProperty.iframeSandbox:
-        return false;
       case InAppWebViewSettingsProperty.ignoresViewportScaleLimits:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppWebViewSettingsProperty.incognito:
@@ -4847,8 +3896,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.itpEnabled:
-        return false;
       case InAppWebViewSettingsProperty.javaScriptBridgeEnabled:
         return [
           TargetPlatform.android,
@@ -4864,8 +3911,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.javaScriptCanAccessClipboard:
-        return false;
       case InAppWebViewSettingsProperty.javaScriptCanOpenWindowsAutomatically:
         return [
           TargetPlatform.android,
@@ -4886,10 +3931,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.keyRepeatDelay:
-        return false;
-      case InAppWebViewSettingsProperty.keyRepeatInterval:
-        return false;
       case InAppWebViewSettingsProperty.layoutAlgorithm:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
@@ -4905,9 +3946,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppWebViewSettingsProperty.maximumZoomScale:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty
-          .mediaContentTypesRequiringHardwareSupport:
-        return false;
       case InAppWebViewSettingsProperty.mediaPlaybackRequiresUserGesture:
         return [
           TargetPlatform.android,
@@ -4936,8 +3974,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
       case InAppWebViewSettingsProperty.networkAvailable:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.nonClientRegionSupportEnabled:
-        return false;
       case InAppWebViewSettingsProperty.offscreenPreRaster:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
@@ -4946,12 +3982,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
             .contains(platform ?? defaultTargetPlatform);
       case InAppWebViewSettingsProperty.pageZoom:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.passwordAutosaveEnabled:
-        return false;
-      case InAppWebViewSettingsProperty.pictographFontFamily:
-        return false;
-      case InAppWebViewSettingsProperty.pinchZoomEnabled:
-        return false;
       case InAppWebViewSettingsProperty.pluginScriptsForMainFrameOnly:
         return [
           TargetPlatform.android,
@@ -4976,8 +4006,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
       case InAppWebViewSettingsProperty.rendererPriorityPolicy:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.reputationCheckingRequired:
-        return false;
       case InAppWebViewSettingsProperty.requestedWithHeaderOriginAllowList:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
@@ -5004,8 +4032,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
       case InAppWebViewSettingsProperty.scrollBarStyle:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.scrollMultiplier:
-        return false;
       case InAppWebViewSettingsProperty.scrollbarFadingEnabled:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
@@ -5023,8 +4049,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
       case InAppWebViewSettingsProperty.standardFontFamily:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.statusBarEnabled:
-        return false;
       case InAppWebViewSettingsProperty.supportMultipleWindows:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
@@ -5121,8 +4145,6 @@ extension _InAppWebViewSettingsPropertySupported on InAppWebViewSettings {
       case InAppWebViewSettingsProperty.verticalScrollbarTrackColor:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case InAppWebViewSettingsProperty.webRTCUdpPortsRange:
-        return false;
       case InAppWebViewSettingsProperty.webViewAssetLoader:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);

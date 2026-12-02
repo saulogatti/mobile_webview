@@ -57,7 +57,6 @@ class ContentBlockerTrigger {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS
-  ///- MacOS
   List<String> ifFrameUrl;
 
   ///A Boolean value indicating if the URL matching should be case-sensitive.
@@ -66,7 +65,6 @@ class ContentBlockerTrigger {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android native WebView
   ///- iOS
-  ///- MacOS
   bool urlFilterIsCaseSensitive;
 
   ///A list of [ContentBlockerTriggerResourceType] representing the resource types
@@ -76,7 +74,6 @@ class ContentBlockerTrigger {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android native WebView
   ///- iOS
-  ///- MacOS
   List<ContentBlockerTriggerResourceType> resourceType;
 
   ///A list of strings matched to a URL's domain; limits action to a list of specific domains.
@@ -86,7 +83,6 @@ class ContentBlockerTrigger {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android native WebView
   ///- iOS
-  ///- MacOS
   List<String> ifDomain;
 
   ///A list of strings matched to a URL's domain; acts on any site except domains in a provided list.
@@ -96,7 +92,6 @@ class ContentBlockerTrigger {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android native WebView
   ///- iOS
-  ///- MacOS
   List<String> unlessDomain;
 
   ///A list of [ContentBlockerTriggerLoadType] that can include one of two mutually exclusive values.
@@ -105,7 +100,6 @@ class ContentBlockerTrigger {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android native WebView
   ///- iOS
-  ///- MacOS
   List<ContentBlockerTriggerLoadType> loadType;
 
   ///A list of strings matched to the entire main document URL; limits the action to a specific list of URL patterns.
@@ -114,7 +108,6 @@ class ContentBlockerTrigger {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android native WebView
   ///- iOS
-  ///- MacOS
   List<String> ifTopUrl;
 
   ///An array of strings matched to the entire main document URL; acts on any site except URL patterns in provided list.
@@ -123,14 +116,12 @@ class ContentBlockerTrigger {
   ///**Officially Supported Platforms/Implementations**:
   ///- Android native WebView
   ///- iOS
-  ///- MacOS
   List<String> unlessTopUrl;
 
   ///An array of strings that specify loading contexts.
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS
-  ///- MacOS
   List<ContentBlockerTriggerLoadContext> loadContext;
 
   ContentBlockerTrigger({

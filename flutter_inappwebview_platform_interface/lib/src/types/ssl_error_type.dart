@@ -199,34 +199,6 @@ class SslErrorType_ {
   )
   static const OTHER_ERROR = SslErrorType_._internal('OTHER_ERROR');
 
-  ///Indicates that the SSL certificate common name does not match the web address.
-  @EnumSupportedPlatforms(
-    platforms: [
-      EnumWindowsPlatform(
-        apiName:
-            'COREWEBVIEW2_WEB_ERROR_STATUS_CERTIFICATE_COMMON_NAME_IS_INCORRECT',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_web_error_status',
-        value: 1,
-      ),
-    ],
-  )
-  static const COMMON_NAME_IS_INCORRECT = SslErrorType_._internal(
-    'COMMON_NAME_IS_INCORRECT',
-  );
-
-  ///Indicates that the SSL certificate has been revoked.
-  @EnumSupportedPlatforms(
-    platforms: [
-      EnumWindowsPlatform(
-        apiName: 'COREWEBVIEW2_WEB_ERROR_STATUS_CERTIFICATE_REVOKED',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.2849.39#corewebview2_web_error_status',
-        value: 4,
-      ),
-    ],
-  )
-  static const REVOKED = SslErrorType_._internal('REVOKED');
 }
 
 ///Class that represents the Android-specific primary error associated to the server SSL certificate.

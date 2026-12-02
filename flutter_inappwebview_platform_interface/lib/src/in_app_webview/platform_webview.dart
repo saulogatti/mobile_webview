@@ -106,52 +106,6 @@ class PlatformWebViewCreationParams<T> {
   )
   final void Function(T controller, WebUri? url)? onLoadStop;
 
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onContentLoading}
-  ///Called when the `WebView` is about to load content for the current
-  ///navigation.
-  ///
-  ///This fires before any content is loaded (including scripts added with
-  ///`addScriptToExecuteOnDocumentCreated`), after [onLoadStart] and before
-  ///[onDOMContentLoaded].
-  ///
-  ///This event does not fire for same-page navigations such as fragment
-  ///changes or `history.pushState`.
-  ///
-  ///[url] represents the URL corresponding to the page navigation that
-  ///triggered this callback.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onContentLoading.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_ContentLoading',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2210.55#add_contentloading',
-      ),
-    ],
-  )
-  final void Function(T controller, WebUri? url)? onContentLoading;
-
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onDOMContentLoaded}
-  ///Called when the HTML document has been parsed and the DOM is ready.
-  ///
-  ///[url] represents the URL corresponding to the page navigation that
-  ///triggered this callback.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onDOMContentLoaded.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_2.add_DOMContentLoaded',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_2?view=webview2-1.0.2210.55#add_domcontentloaded',
-      ),
-    ],
-  )
-  final void Function(T controller, WebUri? url)? onDOMContentLoaded;
-
   ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onReceivedError}
   ///Event fired when the `WebView` encounters an [error] loading a [request].
   ///{@endtemplate}
@@ -282,26 +236,6 @@ Also, this event is not called for POST requests and is not called on the first 
   )?
   shouldOverrideUrlLoading;
 
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onLaunchingExternalUriScheme}
-  ///Event fired when an external URI scheme is about to be launched.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onLaunchingExternalUriScheme.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_18.add_LaunchingExternalUriScheme',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_18?view=webview2-1.0.2849.39#add_launchingexternalurischeme',
-      ),
-    ],
-  )
-  final FutureOr<LaunchingExternalUriSchemeResponse?> Function(
-    T controller,
-    LaunchingExternalUriSchemeRequest request,
-  )?
-  onLaunchingExternalUriScheme;
-
   ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onLoadResource}
   ///Event fired when the `WebView` loads a resource.
   ///
@@ -362,7 +296,7 @@ Also, this event is not called for POST requests and is not called on the first 
       IOSPlatform(),
     ],
   )
-  final FutureOr<DownloadStartResponse?> Function(
+  final FutureOr<void> Function(
     T controller,
     DownloadStartRequest downloadStartRequest,
   )?
@@ -1648,95 +1582,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
   final void Function(T controller, Size oldContentSize, Size newContentSize)?
   onContentSizeChanged;
 
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onSaveAsUIShowing}
-  ///Event fired when Save As UI is showing.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onSaveAsUIShowing.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_25.add_SaveAsUIShowing',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_25?view=webview2-1.0.2849.39#add_saveasuishowing',
-      ),
-    ],
-  )
-  final FutureOr<SaveAsUIShowingResponse?> Function(
-    T controller,
-    SaveAsUIShowingRequest request,
-  )?
-  onSaveAsUIShowing;
-
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onSaveFileSecurityCheckStarting}
-  ///Event fired when a save file security check is starting.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onSaveFileSecurityCheckStarting.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_26.add_SaveFileSecurityCheckStarting',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_26?view=webview2-1.0.2849.39#add_savefilesecuritycheckstarting',
-      ),
-    ],
-  )
-  final FutureOr<SaveFileSecurityCheckStartingResponse?> Function(
-    T controller,
-    SaveFileSecurityCheckStartingRequest request,
-  )?
-  onSaveFileSecurityCheckStarting;
-
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onScreenCaptureStarting}
-  ///Event fired when screen capture is starting.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onScreenCaptureStarting.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_27.add_ScreenCaptureStarting',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_27?view=webview2-1.0.2849.39#add_screencapturestarting',
-      ),
-    ],
-  )
-  final FutureOr<ScreenCaptureStartingResponse?> Function(
-    T controller,
-    ScreenCaptureStartingRequest request,
-  )?
-  onScreenCaptureStarting;
-
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onAcceleratorKeyPressed}
-  ///This event runs when an accelerator key or key combo is pressed or
-  ///released while the WebView is focused.
-  ///To listen this event, [InAppWebViewSettings.handleAcceleratorKeyPressed] must be `true`.
-  ///
-  ///A key is considered an accelerator if either of the following conditions are `true`:
-  ///- `Ctrl` or `Alt` is currently being held.
-  ///- The pressed key does not map to a character.
-  ///
-  ///A few specific keys are never considered accelerators, such as `Shift`.
-  ///The `Escape` key is always considered an accelerator.
-  ///
-  ///Auto-repeated key events caused by holding the key down also triggers this event.
-  ///Filter out the auto-repeated key events by verifying the [AcceleratorKeyPressedDetail.physicalKeyStatus] property.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onAcceleratorKeyPressed.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2Controller.add_AcceleratorKeyPressed',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller?view=webview2-1.0.2849.39#add_acceleratorkeypressed',
-      ),
-    ],
-  )
-  final void Function(T controller, AcceleratorKeyPressedDetail detail)?
-  onAcceleratorKeyPressed;
-
   ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onShowFileChooser}
   ///Tell the client to show a file chooser.
   ///This is called to handle HTML forms with 'file' input type,
@@ -1887,14 +1732,11 @@ This is a limitation of the native WebKit APIs.""",
     this.onWebViewCreated,
     this.onLoadStart,
     this.onLoadStop,
-    this.onContentLoading,
-    this.onDOMContentLoaded,
     this.onReceivedError,
     this.onReceivedHttpError,
     this.onProgressChanged,
     this.onConsoleMessage,
     this.shouldOverrideUrlLoading,
-    this.onLaunchingExternalUriScheme,
     this.onLoadResource,
     this.onScrollChanged,
     this.onDownloadStarting,
@@ -1966,10 +1808,6 @@ This is a limitation of the native WebKit APIs.""",
     this.onCameraCaptureStateChanged,
     this.onMicrophoneCaptureStateChanged,
     this.onContentSizeChanged,
-    this.onSaveAsUIShowing,
-    this.onSaveFileSecurityCheckStarting,
-    this.onScreenCaptureStarting,
-    this.onAcceleratorKeyPressed,
     this.onShowFileChooser,
     this.initialUrlRequest,
     this.initialFile,

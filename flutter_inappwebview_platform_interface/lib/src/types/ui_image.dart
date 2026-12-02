@@ -5,14 +5,12 @@ import 'enum_method.dart';
 
 part 'ui_image.g.dart';
 
-///Class that represents an object that manages iOS and MacOS image data in your app.
+///Class that represents an object that manages iOS image data in your app.
 ///
 ///Check iOS [UIKit.UIImage](https://developer.apple.com/documentation/uikit/uiimage) for more details.
-///Check MacOS [AppKit.NSImage](https://developer.apple.com/documentation/appkit/nsimage) for more details.
 ///
 ///**Officially Supported Platforms/Implementations**:
 ///- iOS
-///- MacOS
 @ExchangeableObject()
 class UIImage_ {
   ///The name of the image asset or file.

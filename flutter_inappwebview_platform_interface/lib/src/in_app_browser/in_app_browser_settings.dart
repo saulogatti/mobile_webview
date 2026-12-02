@@ -7,12 +7,8 @@ import '../in_app_webview/android/in_app_webview_options.dart';
 import '../in_app_webview/apple/in_app_webview_options.dart';
 import '../in_app_webview/in_app_webview_settings.dart';
 import '../types/enum_method.dart';
-import '../types/in_app_webview_rect.dart';
 import '../types/modal_presentation_style.dart';
 import '../types/modal_transition_style.dart';
-import '../types/window_style_mask.dart';
-import '../types/window_titlebar_separator_style.dart';
-import '../types/window_type.dart';
 import '../util.dart';
 import 'android/in_app_browser_options.dart';
 import 'apple/in_app_browser_options.dart';
@@ -341,29 +337,6 @@ class InAppBrowserSettings_ implements BrowserOptions, AndroidOptions, IosOption
   @SupportedPlatforms(platforms: [IOSPlatform()])
   ModalTransitionStyle_? transitionStyle;
 
-  ///How the browser window should be added to the main window.
-  ///The default value is [WindowType.WINDOW].
-  @SupportedPlatforms(platforms: [MacOSPlatform(), WindowsPlatform(), LinuxPlatform()])
-  WindowType_? windowType;
-
-  ///The window’s alpha value.
-  ///The default value is `1.0`.
-  @SupportedPlatforms(platforms: [MacOSPlatform(), WindowsPlatform(), LinuxPlatform()])
-  double? windowAlphaValue;
-
-  ///Flags that describe the window’s current style, such as if it’s resizable or in full-screen mode.
-  @SupportedPlatforms(platforms: [MacOSPlatform()])
-  WindowStyleMask_? windowStyleMask;
-
-  ///The type of separator that the app displays between the title bar and content of a window.
-  @SupportedPlatforms(platforms: [MacOSPlatform(available: '11.0')])
-  WindowTitlebarSeparatorStyle_? windowTitlebarSeparatorStyle;
-
-  ///Sets the origin and size of the window’s frame rectangle according to a given frame rectangle,
-  ///thereby setting its position and size onscreen.
-  @SupportedPlatforms(platforms: [MacOSPlatform(), WindowsPlatform(), LinuxPlatform()])
-  InAppWebViewRect_? windowFrame;
-
   InAppBrowserSettings_({
     this.hidden = false,
     this.hideToolbarTop = false,
@@ -388,11 +361,6 @@ class InAppBrowserSettings_ implements BrowserOptions, AndroidOptions, IosOption
     this.closeOnCannotGoBack = true,
     this.allowGoBackWithBackButton = true,
     this.shouldCloseOnBackButtonPressed = false,
-    this.windowType,
-    this.windowAlphaValue = 1.0,
-    this.windowStyleMask,
-    this.windowTitlebarSeparatorStyle,
-    this.windowFrame,
   });
 
   @override

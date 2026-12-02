@@ -979,10 +979,6 @@ class _WebViewTesterScreenState extends State<WebViewTesterScreen>
             'suggestedFilename': downloadStartRequest.suggestedFilename,
           },
         );
-        return DownloadStartResponse(
-          handled: true,
-          action: DownloadStartResponseAction.CANCEL,
-        );
       },
 
       // ============================================================
@@ -1303,19 +1299,6 @@ class _WebViewTesterScreenState extends State<WebViewTesterScreen>
       // ============================================================
       // SYSTEM EVENTS (2)
       // ============================================================
-
-      // 58. onAcceleratorKeyPressed
-      onAcceleratorKeyPressed: (controller, keyEventInfo) {
-        _logEvent(
-          EventType.ui,
-          PlatformWebViewCreationParamsProperty.onAcceleratorKeyPressed.name,
-          data: {
-            'keyEventKind': keyEventInfo.keyEventKind,
-            'virtualKey': keyEventInfo.virtualKey,
-            'physicalKeyStatus': keyEventInfo.physicalKeyStatus?.toMap(),
-          },
-        );
-      },
 
       // ============================================================
       // OTHER EVENTS (2)

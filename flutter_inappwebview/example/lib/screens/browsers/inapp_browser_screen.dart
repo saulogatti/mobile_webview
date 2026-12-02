@@ -64,14 +64,6 @@ class TestInAppBrowser extends InAppBrowser {
   }
 
   @override
-  void onMainWindowWillClose() {
-    onEvent?.call(
-      PlatformInAppBrowserEventsMethod.onMainWindowWillClose.name,
-      null,
-    );
-  }
-
-  @override
   void onConsoleMessage(ConsoleMessage consoleMessage) {
     onEvent?.call(PlatformInAppBrowserEventsMethod.onConsoleMessage.name, {
       'message': consoleMessage.message,

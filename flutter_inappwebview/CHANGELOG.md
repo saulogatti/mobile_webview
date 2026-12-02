@@ -9,6 +9,27 @@
   `CookieManager.isPropertySupported`, the `onProcessFailed` and `onNotificationReceived` events, and
   their types (`NotificationReceivedRequest/Response`, `WebNotification`, `ProcessFailed*`,
   `BrowserProcess*`, `Environment*`, `CustomSchemeRegistration`).
+- **Breaking:** removed every member that only had a macOS, Windows, Linux or Web implementation:
+  - `InAppWebViewController`: `getFrameId`, `getIFrameId`, `getFavicon`, `showSaveAsUI`,
+    `get/setMemoryUsageTargetLevel`, `requestEnter/ExitFullscreen`, `setVisible`, `isVisible`,
+    `get/setTargetRefreshRate`, `get/setScreenScale`, `requestPointerLock/Unlock`,
+    `isPlayingAudio`, `isMuted`, `setMuted`, `terminateWebProcess`, `openDevTools`, the DevTools
+    protocol methods and `isInterfaceSupported`; `FindInteractionController.setFindOptions`.
+  - Events `onContentLoading`, `onDOMContentLoaded`, `onLaunchingExternalUriScheme`,
+    `onSaveAsUIShowing`, `onSaveFileSecurityCheckStarting`, `onScreenCaptureStarting`,
+    `onAcceleratorKeyPressed` and `InAppBrowser.onMainWindowWillClose`.
+  - 52 `InAppWebViewSettings` properties (WebView2/WPE/iframe ones such as `scrollMultiplier`,
+    `statusBarEnabled`, `iframe*`, `fontHintingStyle`, `enableWebRTC`), the `window*` properties
+    of `InAppBrowserSettings`, the macOS/Windows properties of `PrintJobSettings`,
+    `PrintJobAttributes` and `PrintJobInfo`, and desktop-only fields of `FrameInfo`, `Printer`,
+    `ClientCertChallenge`, `ClientCertResponse`, `WebHistoryItem` and `PDFConfiguration`.
+  - Enum values that only existed on desktop (`PermissionResourceType`, `WebResourceErrorType`,
+    `SslErrorType`) and the types left without use, such as `WindowType`, `WindowStyleMask`,
+    `FrameKind`, `CacheModel`, `PrintJobPaginationMode`, `SaveAs*`, `ScreenCapture*`,
+    `MemoryUsageTargetLevel` and `WebViewInterface`.
+  - `onDownloadStarting` now returns `FutureOr<void>`: `DownloadStartResponse` only had Windows
+    fields, and Android and iOS never read the returned value.
+- The internal annotations package only defines `AndroidPlatform` and `IOSPlatform` now.
 
 ## 6.2.0-beta.3
 

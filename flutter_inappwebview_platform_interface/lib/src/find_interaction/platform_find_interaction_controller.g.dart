@@ -205,16 +205,6 @@ enum PlatformFindInteractionControllerMethod {
   ///{@endtemplate}
   presentFindNavigator,
 
-  ///Can be used to check if the [PlatformFindInteractionController.setFindOptions] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformFindInteractionController.setFindOptions.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [options]: all platforms
-  ///
-  ///Use the [PlatformFindInteractionController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  setFindOptions,
-
   ///Can be used to check if the [PlatformFindInteractionController.setSearchText] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformFindInteractionController.setSearchText.supported_platforms}
@@ -287,8 +277,6 @@ extension _PlatformFindInteractionControllerMethodSupported
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PlatformFindInteractionControllerMethod.presentFindNavigator:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PlatformFindInteractionControllerMethod.setFindOptions:
-        return false;
       case PlatformFindInteractionControllerMethod.setSearchText:
         return [
           TargetPlatform.android,

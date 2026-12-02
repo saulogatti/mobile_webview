@@ -166,24 +166,6 @@ class InAppBrowserSettings
   ///- iOS WKWebView
   ModalTransitionStyle? transitionStyle;
 
-  ///The window’s alpha value.
-  ///The default value is `1.0`.
-  double? windowAlphaValue;
-
-  ///Sets the origin and size of the window’s frame rectangle according to a given frame rectangle,
-  ///thereby setting its position and size onscreen.
-  InAppWebViewRect? windowFrame;
-
-  ///Flags that describe the window’s current style, such as if it’s resizable or in full-screen mode.
-  WindowStyleMask? windowStyleMask;
-
-  ///The type of separator that the app displays between the title bar and content of a window.
-  WindowTitlebarSeparatorStyle? windowTitlebarSeparatorStyle;
-
-  ///How the browser window should be added to the main window.
-  ///The default value is [WindowType.WINDOW].
-  WindowType? windowType;
-
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android WebView
@@ -212,11 +194,6 @@ class InAppBrowserSettings
     this.toolbarTopTintColor,
     this.toolbarTopTranslucent = true,
     ModalTransitionStyle? transitionStyle,
-    this.windowAlphaValue = 1.0,
-    this.windowFrame,
-    this.windowStyleMask,
-    this.windowTitlebarSeparatorStyle,
-    this.windowType,
   }) : presentationStyle =
            presentationStyle ?? ModalPresentationStyle.FULL_SCREEN,
        transitionStyle = transitionStyle ?? ModalTransitionStyle.COVER_VERTICAL;
@@ -252,34 +229,6 @@ class InAppBrowserSettings
       toolbarTopTintColor: map['toolbarTopTintColor'] != null
           ? UtilColor.fromStringRepresentation(map['toolbarTopTintColor'])
           : null,
-      windowFrame: InAppWebViewRect.fromMap(
-        map['windowFrame']?.cast<String, dynamic>(),
-        enumMethod: enumMethod,
-      ),
-      windowStyleMask: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => WindowStyleMask.fromNativeValue(
-          map['windowStyleMask'],
-        ),
-        EnumMethod.value => WindowStyleMask.fromValue(map['windowStyleMask']),
-        EnumMethod.name => WindowStyleMask.byName(map['windowStyleMask']),
-      },
-      windowTitlebarSeparatorStyle: switch (enumMethod ??
-          EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => WindowTitlebarSeparatorStyle.fromNativeValue(
-          map['windowTitlebarSeparatorStyle'],
-        ),
-        EnumMethod.value => WindowTitlebarSeparatorStyle.fromValue(
-          map['windowTitlebarSeparatorStyle'],
-        ),
-        EnumMethod.name => WindowTitlebarSeparatorStyle.byName(
-          map['windowTitlebarSeparatorStyle'],
-        ),
-      },
-      windowType: switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => WindowType.fromNativeValue(map['windowType']),
-        EnumMethod.value => WindowType.fromValue(map['windowType']),
-        EnumMethod.name => WindowType.byName(map['windowType']),
-      },
     );
     instance.allowGoBackWithBackButton = map['allowGoBackWithBackButton'];
     instance.closeOnCannotGoBack = map['closeOnCannotGoBack'];
@@ -318,7 +267,6 @@ class InAppBrowserSettings
       ),
       EnumMethod.name => ModalTransitionStyle.byName(map['transitionStyle']),
     };
-    instance.windowAlphaValue = map['windowAlphaValue'];
     return instance;
   }
 
@@ -366,24 +314,6 @@ class InAppBrowserSettings
         EnumMethod.value => transitionStyle?.toValue(),
         EnumMethod.name => transitionStyle?.name(),
       },
-      "windowAlphaValue": windowAlphaValue,
-      "windowFrame": windowFrame?.toMap(enumMethod: enumMethod),
-      "windowStyleMask": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => windowStyleMask?.toNativeValue(),
-        EnumMethod.value => windowStyleMask?.toValue(),
-        EnumMethod.name => windowStyleMask?.name(),
-      },
-      "windowTitlebarSeparatorStyle": switch (enumMethod ??
-          EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => windowTitlebarSeparatorStyle?.toNativeValue(),
-        EnumMethod.value => windowTitlebarSeparatorStyle?.toValue(),
-        EnumMethod.name => windowTitlebarSeparatorStyle?.name(),
-      },
-      "windowType": switch (enumMethod ?? EnumMethod.nativeValue) {
-        EnumMethod.nativeValue => windowType?.toNativeValue(),
-        EnumMethod.value => windowType?.toValue(),
-        EnumMethod.name => windowType?.name(),
-      },
     };
   }
 
@@ -399,7 +329,7 @@ class InAppBrowserSettings
 
   @override
   String toString() {
-    return 'InAppBrowserSettings{allowGoBackWithBackButton: $allowGoBackWithBackButton, closeButtonCaption: $closeButtonCaption, closeButtonColor: $closeButtonColor, closeOnCannotGoBack: $closeOnCannotGoBack, hidden: $hidden, hideCloseButton: $hideCloseButton, hideDefaultMenuItems: $hideDefaultMenuItems, hideProgressBar: $hideProgressBar, hideTitleBar: $hideTitleBar, hideToolbarBottom: $hideToolbarBottom, hideToolbarTop: $hideToolbarTop, hideUrlBar: $hideUrlBar, menuButtonColor: $menuButtonColor, presentationStyle: $presentationStyle, shouldCloseOnBackButtonPressed: $shouldCloseOnBackButtonPressed, toolbarBottomBackgroundColor: $toolbarBottomBackgroundColor, toolbarBottomTintColor: $toolbarBottomTintColor, toolbarBottomTranslucent: $toolbarBottomTranslucent, toolbarTopBackgroundColor: $toolbarTopBackgroundColor, toolbarTopBarTintColor: $toolbarTopBarTintColor, toolbarTopFixedTitle: $toolbarTopFixedTitle, toolbarTopTintColor: $toolbarTopTintColor, toolbarTopTranslucent: $toolbarTopTranslucent, transitionStyle: $transitionStyle, windowAlphaValue: $windowAlphaValue, windowFrame: $windowFrame, windowStyleMask: $windowStyleMask, windowTitlebarSeparatorStyle: $windowTitlebarSeparatorStyle, windowType: $windowType}';
+    return 'InAppBrowserSettings{allowGoBackWithBackButton: $allowGoBackWithBackButton, closeButtonCaption: $closeButtonCaption, closeButtonColor: $closeButtonColor, closeOnCannotGoBack: $closeOnCannotGoBack, hidden: $hidden, hideCloseButton: $hideCloseButton, hideDefaultMenuItems: $hideDefaultMenuItems, hideProgressBar: $hideProgressBar, hideTitleBar: $hideTitleBar, hideToolbarBottom: $hideToolbarBottom, hideToolbarTop: $hideToolbarTop, hideUrlBar: $hideUrlBar, menuButtonColor: $menuButtonColor, presentationStyle: $presentationStyle, shouldCloseOnBackButtonPressed: $shouldCloseOnBackButtonPressed, toolbarBottomBackgroundColor: $toolbarBottomBackgroundColor, toolbarBottomTintColor: $toolbarBottomTintColor, toolbarBottomTranslucent: $toolbarBottomTranslucent, toolbarTopBackgroundColor: $toolbarTopBackgroundColor, toolbarTopBarTintColor: $toolbarTopBarTintColor, toolbarTopFixedTitle: $toolbarTopFixedTitle, toolbarTopTintColor: $toolbarTopTintColor, toolbarTopTranslucent: $toolbarTopTranslucent, transitionStyle: $transitionStyle}';
   }
 }
 
@@ -678,26 +608,6 @@ enum InAppBrowserSettingsProperty {
   ///Use the [InAppBrowserSettings.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   transitionStyle,
-
-  ///Can be used to check if the [InAppBrowserSettings.windowAlphaValue] property is supported at runtime.
-  ///
-  windowAlphaValue,
-
-  ///Can be used to check if the [InAppBrowserSettings.windowFrame] property is supported at runtime.
-  ///
-  windowFrame,
-
-  ///Can be used to check if the [InAppBrowserSettings.windowStyleMask] property is supported at runtime.
-  ///
-  windowStyleMask,
-
-  ///Can be used to check if the [InAppBrowserSettings.windowTitlebarSeparatorStyle] property is supported at runtime.
-  ///
-  windowTitlebarSeparatorStyle,
-
-  ///Can be used to check if the [InAppBrowserSettings.windowType] property is supported at runtime.
-  ///
-  windowType,
 }
 
 extension _InAppBrowserSettingsPropertySupported on InAppBrowserSettings {
@@ -777,16 +687,6 @@ extension _InAppBrowserSettingsPropertySupported on InAppBrowserSettings {
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case InAppBrowserSettingsProperty.transitionStyle:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case InAppBrowserSettingsProperty.windowAlphaValue:
-        return false;
-      case InAppBrowserSettingsProperty.windowFrame:
-        return false;
-      case InAppBrowserSettingsProperty.windowStyleMask:
-        return false;
-      case InAppBrowserSettingsProperty.windowTitlebarSeparatorStyle:
-        return false;
-      case InAppBrowserSettingsProperty.windowType:
-        return false;
     }
   }
 }

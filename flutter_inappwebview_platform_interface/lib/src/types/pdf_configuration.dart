@@ -2,7 +2,6 @@ import 'package:flutter_inappwebview_internal_annotations/flutter_inappwebview_i
 
 import 'in_app_webview_rect.dart';
 import 'enum_method.dart';
-import '../print_job/print_job_settings.dart';
 
 part 'pdf_configuration.g.dart';
 
@@ -15,11 +14,5 @@ class PDFConfiguration_ {
   @SupportedPlatforms(platforms: [IOSPlatform()])
   InAppWebViewRect_? rect;
 
-  ///The print settings to use when generating the PDF.
-  ///These settings control page size, orientation, margins, and other printing options.
-  ///If not specified, default print settings will be used.
-  @SupportedPlatforms(platforms: [WindowsPlatform()])
-  PrintJobSettings_? settings;
-
-  PDFConfiguration_({this.rect, this.settings});
+  PDFConfiguration_({this.rect});
 }

@@ -291,16 +291,6 @@ enum PlatformWebViewCreationParamsProperty {
   ///{@endtemplate}
   initialUserScripts,
 
-  ///Can be used to check if the [PlatformWebViewCreationParams.onAcceleratorKeyPressed] property is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onAcceleratorKeyPressed.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [detail]: all platforms
-  ///
-  ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
-  onAcceleratorKeyPressed,
-
   ///Can be used to check if the [PlatformWebViewCreationParams.onAjaxProgress] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onAjaxProgress.supported_platforms}
@@ -376,16 +366,6 @@ enum PlatformWebViewCreationParamsProperty {
   ///{@endtemplate}
   onConsoleMessage,
 
-  ///Can be used to check if the [PlatformWebViewCreationParams.onContentLoading] property is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onContentLoading.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [url]: all platforms
-  ///
-  ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
-  onContentLoading,
-
   ///Can be used to check if the [PlatformWebViewCreationParams.onContentSizeChanged] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onContentSizeChanged.supported_platforms}
@@ -417,16 +397,6 @@ enum PlatformWebViewCreationParamsProperty {
   ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   onCreateWindow,
-
-  ///Can be used to check if the [PlatformWebViewCreationParams.onDOMContentLoaded] property is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onDOMContentLoaded.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [url]: all platforms
-  ///
-  ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
-  onDOMContentLoaded,
 
   ///Can be used to check if the [PlatformWebViewCreationParams.onDidReceiveServerRedirectForProvisionalNavigation] property is supported at runtime.
   ///
@@ -589,16 +559,6 @@ enum PlatformWebViewCreationParamsProperty {
   ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   onJsPrompt,
-
-  ///Can be used to check if the [PlatformWebViewCreationParams.onLaunchingExternalUriScheme] property is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onLaunchingExternalUriScheme.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [request]: all platforms
-  ///
-  ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
-  onLaunchingExternalUriScheme,
 
   ///Can be used to check if the [PlatformWebViewCreationParams.onLoadResource] property is supported at runtime.
   ///
@@ -992,36 +952,6 @@ enum PlatformWebViewCreationParamsProperty {
   ///{@endtemplate}
   onSafeBrowsingHit,
 
-  ///Can be used to check if the [PlatformWebViewCreationParams.onSaveAsUIShowing] property is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onSaveAsUIShowing.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [request]: all platforms
-  ///
-  ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
-  onSaveAsUIShowing,
-
-  ///Can be used to check if the [PlatformWebViewCreationParams.onSaveFileSecurityCheckStarting] property is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onSaveFileSecurityCheckStarting.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [request]: all platforms
-  ///
-  ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
-  onSaveFileSecurityCheckStarting,
-
-  ///Can be used to check if the [PlatformWebViewCreationParams.onScreenCaptureStarting] property is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onScreenCaptureStarting.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [request]: all platforms
-  ///
-  ///Use the [PlatformWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
-  ///{@endtemplate}
-  onScreenCaptureStarting,
-
   ///Can be used to check if the [PlatformWebViewCreationParams.onScrollChanged] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onScrollChanged.supported_platforms}
@@ -1331,8 +1261,6 @@ extension _PlatformWebViewCreationParamsPropertySupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformWebViewCreationParamsProperty.onAcceleratorKeyPressed:
-        return false;
       case PlatformWebViewCreationParamsProperty.onAjaxProgress:
         return [
           TargetPlatform.android,
@@ -1355,8 +1283,6 @@ extension _PlatformWebViewCreationParamsPropertySupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformWebViewCreationParamsProperty.onContentLoading:
-        return false;
       case PlatformWebViewCreationParamsProperty.onContentSizeChanged:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PlatformWebViewCreationParamsProperty.onCreateWindow:
@@ -1364,8 +1290,6 @@ extension _PlatformWebViewCreationParamsPropertySupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformWebViewCreationParamsProperty.onDOMContentLoaded:
-        return false;
       case PlatformWebViewCreationParamsProperty
           .onDidReceiveServerRedirectForProvisionalNavigation:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
@@ -1416,8 +1340,6 @@ extension _PlatformWebViewCreationParamsPropertySupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformWebViewCreationParamsProperty.onLaunchingExternalUriScheme:
-        return false;
       case PlatformWebViewCreationParamsProperty.onLoadResource:
         return [
           TargetPlatform.android,
@@ -1526,13 +1448,6 @@ extension _PlatformWebViewCreationParamsPropertySupported
       case PlatformWebViewCreationParamsProperty.onSafeBrowsingHit:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case PlatformWebViewCreationParamsProperty.onSaveAsUIShowing:
-        return false;
-      case PlatformWebViewCreationParamsProperty
-          .onSaveFileSecurityCheckStarting:
-        return false;
-      case PlatformWebViewCreationParamsProperty.onScreenCaptureStarting:
-        return false;
       case PlatformWebViewCreationParamsProperty.onScrollChanged:
         return [
           TargetPlatform.android,

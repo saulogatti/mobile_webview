@@ -91,17 +91,6 @@ extension _PlatformInAppWebViewControllerPropertySupported
 
 ///List of [PlatformInAppWebViewController]'s methods that can be used to check if they are supported or not by the current platform.
 enum PlatformInAppWebViewControllerMethod {
-  ///Can be used to check if the [PlatformInAppWebViewController.addDevToolsProtocolEventListener] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.addDevToolsProtocolEventListener.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [eventName]: all platforms
-  ///- [callback]: all platforms
-  ///
-  ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  addDevToolsProtocolEventListener,
-
   ///Can be used to check if the [PlatformInAppWebViewController.addJavaScriptHandler] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.addJavaScriptHandler.supported_platforms}
@@ -183,17 +172,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   callAsyncJavaScript,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.callDevToolsProtocolMethod] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.callDevToolsProtocolMethod.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [methodName]: all platforms
-  ///- [parameters]: all platforms
-  ///
-  ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  callDevToolsProtocolMethod,
 
   ///Can be used to check if the [PlatformInAppWebViewController.canGoBack] method is supported at runtime.
   ///
@@ -533,17 +511,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///{@endtemplate}
   getDefaultUserAgent,
 
-  ///Can be used to check if the [PlatformInAppWebViewController.getFavicon] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.getFavicon.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [url]: all platforms
-  ///- [faviconImageFormat]: all platforms
-  ///
-  ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  getFavicon,
-
   ///Can be used to check if the [PlatformInAppWebViewController.getFavicons] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.getFavicons.supported_platforms}
@@ -555,10 +522,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   getFavicons,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.getFrameId] method is supported at runtime.
-  ///
-  getFrameId,
 
   ///Can be used to check if the [PlatformInAppWebViewController.getHitTestResult] method is supported at runtime.
   ///
@@ -585,10 +548,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///{@endtemplate}
   getHtml,
 
-  ///Can be used to check if the [PlatformInAppWebViewController.getIFrameId] method is supported at runtime.
-  ///
-  getIFrameId,
-
   ///Can be used to check if the [PlatformInAppWebViewController.getJavaScriptBridgeName] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.getJavaScriptBridgeName.supported_platforms}
@@ -600,10 +559,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   getJavaScriptBridgeName,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.getMemoryUsageTargetLevel] method is supported at runtime.
-  ///
-  getMemoryUsageTargetLevel,
 
   ///Can be used to check if the [PlatformInAppWebViewController.getMetaTags] method is supported at runtime.
   ///
@@ -680,10 +635,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///{@endtemplate}
   getSafeBrowsingPrivacyPolicyUrl,
 
-  ///Can be used to check if the [PlatformInAppWebViewController.getScreenScale] method is supported at runtime.
-  ///
-  getScreenScale,
-
   ///Can be used to check if the [PlatformInAppWebViewController.getScrollX] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.getScrollX.supported_platforms}
@@ -733,10 +684,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   getSettings,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.getTargetRefreshRate] method is supported at runtime.
-  ///
-  getTargetRefreshRate,
 
   ///Can be used to check if the [PlatformInAppWebViewController.getTitle] method is supported at runtime.
   ///
@@ -1023,16 +970,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///{@endtemplate}
   isInFullscreen,
 
-  ///Can be used to check if the [PlatformInAppWebViewController.isInterfaceSupported] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.isInterfaceSupported.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [interface]: all platforms
-  ///
-  ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  isInterfaceSupported,
-
   ///Can be used to check if the [PlatformInAppWebViewController.isLoading] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.isLoading.supported_platforms}
@@ -1057,14 +994,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///{@endtemplate}
   isMultiProcessEnabled,
 
-  ///Can be used to check if the [PlatformInAppWebViewController.isMuted] method is supported at runtime.
-  ///
-  isMuted,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.isPlayingAudio] method is supported at runtime.
-  ///
-  isPlayingAudio,
-
   ///Can be used to check if the [PlatformInAppWebViewController.isSecureContext] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.isSecureContext.supported_platforms}
@@ -1078,10 +1007,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   isSecureContext,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.isVisible] method is supported at runtime.
-  ///
-  isVisible,
 
   ///Can be used to check if the [PlatformInAppWebViewController.loadData] method is supported at runtime.
   ///
@@ -1162,10 +1087,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   loadUrl,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.openDevTools] method is supported at runtime.
-  ///
-  openDevTools,
 
   ///Can be used to check if the [PlatformInAppWebViewController.pageDown] method is supported at runtime.
   ///
@@ -1315,16 +1236,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///{@endtemplate}
   removeAllUserScripts,
 
-  ///Can be used to check if the [PlatformInAppWebViewController.removeDevToolsProtocolEventListener] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.removeDevToolsProtocolEventListener.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [eventName]: all platforms
-  ///
-  ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  removeDevToolsProtocolEventListener,
-
   ///Can be used to check if the [PlatformInAppWebViewController.removeJavaScriptHandler] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.removeJavaScriptHandler.supported_platforms}
@@ -1388,14 +1299,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///{@endtemplate}
   removeUserScriptsByGroupName,
 
-  ///Can be used to check if the [PlatformInAppWebViewController.requestEnterFullscreen] method is supported at runtime.
-  ///
-  requestEnterFullscreen,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.requestExitFullscreen] method is supported at runtime.
-  ///
-  requestExitFullscreen,
-
   ///Can be used to check if the [PlatformInAppWebViewController.requestFocus] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.requestFocus.supported_platforms}
@@ -1450,14 +1353,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   requestMediaPlaybackState,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.requestPointerLock] method is supported at runtime.
-  ///
-  requestPointerLock,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.requestPointerUnlock] method is supported at runtime.
-  ///
-  requestPointerUnlock,
 
   ///Can be used to check if the [PlatformInAppWebViewController.restoreState] method is supported at runtime.
   ///
@@ -1636,16 +1531,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///{@endtemplate}
   setJavaScriptBridgeName,
 
-  ///Can be used to check if the [PlatformInAppWebViewController.setMemoryUsageTargetLevel] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.setMemoryUsageTargetLevel.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [level]: all platforms
-  ///
-  ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  setMemoryUsageTargetLevel,
-
   ///Can be used to check if the [PlatformInAppWebViewController.setMicrophoneCaptureState] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.setMicrophoneCaptureState.supported_platforms}
@@ -1659,16 +1544,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   setMicrophoneCaptureState,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.setMuted] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.setMuted.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [muted]: all platforms
-  ///
-  ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  setMuted,
 
   ///Can be used to check if the [PlatformInAppWebViewController.setSafeBrowsingAllowlist] method is supported at runtime.
   ///
@@ -1700,16 +1575,6 @@ enum PlatformInAppWebViewControllerMethod {
   @Deprecated('Use setSafeBrowsingAllowlist instead')
   setSafeBrowsingWhitelist,
 
-  ///Can be used to check if the [PlatformInAppWebViewController.setScreenScale] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.setScreenScale.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [scale]: all platforms
-  ///
-  ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  setScreenScale,
-
   ///Can be used to check if the [PlatformInAppWebViewController.setSettings] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.setSettings.supported_platforms}
@@ -1724,26 +1589,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   setSettings,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.setTargetRefreshRate] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.setTargetRefreshRate.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [rate]: all platforms
-  ///
-  ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  setTargetRefreshRate,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.setVisible] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewController.setVisible.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [visible]: all platforms
-  ///
-  ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  setVisible,
 
   ///Can be used to check if the [PlatformInAppWebViewController.setWebContentsDebuggingEnabled] method is supported at runtime.
   ///
@@ -1769,10 +1614,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   showInputMethod,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.showSaveAsUI] method is supported at runtime.
-  ///
-  showSaveAsUI,
 
   ///Can be used to check if the [PlatformInAppWebViewController.startSafeBrowsing] method is supported at runtime.
   ///
@@ -1813,10 +1654,6 @@ enum PlatformInAppWebViewControllerMethod {
   ///Use the [PlatformInAppWebViewController.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   takeScreenshot,
-
-  ///Can be used to check if the [PlatformInAppWebViewController.terminateWebProcess] method is supported at runtime.
-  ///
-  terminateWebProcess,
 
   ///Can be used to check if the [PlatformInAppWebViewController.zoomBy] method is supported at runtime.
   ///
@@ -1865,9 +1702,6 @@ extension _PlatformInAppWebViewControllerMethodSupported
     TargetPlatform? platform,
   }) {
     switch (method) {
-      case PlatformInAppWebViewControllerMethod
-          .addDevToolsProtocolEventListener:
-        return false;
       case PlatformInAppWebViewControllerMethod.addJavaScriptHandler:
         return [
           TargetPlatform.android,
@@ -1893,8 +1727,6 @@ extension _PlatformInAppWebViewControllerMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.callDevToolsProtocolMethod:
-        return false;
       case PlatformInAppWebViewControllerMethod.canGoBack:
         return [
           TargetPlatform.android,
@@ -2004,15 +1836,11 @@ extension _PlatformInAppWebViewControllerMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.getFavicon:
-        return false;
       case PlatformInAppWebViewControllerMethod.getFavicons:
         return [
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.getFrameId:
-        return false;
       case PlatformInAppWebViewControllerMethod.getHitTestResult:
         return [
           TargetPlatform.android,
@@ -2023,15 +1851,11 @@ extension _PlatformInAppWebViewControllerMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.getIFrameId:
-        return false;
       case PlatformInAppWebViewControllerMethod.getJavaScriptBridgeName:
         return [
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.getMemoryUsageTargetLevel:
-        return false;
       case PlatformInAppWebViewControllerMethod.getMetaTags:
         return [
           TargetPlatform.android,
@@ -2057,8 +1881,6 @@ extension _PlatformInAppWebViewControllerMethodSupported
       case PlatformInAppWebViewControllerMethod.getSafeBrowsingPrivacyPolicyUrl:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.getScreenScale:
-        return false;
       case PlatformInAppWebViewControllerMethod.getScrollX:
         return [
           TargetPlatform.android,
@@ -2079,8 +1901,6 @@ extension _PlatformInAppWebViewControllerMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.getTargetRefreshRate:
-        return false;
       case PlatformInAppWebViewControllerMethod.getTitle:
         return [
           TargetPlatform.android,
@@ -2178,8 +1998,6 @@ extension _PlatformInAppWebViewControllerMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.isInterfaceSupported:
-        return false;
       case PlatformInAppWebViewControllerMethod.isLoading:
         return [
           TargetPlatform.android,
@@ -2188,17 +2006,11 @@ extension _PlatformInAppWebViewControllerMethodSupported
       case PlatformInAppWebViewControllerMethod.isMultiProcessEnabled:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.isMuted:
-        return false;
-      case PlatformInAppWebViewControllerMethod.isPlayingAudio:
-        return false;
       case PlatformInAppWebViewControllerMethod.isSecureContext:
         return [
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.isVisible:
-        return false;
       case PlatformInAppWebViewControllerMethod.loadData:
         return [
           TargetPlatform.android,
@@ -2216,8 +2028,6 @@ extension _PlatformInAppWebViewControllerMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.openDevTools:
-        return false;
       case PlatformInAppWebViewControllerMethod.pageDown:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
@@ -2261,9 +2071,6 @@ extension _PlatformInAppWebViewControllerMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod
-          .removeDevToolsProtocolEventListener:
-        return false;
       case PlatformInAppWebViewControllerMethod.removeJavaScriptHandler:
         return [
           TargetPlatform.android,
@@ -2284,10 +2091,6 @@ extension _PlatformInAppWebViewControllerMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.requestEnterFullscreen:
-        return false;
-      case PlatformInAppWebViewControllerMethod.requestExitFullscreen:
-        return false;
       case PlatformInAppWebViewControllerMethod.requestFocus:
         return [
           TargetPlatform.android,
@@ -2305,10 +2108,6 @@ extension _PlatformInAppWebViewControllerMethodSupported
         ].contains(platform ?? defaultTargetPlatform);
       case PlatformInAppWebViewControllerMethod.requestMediaPlaybackState:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.requestPointerLock:
-        return false;
-      case PlatformInAppWebViewControllerMethod.requestPointerUnlock:
-        return false;
       case PlatformInAppWebViewControllerMethod.restoreState:
         return [
           TargetPlatform.android,
@@ -2358,37 +2157,25 @@ extension _PlatformInAppWebViewControllerMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.setMemoryUsageTargetLevel:
-        return false;
       case PlatformInAppWebViewControllerMethod.setMicrophoneCaptureState:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.setMuted:
-        return false;
       case PlatformInAppWebViewControllerMethod.setSafeBrowsingAllowlist:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
       case PlatformInAppWebViewControllerMethod.setSafeBrowsingWhitelist:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.setScreenScale:
-        return false;
       case PlatformInAppWebViewControllerMethod.setSettings:
         return [
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.setTargetRefreshRate:
-        return false;
-      case PlatformInAppWebViewControllerMethod.setVisible:
-        return false;
       case PlatformInAppWebViewControllerMethod.setWebContentsDebuggingEnabled:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
       case PlatformInAppWebViewControllerMethod.showInputMethod:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.showSaveAsUI:
-        return false;
       case PlatformInAppWebViewControllerMethod.startSafeBrowsing:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
@@ -2402,8 +2189,6 @@ extension _PlatformInAppWebViewControllerMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppWebViewControllerMethod.terminateWebProcess:
-        return false;
       case PlatformInAppWebViewControllerMethod.zoomBy:
         return [
           TargetPlatform.android,
