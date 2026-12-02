@@ -10,9 +10,9 @@ import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
 Object? _extractReplyValueOrThrow(
-    List<Object?>? replyList,
-    String channelName, {
-    required bool isNullValid,
+  List<Object?>? replyList,
+  String channelName, {
+  required bool isNullValid,
 }) {
   if (replyList == null) {
     throw PlatformException(
@@ -46,8 +46,9 @@ bool _deepEquals(Object? a, Object? b) {
   }
   if (a is List && b is List) {
     return a.length == b.length &&
-        a.indexed
-            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+        a.indexed.every(
+          ((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]),
+        );
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -96,7 +97,6 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
-
 /// Protection space (`URLProtectionSpace`) as stored by the credential
 /// database. Only these four fields are persisted on Android.
 class HttpAuthProtectionSpace {
@@ -116,16 +116,12 @@ class HttpAuthProtectionSpace {
   int? port;
 
   List<Object?> _toList() {
-    return <Object?>[
-      host,
-      protocol,
-      realm,
-      port,
-    ];
+    return <Object?>[host, protocol, realm, port];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static HttpAuthProtectionSpace decode(Object result) {
     result as List<Object?>;
@@ -146,7 +142,10 @@ class HttpAuthProtectionSpace {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(host, other.host) && _deepEquals(protocol, other.protocol) && _deepEquals(realm, other.realm) && _deepEquals(port, other.port);
+    return _deepEquals(host, other.host) &&
+        _deepEquals(protocol, other.protocol) &&
+        _deepEquals(realm, other.realm) &&
+        _deepEquals(port, other.port);
   }
 
   @override
@@ -161,24 +160,19 @@ class HttpAuthProtectionSpace {
 
 /// A stored credential (`URLCredential`).
 class HttpAuthCredential {
-  HttpAuthCredential({
-    this.username,
-    this.password,
-  });
+  HttpAuthCredential({this.username, this.password});
 
   String? username;
 
   String? password;
 
   List<Object?> _toList() {
-    return <Object?>[
-      username,
-      password,
-    ];
+    return <Object?>[username, password];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static HttpAuthCredential decode(Object result) {
     result as List<Object?>;
@@ -197,7 +191,8 @@ class HttpAuthCredential {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(username, other.username) && _deepEquals(password, other.password);
+    return _deepEquals(username, other.username) &&
+        _deepEquals(password, other.password);
   }
 
   @override
@@ -222,14 +217,12 @@ class HttpAuthCredentialGroup {
   List<HttpAuthCredential> credentials;
 
   List<Object?> _toList() {
-    return <Object?>[
-      protectionSpace,
-      credentials,
-    ];
+    return <Object?>[protectionSpace, credentials];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static HttpAuthCredentialGroup decode(Object result) {
     result as List<Object?>;
@@ -248,7 +241,8 @@ class HttpAuthCredentialGroup {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(protectionSpace, other.protectionSpace) && _deepEquals(credentials, other.credentials);
+    return _deepEquals(protectionSpace, other.protectionSpace) &&
+        _deepEquals(credentials, other.credentials);
   }
 
   @override
@@ -261,7 +255,6 @@ class HttpAuthCredentialGroup {
   }
 }
 
-
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -269,13 +262,13 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    }    else if (value is HttpAuthProtectionSpace) {
+    } else if (value is HttpAuthProtectionSpace) {
       buffer.putUint8(129);
       writeValue(buffer, value.encode());
-    }    else if (value is HttpAuthCredential) {
+    } else if (value is HttpAuthCredential) {
       buffer.putUint8(130);
       writeValue(buffer, value.encode());
-    }    else if (value is HttpAuthCredentialGroup) {
+    } else if (value is HttpAuthCredentialGroup) {
       buffer.putUint8(131);
       writeValue(buffer, value.encode());
     } else {
@@ -304,20 +297,21 @@ class HttpAuthCredentialDatabaseHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   HttpAuthCredentialDatabaseHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-
   Future<List<HttpAuthCredentialGroup>> getAllAuthCredentials() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.getAllAuthCredentials$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.getAllAuthCredentials$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -326,85 +320,106 @@ class HttpAuthCredentialDatabaseHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return (pigeonVar_replyValue! as List<Object?>).cast<HttpAuthCredentialGroup>();
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>)
+        .cast<HttpAuthCredentialGroup>();
   }
 
-  Future<List<HttpAuthCredential>> getHttpAuthCredentials(HttpAuthProtectionSpace protectionSpace) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.getHttpAuthCredentials$pigeonVar_messageChannelSuffix';
+  Future<List<HttpAuthCredential>> getHttpAuthCredentials(
+    HttpAuthProtectionSpace protectionSpace,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.getHttpAuthCredentials$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[protectionSpace]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[protectionSpace],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<HttpAuthCredential>();
   }
 
-  Future<void> setHttpAuthCredential(HttpAuthProtectionSpace protectionSpace, String? username, String? password) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.setHttpAuthCredential$pigeonVar_messageChannelSuffix';
+  Future<void> setHttpAuthCredential(
+    HttpAuthProtectionSpace protectionSpace,
+    String? username,
+    String? password,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.setHttpAuthCredential$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[protectionSpace, username, password]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[protectionSpace, username, password],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
-  Future<void> removeHttpAuthCredential(HttpAuthProtectionSpace protectionSpace, String? username, String? password) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.removeHttpAuthCredential$pigeonVar_messageChannelSuffix';
+  Future<void> removeHttpAuthCredential(
+    HttpAuthProtectionSpace protectionSpace,
+    String? username,
+    String? password,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.removeHttpAuthCredential$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[protectionSpace, username, password]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[protectionSpace, username, password],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
-  Future<void> removeHttpAuthCredentials(HttpAuthProtectionSpace protectionSpace) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.removeHttpAuthCredentials$pigeonVar_messageChannelSuffix';
+  Future<void> removeHttpAuthCredentials(
+    HttpAuthProtectionSpace protectionSpace,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.removeHttpAuthCredentials$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[protectionSpace]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[protectionSpace],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   Future<void> clearAllAuthCredentials() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.clearAllAuthCredentials$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.HttpAuthCredentialDatabaseHostApi.clearAllAuthCredentials$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -413,10 +428,9 @@ class HttpAuthCredentialDatabaseHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 }

@@ -2,6 +2,8 @@ package com.pichillilorenzo.flutter_inappwebview_android.types;
 
 import android.content.Context;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.webkit.WebResourceResponse;
 
@@ -10,17 +12,15 @@ import androidx.annotation.Nullable;
 import androidx.webkit.WebViewAssetLoader;
 
 import com.pichillilorenzo.flutter_inappwebview_android.InAppWebViewFlutterPlugin;
-import com.pichillilorenzo.flutter_inappwebview_android.Util;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.WebViewAssetLoaderApi;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
-import io.flutter.plugin.common.MethodChannel;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class WebViewAssetLoaderExt implements Disposable {
   @Nullable
@@ -102,109 +102,83 @@ public class WebViewAssetLoaderExt implements Disposable {
   public static class PathHandlerExt implements WebViewAssetLoader.PathHandler, Disposable {
 
     protected static final String LOG_TAG = "PathHandlerExt";
-    public static final String METHOD_CHANNEL_NAME_PREFIX = "com.pichillilorenzo/flutter_inappwebview_custompathhandler_";
 
     @NonNull
     public String id;
     @Nullable
-    public PathHandlerExtChannelDelegate channelDelegate;
+    public WebViewAssetLoaderApi.CustomPathHandlerFlutterApi flutterApi;
 
     public PathHandlerExt(@NonNull String id, @NonNull InAppWebViewFlutterPlugin plugin) {
       this.id = id;
-      final MethodChannel channel = new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME_PREFIX + id);
-      this.channelDelegate = new PathHandlerExtChannelDelegate(this, channel);
+      this.flutterApi = new WebViewAssetLoaderApi.CustomPathHandlerFlutterApi(plugin.messenger, id);
     }
 
     @Nullable
     @Override
     public WebResourceResponse handle(@NonNull String path) {
-      if (channelDelegate != null) {
-        WebResourceResponseExt response = null;
+      WebViewAssetLoaderApi.CustomPathHandlerResponse response = null;
 
-        try {
-          response = channelDelegate.handle(path);
-        } catch (InterruptedException e) {
-          Log.e(LOG_TAG, "", e);
-          return null;
-        }
+      try {
+        response = waitForResponse(path);
+      } catch (InterruptedException e) {
+        Log.e(LOG_TAG, "", e);
+        return null;
+      }
 
-        if (response != null) {
-          String contentType = response.getContentType();
-          String contentEncoding = response.getContentEncoding();
-          byte[] data = response.getData();
-          Map<String, String> responseHeaders = response.getHeaders();
-          Integer statusCode = response.getStatusCode();
-          String reasonPhrase = response.getReasonPhrase();
+      if (response != null) {
+        String contentType = response.getContentType();
+        String contentEncoding = response.getContentEncoding();
+        byte[] data = response.getData();
+        Map<String, String> responseHeaders = response.getHeaders();
+        Long statusCode = response.getStatusCode();
+        String reasonPhrase = response.getReasonPhrase();
 
-          ByteArrayInputStream inputStream = (data != null) ? new ByteArrayInputStream(data) : null;
+        ByteArrayInputStream inputStream = (data != null) ? new ByteArrayInputStream(data) : null;
 
-          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && statusCode != null && reasonPhrase != null) {
-            return new WebResourceResponse(contentType, contentEncoding, statusCode, reasonPhrase, responseHeaders, inputStream);
-          } else {
-            return new WebResourceResponse(contentType, contentEncoding, inputStream);
-          }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && statusCode != null && reasonPhrase != null) {
+          return new WebResourceResponse(contentType, contentEncoding, statusCode.intValue(), reasonPhrase, responseHeaders, inputStream);
+        } else {
+          return new WebResourceResponse(contentType, contentEncoding, inputStream);
         }
       }
       return null;
     }
 
-    @Override
-    public void dispose() {
-      if (channelDelegate != null) {
-        channelDelegate.dispose();
-        channelDelegate = null;
-      }
-    }
-  }
-
-  public static class PathHandlerExtChannelDelegate extends ChannelDelegateImpl {
-
+    /**
+     * Asks Dart (on the main thread) and blocks the calling thread until the
+     * reply arrives. A Dart error or no Dart side gives {@code null}.
+     */
     @Nullable
-    private PathHandlerExt pathHandler;
+    private WebViewAssetLoaderApi.CustomPathHandlerResponse waitForResponse(@NonNull final String path) throws InterruptedException {
+      final WebViewAssetLoaderApi.CustomPathHandlerFlutterApi api = flutterApi;
+      if (api == null) return null;
 
-    public PathHandlerExtChannelDelegate(@NonNull PathHandlerExt pathHandler, @NonNull MethodChannel channel) {
-      super(channel);
-      this.pathHandler = pathHandler;
-    }
+      final CountDownLatch latch = new CountDownLatch(1);
+      final AtomicReference<WebViewAssetLoaderApi.CustomPathHandlerResponse> reply = new AtomicReference<>();
+      new Handler(Looper.getMainLooper()).post(new Runnable() {
+        @Override
+        public void run() {
+          api.handle(path, new WebViewAssetLoaderApi.NullableResult<WebViewAssetLoaderApi.CustomPathHandlerResponse>() {
+            @Override
+            public void success(@Nullable WebViewAssetLoaderApi.CustomPathHandlerResponse result) {
+              reply.set(result);
+              latch.countDown();
+            }
 
-    public static class HandleCallback extends BaseCallbackResultImpl<WebResourceResponseExt> {
-      @Nullable
-      @Override
-      public WebResourceResponseExt decodeResult(@Nullable Object obj) {
-        return WebResourceResponseExt.fromMap((Map<String, Object>) obj);
-      }
-    }
-
-    public void handle(String path, @NonNull HandleCallback callback) {
-      MethodChannel channel = getChannel();
-      if (channel == null) return;
-      Map<String, Object> obj = new HashMap<>();
-      obj.put("path", path);
-      channel.invokeMethod("handle", obj, callback);
-    }
-
-    public static class SyncHandleCallback extends SyncBaseCallbackResultImpl<WebResourceResponseExt> {
-      @Nullable
-      @Override
-      public WebResourceResponseExt decodeResult(@Nullable Object obj) {
-        return (new HandleCallback()).decodeResult(obj);
-      }
-    }
-
-    @Nullable
-    public WebResourceResponseExt handle(String path) throws InterruptedException {
-      MethodChannel channel = getChannel();
-      if (channel == null) return null;
-      final SyncHandleCallback callback = new SyncHandleCallback();
-      Map<String, Object> obj = new HashMap<>();
-      obj.put("path", path);
-      return Util.invokeMethodAndWaitResult(channel, "handle", obj, callback);
+            @Override
+            public void error(@NonNull Throwable error) {
+              latch.countDown();
+            }
+          });
+        }
+      });
+      latch.await();
+      return reply.get();
     }
 
     @Override
     public void dispose() {
-      super.dispose();
-      pathHandler = null;
+      flutterApi = null;
     }
   }
 }

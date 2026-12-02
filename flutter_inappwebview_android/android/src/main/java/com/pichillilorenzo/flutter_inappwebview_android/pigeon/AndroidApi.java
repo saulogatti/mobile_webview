@@ -264,8 +264,6 @@ public class AndroidApi {
 
     void addWebMessageListener(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void apply(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void callAsyncJavaScript(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void canGoBack(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
@@ -300,10 +298,6 @@ public class AndroidApi {
 
     void createWebMessageChannel(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void deleteAllData(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void deleteOrigin(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void disableWebView(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void dispose(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
@@ -318,17 +312,7 @@ public class AndroidApi {
 
     void findNext(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void formatDate(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void getActiveFindSession(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void getAllowContentAccess(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void getAllowFileAccess(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void getBlockNetworkLoads(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void getCacheMode(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void getCertificate(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
@@ -356,13 +340,9 @@ public class AndroidApi {
 
     void getOriginalUrl(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void getOrigins(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void getPackageName(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void getProgress(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void getQuotaForOrigin(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void getSafeBrowsingPrivacyPolicyUrl(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
@@ -378,17 +358,11 @@ public class AndroidApi {
 
     void getSize(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void getSystemVersion(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void getTitle(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void getUrl(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void getUsageForOrigin(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void getVariationsHeader(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void getWebCookieExpirationDate(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void getZoomScale(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
@@ -414,8 +388,6 @@ public class AndroidApi {
 
     void isEngagementSignalsApiAvailable(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void isFeatureSupported(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void isHidden(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void isInFullscreen(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
@@ -427,10 +399,6 @@ public class AndroidApi {
     void isRefreshing(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void isSecureContext(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void isStartupFeatureSupported(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void isTracing(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void launchUrl(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
@@ -496,15 +464,7 @@ public class AndroidApi {
 
     void scrollTo(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void setAllowContentAccess(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void setAllowFileAccess(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void setBackgroundColor(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void setBlockNetworkLoads(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void setCacheMode(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void setColor(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
@@ -522,8 +482,6 @@ public class AndroidApi {
 
     void setSearchText(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void setServiceWorkerClient(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void setSettings(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void setSize(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
@@ -538,11 +496,7 @@ public class AndroidApi {
 
     void showInputMethod(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void start(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void startSafeBrowsing(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void stop(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void stopLoading(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
@@ -625,36 +579,6 @@ public class AndroidApi {
                     };
 
                 api.addWebMessageListener(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.apply" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.apply(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
@@ -1173,66 +1097,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteAllData" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.deleteAllData(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteOrigin" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.deleteOrigin(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.disableWebView" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -1443,36 +1307,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.formatDate" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.formatDate(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getActiveFindSession" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -1495,126 +1329,6 @@ public class AndroidApi {
                     };
 
                 api.getActiveFindSession(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getAllowContentAccess" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getAllowContentAccess(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getAllowFileAccess" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getAllowFileAccess(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getBlockNetworkLoads" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getBlockNetworkLoads(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCacheMode" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getCacheMode(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
@@ -2013,36 +1727,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getOrigins" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getOrigins(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getPackageName" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -2095,36 +1779,6 @@ public class AndroidApi {
                     };
 
                 api.getProgress(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getQuotaForOrigin" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getQuotaForOrigin(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
@@ -2343,36 +1997,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSystemVersion" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getSystemVersion(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getTitle" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -2433,36 +2057,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getUsageForOrigin" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getUsageForOrigin(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getVariationsHeader" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -2485,36 +2079,6 @@ public class AndroidApi {
                     };
 
                 api.getVariationsHeader(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getWebCookieExpirationDate" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getWebCookieExpirationDate(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
@@ -2883,36 +2447,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isFeatureSupported" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.isFeatureSupported(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isHidden" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -3085,66 +2619,6 @@ public class AndroidApi {
                     };
 
                 api.isSecureContext(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isStartupFeatureSupported" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.isStartupFeatureSupported(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isTracing" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.isTracing(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
@@ -4113,66 +3587,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setAllowContentAccess" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.setAllowContentAccess(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setAllowFileAccess" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.setAllowFileAccess(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setBackgroundColor" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -4195,66 +3609,6 @@ public class AndroidApi {
                     };
 
                 api.setBackgroundColor(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setBlockNetworkLoads" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.setBlockNetworkLoads(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setCacheMode" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.setCacheMode(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
@@ -4503,36 +3857,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setServiceWorkerClient" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.setServiceWorkerClient(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSettings" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -4743,36 +4067,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.start" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.start(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.startSafeBrowsing" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -4795,36 +4089,6 @@ public class AndroidApi {
                     };
 
                 api.startSafeBrowsing(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.stop" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.stop(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
@@ -5091,28 +4355,6 @@ public class AndroidApi {
      */
     static @NonNull MessageCodec<Object> getCodec() {
       return PigeonCodec.INSTANCE;
-    }
-    public void handle(@NonNull String targetArg, @Nullable Map<String, Object> argumentsArg, @NonNull NullableResult<Object> result) {
-      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.handle" + messageChannelSuffix;
-      BasicMessageChannel<Object> channel =
-          new BasicMessageChannel<>(
-              binaryMessenger, channelName, getCodec());
-      channel.send(
-          new ArrayList<>(Arrays.asList(targetArg, argumentsArg)),
-          channelReply -> {
-            if (channelReply instanceof List) {
-              List<Object> listReply = (List<Object>) channelReply;
-              if (listReply.size() > 1) {
-                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
-              } else {
-                @SuppressWarnings("ConstantConditions")
-                Object output = listReply.get(0);
-                result.success(output);
-              }
-            }  else {
-              result.error(createConnectionError(channelName));
-            } 
-          });
     }
     public void onBrowserCreated(@NonNull String targetArg, @Nullable Map<String, Object> argumentsArg, @NonNull NullableResult<Object> result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onBrowserCreated" + messageChannelSuffix;

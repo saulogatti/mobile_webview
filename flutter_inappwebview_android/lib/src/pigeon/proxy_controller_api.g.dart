@@ -10,9 +10,9 @@ import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
 Object? _extractReplyValueOrThrow(
-    List<Object?>? replyList,
-    String channelName, {
-    required bool isNullValid,
+  List<Object?>? replyList,
+  String channelName, {
+  required bool isNullValid,
 }) {
   if (replyList == null) {
     throw PlatformException(
@@ -46,8 +46,9 @@ bool _deepEquals(Object? a, Object? b) {
   }
   if (a is List && b is List) {
     return a.length == b.length &&
-        a.indexed
-            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+        a.indexed.every(
+          ((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]),
+        );
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -96,28 +97,22 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
-
 /// One proxy rule (`ProxyConfig.addProxyRule`). [schemeFilter] is the native
 /// value of `ProxySchemeFilter` (`*`, `http` or `https`).
 class ProxyOverrideRule {
-  ProxyOverrideRule({
-    required this.url,
-    this.schemeFilter,
-  });
+  ProxyOverrideRule({required this.url, this.schemeFilter});
 
   String url;
 
   String? schemeFilter;
 
   List<Object?> _toList() {
-    return <Object?>[
-      url,
-      schemeFilter,
-    ];
+    return <Object?>[url, schemeFilter];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static ProxyOverrideRule decode(Object result) {
     result as List<Object?>;
@@ -136,7 +131,8 @@ class ProxyOverrideRule {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(url, other.url) && _deepEquals(schemeFilter, other.schemeFilter);
+    return _deepEquals(url, other.url) &&
+        _deepEquals(schemeFilter, other.schemeFilter);
   }
 
   @override
@@ -184,7 +180,8 @@ class ProxyOverrideSettings {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static ProxyOverrideSettings decode(Object result) {
     result as List<Object?>;
@@ -207,7 +204,12 @@ class ProxyOverrideSettings {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(bypassRules, other.bypassRules) && _deepEquals(directs, other.directs) && _deepEquals(proxyRules, other.proxyRules) && _deepEquals(reverseBypassEnabled, other.reverseBypassEnabled) && _deepEquals(bypassSimpleHostnames, other.bypassSimpleHostnames) && _deepEquals(removeImplicitRules, other.removeImplicitRules);
+    return _deepEquals(bypassRules, other.bypassRules) &&
+        _deepEquals(directs, other.directs) &&
+        _deepEquals(proxyRules, other.proxyRules) &&
+        _deepEquals(reverseBypassEnabled, other.reverseBypassEnabled) &&
+        _deepEquals(bypassSimpleHostnames, other.bypassSimpleHostnames) &&
+        _deepEquals(removeImplicitRules, other.removeImplicitRules);
   }
 
   @override
@@ -220,7 +222,6 @@ class ProxyOverrideSettings {
   }
 }
 
-
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -228,10 +229,10 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    }    else if (value is ProxyOverrideRule) {
+    } else if (value is ProxyOverrideRule) {
       buffer.putUint8(129);
       writeValue(buffer, value.encode());
-    }    else if (value is ProxyOverrideSettings) {
+    } else if (value is ProxyOverrideSettings) {
       buffer.putUint8(130);
       writeValue(buffer, value.encode());
     } else {
@@ -259,37 +260,40 @@ class ProxyControllerHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   ProxyControllerHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-
   Future<void> setProxyOverride(ProxyOverrideSettings settings) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.ProxyControllerHostApi.setProxyOverride$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.ProxyControllerHostApi.setProxyOverride$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[settings]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[settings],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   Future<void> clearProxyOverride() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.ProxyControllerHostApi.clearProxyOverride$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.ProxyControllerHostApi.clearProxyOverride$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -298,10 +302,9 @@ class ProxyControllerHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 }

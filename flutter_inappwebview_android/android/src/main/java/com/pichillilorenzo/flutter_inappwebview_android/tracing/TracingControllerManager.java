@@ -1,22 +1,23 @@
 package com.pichillilorenzo.flutter_inappwebview_android.tracing;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.webkit.TracingConfig;
 import androidx.webkit.TracingController;
 import androidx.webkit.WebViewFeature;
 
 import com.pichillilorenzo.flutter_inappwebview_android.InAppWebViewFlutterPlugin;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.TracingControllerApi;
 import com.pichillilorenzo.flutter_inappwebview_android.types.Disposable;
 
-import io.flutter.plugin.common.MethodChannel;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.util.Map;
+import java.util.concurrent.Executors;
 
-public class TracingControllerManager implements Disposable {
+public class TracingControllerManager implements Disposable, TracingControllerApi.TracingControllerHostApi {
   protected static final String LOG_TAG = "TracingControllerMan";
-  public static final String METHOD_CHANNEL_NAME = "com.pichillilorenzo/flutter_inappwebview_tracingcontroller";
 
-  @Nullable
-  public TracingControllerChannelDelegate channelDelegate;
   @Nullable
   public static TracingController tracingController;
   @Nullable
@@ -24,8 +25,7 @@ public class TracingControllerManager implements Disposable {
 
   public TracingControllerManager(final InAppWebViewFlutterPlugin plugin) {
     this.plugin = plugin;
-    final MethodChannel channel = new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME);
-    this.channelDelegate = new TracingControllerChannelDelegate(this, channel);
+    TracingControllerApi.TracingControllerHostApi.setUp(plugin.messenger, this);
   }
 
   public static void init() {
@@ -41,8 +41,8 @@ public class TracingControllerManager implements Disposable {
       if (category instanceof String) {
         builder.addCategories((String) category);
       }
-      if (category instanceof Integer) {
-        builder.addCategories((Integer) category);
+      if (category instanceof Number) {
+        builder.addCategories(((Number) category).intValue());
       }
     }
     if (settings.tracingMode != null) {
@@ -51,11 +51,66 @@ public class TracingControllerManager implements Disposable {
     return builder.build();
   }
 
+  @NonNull
+  @Override
+  public Boolean isTracing() {
+    try {
+      init();
+      TracingController controller = tracingController;
+      if (controller != null) {
+        return controller.isTracing();
+      }
+      return false;
+    } catch (RuntimeException e) {
+      throw new TracingControllerApi.FlutterError("error", e.getMessage(), null);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean start(@NonNull Map<String, Object> settings) {
+    try {
+      init();
+      TracingController controller = tracingController;
+      if (controller != null && WebViewFeature.isFeatureSupported(WebViewFeature.TRACING_CONTROLLER_BASIC_USAGE)) {
+        TracingSettings tracingSettings = new TracingSettings();
+        tracingSettings.parse(settings);
+        TracingConfig config = buildTracingConfig(tracingSettings);
+        controller.start(config);
+        return true;
+      }
+      return false;
+    } catch (RuntimeException e) {
+      throw new TracingControllerApi.FlutterError("error", e.getMessage(), null);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean stop(@Nullable String filePath) {
+    try {
+      init();
+      TracingController controller = tracingController;
+      if (controller != null && WebViewFeature.isFeatureSupported(WebViewFeature.TRACING_CONTROLLER_BASIC_USAGE)) {
+        try {
+          return controller.stop(
+                  filePath != null ? new FileOutputStream(filePath) : null,
+                  Executors.newSingleThreadExecutor());
+        } catch (FileNotFoundException e) {
+          e.printStackTrace();
+          return false;
+        }
+      }
+      return false;
+    } catch (RuntimeException e) {
+      throw new TracingControllerApi.FlutterError("error", e.getMessage(), null);
+    }
+  }
+
   @Override
   public void dispose() {
-    if (channelDelegate != null) {
-      channelDelegate.dispose();
-      channelDelegate = null;
+    if (plugin != null) {
+      TracingControllerApi.TracingControllerHostApi.setUp(plugin.messenger, null);
     }
     plugin = null;
   }

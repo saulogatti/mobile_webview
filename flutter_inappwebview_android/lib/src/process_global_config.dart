@@ -1,10 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import 'pigeon/android_pigeon_channel.dart';
+import 'pigeon/process_global_config_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidProcessGlobalConfig].
 ///
@@ -31,7 +30,7 @@ class AndroidProcessGlobalConfigCreationParams
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformProcessGlobalConfig}
 class AndroidProcessGlobalConfig extends PlatformProcessGlobalConfig
-    with ChannelController {
+    implements Disposable {
   /// Creates a new [AndroidProcessGlobalConfig].
   AndroidProcessGlobalConfig(PlatformProcessGlobalConfigCreationParams params)
     : super.implementation(
@@ -40,13 +39,10 @@ class AndroidProcessGlobalConfig extends PlatformProcessGlobalConfig
             : AndroidProcessGlobalConfigCreationParams.fromPlatformProcessGlobalConfigCreationParams(
                 params,
               ),
-      ) {
-    channel = const AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_processglobalconfig',
-    );
-    handler = handleMethod;
-    initMethodCallHandler();
-  }
+      );
+
+  static final pigeon.ProcessGlobalConfigHostApi _hostApi =
+      pigeon.ProcessGlobalConfigHostApi();
 
   static AndroidProcessGlobalConfig? _instance;
 
@@ -76,21 +72,13 @@ class AndroidProcessGlobalConfig extends PlatformProcessGlobalConfig
     return _staticValue;
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {}
-
   @override
   Future<void> apply({required ProcessGlobalConfigSettings settings}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("settings", () => settings.toMap());
-    await channel?.invokeMethod('apply', args);
+    await _hostApi.apply(Map<String?, Object?>.from(settings.toMap()));
   }
 
   @override
   void dispose() {
     // empty
   }
-}
-
-extension InternalProcessGlobalConfig on AndroidProcessGlobalConfig {
-  Future<dynamic> Function(MethodCall call) get handleMethod => _handleMethod;
 }

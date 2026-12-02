@@ -4,45 +4,47 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.webkit.WebViewFeature;
 
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
-import com.pichillilorenzo.flutter_inappwebview_android.types.ChannelDelegateImpl;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.WebViewFeatureApi;
 
-import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel;
-
-public class WebViewFeatureManager extends ChannelDelegateImpl {
+public class WebViewFeatureManager implements WebViewFeatureApi.WebViewFeatureHostApi {
   protected static final String LOG_TAG = "WebViewFeatureManager";
-  public static final String METHOD_CHANNEL_NAME = "com.pichillilorenzo/flutter_inappwebview_webviewfeature";
 
   @Nullable
   public InAppWebViewFlutterPlugin plugin;
 
   public WebViewFeatureManager(@NonNull final InAppWebViewFlutterPlugin plugin) {
-    super(new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME));
     this.plugin = plugin;
+    WebViewFeatureApi.WebViewFeatureHostApi.setUp(plugin.messenger, this);
   }
 
   @Override
-  public void onMethodCall(@NonNull MethodCall call, @NonNull MethodChannel.Result result) {
-    switch (call.method) {
-      case "isFeatureSupported":
-        String feature = (String) call.argument("feature");
-        result.success(WebViewFeature.isFeatureSupported(feature));
-        break;
-      case "isStartupFeatureSupported":
-        if (plugin != null && plugin.activity != null) {
-          String startupFeature = (String) call.argument("startupFeature");
-          result.success(WebViewFeature.isStartupFeatureSupported(plugin.activity, startupFeature));
-        }
-        break;
-      default:
-        result.notImplemented();
+  public void isFeatureSupported(@Nullable String feature,
+                                 @NonNull WebViewFeatureApi.Result<Boolean> result) {
+    try {
+      result.success(WebViewFeature.isFeatureSupported(feature));
+    } catch (RuntimeException e) {
+      result.error(new WebViewFeatureApi.FlutterError("error", e.getMessage(), null));
     }
   }
 
   @Override
+  public void isStartupFeatureSupported(@Nullable String startupFeature,
+                                        @NonNull WebViewFeatureApi.Result<Boolean> result) {
+    try {
+      if (plugin != null && plugin.activity != null) {
+        result.success(WebViewFeature.isStartupFeatureSupported(plugin.activity, startupFeature));
+      } else {
+        result.success(false);
+      }
+    } catch (RuntimeException e) {
+      result.error(new WebViewFeatureApi.FlutterError("error", e.getMessage(), null));
+    }
+  }
+
   public void dispose() {
-    super.dispose();
+    if (plugin != null) {
+      WebViewFeatureApi.WebViewFeatureHostApi.setUp(plugin.messenger, null);
+    }
     plugin = null;
   }
 }

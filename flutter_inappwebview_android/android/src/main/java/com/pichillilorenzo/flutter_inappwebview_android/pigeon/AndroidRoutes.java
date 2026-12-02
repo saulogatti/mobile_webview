@@ -13,7 +13,6 @@ final class AndroidRoutes {
   static boolean invokeEvent(AndroidEvents api, String method, String target,
       Map<String, Object> arguments, NullableResult<Object> result) {
     switch (method) {
-      case "handle": api.handle(target, arguments, result); return true;
       case "onBrowserCreated": api.onBrowserCreated(target, arguments, result); return true;
       case "onCallJsHandler": api.onCallJsHandler(target, arguments, result); return true;
       case "onCloseWindow": api.onCloseWindow(target, arguments, result); return true;
@@ -98,11 +97,6 @@ final class AndroidRoutes {
     @Override
     public void addWebMessageListener(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("addWebMessageListener", target, arguments, result);
-    }
-
-    @Override
-    public void apply(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("apply", target, arguments, result);
     }
 
     @Override
@@ -191,16 +185,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void deleteAllData(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("deleteAllData", target, arguments, result);
-    }
-
-    @Override
-    public void deleteOrigin(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("deleteOrigin", target, arguments, result);
-    }
-
-    @Override
     public void disableWebView(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("disableWebView", target, arguments, result);
     }
@@ -236,33 +220,8 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void formatDate(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("formatDate", target, arguments, result);
-    }
-
-    @Override
     public void getActiveFindSession(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getActiveFindSession", target, arguments, result);
-    }
-
-    @Override
-    public void getAllowContentAccess(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getAllowContentAccess", target, arguments, result);
-    }
-
-    @Override
-    public void getAllowFileAccess(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getAllowFileAccess", target, arguments, result);
-    }
-
-    @Override
-    public void getBlockNetworkLoads(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getBlockNetworkLoads", target, arguments, result);
-    }
-
-    @Override
-    public void getCacheMode(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getCacheMode", target, arguments, result);
     }
 
     @Override
@@ -331,11 +290,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void getOrigins(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getOrigins", target, arguments, result);
-    }
-
-    @Override
     public void getPackageName(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getPackageName", target, arguments, result);
     }
@@ -343,11 +297,6 @@ final class AndroidRoutes {
     @Override
     public void getProgress(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getProgress", target, arguments, result);
-    }
-
-    @Override
-    public void getQuotaForOrigin(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getQuotaForOrigin", target, arguments, result);
     }
 
     @Override
@@ -386,11 +335,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void getSystemVersion(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getSystemVersion", target, arguments, result);
-    }
-
-    @Override
     public void getTitle(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getTitle", target, arguments, result);
     }
@@ -401,18 +345,8 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void getUsageForOrigin(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getUsageForOrigin", target, arguments, result);
-    }
-
-    @Override
     public void getVariationsHeader(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getVariationsHeader", target, arguments, result);
-    }
-
-    @Override
-    public void getWebCookieExpirationDate(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getWebCookieExpirationDate", target, arguments, result);
     }
 
     @Override
@@ -476,11 +410,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void isFeatureSupported(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("isFeatureSupported", target, arguments, result);
-    }
-
-    @Override
     public void isHidden(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("isHidden", target, arguments, result);
     }
@@ -508,16 +437,6 @@ final class AndroidRoutes {
     @Override
     public void isSecureContext(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("isSecureContext", target, arguments, result);
-    }
-
-    @Override
-    public void isStartupFeatureSupported(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("isStartupFeatureSupported", target, arguments, result);
-    }
-
-    @Override
-    public void isTracing(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("isTracing", target, arguments, result);
     }
 
     @Override
@@ -681,28 +600,8 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void setAllowContentAccess(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setAllowContentAccess", target, arguments, result);
-    }
-
-    @Override
-    public void setAllowFileAccess(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setAllowFileAccess", target, arguments, result);
-    }
-
-    @Override
     public void setBackgroundColor(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("setBackgroundColor", target, arguments, result);
-    }
-
-    @Override
-    public void setBlockNetworkLoads(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setBlockNetworkLoads", target, arguments, result);
-    }
-
-    @Override
-    public void setCacheMode(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setCacheMode", target, arguments, result);
     }
 
     @Override
@@ -746,11 +645,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void setServiceWorkerClient(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setServiceWorkerClient", target, arguments, result);
-    }
-
-    @Override
     public void setSettings(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("setSettings", target, arguments, result);
     }
@@ -786,18 +680,8 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void start(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("start", target, arguments, result);
-    }
-
-    @Override
     public void startSafeBrowsing(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("startSafeBrowsing", target, arguments, result);
-    }
-
-    @Override
-    public void stop(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("stop", target, arguments, result);
     }
 
     @Override
