@@ -6,15 +6,38 @@ const _javaRoutesPath =
     'android/src/main/java/com/pichillilorenzo/flutter_inappwebview_android/'
     'pigeon/AndroidRoutes.java';
 
+/// Generates every Pigeon schema in `pigeons/` (see `pigeons/README.md`).
+///
+/// `android_api.dart` is the legacy adapter schema: its routes are also
+/// written here. Each typed module has its own `pigeons/<module>_api.dart`
+/// with its own `dartOut`/`javaOut`, and only runs through `pigeon`.
 Future<void> main() async {
   final schema = File(_schemaPath).readAsStringSync();
   final commands = _methodsIn(schema, 'AndroidCommands');
   final events = _methodsIn(schema, 'AndroidEvents');
 
-  await _dart(['run', 'pigeon', '--input', _schemaPath]);
+  for (final input in _schemaInputs()) {
+    await _dart(['run', 'pigeon', '--input', input]);
+  }
   File(_dartRoutesPath).writeAsStringSync(_dartRoutes(commands, events));
   File(_javaRoutesPath).writeAsStringSync(_javaRoutes(commands, events));
   await _dart(['format', _dartRoutesPath]);
+}
+
+/// The legacy schema first, then the typed module schemas in name order.
+List<String> _schemaInputs() {
+  final modules =
+      Directory('pigeons')
+          .listSync()
+          .whereType<File>()
+          .map((file) => file.uri.pathSegments.last)
+          .where(
+            (name) => name.endsWith('_api.dart') && name != 'android_api.dart',
+          )
+          .map((name) => 'pigeons/$name')
+          .toList()
+        ..sort();
+  return [_schemaPath, ...modules];
 }
 
 List<String> _methodsIn(String schema, String api) {
