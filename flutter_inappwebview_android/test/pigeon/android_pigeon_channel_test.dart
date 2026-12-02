@@ -106,10 +106,12 @@ void main() {
         second.setMethodCallHandler(null);
       });
 
-      final reply = await mock.sendEvent('onExit', 'fixture/first', {'k': 'v'});
+      final reply = await mock.sendEvent('onExitFullscreen', 'fixture/first', {
+        'k': 'v',
+      });
 
       expect(reply, ['from-first']);
-      expect(received, ['first:onExit:{k: v}']);
+      expect(received, ['first:onExitFullscreen:{k: v}']);
     });
 
     test('an event for an unknown target answers "unimplemented"', () async {
@@ -118,7 +120,7 @@ void main() {
       channel.setMethodCallHandler((call) async => null);
       addTearDown(() => channel.setMethodCallHandler(null));
 
-      final reply = await mock.sendEvent('onExit', 'fixture/other');
+      final reply = await mock.sendEvent('onExitFullscreen', 'fixture/other');
 
       expect(reply?.first, 'android-pigeon-unimplemented');
     });
@@ -133,7 +135,10 @@ void main() {
         });
         addTearDown(() => channel.setMethodCallHandler(null));
 
-        final reply = await mock.sendEvent('onExit', 'fixture/target');
+        final reply = await mock.sendEvent(
+          'onExitFullscreen',
+          'fixture/target',
+        );
 
         expect(reply?.first, 'android-pigeon-unimplemented');
       },
@@ -143,11 +148,16 @@ void main() {
       final mock = AndroidPigeonMock();
       const channel = AndroidPigeonChannel('fixture/target');
       channel.setMethodCallHandler((call) async => 'ok');
-      expect(await mock.sendEvent('onExit', 'fixture/target'), ['ok']);
+      expect(await mock.sendEvent('onExitFullscreen', 'fixture/target'), [
+        'ok',
+      ]);
 
       channel.setMethodCallHandler(null);
 
-      expect(await mock.sendEvent('onExit', 'fixture/target'), isNull);
+      expect(
+        await mock.sendEvent('onExitFullscreen', 'fixture/target'),
+        isNull,
+      );
     });
 
     test(
@@ -164,7 +174,9 @@ void main() {
 
         stale.setMethodCallHandler(null);
 
-        expect(await mock.sendEvent('onExit', 'fixture/target'), ['current']);
+        expect(await mock.sendEvent('onExitFullscreen', 'fixture/target'), [
+          'current',
+        ]);
       },
     );
   });

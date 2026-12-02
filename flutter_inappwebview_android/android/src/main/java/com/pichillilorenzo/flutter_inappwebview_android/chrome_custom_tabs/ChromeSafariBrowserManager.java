@@ -3,15 +3,18 @@ package com.pichillilorenzo.flutter_inappwebview_android.chrome_custom_tabs;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsIntent;
 
 import com.pichillilorenzo.flutter_inappwebview_android.InAppWebViewFlutterPlugin;
 import com.pichillilorenzo.flutter_inappwebview_android.Util;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
-import com.pichillilorenzo.flutter_inappwebview_android.types.ChannelDelegateImpl;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.ChromeSafariBrowserApi;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.PigeonValues;
+import com.pichillilorenzo.flutter_inappwebview_android.types.Disposable;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -21,75 +24,100 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel;
+import io.flutter.plugin.common.BinaryMessenger;
 
-public class ChromeSafariBrowserManager extends ChannelDelegateImpl {
+public class ChromeSafariBrowserManager implements Disposable, ChromeSafariBrowserApi.ChromeSafariBrowserManagerHostApi {
   protected static final String LOG_TAG = "ChromeBrowserManager";
-  public static final String METHOD_CHANNEL_NAME = "com.pichillilorenzo/flutter_chromesafaribrowser";
-  
+
   @Nullable
   public InAppWebViewFlutterPlugin plugin;
+  @Nullable
+  private BinaryMessenger messenger;
   public String id;
   public static final Map<String, ChromeSafariBrowserManager> shared = new HashMap<>();
   public final Map<String, ChromeCustomTabsActivity> browsers = new HashMap<>();
 
   public ChromeSafariBrowserManager(final InAppWebViewFlutterPlugin plugin) {
-    super(new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME));
     this.id = UUID.randomUUID().toString();
     this.plugin = plugin;
+    this.messenger = plugin.messenger;
     shared.put(this.id, this);
+    ChromeSafariBrowserApi.ChromeSafariBrowserManagerHostApi.setUp(this.messenger, this);
   }
 
+  @NonNull
   @Override
-  public void onMethodCall(final MethodCall call, final MethodChannel.Result result) {
-    final String viewId = (String) call.argument("id");
-
-    switch (call.method) {
-      case "open":
-        if (plugin != null && plugin.activity != null) {
-          String url = (String) call.argument("url");
-          HashMap<String, Object> headers = (HashMap<String, Object>) call.argument("headers");
-          String referrer = (String) call.argument("referrer");
-          ArrayList<String> otherLikelyURLs = (ArrayList<String>) call.argument("otherLikelyURLs");
-          HashMap<String, Object> settings = (HashMap<String, Object>) call.argument("settings");
-          HashMap<String, Object> actionButton = (HashMap<String, Object>) call.argument("actionButton");
-          HashMap<String, Object> secondaryToolbar = (HashMap<String, Object>) call.argument("secondaryToolbar");
-          List<HashMap<String, Object>> menuItemList = (List<HashMap<String, Object>>) call.argument("menuItemList");
-          open(plugin.activity, viewId, url, headers, referrer, otherLikelyURLs, settings, actionButton, secondaryToolbar, menuItemList, result);
-        } else {
-          result.success(false);
+  public Boolean open(@NonNull String id, @Nullable String url, @Nullable Map<String, String> headers,
+                      @Nullable List<String> otherLikelyURLs, @Nullable String referrer,
+                      @NonNull Map<String, Object> settings, @Nullable Map<String, Object> actionButton,
+                      @Nullable Map<String, Object> secondaryToolbar,
+                      @NonNull List<Map<String, Object>> menuItemList) {
+    try {
+      if (plugin != null && plugin.activity != null) {
+        // The settings, action button, toolbar and menu item parsers cast ints to
+        // Integer; Pigeon sends them as Long inside these untyped maps.
+        List<Map<String, Object>> menuItems = new ArrayList<>(menuItemList.size());
+        for (Map<String, Object> menuItem : menuItemList) {
+          menuItems.add(PigeonValues.restoreMap(menuItem));
         }
-        break;
-      case "isAvailable":
-        if (plugin != null && plugin.activity != null) {
-          result.success(CustomTabActivityHelper.isAvailable(plugin.activity));
-        } else {
-          result.success(false);
-        }
-        break;
-      case "getMaxToolbarItems":
-        result.success(CustomTabsIntent.getMaxToolbarItems());
-        break;
-      case "getPackageName":
-        if (plugin != null && plugin.activity != null) {
-          ArrayList<String> packages = (ArrayList<String>) call.argument("packages");
-          Boolean ignoreDefault = (Boolean) call.argument("ignoreDefault");
-          result.success(CustomTabsClient.getPackageName(plugin.activity, packages, ignoreDefault));
-        } else {
-          result.success(null);
-        }
-        break;
-      default:
-        result.notImplemented();
+        return open(plugin.activity, id, url,
+                headers != null ? new HashMap<>(headers) : null,
+                referrer,
+                otherLikelyURLs != null ? new ArrayList<>(otherLikelyURLs) : null,
+                PigeonValues.restoreMap(settings),
+                PigeonValues.restoreNullableMap(actionButton),
+                PigeonValues.restoreNullableMap(secondaryToolbar),
+                menuItems);
+      }
+      return false;
+    } catch (ChromeSafariBrowserApi.FlutterError e) {
+      throw e;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
     }
   }
 
-  public void open(Activity activity, String viewId, @Nullable String url, @Nullable HashMap<String, Object> headers,
-                   @Nullable String referrer, @Nullable ArrayList<String> otherLikelyURLs,
-                   HashMap<String, Object> settings, HashMap<String, Object> actionButton,
-                   HashMap<String, Object> secondaryToolbar,
-                   List<HashMap<String, Object>> menuItemList, MethodChannel.Result result) {
+  @NonNull
+  @Override
+  public Boolean isAvailable() {
+    try {
+      if (plugin != null && plugin.activity != null) {
+        return CustomTabActivityHelper.isAvailable(plugin.activity);
+      }
+      return false;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Long getMaxToolbarItems() {
+    try {
+      return (long) CustomTabsIntent.getMaxToolbarItems();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public String getPackageName(@Nullable List<String> packages, @NonNull Boolean ignoreDefault) {
+    try {
+      if (plugin != null && plugin.activity != null) {
+        return CustomTabsClient.getPackageName(plugin.activity, packages, ignoreDefault);
+      }
+      return null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  public boolean open(Activity activity, String viewId, @Nullable String url, @Nullable HashMap<String, String> headers,
+                      @Nullable String referrer, @Nullable ArrayList<String> otherLikelyURLs,
+                      HashMap<String, Object> settings, @Nullable HashMap<String, Object> actionButton,
+                      @Nullable HashMap<String, Object> secondaryToolbar,
+                      List<Map<String, Object>> menuItemList) {
 
     Intent intent = null;
     Bundle extras = new Bundle();
@@ -107,7 +135,7 @@ public class ChromeSafariBrowserManager extends ChannelDelegateImpl {
     Boolean isSingleInstance = Util.<Boolean>getOrDefault(settings, "isSingleInstance", false);
     Boolean isTrustedWebActivity = Util.<Boolean>getOrDefault(settings, "isTrustedWebActivity", false);
     if (CustomTabActivityHelper.isAvailable(activity)) {
-      intent = new Intent(activity, !isSingleInstance ? 
+      intent = new Intent(activity, !isSingleInstance ?
               (!isTrustedWebActivity ? ChromeCustomTabsActivity.class : TrustedWebActivity.class) :
               (!isTrustedWebActivity ? ChromeCustomTabsActivitySingleInstance.class : TrustedWebActivitySingleInstance.class));
       intent.putExtras(extras);
@@ -116,16 +144,18 @@ public class ChromeSafariBrowserManager extends ChannelDelegateImpl {
         intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
       }
       activity.startActivity(intent);
-      result.success(true);
-      return;
+      return true;
     }
 
-    result.error(LOG_TAG, "ChromeCustomTabs is not available!", null);
+    throw new ChromeSafariBrowserApi.FlutterError(LOG_TAG, "ChromeCustomTabs is not available!", null);
   }
 
   @Override
   public void dispose() {
-    super.dispose();
+    if (messenger != null) {
+      ChromeSafariBrowserApi.ChromeSafariBrowserManagerHostApi.setUp(messenger, null);
+      messenger = null;
+    }
     Collection<ChromeCustomTabsActivity> browserList = browsers.values();
     for (ChromeCustomTabsActivity browser : browserList) {
       if (browser != null) {
@@ -136,5 +166,13 @@ public class ChromeSafariBrowserManager extends ChannelDelegateImpl {
     browsers.clear();
     shared.remove(this.id);
     plugin = null;
+  }
+
+  @NonNull
+  private static ChromeSafariBrowserApi.FlutterError asFlutterError(@NonNull RuntimeException e) {
+    if (e instanceof ChromeSafariBrowserApi.FlutterError) {
+      return (ChromeSafariBrowserApi.FlutterError) e;
+    }
+    return new ChromeSafariBrowserApi.FlutterError("error", e.getMessage(), Log.getStackTraceString(e));
   }
 }

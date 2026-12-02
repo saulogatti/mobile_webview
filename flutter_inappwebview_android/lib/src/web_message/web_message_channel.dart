@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
-import '../pigeon/android_pigeon_channel.dart';
+
+import '../pigeon/web_message_channel_api.g.dart' as pigeon;
 import 'web_message_port.dart';
 
 /// Object specifying creation parameters for creating a [AndroidWebMessageChannel].
@@ -39,8 +39,12 @@ class AndroidWebMessageChannelCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformWebMessageChannel}
-class AndroidWebMessageChannel extends PlatformWebMessageChannel
-    with ChannelController {
+class AndroidWebMessageChannel extends PlatformWebMessageChannel {
+  /// Typed channel to the native side; null for the static instance and after
+  /// [dispose], when every call is a no-op like the old closed channel.
+  pigeon.WebMessageChannelHostApi? _hostApi;
+  String? _suffix;
+
   /// Constructs a [AndroidWebMessageChannel].
   AndroidWebMessageChannel(PlatformWebMessageChannelCreationParams params)
     : super.implementation(
@@ -50,11 +54,16 @@ class AndroidWebMessageChannel extends PlatformWebMessageChannel
                 params,
               ),
       ) {
-    channel = AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_web_message_channel_${params.id}',
-    );
-    handler = _handleMethod;
-    initMethodCallHandler();
+    // The static instance (empty id) has no native channel.
+    if (params.id.isNotEmpty) {
+      final suffix = params.id;
+      _suffix = suffix;
+      _hostApi = pigeon.WebMessageChannelHostApi(messageChannelSuffix: suffix);
+      pigeon.WebMessageChannelFlutterApi.setUp(
+        _WebMessageChannelEvents(this),
+        messageChannelSuffix: suffix,
+      );
+    }
   }
 
   static final AndroidWebMessageChannel _staticValue = AndroidWebMessageChannel(
@@ -98,24 +107,17 @@ class AndroidWebMessageChannel extends PlatformWebMessageChannel
     return webMessageChannel;
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    switch (call.method) {
-      case "onMessage":
-        int index = call.arguments["index"];
-        var port = index == 0 ? _androidPort1 : _androidPort2;
-        if (port.onMessage != null) {
-          WebMessage? message = call.arguments["message"] != null
-              ? WebMessage.fromMap(
-                  call.arguments["message"].cast<String, dynamic>(),
-                )
-              : null;
-          port.onMessage!(message);
-        }
-        break;
-      default:
-        throw UnimplementedError("Unimplemented ${call.method} method");
+  void _onMessage(int index, pigeon.WebMessageChannelMessage? apiMessage) {
+    var port = index == 0 ? _androidPort1 : _androidPort2;
+    if (port.onMessage != null) {
+      WebMessage? message = apiMessage != null
+          ? WebMessage(
+              data: apiMessage.arrayBuffer ?? apiMessage.data,
+              type: WebMessageType.fromNativeValue(apiMessage.type)!,
+            )
+          : null;
+      port.onMessage!(message);
     }
-    return null;
   }
 
   @override
@@ -125,7 +127,15 @@ class AndroidWebMessageChannel extends PlatformWebMessageChannel
 
   @override
   void dispose() {
-    disposeChannel();
+    final suffix = _suffix;
+    if (suffix != null) {
+      pigeon.WebMessageChannelFlutterApi.setUp(
+        null,
+        messageChannelSuffix: suffix,
+      );
+    }
+    _hostApi = null;
+    _suffix = null;
   }
 
   @override
@@ -134,6 +144,17 @@ class AndroidWebMessageChannel extends PlatformWebMessageChannel
   }
 }
 
+class _WebMessageChannelEvents implements pigeon.WebMessageChannelFlutterApi {
+  _WebMessageChannelEvents(this._channel);
+
+  final AndroidWebMessageChannel _channel;
+
+  @override
+  void onMessage(int index, pigeon.WebMessageChannelMessage? message) {
+    _channel._onMessage(index, message);
+  }
+}
+
 extension InternalWebMessageChannel on AndroidWebMessageChannel {
-  MethodChannel? get internalChannel => channel;
+  pigeon.WebMessageChannelHostApi? get internalHostApi => _hostApi;
 }

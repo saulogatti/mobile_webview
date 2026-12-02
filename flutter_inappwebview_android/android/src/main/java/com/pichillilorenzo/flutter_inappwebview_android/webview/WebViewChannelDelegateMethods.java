@@ -24,10 +24,6 @@ public enum WebViewChannelDelegateMethods {
   takeScreenshot,
   setSettings,
   getSettings,
-  close,
-  show,
-  hide,
-  isHidden,
   getCopyBackForwardList,
   startSafeBrowsing,
   /**

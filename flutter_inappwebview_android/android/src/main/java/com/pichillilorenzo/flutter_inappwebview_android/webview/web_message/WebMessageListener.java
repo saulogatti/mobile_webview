@@ -2,6 +2,7 @@ package com.pichillilorenzo.flutter_inappwebview_android.webview.web_message;
 
 import android.net.Uri;
 import android.text.TextUtils;
+import android.util.Log;
 import android.webkit.WebView;
 
 import androidx.annotation.NonNull;
@@ -12,7 +13,7 @@ import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
 import com.pichillilorenzo.flutter_inappwebview_android.Util;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.WebMessageListenerApi;
 import com.pichillilorenzo.flutter_inappwebview_android.plugin_scripts_js.JavaScriptBridgeJS;
 import com.pichillilorenzo.flutter_inappwebview_android.types.Disposable;
 import com.pichillilorenzo.flutter_inappwebview_android.types.WebMessageCompatExt;
@@ -28,11 +29,9 @@ import java.util.Map;
 import java.util.Set;
 
 import io.flutter.plugin.common.BinaryMessenger;
-import io.flutter.plugin.common.MethodChannel;
 
-public class WebMessageListener implements Disposable {
+public class WebMessageListener implements Disposable, WebMessageListenerApi.WebMessageListenerHostApi {
   protected static final String LOG_TAG = "WebMessageListener";
-  public static final String METHOD_CHANNEL_NAME_PREFIX = "com.pichillilorenzo/flutter_inappwebview_web_message_listener_";
 
   @NonNull
   public String id;
@@ -43,7 +42,9 @@ public class WebMessageListener implements Disposable {
   @Nullable
   public InAppWebViewInterface webView;
   @Nullable
-  public WebMessageListenerChannelDelegate channelDelegate;
+  private BinaryMessenger messenger;
+  @Nullable
+  private WebMessageListenerApi.WebMessageListenerFlutterApi flutterApi;
 
   public WebMessageListener(@NonNull String id,
                             @NonNull InAppWebViewInterface webView, @NonNull BinaryMessenger messenger,
@@ -52,8 +53,9 @@ public class WebMessageListener implements Disposable {
     this.webView = webView;
     this.jsObjectName = jsObjectName;
     this.allowedOriginRules = allowedOriginRules;
-    final MethodChannel channel = new AndroidPigeonChannel(messenger, METHOD_CHANNEL_NAME_PREFIX + this.id + "_" + this.jsObjectName);
-    this.channelDelegate = new WebMessageListenerChannelDelegate(this, channel);
+    this.messenger = messenger;
+    this.flutterApi = new WebMessageListenerApi.WebMessageListenerFlutterApi(messenger, this.id);
+    WebMessageListenerApi.WebMessageListenerHostApi.setUp(messenger, this.id, this);
 
     if (this.webView instanceof InAppWebView) {
       this.listener = new WebViewCompat.WebMessageListener() {
@@ -61,14 +63,52 @@ public class WebMessageListener implements Disposable {
         public void onPostMessage(@NonNull WebView view, @NonNull WebMessageCompat message, @NonNull Uri sourceOrigin,
                                   boolean isMainFrame, @NonNull JavaScriptReplyProxy javaScriptReplyProxy) {
           replyProxy = javaScriptReplyProxy;
-          if (channelDelegate != null) {
-            channelDelegate.onPostMessage(WebMessageCompatExt.fromMapWebMessageCompat(message),
-                    sourceOrigin.toString().equals("null") ? null : sourceOrigin.toString(),
-                    isMainFrame);
-          }
+          onPostMessageEvent(WebMessageCompatExt.fromMapWebMessageCompat(message),
+                  sourceOrigin.toString().equals("null") ? null : sourceOrigin.toString(),
+                  isMainFrame);
         }
       };
     }
+  }
+
+  @Override
+  public void postMessage(@NonNull WebMessageListenerApi.WebMessageListenerMessage message) {
+    try {
+      if (!(webView instanceof InAppWebView)) {
+        return;
+      }
+      // Same payload the old map carried: the bytes for an array buffer, else the string.
+      final Object data = message.getArrayBuffer() != null ? message.getArrayBuffer() : message.getData();
+      postMessageForInAppWebView(new WebMessageCompatExt(data, message.getType().intValue(), null));
+    } catch (RuntimeException e) {
+      if (e instanceof WebMessageListenerApi.FlutterError) {
+        throw e;
+      }
+      throw new WebMessageListenerApi.FlutterError("error", e.getMessage(), Log.getStackTraceString(e));
+    }
+  }
+
+  private void onPostMessageEvent(@NonNull WebMessageCompatExt message, @Nullable String sourceOrigin, boolean isMainFrame) {
+    if (flutterApi == null) return;
+    final Object data = message.getData();
+    final WebMessageListenerApi.WebMessageListenerMessage.Builder builder =
+            new WebMessageListenerApi.WebMessageListenerMessage.Builder().setType((long) message.getType());
+    if (data instanceof byte[]) {
+      builder.setArrayBuffer((byte[]) data);
+    } else if (data != null) {
+      builder.setData(data.toString());
+    }
+    flutterApi.onPostMessage(builder.build(), sourceOrigin, isMainFrame,
+            new WebMessageListenerApi.VoidResult() {
+              @Override
+              public void success() {
+              }
+
+              @Override
+              public void error(@NonNull Throwable error) {
+                Log.e(LOG_TAG, "onPostMessage failed", error);
+              }
+            });
   }
 
   public void initJsInstance() {
@@ -173,7 +213,7 @@ public class WebMessageListener implements Disposable {
     }
   }
 
-  public void postMessageForInAppWebView(WebMessageCompatExt message, @NonNull MethodChannel.Result result) {
+  public void postMessageForInAppWebView(WebMessageCompatExt message) {
     if (replyProxy != null && WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
       Object data = message.getData();
       if (data != null) {
@@ -184,7 +224,6 @@ public class WebMessageListener implements Disposable {
         }
       }
     }
-    result.success(true);
   }
 
   public boolean isOriginAllowed(String scheme, String host, int port) {
@@ -232,10 +271,11 @@ public class WebMessageListener implements Disposable {
   }
 
   public void dispose() {
-    if (channelDelegate != null) {
-      channelDelegate.dispose();
-      channelDelegate = null;
+    if (messenger != null) {
+      WebMessageListenerApi.WebMessageListenerHostApi.setUp(messenger, id, null);
+      messenger = null;
     }
+    flutterApi = null;
     listener = null;
     replyProxy = null;
     webView = null;
