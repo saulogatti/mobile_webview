@@ -29,6 +29,7 @@ import androidx.annotation.NonNull;
 
 import com.pichillilorenzo.flutter_inappwebview_android.InAppWebViewFlutterPlugin;
 import com.pichillilorenzo.flutter_inappwebview_android.pigeon.HeadlessInAppWebViewApi;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.PigeonValues;
 import com.pichillilorenzo.flutter_inappwebview_android.webview.in_app_webview.FlutterWebView;
 
 import java.util.Collection;
@@ -55,7 +56,8 @@ public class HeadlessInAppWebViewManager implements HeadlessInAppWebViewApi.Head
   @Override
   public void run(@NonNull String id, @NonNull Map<String, Object> params) {
     try {
-      createWebView(id, new HashMap<String, Object>(params));
+      // Settings and user script parsers cast ints to Integer; Pigeon sends Long.
+      createWebView(id, PigeonValues.restoreMap(params));
     } catch (RuntimeException e) {
       if (e instanceof HeadlessInAppWebViewApi.FlutterError) {
         throw e;

@@ -12,7 +12,6 @@ import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidApi.Nullab
 
 import java.util.HashMap;
 import java.util.IdentityHashMap;
-import java.util.List;
 import java.util.Map;
 
 import io.flutter.plugin.common.BinaryMessenger;
@@ -104,27 +103,8 @@ public final class AndroidPigeonChannel extends MethodChannel {
   // Pigeon encodes every Dart int as int64. Existing dispatchers use the Flutter
   // codec's original distinction between Integer and Long, including in maps.
   @Nullable
-  @SuppressWarnings("unchecked")
   private static Object restoreFlutterValue(@Nullable Object value) {
-    if (value instanceof Long) {
-      long number = (Long) value;
-      if (number >= Integer.MIN_VALUE && number <= Integer.MAX_VALUE) {
-        return Integer.valueOf((int) number);
-      }
-    } else if (value instanceof Map) {
-      Map<Object, Object> map = (Map<Object, Object>) value;
-      Map<Object, Object> restored = new HashMap<>(map.size());
-      for (Map.Entry<Object, Object> entry : map.entrySet()) {
-        restored.put(restoreFlutterValue(entry.getKey()), restoreFlutterValue(entry.getValue()));
-      }
-      return restored;
-    } else if (value instanceof List) {
-      List<Object> list = (List<Object>) value;
-      for (int index = 0; index < list.size(); index++) {
-        list.set(index, restoreFlutterValue(list.get(index)));
-      }
-    }
-    return value;
+    return PigeonValues.restoreFlutterValue(value);
   }
 
   private static final class CommandRegistry extends AndroidRoutes.CommandForwarder {
