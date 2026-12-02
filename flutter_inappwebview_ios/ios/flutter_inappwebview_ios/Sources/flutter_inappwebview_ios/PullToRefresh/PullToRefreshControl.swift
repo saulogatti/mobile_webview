@@ -1,0 +1,76 @@
+//
+//  File.swift
+//  flutter_inappwebview
+//
+//  Created by Lorenzo Pichilli on 03/03/21.
+//
+
+import Foundation
+import Flutter
+import UIKit
+
+public class PullToRefreshControl: UIRefreshControl, Disposable {
+    static let METHOD_CHANNEL_NAME_PREFIX = "com.pichillilorenzo/flutter_inappwebview_pull_to_refresh_"
+
+    private var channelDelegate: PullToRefreshChannelDelegate?
+    var settings: PullToRefreshSettings?
+    var shouldCallOnRefresh = false
+    var delegate: PullToRefreshDelegate?
+    
+    public convenience init(plugin: InAppWebViewFlutterPlugin, id: Any, settings: PullToRefreshSettings?) {
+        self.init(messenger: plugin.registrar.messenger(), id: id, settings: settings)
+    }
+
+    init(messenger: FlutterBinaryMessenger, id: Any, settings: PullToRefreshSettings?) {
+        super.init()
+        self.settings = settings
+        channelDelegate = PullToRefreshChannelDelegate(
+            control: self,
+            messenger: messenger,
+            suffix: Self.METHOD_CHANNEL_NAME_PREFIX + String(describing: id)
+        )
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+    }
+    
+    public func prepare() {
+        if let settings = settings {
+            if settings.enabled {
+                delegate?.enablePullToRefresh()
+            }
+            if let color = settings.color, !color.isEmpty {
+                tintColor = UIColor(hexString: color)
+            }
+            if let backgroundTintColor = settings.backgroundColor, !backgroundTintColor.isEmpty {
+                backgroundColor = UIColor(hexString: backgroundTintColor)
+            }
+            if let attributedTitleMap = settings.attributedTitle {
+                attributedTitle = NSAttributedString.fromMap(map: attributedTitleMap)
+            }
+        }
+        addTarget(self, action: #selector(updateShouldCallOnRefresh), for: .valueChanged)
+    }
+    
+    public func onRefresh() {
+        shouldCallOnRefresh = false
+        channelDelegate?.onRefresh()
+    }
+    
+    @objc public func updateShouldCallOnRefresh() {
+        shouldCallOnRefresh = true
+    }
+    
+    public func dispose() {
+        channelDelegate?.dispose()
+        channelDelegate = nil
+        removeTarget(self, action: #selector(updateShouldCallOnRefresh), for: .valueChanged)
+        delegate = nil
+    }
+    
+    deinit {
+        debugPrint("PullToRefreshControl - dealloc")
+        dispose()
+    }
+}

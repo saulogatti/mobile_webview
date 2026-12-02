@@ -1,0 +1,29 @@
+# Sobra do zip do macOS
+__MACOSX/
+.DS_Store
+
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/Flutter/ephemeral/
+**/flutter/ephemeral/
+
+# Android
+.gradle/
+local.properties
+*.iml
+.cxx/
+
+# iOS / Swift Package Manager
+Pods/
+.build/
+.swiftpm/
+xcuserdata/
+DerivedData/
+
+# IDE
+.idea/
+.vscode/

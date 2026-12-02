@@ -1,0 +1,8 @@
+name: flutter_inappwebview_internal_annotations
+description: Internal annotations used by the generator of flutter_inappwebview plugin
+version: 1.0.0-beta.1
+publish_to: none
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+resolution: workspace
+

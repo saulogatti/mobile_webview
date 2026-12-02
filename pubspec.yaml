@@ -1,0 +1,20 @@
+name: pubspec_example
+description: Demonstrates how to use the flutter_inappwebview plugin.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.47.0"
+workspace:
+  - flutter_inappwebview
+  - flutter_inappwebview/example
+  - flutter_inappwebview_android/example
+  - flutter_inappwebview_android
+  - flutter_inappwebview_platform_interface
+  - dev_packages/flutter_inappwebview_internal_annotations
+  - dev_packages/generators
+  - flutter_inappwebview_ios/example
+  - flutter_inappwebview_ios
+  - flutter_inappwebview_macos/example
+  - flutter_inappwebview_macos
+
