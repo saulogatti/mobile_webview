@@ -1,3 +1,9 @@
+## Unreleased (mobile-only fork)
+
+- Removed macOS, Windows, Linux and Web: dropped `flutter_inappwebview_macos` from the plugin
+  platforms and the workspace, and removed the `macos`, `linux`, `windows` and `web` folders of
+  the example app.
+
 ## 6.2.0-beta.3
 
 - Added Linux support

@@ -15,6 +15,4 @@ workspace:
   - dev_packages/generators
   - flutter_inappwebview_ios/example
   - flutter_inappwebview_ios
-  - flutter_inappwebview_macos/example
-  - flutter_inappwebview_macos
 
