@@ -13,54 +13,7 @@ final class AndroidRoutes {
   static boolean invokeEvent(AndroidEvents api, String method, String target,
       Map<String, Object> arguments, NullableResult<Object> result) {
     switch (method) {
-      case "onCallJsHandler": api.onCallJsHandler(target, arguments, result); return true;
-      case "onCloseWindow": api.onCloseWindow(target, arguments, result); return true;
-      case "onConsoleMessage": api.onConsoleMessage(target, arguments, result); return true;
-      case "onContextMenuActionItemClicked": api.onContextMenuActionItemClicked(target, arguments, result); return true;
-      case "onCreateContextMenu": api.onCreateContextMenu(target, arguments, result); return true;
-      case "onCreateWindow": api.onCreateWindow(target, arguments, result); return true;
-      case "onDownloadStarting": api.onDownloadStarting(target, arguments, result); return true;
-      case "onEnterFullscreen": api.onEnterFullscreen(target, arguments, result); return true;
-      case "onExitFullscreen": api.onExitFullscreen(target, arguments, result); return true;
-      case "onFindResultReceived": api.onFindResultReceived(target, arguments, result); return true;
-      case "onFormResubmission": api.onFormResubmission(target, arguments, result); return true;
-      case "onGeolocationPermissionsHidePrompt": api.onGeolocationPermissionsHidePrompt(target, arguments, result); return true;
-      case "onGeolocationPermissionsShowPrompt": api.onGeolocationPermissionsShowPrompt(target, arguments, result); return true;
-      case "onHideContextMenu": api.onHideContextMenu(target, arguments, result); return true;
-      case "onJsAlert": api.onJsAlert(target, arguments, result); return true;
-      case "onJsBeforeUnload": api.onJsBeforeUnload(target, arguments, result); return true;
-      case "onJsConfirm": api.onJsConfirm(target, arguments, result); return true;
-      case "onJsPrompt": api.onJsPrompt(target, arguments, result); return true;
-      case "onLoadResourceWithCustomScheme": api.onLoadResourceWithCustomScheme(target, arguments, result); return true;
-      case "onLoadStart": api.onLoadStart(target, arguments, result); return true;
-      case "onLoadStop": api.onLoadStop(target, arguments, result); return true;
-      case "onLongPressHitTestResult": api.onLongPressHitTestResult(target, arguments, result); return true;
-      case "onOverScrolled": api.onOverScrolled(target, arguments, result); return true;
-      case "onPageCommitVisible": api.onPageCommitVisible(target, arguments, result); return true;
-      case "onPermissionRequest": api.onPermissionRequest(target, arguments, result); return true;
-      case "onPermissionRequestCanceled": api.onPermissionRequestCanceled(target, arguments, result); return true;
-      case "onPrintRequest": api.onPrintRequest(target, arguments, result); return true;
-      case "onProgressChanged": api.onProgressChanged(target, arguments, result); return true;
-      case "onReceivedClientCertRequest": api.onReceivedClientCertRequest(target, arguments, result); return true;
-      case "onReceivedError": api.onReceivedError(target, arguments, result); return true;
-      case "onReceivedHttpAuthRequest": api.onReceivedHttpAuthRequest(target, arguments, result); return true;
-      case "onReceivedHttpError": api.onReceivedHttpError(target, arguments, result); return true;
-      case "onReceivedIcon": api.onReceivedIcon(target, arguments, result); return true;
-      case "onReceivedLoginRequest": api.onReceivedLoginRequest(target, arguments, result); return true;
-      case "onReceivedServerTrustAuthRequest": api.onReceivedServerTrustAuthRequest(target, arguments, result); return true;
-      case "onReceivedTouchIconUrl": api.onReceivedTouchIconUrl(target, arguments, result); return true;
-      case "onRenderProcessGone": api.onRenderProcessGone(target, arguments, result); return true;
-      case "onRenderProcessResponsive": api.onRenderProcessResponsive(target, arguments, result); return true;
-      case "onRenderProcessUnresponsive": api.onRenderProcessUnresponsive(target, arguments, result); return true;
-      case "onRequestFocus": api.onRequestFocus(target, arguments, result); return true;
-      case "onSafeBrowsingHit": api.onSafeBrowsingHit(target, arguments, result); return true;
-      case "onScrollChanged": api.onScrollChanged(target, arguments, result); return true;
-      case "onShowFileChooser": api.onShowFileChooser(target, arguments, result); return true;
-      case "onTitleChanged": api.onTitleChanged(target, arguments, result); return true;
-      case "onUpdateVisitedHistory": api.onUpdateVisitedHistory(target, arguments, result); return true;
-      case "onZoomScaleChanged": api.onZoomScaleChanged(target, arguments, result); return true;
-      case "shouldInterceptRequest": api.shouldInterceptRequest(target, arguments, result); return true;
-      case "shouldOverrideUrlLoading": api.shouldOverrideUrlLoading(target, arguments, result); return true;
+
       default: return false;
     }
   }

@@ -8,7 +8,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import '../pigeon/android_pigeon_channel.dart';
 import '../pigeon/in_app_webview_api.g.dart' as pigeon;
 import '../pigeon/in_app_webview_manager_api.g.dart' as pigeon;
 import '../in_app_browser/in_app_browser.dart';
@@ -21,8 +20,7 @@ import 'headless_in_app_webview.dart';
 ///
 ///If you are using the [InAppWebView] widget, an [InAppWebViewController] instance can be obtained by setting the [InAppWebView.onWebViewCreated]
 ///callback. Instead, if you are using an [AndroidInAppBrowser] instance, you can get it through the [AndroidInAppBrowser.webViewController] attribute.
-class AndroidInAppWebViewController extends PlatformInAppWebViewController
-    with ChannelController {
+class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   static final pigeon.InAppWebViewManagerHostApi _managerApi =
       pigeon.InAppWebViewManagerHostApi();
 
@@ -54,10 +52,59 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
   // the `com.pichillilorenzo/` prefix, and Java builds the same one.
   late final pigeon.InAppWebViewHostApi _hostApi;
 
+  // Suffix of the typed commands and events of this WebView: the old channel
+  // name without the `com.pichillilorenzo/` prefix.
+  late final String _messageChannelSuffix;
+
+  // Typed events (Java to Dart). They are registered before anything is sent
+  // to Java, like the old channel handler.
+  void _registerEvents() {
+    final events = _InAppWebViewEvents(this);
+    _eventRegistrations[_messageChannelSuffix] = events;
+    pigeon.InAppWebViewFlutterApi.setUp(
+      events,
+      messageChannelSuffix: _messageChannelSuffix,
+    );
+  }
+
+  // Only the controller that owns the registration clears it, so a new
+  // controller with the same id (keep alive) is not left without events.
+  void _unregisterEvents() {
+    final events = _eventRegistrations[_messageChannelSuffix];
+    if (events == null || !identical(events._controller, this)) {
+      return;
+    }
+    _eventRegistrations.remove(_messageChannelSuffix);
+    pigeon.InAppWebViewFlutterApi.setUp(
+      null,
+      messageChannelSuffix: _messageChannelSuffix,
+    );
+  }
+
+  static final Map<String, _InAppWebViewEvents> _eventRegistrations = {};
+
+  bool _disposed = false;
+
+  /// Whether [dispose] was called. A disposed controller ignores the events
+  /// of its WebView and every command is a no-op.
+  bool get disposed => _disposed;
+
   /// The typed command API, or `null` once the controller is disposed (the old
-  /// `channel?.invokeMethod` calls did nothing after dispose). Reading
-  /// [channel] keeps the debug assertion against use after dispose.
-  pigeon.InAppWebViewHostApi? get _api => channel == null ? null : _hostApi;
+  /// `channel?.invokeMethod` calls did nothing after dispose). In debug mode
+  /// using a disposed controller asserts, like the old channel getter did.
+  pigeon.InAppWebViewHostApi? get _api {
+    assert(() {
+      if (_disposed) {
+        throw FlutterError(
+          'A $runtimeType was used after being disposed.\n'
+          'Once the $runtimeType has been disposed, it '
+          'can no longer be used.',
+        );
+      }
+      return true;
+    }());
+    return _disposed ? null : _hostApi;
+  }
 
   @override
   late AndroidWebStorage webStorage;
@@ -71,14 +118,11 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
                 params,
               ),
       ) {
-    channel = AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_$id',
-    );
+    _messageChannelSuffix = 'flutter_inappwebview_$id';
     _hostApi = pigeon.InAppWebViewHostApi(
-      messageChannelSuffix: 'flutter_inappwebview_$id',
+      messageChannelSuffix: _messageChannelSuffix,
     );
-    handler = handleMethod;
-    initMethodCallHandler();
+    _registerEvents();
 
     final initialUserScripts = webviewParams?.initialUserScripts;
     if (initialUserScripts != null) {
@@ -101,7 +145,6 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   AndroidInAppWebViewController.fromInAppBrowser(
     PlatformInAppWebViewControllerCreationParams params,
-    MethodChannel channel,
     AndroidInAppBrowser inAppBrowser,
     UnmodifiableListView<UserScript>? initialUserScripts,
   ) : super.implementation(
@@ -111,10 +154,11 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
                 params,
               ),
       ) {
-    this.channel = channel;
+    _messageChannelSuffix = 'flutter_inappbrowser_$id';
     _hostApi = pigeon.InAppWebViewHostApi(
-      messageChannelSuffix: 'flutter_inappbrowser_$id',
+      messageChannelSuffix: _messageChannelSuffix,
     );
+    _registerEvents();
     _inAppBrowser = inAppBrowser;
 
     if (initialUserScripts != null) {
@@ -295,7 +339,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   void dispose({bool isKeepAlive = false}) {
-    disposeChannel(removeMethodCallHandler: !isKeepAlive);
+    _disposed = true;
+    if (!isKeepAlive) {
+      _unregisterEvents();
+    }
     _inAppBrowser = null;
     webStorage.dispose();
     if (!isKeepAlive) {
@@ -1295,1332 +1342,1374 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     );
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    if (PlatformInAppWebViewController.debugLoggingSettings.enabled &&
-        call.method != "onCallJsHandler") {
-      _debugLog(call.method, call.arguments);
+  void _logEvent(String method, Object? args) {
+    if (PlatformInAppWebViewController.debugLoggingSettings.enabled) {
+      _debugLog(method, args);
     }
+  }
 
-    switch (call.method) {
-      case "onLoadStart":
-        _injectedScriptsFromURL.clear();
-        if ((webviewParams != null && webviewParams!.onLoadStart != null) ||
-            _inAppBrowserEventHandler != null) {
-          String? url = call.arguments["url"];
-          WebUri? uri = url != null ? WebUri(url) : null;
-          if (webviewParams != null && webviewParams!.onLoadStart != null) {
-            webviewParams!.onLoadStart!(_controllerFromPlatform, uri);
-          } else {
-            _inAppBrowserEventHandler!.onLoadStart(uri);
-          }
-        }
-        break;
-      case "onLoadStop":
-        if ((webviewParams != null && webviewParams!.onLoadStop != null) ||
-            _inAppBrowserEventHandler != null) {
-          String? url = call.arguments["url"];
-          WebUri? uri = url != null ? WebUri(url) : null;
-          if (webviewParams != null && webviewParams!.onLoadStop != null) {
-            webviewParams!.onLoadStop!(_controllerFromPlatform, uri);
-          } else {
-            _inAppBrowserEventHandler!.onLoadStop(uri);
-          }
-        }
-        break;
-      case "onReceivedError":
-        final callback = webviewParams?.onReceivedError;
-        final browser = webviewParams == null
-            ? _inAppBrowserEventHandler
-            : null;
-        if (callback == null && browser == null) break;
-        final request = WebResourceRequest.fromMap(
-          call.arguments['request'].cast<String, dynamic>(),
-        )!;
-        final error = WebResourceError.fromMap(
-          call.arguments['error'].cast<String, dynamic>(),
-        )!;
-        if (callback != null) {
-          callback(_controllerFromPlatform, request, error);
+  // Typed events (`InAppWebViewFlutterApi`). The callbacks of the WebView
+  // params win over the ones of the InAppBrowser, as they did in the old
+  // method call switch.
+
+  void _onLoadStart(String? url) {
+    _logEvent('onLoadStart', {'url': url});
+    _injectedScriptsFromURL.clear();
+    if ((webviewParams != null && webviewParams!.onLoadStart != null) ||
+        _inAppBrowserEventHandler != null) {
+      WebUri? uri = url != null ? WebUri(url) : null;
+      if (webviewParams != null && webviewParams!.onLoadStart != null) {
+        webviewParams!.onLoadStart!(_controllerFromPlatform, uri);
+      } else {
+        _inAppBrowserEventHandler!.onLoadStart(uri);
+      }
+    }
+  }
+
+  void _onLoadStop(String? url) {
+    _logEvent('onLoadStop', {'url': url});
+    if ((webviewParams != null && webviewParams!.onLoadStop != null) ||
+        _inAppBrowserEventHandler != null) {
+      WebUri? uri = url != null ? WebUri(url) : null;
+      if (webviewParams != null && webviewParams!.onLoadStop != null) {
+        webviewParams!.onLoadStop!(_controllerFromPlatform, uri);
+      } else {
+        _inAppBrowserEventHandler!.onLoadStop(uri);
+      }
+    }
+  }
+
+  void _onReceivedError(
+    Map<String?, Object?> requestMap,
+    pigeon.AndroidWebResourceError errorData,
+  ) {
+    final errorMap = <String, dynamic>{
+      'type': errorData.type,
+      'description': errorData.description,
+    };
+    _logEvent('onReceivedError', {'request': requestMap, 'error': errorMap});
+    final callback = webviewParams?.onReceivedError;
+    final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
+    if (callback == null && browser == null) return;
+    final request = WebResourceRequest.fromMap(
+      requestMap.cast<String, dynamic>(),
+    )!;
+    final error = WebResourceError.fromMap(errorMap)!;
+    if (callback != null) {
+      callback(_controllerFromPlatform, request, error);
+    } else {
+      browser?.onReceivedError(request, error);
+    }
+  }
+
+  void _onReceivedHttpError(
+    Map<String?, Object?> requestMap,
+    Map<String?, Object?> errorResponseMap,
+  ) {
+    _logEvent('onReceivedHttpError', {
+      'request': requestMap,
+      'errorResponse': errorResponseMap,
+    });
+    final callback = webviewParams?.onReceivedHttpError;
+    final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
+    if (callback == null && browser == null) return;
+    final request = WebResourceRequest.fromMap(
+      requestMap.cast<String, dynamic>(),
+    )!;
+    final response = WebResourceResponse.fromMap(
+      errorResponseMap.cast<String, dynamic>(),
+    )!;
+    if (callback != null) {
+      callback(_controllerFromPlatform, request, response);
+    } else {
+      browser?.onReceivedHttpError(request, response);
+    }
+  }
+
+  void _onProgressChanged(int progress) {
+    _logEvent('onProgressChanged', {'progress': progress});
+    if ((webviewParams != null && webviewParams!.onProgressChanged != null) ||
+        _inAppBrowserEventHandler != null) {
+      if (webviewParams != null && webviewParams!.onProgressChanged != null) {
+        webviewParams!.onProgressChanged!(_controllerFromPlatform, progress);
+      } else {
+        _inAppBrowserEventHandler!.onProgressChanged(progress);
+      }
+    }
+  }
+
+  void _onConsoleMessage(String? message, int messageLevel) {
+    final arguments = <String, dynamic>{
+      'message': message,
+      'messageLevel': messageLevel,
+    };
+    _logEvent('onConsoleMessage', arguments);
+    if ((webviewParams != null && webviewParams!.onConsoleMessage != null) ||
+        _inAppBrowserEventHandler != null) {
+      ConsoleMessage consoleMessage = ConsoleMessage.fromMap(arguments)!;
+      if (webviewParams != null && webviewParams!.onConsoleMessage != null) {
+        webviewParams!.onConsoleMessage!(
+          _controllerFromPlatform,
+          consoleMessage,
+        );
+      } else {
+        _inAppBrowserEventHandler!.onConsoleMessage(consoleMessage);
+      }
+    }
+  }
+
+  void _onScrollChanged(int x, int y) {
+    _logEvent('onScrollChanged', {'x': x, 'y': y});
+    if ((webviewParams != null && webviewParams!.onScrollChanged != null) ||
+        _inAppBrowserEventHandler != null) {
+      if (webviewParams != null && webviewParams!.onScrollChanged != null) {
+        webviewParams!.onScrollChanged!(_controllerFromPlatform, x, y);
+      } else {
+        _inAppBrowserEventHandler!.onScrollChanged(x, y);
+      }
+    }
+  }
+
+  Future<void> _onDownloadStarting(Map<String?, Object?> requestMap) async {
+    _logEvent('onDownloadStarting', requestMap);
+    final callback = webviewParams?.onDownloadStarting;
+    final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
+    if (callback == null && browser == null) return;
+    final request = DownloadStartRequest.fromMap(
+      requestMap.cast<String, dynamic>(),
+    )!;
+    if (callback != null) {
+      await callback(_controllerFromPlatform, request);
+    } else {
+      await browser?.onDownloadStarting(request);
+    }
+  }
+
+  void _onCloseWindow() {
+    _logEvent('onCloseWindow', const <String, dynamic>{});
+    if (webviewParams != null && webviewParams!.onCloseWindow != null) {
+      webviewParams!.onCloseWindow!(_controllerFromPlatform);
+    } else if (_inAppBrowserEventHandler != null) {
+      _inAppBrowserEventHandler!.onCloseWindow();
+    }
+  }
+
+  void _onTitleChanged(String? title) {
+    _logEvent('onTitleChanged', {'title': title});
+    if ((webviewParams != null && webviewParams!.onTitleChanged != null) ||
+        _inAppBrowserEventHandler != null) {
+      if (webviewParams != null && webviewParams!.onTitleChanged != null) {
+        webviewParams!.onTitleChanged!(_controllerFromPlatform, title);
+      } else {
+        _inAppBrowserEventHandler!.onTitleChanged(title);
+      }
+    }
+  }
+
+  void _onGeolocationPermissionsHidePrompt() {
+    _logEvent('onGeolocationPermissionsHidePrompt', const <String, dynamic>{});
+    if (webviewParams != null &&
+        (webviewParams!.onGeolocationPermissionsHidePrompt != null ||
+            // ignore: deprecated_member_use_from_same_package
+            webviewParams!.androidOnGeolocationPermissionsHidePrompt != null)) {
+      if (webviewParams!.onGeolocationPermissionsHidePrompt != null) {
+        webviewParams!.onGeolocationPermissionsHidePrompt!(
+          _controllerFromPlatform,
+        );
+      } else {
+        // ignore: deprecated_member_use_from_same_package
+        webviewParams!.androidOnGeolocationPermissionsHidePrompt!(
+          _controllerFromPlatform,
+        );
+      }
+    } else if (_inAppBrowserEventHandler != null) {
+      _inAppBrowserEventHandler!.onGeolocationPermissionsHidePrompt();
+      // ignore: deprecated_member_use_from_same_package
+      _inAppBrowserEventHandler!.androidOnGeolocationPermissionsHidePrompt();
+    }
+  }
+
+  void _onRenderProcessGone(bool didCrash, int rendererPriorityAtExit) {
+    final arguments = <String, dynamic>{
+      'didCrash': didCrash,
+      'rendererPriorityAtExit': rendererPriorityAtExit,
+    };
+    _logEvent('onRenderProcessGone', arguments);
+    if ((webviewParams != null &&
+            (webviewParams!.onRenderProcessGone != null ||
+                // ignore: deprecated_member_use_from_same_package
+                webviewParams!.androidOnRenderProcessGone != null)) ||
+        _inAppBrowserEventHandler != null) {
+      RenderProcessGoneDetail detail = RenderProcessGoneDetail.fromMap(
+        arguments,
+      )!;
+
+      if (webviewParams != null) {
+        if (webviewParams!.onRenderProcessGone != null) {
+          webviewParams!.onRenderProcessGone!(_controllerFromPlatform, detail);
         } else {
-          browser?.onReceivedError(request, error);
+          // ignore: deprecated_member_use_from_same_package
+          webviewParams!.androidOnRenderProcessGone!(
+            _controllerFromPlatform,
+            detail,
+          );
         }
-        break;
-      case "onReceivedHttpError":
-        final callback = webviewParams?.onReceivedHttpError;
-        final browser = webviewParams == null
-            ? _inAppBrowserEventHandler
-            : null;
-        if (callback == null && browser == null) break;
-        final request = WebResourceRequest.fromMap(
-          call.arguments['request'].cast<String, dynamic>(),
-        )!;
-        final response = WebResourceResponse.fromMap(
-          call.arguments['errorResponse'].cast<String, dynamic>(),
-        )!;
-        if (callback != null) {
-          callback(_controllerFromPlatform, request, response);
+      } else if (_inAppBrowserEventHandler != null) {
+        _inAppBrowserEventHandler!.onRenderProcessGone(detail);
+        // ignore: deprecated_member_use_from_same_package
+        _inAppBrowserEventHandler!.androidOnRenderProcessGone(detail);
+      }
+    }
+  }
+
+  void _onZoomScaleChanged(double oldScale, double newScale) {
+    _logEvent('onZoomScaleChanged', {
+      'oldScale': oldScale,
+      'newScale': newScale,
+    });
+    final callback = webviewParams?.onZoomScaleChanged;
+    final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
+    if (callback == null && browser == null) return;
+    if (callback != null) {
+      callback(_controllerFromPlatform, oldScale, newScale);
+    } else {
+      browser?.onZoomScaleChanged(oldScale, newScale);
+    }
+  }
+
+  void _onReceivedIcon(Uint8List icon) {
+    _logEvent('onReceivedIcon', {'icon': icon});
+    if ((webviewParams != null &&
+            (webviewParams!.onReceivedIcon != null ||
+                // ignore: deprecated_member_use_from_same_package
+                webviewParams!.androidOnReceivedIcon != null)) ||
+        _inAppBrowserEventHandler != null) {
+      if (webviewParams != null) {
+        if (webviewParams!.onReceivedIcon != null) {
+          webviewParams!.onReceivedIcon!(_controllerFromPlatform, icon);
         } else {
-          browser?.onReceivedHttpError(request, response);
+          // ignore: deprecated_member_use_from_same_package
+          webviewParams!.androidOnReceivedIcon!(_controllerFromPlatform, icon);
         }
-        break;
-      case "onProgressChanged":
-        if ((webviewParams != null &&
-                webviewParams!.onProgressChanged != null) ||
-            _inAppBrowserEventHandler != null) {
-          int progress = call.arguments["progress"];
-          if (webviewParams != null &&
-              webviewParams!.onProgressChanged != null) {
-            webviewParams!.onProgressChanged!(
-              _controllerFromPlatform,
-              progress,
-            );
-          } else {
-            _inAppBrowserEventHandler!.onProgressChanged(progress);
-          }
-        }
-        break;
-      case "shouldOverrideUrlLoading":
-        if ((webviewParams != null &&
-                webviewParams!.shouldOverrideUrlLoading != null) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          NavigationAction navigationAction = NavigationAction.fromMap(
-            arguments,
-          )!;
+      } else {
+        _inAppBrowserEventHandler!.onReceivedIcon(icon);
+        // ignore: deprecated_member_use_from_same_package
+        _inAppBrowserEventHandler!.androidOnReceivedIcon(icon);
+      }
+    }
+  }
 
-          if (webviewParams != null &&
-              webviewParams!.shouldOverrideUrlLoading != null) {
-            return (await webviewParams!.shouldOverrideUrlLoading!(
-              _controllerFromPlatform,
-              navigationAction,
-            ))?.toNativeValue();
-          }
-          return (await _inAppBrowserEventHandler!.shouldOverrideUrlLoading(
-            navigationAction,
-          ))?.toNativeValue();
-        }
-        break;
-      case "onConsoleMessage":
-        if ((webviewParams != null &&
-                webviewParams!.onConsoleMessage != null) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          ConsoleMessage consoleMessage = ConsoleMessage.fromMap(arguments)!;
-          if (webviewParams != null &&
-              webviewParams!.onConsoleMessage != null) {
-            webviewParams!.onConsoleMessage!(
-              _controllerFromPlatform,
-              consoleMessage,
-            );
-          } else {
-            _inAppBrowserEventHandler!.onConsoleMessage(consoleMessage);
-          }
-        }
-        break;
-      case "onScrollChanged":
-        if ((webviewParams != null && webviewParams!.onScrollChanged != null) ||
-            _inAppBrowserEventHandler != null) {
-          int x = call.arguments["x"];
-          int y = call.arguments["y"];
-          if (webviewParams != null && webviewParams!.onScrollChanged != null) {
-            webviewParams!.onScrollChanged!(_controllerFromPlatform, x, y);
-          } else {
-            _inAppBrowserEventHandler!.onScrollChanged(x, y);
-          }
-        }
-        break;
-      case "onDownloadStarting":
-        final callback = webviewParams?.onDownloadStarting;
-        final browser = webviewParams == null
-            ? _inAppBrowserEventHandler
-            : null;
-        if (callback == null && browser == null) break;
-        final request = DownloadStartRequest.fromMap(
-          call.arguments.cast<String, dynamic>(),
-        )!;
-        if (callback != null) {
-          await callback(_controllerFromPlatform, request);
+  void _onReceivedTouchIconUrl(String url, bool precomposed) {
+    _logEvent('onReceivedTouchIconUrl', {
+      'url': url,
+      'precomposed': precomposed,
+    });
+    if ((webviewParams != null &&
+            (webviewParams!.onReceivedTouchIconUrl != null ||
+                // ignore: deprecated_member_use_from_same_package
+                webviewParams!.androidOnReceivedTouchIconUrl != null)) ||
+        _inAppBrowserEventHandler != null) {
+      WebUri uri = WebUri(url);
+
+      if (webviewParams != null) {
+        if (webviewParams!.onReceivedTouchIconUrl != null) {
+          webviewParams!.onReceivedTouchIconUrl!(
+            _controllerFromPlatform,
+            uri,
+            precomposed,
+          );
         } else {
-          await browser?.onDownloadStarting(request);
+          // ignore: deprecated_member_use_from_same_package
+          webviewParams!.androidOnReceivedTouchIconUrl!(
+            _controllerFromPlatform,
+            uri,
+            precomposed,
+          );
         }
-        break;
-      case "onLoadResourceWithCustomScheme":
-        final callback = webviewParams?.onLoadResourceWithCustomScheme;
-        final browser = webviewParams == null
-            ? _inAppBrowserEventHandler
-            : null;
-        if (callback == null && browser == null) break;
-        final request = WebResourceRequest.fromMap(
-          call.arguments['request'].cast<String, dynamic>(),
-        )!;
-        return callback != null
-            ? (await callback(_controllerFromPlatform, request))?.toMap()
-            : (await browser?.onLoadResourceWithCustomScheme(request))?.toMap();
-      case "onCreateWindow":
-        if ((webviewParams != null && webviewParams!.onCreateWindow != null) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          CreateWindowAction createWindowAction = CreateWindowAction.fromMap(
-            arguments,
-          )!;
+      } else {
+        _inAppBrowserEventHandler!.onReceivedTouchIconUrl(uri, precomposed);
+        // ignore: deprecated_member_use_from_same_package
+        _inAppBrowserEventHandler!.androidOnReceivedTouchIconUrl(
+          uri,
+          precomposed,
+        );
+      }
+    }
+  }
 
-          if (webviewParams != null && webviewParams!.onCreateWindow != null) {
-            return await webviewParams!.onCreateWindow!(
-              _controllerFromPlatform,
-              createWindowAction,
-            );
-          } else {
-            return await _inAppBrowserEventHandler!.onCreateWindow(
-              createWindowAction,
-            );
-          }
-        }
-        break;
-      case "onCloseWindow":
-        if (webviewParams != null && webviewParams!.onCloseWindow != null) {
-          webviewParams!.onCloseWindow!(_controllerFromPlatform);
-        } else if (_inAppBrowserEventHandler != null)
-          _inAppBrowserEventHandler!.onCloseWindow();
-        break;
-      case "onTitleChanged":
-        if ((webviewParams != null && webviewParams!.onTitleChanged != null) ||
-            _inAppBrowserEventHandler != null) {
-          String? title = call.arguments["title"];
-          if (webviewParams != null && webviewParams!.onTitleChanged != null) {
-            webviewParams!.onTitleChanged!(_controllerFromPlatform, title);
-          } else {
-            _inAppBrowserEventHandler!.onTitleChanged(title);
-          }
-        }
-        break;
-      case "onGeolocationPermissionsShowPrompt":
-        if ((webviewParams != null &&
-                (webviewParams!.onGeolocationPermissionsShowPrompt != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnGeolocationPermissionsShowPrompt !=
-                        null)) ||
-            _inAppBrowserEventHandler != null) {
-          String origin = call.arguments["origin"];
+  void _onReceivedLoginRequest(String? realm, String? account, String? args) {
+    final arguments = <String, dynamic>{
+      'realm': realm,
+      'account': account,
+      'args': args,
+    };
+    _logEvent('onReceivedLoginRequest', arguments);
+    if ((webviewParams != null &&
+            (webviewParams!.onReceivedLoginRequest != null ||
+                // ignore: deprecated_member_use_from_same_package
+                webviewParams!.androidOnReceivedLoginRequest != null)) ||
+        _inAppBrowserEventHandler != null) {
+      LoginRequest loginRequest = LoginRequest.fromMap(arguments)!;
 
-          if (webviewParams != null) {
-            if (webviewParams!.onGeolocationPermissionsShowPrompt != null) {
-              return (await webviewParams!.onGeolocationPermissionsShowPrompt!(
+      if (webviewParams != null) {
+        if (webviewParams!.onReceivedLoginRequest != null) {
+          webviewParams!.onReceivedLoginRequest!(
+            _controllerFromPlatform,
+            loginRequest,
+          );
+        } else {
+          // ignore: deprecated_member_use_from_same_package
+          webviewParams!.androidOnReceivedLoginRequest!(
+            _controllerFromPlatform,
+            loginRequest,
+          );
+        }
+      } else {
+        _inAppBrowserEventHandler!.onReceivedLoginRequest(loginRequest);
+        // ignore: deprecated_member_use_from_same_package
+        _inAppBrowserEventHandler!.androidOnReceivedLoginRequest(loginRequest);
+      }
+    }
+  }
+
+  void _onPermissionRequestCanceled(String origin, List<String?> resources) {
+    final arguments = <String, dynamic>{
+      'origin': origin,
+      'resources': resources,
+    };
+    _logEvent('onPermissionRequestCanceled', arguments);
+    if ((webviewParams != null &&
+            webviewParams!.onPermissionRequestCanceled != null) ||
+        _inAppBrowserEventHandler != null) {
+      PermissionRequest permissionRequest = PermissionRequest.fromMap(
+        arguments,
+      )!;
+
+      if (webviewParams != null &&
+          webviewParams!.onPermissionRequestCanceled != null) {
+        webviewParams!.onPermissionRequestCanceled!(
+          _controllerFromPlatform,
+          permissionRequest,
+        );
+      } else {
+        _inAppBrowserEventHandler!.onPermissionRequestCanceled(
+          permissionRequest,
+        );
+      }
+    }
+  }
+
+  void _onRequestFocus() {
+    _logEvent('onRequestFocus', const <String, dynamic>{});
+    if ((webviewParams != null && webviewParams!.onRequestFocus != null) ||
+        _inAppBrowserEventHandler != null) {
+      if (webviewParams != null && webviewParams!.onRequestFocus != null) {
+        webviewParams!.onRequestFocus!(_controllerFromPlatform);
+      } else {
+        _inAppBrowserEventHandler!.onRequestFocus();
+      }
+    }
+  }
+
+  void _onUpdateVisitedHistory(String? url, bool isReload) {
+    _logEvent('onUpdateVisitedHistory', {'url': url, 'isReload': isReload});
+    if ((webviewParams != null &&
+            webviewParams!.onUpdateVisitedHistory != null) ||
+        _inAppBrowserEventHandler != null) {
+      WebUri? uri = url != null ? WebUri(url) : null;
+      if (webviewParams != null &&
+          webviewParams!.onUpdateVisitedHistory != null) {
+        webviewParams!.onUpdateVisitedHistory!(
+          _controllerFromPlatform,
+          uri,
+          isReload,
+        );
+      } else {
+        _inAppBrowserEventHandler!.onUpdateVisitedHistory(uri, isReload);
+      }
+    }
+  }
+
+  void _onPageCommitVisible(String? url) {
+    _logEvent('onPageCommitVisible', {'url': url});
+    if ((webviewParams != null && webviewParams!.onPageCommitVisible != null) ||
+        _inAppBrowserEventHandler != null) {
+      WebUri? uri = url != null ? WebUri(url) : null;
+      if (webviewParams != null && webviewParams!.onPageCommitVisible != null) {
+        webviewParams!.onPageCommitVisible!(_controllerFromPlatform, uri);
+      } else {
+        _inAppBrowserEventHandler!.onPageCommitVisible(uri);
+      }
+    }
+  }
+
+  void _onLongPressHitTestResult(pigeon.AndroidHitTestResult data) {
+    final arguments = <String, dynamic>{'type': data.type, 'extra': data.extra};
+    _logEvent('onLongPressHitTestResult', arguments);
+    if ((webviewParams != null &&
+            webviewParams!.onLongPressHitTestResult != null) ||
+        _inAppBrowserEventHandler != null) {
+      InAppWebViewHitTestResult hitTestResult =
+          InAppWebViewHitTestResult.fromMap(arguments)!;
+
+      if (webviewParams != null &&
+          webviewParams!.onLongPressHitTestResult != null) {
+        webviewParams!.onLongPressHitTestResult!(
+          _controllerFromPlatform,
+          hitTestResult,
+        );
+      } else {
+        _inAppBrowserEventHandler!.onLongPressHitTestResult(hitTestResult);
+      }
+    }
+  }
+
+  void _onEnterFullscreen() {
+    _logEvent('onEnterFullscreen', const <String, dynamic>{});
+    if (webviewParams != null && webviewParams!.onEnterFullscreen != null) {
+      webviewParams!.onEnterFullscreen!(_controllerFromPlatform);
+    } else if (_inAppBrowserEventHandler != null) {
+      _inAppBrowserEventHandler!.onEnterFullscreen();
+    }
+  }
+
+  void _onExitFullscreen() {
+    _logEvent('onExitFullscreen', const <String, dynamic>{});
+    if (webviewParams != null && webviewParams!.onExitFullscreen != null) {
+      webviewParams!.onExitFullscreen!(_controllerFromPlatform);
+    } else if (_inAppBrowserEventHandler != null) {
+      _inAppBrowserEventHandler!.onExitFullscreen();
+    }
+  }
+
+  void _onOverScrolled(int x, int y, bool clampedX, bool clampedY) {
+    _logEvent('onOverScrolled', {
+      'x': x,
+      'y': y,
+      'clampedX': clampedX,
+      'clampedY': clampedY,
+    });
+    if ((webviewParams != null && webviewParams!.onOverScrolled != null) ||
+        _inAppBrowserEventHandler != null) {
+      if (webviewParams != null && webviewParams!.onOverScrolled != null) {
+        webviewParams!.onOverScrolled!(
+          _controllerFromPlatform,
+          x,
+          y,
+          clampedX,
+          clampedY,
+        );
+      } else {
+        _inAppBrowserEventHandler!.onOverScrolled(x, y, clampedX, clampedY);
+      }
+    }
+  }
+
+  void _onFindResultReceived() {
+    // The WebView-level find event is deprecated and was always ignored; the
+    // `FindInteractionController` has its own typed event.
+  }
+
+  // Typed events with a reply (`InAppWebViewFlutterApi`, part B). A null reply
+  // means that Dart has no answer, and Java runs the default behaviour of the
+  // event, like before.
+
+  Future<int?> _shouldOverrideUrlLoading(
+    Map<String?, Object?> navigationActionMap,
+  ) async {
+    _logEvent('shouldOverrideUrlLoading', navigationActionMap);
+    if ((webviewParams != null &&
+            webviewParams!.shouldOverrideUrlLoading != null) ||
+        _inAppBrowserEventHandler != null) {
+      final navigationAction = NavigationAction.fromMap(
+        navigationActionMap.cast<String, dynamic>(),
+      )!;
+
+      if (webviewParams != null &&
+          webviewParams!.shouldOverrideUrlLoading != null) {
+        return (await webviewParams!.shouldOverrideUrlLoading!(
+          _controllerFromPlatform,
+          navigationAction,
+        ))?.toNativeValue();
+      }
+      return (await _inAppBrowserEventHandler!.shouldOverrideUrlLoading(
+        navigationAction,
+      ))?.toNativeValue();
+    }
+    return null;
+  }
+
+  Future<bool?> _onCreateWindow(
+    Map<String?, Object?> createWindowActionMap,
+  ) async {
+    _logEvent('onCreateWindow', createWindowActionMap);
+    if ((webviewParams != null && webviewParams!.onCreateWindow != null) ||
+        _inAppBrowserEventHandler != null) {
+      final createWindowAction = CreateWindowAction.fromMap(
+        createWindowActionMap.cast<String, dynamic>(),
+      )!;
+
+      if (webviewParams != null && webviewParams!.onCreateWindow != null) {
+        return await webviewParams!.onCreateWindow!(
+          _controllerFromPlatform,
+          createWindowAction,
+        );
+      } else {
+        return await _inAppBrowserEventHandler!.onCreateWindow(
+          createWindowAction,
+        );
+      }
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidGeolocationPermissionShowPromptResponse?>
+  _onGeolocationPermissionsShowPrompt(String origin) async {
+    _logEvent('onGeolocationPermissionsShowPrompt', {'origin': origin});
+    if ((webviewParams != null &&
+            (webviewParams!.onGeolocationPermissionsShowPrompt != null ||
+                // ignore: deprecated_member_use_from_same_package
+                webviewParams!.androidOnGeolocationPermissionsShowPrompt !=
+                    null)) ||
+        _inAppBrowserEventHandler != null) {
+      GeolocationPermissionShowPromptResponse? response;
+      if (webviewParams != null) {
+        if (webviewParams!.onGeolocationPermissionsShowPrompt != null) {
+          response = await webviewParams!.onGeolocationPermissionsShowPrompt!(
+            _controllerFromPlatform,
+            origin,
+          );
+        } else {
+          response =
+              await webviewParams!
+                  // ignore: deprecated_member_use_from_same_package
+                  .androidOnGeolocationPermissionsShowPrompt!(
                 _controllerFromPlatform,
                 origin,
-              ))?.toMap();
-            } else {
-              return (await params
-                      .webviewParams!
-                      // ignore: deprecated_member_use_from_same_package
-                      .androidOnGeolocationPermissionsShowPrompt!(
-                    _controllerFromPlatform,
-                    origin,
-                  ))
-                  ?.toMap();
-            }
-          } else {
-            return ((await _inAppBrowserEventHandler!
-                        .onGeolocationPermissionsShowPrompt(origin)) ??
-                    (await _inAppBrowserEventHandler!
-                        .androidOnGeolocationPermissionsShowPrompt(origin)))
-                ?.toMap();
-          }
+              );
         }
-        break;
-      case "onGeolocationPermissionsHidePrompt":
-        if (webviewParams != null &&
-            (webviewParams!.onGeolocationPermissionsHidePrompt != null ||
+      } else {
+        response =
+            (await _inAppBrowserEventHandler!
+                .onGeolocationPermissionsShowPrompt(origin)) ??
+            (await _inAppBrowserEventHandler!
+            // ignore: deprecated_member_use_from_same_package
+            .androidOnGeolocationPermissionsShowPrompt(origin));
+      }
+      if (response == null) return null;
+      return pigeon.AndroidGeolocationPermissionShowPromptResponse(
+        origin: response.origin,
+        allow: response.allow,
+        retain: response.retain,
+      );
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidPermissionResponse?> _onPermissionRequest(
+    String origin,
+    List<String?> resources,
+  ) async {
+    final arguments = <String, dynamic>{
+      'origin': origin,
+      'resources': resources,
+      'frame': null,
+    };
+    _logEvent('onPermissionRequest', arguments);
+    final callback = webviewParams?.onPermissionRequest;
+    final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
+    if (callback == null && browser == null) return null;
+    final permission = PermissionRequest.fromMap(arguments)!;
+    final PermissionResponse? response = callback != null
+        ? await callback(_controllerFromPlatform, permission)
+        : await browser?.onPermissionRequest(permission);
+    if (response == null) return null;
+    return pigeon.AndroidPermissionResponse(
+      resources: response.resources
+          .map((resource) => resource.toNativeValue() as String?)
+          .toList(),
+      action: response.action?.toNativeValue(),
+    );
+  }
+
+  Future<int?> _onRenderProcessUnresponsive(String? url) async {
+    _logEvent('onRenderProcessUnresponsive', {'url': url});
+    if ((webviewParams != null &&
+            (webviewParams!.onRenderProcessUnresponsive != null ||
                 // ignore: deprecated_member_use_from_same_package
-                webviewParams!.androidOnGeolocationPermissionsHidePrompt !=
-                    null)) {
-          if (webviewParams!.onGeolocationPermissionsHidePrompt != null) {
-            webviewParams!.onGeolocationPermissionsHidePrompt!(
-              _controllerFromPlatform,
-            );
-          } else {
-            // ignore: deprecated_member_use_from_same_package
-            webviewParams!.androidOnGeolocationPermissionsHidePrompt!(
-              _controllerFromPlatform,
-            );
-          }
-        } else if (_inAppBrowserEventHandler != null) {
-          _inAppBrowserEventHandler!.onGeolocationPermissionsHidePrompt();
+                webviewParams!.androidOnRenderProcessUnresponsive != null)) ||
+        _inAppBrowserEventHandler != null) {
+      WebUri? uri = url != null ? WebUri(url) : null;
+
+      if (webviewParams != null) {
+        if (webviewParams!.onRenderProcessUnresponsive != null) {
+          return (await webviewParams!.onRenderProcessUnresponsive!(
+            _controllerFromPlatform,
+            uri,
+          ))?.toNativeValue();
+        } else {
           // ignore: deprecated_member_use_from_same_package
-          _inAppBrowserEventHandler!
-              .androidOnGeolocationPermissionsHidePrompt();
+          return (await webviewParams!.androidOnRenderProcessUnresponsive!(
+            _controllerFromPlatform,
+            uri,
+          ))?.toNativeValue();
         }
-        break;
-      case "shouldInterceptRequest":
-        if ((webviewParams != null &&
-                (webviewParams!.shouldInterceptRequest != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidShouldInterceptRequest != null)) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          WebResourceRequest request = WebResourceRequest.fromMap(arguments)!;
+      } else {
+        return ((await _inAppBrowserEventHandler!.onRenderProcessUnresponsive(
+                  uri,
+                )) ??
+                (await _inAppBrowserEventHandler!
+                // ignore: deprecated_member_use_from_same_package
+                .androidOnRenderProcessUnresponsive(uri)))
+            ?.toNativeValue();
+      }
+    }
+    return null;
+  }
 
-          if (webviewParams != null) {
-            if (webviewParams!.shouldInterceptRequest != null) {
-              return (await webviewParams!.shouldInterceptRequest!(
+  Future<int?> _onRenderProcessResponsive(String? url) async {
+    _logEvent('onRenderProcessResponsive', {'url': url});
+    if ((webviewParams != null &&
+            (webviewParams!.onRenderProcessResponsive != null ||
+                // ignore: deprecated_member_use_from_same_package
+                webviewParams!.androidOnRenderProcessResponsive != null)) ||
+        _inAppBrowserEventHandler != null) {
+      WebUri? uri = url != null ? WebUri(url) : null;
+
+      if (webviewParams != null) {
+        if (webviewParams!.onRenderProcessResponsive != null) {
+          return (await webviewParams!.onRenderProcessResponsive!(
+            _controllerFromPlatform,
+            uri,
+          ))?.toNativeValue();
+        } else {
+          // ignore: deprecated_member_use_from_same_package
+          return (await webviewParams!.androidOnRenderProcessResponsive!(
+            _controllerFromPlatform,
+            uri,
+          ))?.toNativeValue();
+        }
+      } else {
+        return ((await _inAppBrowserEventHandler!.onRenderProcessResponsive(
+                  uri,
+                )) ??
+                (await _inAppBrowserEventHandler!
+                // ignore: deprecated_member_use_from_same_package
+                .androidOnRenderProcessResponsive(uri)))
+            ?.toNativeValue();
+      }
+    }
+    return null;
+  }
+
+  Future<int?> _onFormResubmission(String? url) async {
+    _logEvent('onFormResubmission', {'url': url});
+    if ((webviewParams != null &&
+            (webviewParams!.onFormResubmission != null ||
+                // ignore: deprecated_member_use_from_same_package
+                webviewParams!.androidOnFormResubmission != null)) ||
+        _inAppBrowserEventHandler != null) {
+      WebUri? uri = url != null ? WebUri(url) : null;
+
+      if (webviewParams != null) {
+        if (webviewParams!.onFormResubmission != null) {
+          return (await webviewParams!.onFormResubmission!(
+            _controllerFromPlatform,
+            uri,
+          ))?.toNativeValue();
+        } else {
+          // ignore: deprecated_member_use_from_same_package
+          return (await webviewParams!.androidOnFormResubmission!(
+            _controllerFromPlatform,
+            uri,
+          ))?.toNativeValue();
+        }
+      } else {
+        return ((await _inAppBrowserEventHandler!.onFormResubmission(uri)) ??
+                // ignore: deprecated_member_use_from_same_package
+                (await _inAppBrowserEventHandler!.androidOnFormResubmission(
+                  uri,
+                )))
+            ?.toNativeValue();
+      }
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidJsAlertResponse?> _onJsAlert(
+    String? url,
+    String? message,
+    bool? isMainFrame,
+  ) async {
+    final arguments = <String, dynamic>{
+      'url': url,
+      'message': message,
+      'isMainFrame': isMainFrame,
+    };
+    _logEvent('onJsAlert', arguments);
+    if ((webviewParams != null && webviewParams!.onJsAlert != null) ||
+        _inAppBrowserEventHandler != null) {
+      final jsAlertRequest = JsAlertRequest.fromMap(arguments)!;
+
+      final JsAlertResponse? response;
+      if (webviewParams != null && webviewParams!.onJsAlert != null) {
+        response = await webviewParams!.onJsAlert!(
+          _controllerFromPlatform,
+          jsAlertRequest,
+        );
+      } else {
+        response = await _inAppBrowserEventHandler!.onJsAlert(jsAlertRequest);
+      }
+      if (response == null) return null;
+      return pigeon.AndroidJsAlertResponse(
+        message: response.message,
+        confirmButtonTitle: response.confirmButtonTitle,
+        handledByClient: response.handledByClient,
+        action: response.action?.toNativeValue(),
+      );
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidJsConfirmResponse?> _onJsConfirm(
+    String? url,
+    String? message,
+    bool? isMainFrame,
+  ) async {
+    final arguments = <String, dynamic>{
+      'url': url,
+      'message': message,
+      'isMainFrame': isMainFrame,
+    };
+    _logEvent('onJsConfirm', arguments);
+    if ((webviewParams != null && webviewParams!.onJsConfirm != null) ||
+        _inAppBrowserEventHandler != null) {
+      final jsConfirmRequest = JsConfirmRequest.fromMap(arguments)!;
+
+      final JsConfirmResponse? response;
+      if (webviewParams != null && webviewParams!.onJsConfirm != null) {
+        response = await webviewParams!.onJsConfirm!(
+          _controllerFromPlatform,
+          jsConfirmRequest,
+        );
+      } else {
+        response = await _inAppBrowserEventHandler!.onJsConfirm(
+          jsConfirmRequest,
+        );
+      }
+      if (response == null) return null;
+      return pigeon.AndroidJsConfirmResponse(
+        message: response.message,
+        confirmButtonTitle: response.confirmButtonTitle,
+        cancelButtonTitle: response.cancelButtonTitle,
+        handledByClient: response.handledByClient,
+        action: response.action?.toNativeValue(),
+      );
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidJsPromptResponse?> _onJsPrompt(
+    String? url,
+    String? message,
+    String? defaultValue,
+    bool? isMainFrame,
+  ) async {
+    final arguments = <String, dynamic>{
+      'url': url,
+      'message': message,
+      'defaultValue': defaultValue,
+      'isMainFrame': isMainFrame,
+    };
+    _logEvent('onJsPrompt', arguments);
+    if ((webviewParams != null && webviewParams!.onJsPrompt != null) ||
+        _inAppBrowserEventHandler != null) {
+      final jsPromptRequest = JsPromptRequest.fromMap(arguments)!;
+
+      final JsPromptResponse? response;
+      if (webviewParams != null && webviewParams!.onJsPrompt != null) {
+        response = await webviewParams!.onJsPrompt!(
+          _controllerFromPlatform,
+          jsPromptRequest,
+        );
+      } else {
+        response = await _inAppBrowserEventHandler!.onJsPrompt(jsPromptRequest);
+      }
+      if (response == null) return null;
+      return pigeon.AndroidJsPromptResponse(
+        message: response.message,
+        defaultValue: response.defaultValue,
+        confirmButtonTitle: response.confirmButtonTitle,
+        cancelButtonTitle: response.cancelButtonTitle,
+        handledByClient: response.handledByClient,
+        value: response.value,
+        action: response.action?.toNativeValue(),
+      );
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidJsBeforeUnloadResponse?> _onJsBeforeUnload(
+    String? url,
+    String? message,
+  ) async {
+    final arguments = <String, dynamic>{'url': url, 'message': message};
+    _logEvent('onJsBeforeUnload', arguments);
+    if ((webviewParams != null &&
+            (webviewParams!.onJsBeforeUnload != null ||
+                // ignore: deprecated_member_use_from_same_package
+                webviewParams!.androidOnJsBeforeUnload != null)) ||
+        _inAppBrowserEventHandler != null) {
+      final jsBeforeUnloadRequest = JsBeforeUnloadRequest.fromMap(arguments)!;
+
+      final JsBeforeUnloadResponse? response;
+      if (webviewParams != null) {
+        if (webviewParams!.onJsBeforeUnload != null) {
+          response = await webviewParams!.onJsBeforeUnload!(
+            _controllerFromPlatform,
+            jsBeforeUnloadRequest,
+          );
+        } else {
+          // ignore: deprecated_member_use_from_same_package
+          response = await webviewParams!.androidOnJsBeforeUnload!(
+            _controllerFromPlatform,
+            jsBeforeUnloadRequest,
+          );
+        }
+      } else {
+        response =
+            (await _inAppBrowserEventHandler!.onJsBeforeUnload(
+              jsBeforeUnloadRequest,
+            )) ??
+            // ignore: deprecated_member_use_from_same_package
+            (await _inAppBrowserEventHandler!.androidOnJsBeforeUnload(
+              jsBeforeUnloadRequest,
+            ));
+      }
+      if (response == null) return null;
+      return pigeon.AndroidJsBeforeUnloadResponse(
+        message: response.message,
+        confirmButtonTitle: response.confirmButtonTitle,
+        cancelButtonTitle: response.cancelButtonTitle,
+        handledByClient: response.handledByClient,
+        action: response.action?.toNativeValue(),
+      );
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidSafeBrowsingResponse?> _onSafeBrowsingHit(
+    String url,
+    int threatTypeValue,
+  ) async {
+    _logEvent('onSafeBrowsingHit', {'url': url, 'threatType': threatTypeValue});
+    if ((webviewParams != null &&
+            (webviewParams!.onSafeBrowsingHit != null ||
+                // ignore: deprecated_member_use_from_same_package
+                webviewParams!.androidOnSafeBrowsingHit != null)) ||
+        _inAppBrowserEventHandler != null) {
+      SafeBrowsingThreat? threatType = SafeBrowsingThreat.fromNativeValue(
+        threatTypeValue,
+      );
+      WebUri uri = WebUri(url);
+
+      final SafeBrowsingResponse? response;
+      if (webviewParams != null) {
+        if (webviewParams!.onSafeBrowsingHit != null) {
+          response = await webviewParams!.onSafeBrowsingHit!(
+            _controllerFromPlatform,
+            uri,
+            threatType,
+          );
+        } else {
+          // ignore: deprecated_member_use_from_same_package
+          response = await webviewParams!.androidOnSafeBrowsingHit!(
+            _controllerFromPlatform,
+            uri,
+            threatType,
+          );
+        }
+      } else {
+        response =
+            (await _inAppBrowserEventHandler!.onSafeBrowsingHit(
+              uri,
+              threatType,
+            )) ??
+            // ignore: deprecated_member_use_from_same_package
+            (await _inAppBrowserEventHandler!.androidOnSafeBrowsingHit(
+              uri,
+              threatType,
+            ));
+      }
+      if (response == null) return null;
+      return pigeon.AndroidSafeBrowsingResponse(
+        report: response.report,
+        action: response.action?.toNativeValue(),
+      );
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidHttpAuthResponse?> _onReceivedHttpAuthRequest(
+    Map<String?, Object?> challengeMap,
+  ) async {
+    _logEvent('onReceivedHttpAuthRequest', challengeMap);
+    if ((webviewParams != null &&
+            webviewParams!.onReceivedHttpAuthRequest != null) ||
+        _inAppBrowserEventHandler != null) {
+      final challenge = HttpAuthenticationChallenge.fromMap(
+        challengeMap.cast<String, dynamic>(),
+      )!;
+
+      final HttpAuthResponse? response;
+      if (webviewParams != null &&
+          webviewParams!.onReceivedHttpAuthRequest != null) {
+        response = await webviewParams!.onReceivedHttpAuthRequest!(
+          _controllerFromPlatform,
+          challenge,
+        );
+      } else {
+        response = await _inAppBrowserEventHandler!.onReceivedHttpAuthRequest(
+          challenge,
+        );
+      }
+      if (response == null) return null;
+      return pigeon.AndroidHttpAuthResponse(
+        username: response.username,
+        password: response.password,
+        permanentPersistence: response.permanentPersistence,
+        action: response.action?.toNativeValue(),
+      );
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidServerTrustAuthResponse?>
+  _onReceivedServerTrustAuthRequest(Map<String?, Object?> challengeMap) async {
+    _logEvent('onReceivedServerTrustAuthRequest', challengeMap);
+    if ((webviewParams != null &&
+            webviewParams!.onReceivedServerTrustAuthRequest != null) ||
+        _inAppBrowserEventHandler != null) {
+      final challenge = ServerTrustChallenge.fromMap(
+        challengeMap.cast<String, dynamic>(),
+      )!;
+
+      final ServerTrustAuthResponse? response;
+      if (webviewParams != null &&
+          webviewParams!.onReceivedServerTrustAuthRequest != null) {
+        response = await webviewParams!.onReceivedServerTrustAuthRequest!(
+          _controllerFromPlatform,
+          challenge,
+        );
+      } else {
+        response = await _inAppBrowserEventHandler!
+            .onReceivedServerTrustAuthRequest(challenge);
+      }
+      if (response == null) return null;
+      return pigeon.AndroidServerTrustAuthResponse(
+        action: response.action?.toNativeValue(),
+      );
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidClientCertResponse?> _onReceivedClientCertRequest(
+    Map<String?, Object?> challengeMap,
+  ) async {
+    _logEvent('onReceivedClientCertRequest', challengeMap);
+    if ((webviewParams != null &&
+            webviewParams!.onReceivedClientCertRequest != null) ||
+        _inAppBrowserEventHandler != null) {
+      final challenge = ClientCertChallenge.fromMap(
+        challengeMap.cast<String, dynamic>(),
+      )!;
+
+      final ClientCertResponse? response;
+      if (webviewParams != null &&
+          webviewParams!.onReceivedClientCertRequest != null) {
+        response = await webviewParams!.onReceivedClientCertRequest!(
+          _controllerFromPlatform,
+          challenge,
+        );
+      } else {
+        response = await _inAppBrowserEventHandler!.onReceivedClientCertRequest(
+          challenge,
+        );
+      }
+      if (response == null) return null;
+      return pigeon.AndroidClientCertResponse(
+        certificatePath: response.certificatePath,
+        certificatePassword: response.certificatePassword,
+        keyStoreType: response.keyStoreType,
+        action: response.action?.toNativeValue(),
+      );
+    }
+    return null;
+  }
+
+  Future<bool?> _onPrintRequest(String? url, String? printJobId) async {
+    _logEvent('onPrintRequest', {'url': url, 'printJobId': printJobId});
+    final callback = webviewParams?.onPrintRequest;
+    final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
+    if (callback == null && browser == null) return null;
+    final uri = url == null ? null : WebUri(url);
+    final printJob = printJobId == null
+        ? null
+        : AndroidPrintJobController(
+            AndroidPrintJobControllerCreationParams(id: printJobId),
+          );
+    return callback != null
+        ? await callback(_controllerFromPlatform, uri, printJob)
+        : await browser?.onPrintRequest(uri, printJob);
+  }
+
+  Future<String?> _onCallJsHandler(
+    String handlerName,
+    pigeon.AndroidJavaScriptHandlerFunctionData data,
+  ) async {
+    final handlerDataMap = <String, dynamic>{
+      'origin': data.origin,
+      'requestUrl': data.requestUrl,
+      'isMainFrame': data.isMainFrame,
+      // decode args to json
+      'args': jsonDecode(data.args),
+    };
+    final handlerData = JavaScriptHandlerFunctionData.fromMap(handlerDataMap)!;
+
+    _debugLog(handlerName, handlerData);
+
+    switch (handlerName) {
+      case "onLoadResource":
+        if ((webviewParams != null && webviewParams!.onLoadResource != null) ||
+            _inAppBrowserEventHandler != null) {
+          Map<String, dynamic> arguments = handlerData.args[0]
+              .cast<String, dynamic>();
+          arguments["startTime"] = arguments["startTime"] is int
+              ? arguments["startTime"].toDouble()
+              : arguments["startTime"];
+          arguments["duration"] = arguments["duration"] is int
+              ? arguments["duration"].toDouble()
+              : arguments["duration"];
+
+          var response = LoadedResource.fromMap(arguments)!;
+
+          if (webviewParams != null && webviewParams!.onLoadResource != null) {
+            webviewParams!.onLoadResource!(_controllerFromPlatform, response);
+          } else {
+            _inAppBrowserEventHandler!.onLoadResource(response);
+          }
+        }
+        return null;
+      case "shouldInterceptAjaxRequest":
+        if ((webviewParams != null &&
+                webviewParams!.shouldInterceptAjaxRequest != null) ||
+            _inAppBrowserEventHandler != null) {
+          Map<String, dynamic> arguments = handlerData.args[0]
+              .cast<String, dynamic>();
+          AjaxRequest request = AjaxRequest.fromMap(arguments)!;
+
+          if (webviewParams != null &&
+              webviewParams!.shouldInterceptAjaxRequest != null) {
+            return jsonEncode(
+              await params.webviewParams!.shouldInterceptAjaxRequest!(
                 _controllerFromPlatform,
                 request,
-              ))?.toMap();
-            } else {
-              // ignore: deprecated_member_use_from_same_package
-              return (await webviewParams!.androidShouldInterceptRequest!(
+              ),
+            );
+          } else {
+            return jsonEncode(
+              await _inAppBrowserEventHandler!.shouldInterceptAjaxRequest(
+                request,
+              ),
+            );
+          }
+        }
+        return null;
+      case "onAjaxReadyStateChange":
+        if ((webviewParams != null &&
+                webviewParams!.onAjaxReadyStateChange != null) ||
+            _inAppBrowserEventHandler != null) {
+          Map<String, dynamic> arguments = handlerData.args[0]
+              .cast<String, dynamic>();
+          AjaxRequest request = AjaxRequest.fromMap(arguments)!;
+
+          if (webviewParams != null &&
+              webviewParams!.onAjaxReadyStateChange != null) {
+            return jsonEncode(
+              (await webviewParams!.onAjaxReadyStateChange!(
                 _controllerFromPlatform,
                 request,
-              ))?.toMap();
-            }
+              ))?.toNativeValue(),
+            );
           } else {
-            return ((await _inAppBrowserEventHandler!.shouldInterceptRequest(
-                      request,
-                    )) ??
-                    (await _inAppBrowserEventHandler!
-                        .androidShouldInterceptRequest(request)))
-                ?.toMap();
-          }
-        }
-        break;
-      case "onRenderProcessUnresponsive":
-        if ((webviewParams != null &&
-                (webviewParams!.onRenderProcessUnresponsive != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnRenderProcessUnresponsive !=
-                        null)) ||
-            _inAppBrowserEventHandler != null) {
-          String? url = call.arguments["url"];
-          WebUri? uri = url != null ? WebUri(url) : null;
-
-          if (webviewParams != null) {
-            if (webviewParams!.onRenderProcessUnresponsive != null) {
-              return (await webviewParams!.onRenderProcessUnresponsive!(
-                _controllerFromPlatform,
-                uri,
-              ))?.toNativeValue();
-            } else {
-              // ignore: deprecated_member_use_from_same_package
-              return (await webviewParams!.androidOnRenderProcessUnresponsive!(
-                _controllerFromPlatform,
-                uri,
-              ))?.toNativeValue();
-            }
-          } else {
-            return ((await _inAppBrowserEventHandler!
-                        .onRenderProcessUnresponsive(uri)) ??
-                    (await _inAppBrowserEventHandler!
-                        .androidOnRenderProcessUnresponsive(uri)))
-                ?.toNativeValue();
-          }
-        }
-        break;
-      case "onRenderProcessResponsive":
-        if ((webviewParams != null &&
-                (webviewParams!.onRenderProcessResponsive != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnRenderProcessResponsive != null)) ||
-            _inAppBrowserEventHandler != null) {
-          String? url = call.arguments["url"];
-          WebUri? uri = url != null ? WebUri(url) : null;
-
-          if (webviewParams != null) {
-            if (webviewParams!.onRenderProcessResponsive != null) {
-              return (await webviewParams!.onRenderProcessResponsive!(
-                _controllerFromPlatform,
-                uri,
-              ))?.toNativeValue();
-            } else {
-              // ignore: deprecated_member_use_from_same_package
-              return (await webviewParams!.androidOnRenderProcessResponsive!(
-                _controllerFromPlatform,
-                uri,
-              ))?.toNativeValue();
-            }
-          } else {
-            return ((await _inAppBrowserEventHandler!.onRenderProcessResponsive(
-                      uri,
-                    )) ??
-                    (await _inAppBrowserEventHandler!
-                        .androidOnRenderProcessResponsive(uri)))
-                ?.toNativeValue();
-          }
-        }
-        break;
-      case "onRenderProcessGone":
-        if ((webviewParams != null &&
-                (webviewParams!.onRenderProcessGone != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnRenderProcessGone != null)) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          RenderProcessGoneDetail detail = RenderProcessGoneDetail.fromMap(
-            arguments,
-          )!;
-
-          if (webviewParams != null) {
-            if (webviewParams!.onRenderProcessGone != null) {
-              webviewParams!.onRenderProcessGone!(
-                _controllerFromPlatform,
-                detail,
-              );
-            } else {
-              // ignore: deprecated_member_use_from_same_package
-              webviewParams!.androidOnRenderProcessGone!(
-                _controllerFromPlatform,
-                detail,
-              );
-            }
-          } else if (_inAppBrowserEventHandler != null) {
-            _inAppBrowserEventHandler!.onRenderProcessGone(detail);
-            // ignore: deprecated_member_use_from_same_package
-            _inAppBrowserEventHandler!.androidOnRenderProcessGone(detail);
-          }
-        }
-        break;
-      case "onFormResubmission":
-        if ((webviewParams != null &&
-                (webviewParams!.onFormResubmission != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnFormResubmission != null)) ||
-            _inAppBrowserEventHandler != null) {
-          String? url = call.arguments["url"];
-          WebUri? uri = url != null ? WebUri(url) : null;
-
-          if (webviewParams != null) {
-            if (webviewParams!.onFormResubmission != null) {
-              return (await webviewParams!.onFormResubmission!(
-                _controllerFromPlatform,
-                uri,
-              ))?.toNativeValue();
-            } else {
-              // ignore: deprecated_member_use_from_same_package
-              return (await webviewParams!.androidOnFormResubmission!(
-                _controllerFromPlatform,
-                uri,
-              ))?.toNativeValue();
-            }
-          } else {
-            return ((await _inAppBrowserEventHandler!.onFormResubmission(
-                      uri,
-                    )) ??
-                    // ignore: deprecated_member_use_from_same_package
-                    (await _inAppBrowserEventHandler!.androidOnFormResubmission(
-                      uri,
-                    )))
-                ?.toNativeValue();
-          }
-        }
-        break;
-      case "onZoomScaleChanged":
-        final callback = webviewParams?.onZoomScaleChanged;
-        final browser = webviewParams == null
-            ? _inAppBrowserEventHandler
-            : null;
-        if (callback == null && browser == null) break;
-        final double oldScale = call.arguments['oldScale'];
-        final double newScale = call.arguments['newScale'];
-        if (callback != null) {
-          callback(_controllerFromPlatform, oldScale, newScale);
-        } else {
-          browser?.onZoomScaleChanged(oldScale, newScale);
-        }
-        break;
-      case "onReceivedIcon":
-        if ((webviewParams != null &&
-                (webviewParams!.onReceivedIcon != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnReceivedIcon != null)) ||
-            _inAppBrowserEventHandler != null) {
-          Uint8List icon = Uint8List.fromList(
-            call.arguments["icon"].cast<int>(),
-          );
-
-          if (webviewParams != null) {
-            if (webviewParams!.onReceivedIcon != null) {
-              webviewParams!.onReceivedIcon!(_controllerFromPlatform, icon);
-            } else {
-              // ignore: deprecated_member_use_from_same_package
-              webviewParams!.androidOnReceivedIcon!(
-                _controllerFromPlatform,
-                icon,
-              );
-            }
-          } else {
-            _inAppBrowserEventHandler!.onReceivedIcon(icon);
-            // ignore: deprecated_member_use_from_same_package
-            _inAppBrowserEventHandler!.androidOnReceivedIcon(icon);
-          }
-        }
-        break;
-      case "onReceivedTouchIconUrl":
-        if ((webviewParams != null &&
-                (webviewParams!.onReceivedTouchIconUrl != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnReceivedTouchIconUrl != null)) ||
-            _inAppBrowserEventHandler != null) {
-          String url = call.arguments["url"];
-          bool precomposed = call.arguments["precomposed"];
-          WebUri uri = WebUri(url);
-
-          if (webviewParams != null) {
-            if (webviewParams!.onReceivedTouchIconUrl != null) {
-              webviewParams!.onReceivedTouchIconUrl!(
-                _controllerFromPlatform,
-                uri,
-                precomposed,
-              );
-            } else {
-              // ignore: deprecated_member_use_from_same_package
-              webviewParams!.androidOnReceivedTouchIconUrl!(
-                _controllerFromPlatform,
-                uri,
-                precomposed,
-              );
-            }
-          } else {
-            _inAppBrowserEventHandler!.onReceivedTouchIconUrl(uri, precomposed);
-            // ignore: deprecated_member_use_from_same_package
-            _inAppBrowserEventHandler!.androidOnReceivedTouchIconUrl(
-              uri,
-              precomposed,
+            return jsonEncode(
+              (await _inAppBrowserEventHandler!.onAjaxReadyStateChange(request))
+                  ?.toNativeValue(),
             );
           }
         }
-        break;
-      case "onJsAlert":
-        if ((webviewParams != null && webviewParams!.onJsAlert != null) ||
+        return null;
+      case "onAjaxProgress":
+        if ((webviewParams != null && webviewParams!.onAjaxProgress != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
+          Map<String, dynamic> arguments = handlerData.args[0]
               .cast<String, dynamic>();
-          JsAlertRequest jsAlertRequest = JsAlertRequest.fromMap(arguments)!;
+          AjaxRequest request = AjaxRequest.fromMap(arguments)!;
 
-          if (webviewParams != null && webviewParams!.onJsAlert != null) {
-            return (await webviewParams!.onJsAlert!(
-              _controllerFromPlatform,
-              jsAlertRequest,
-            ))?.toMap();
-          } else {
-            return (await _inAppBrowserEventHandler!.onJsAlert(jsAlertRequest))
-                ?.toMap();
-          }
-        }
-        break;
-      case "onJsConfirm":
-        if ((webviewParams != null && webviewParams!.onJsConfirm != null) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          JsConfirmRequest jsConfirmRequest = JsConfirmRequest.fromMap(
-            arguments,
-          )!;
-
-          if (webviewParams != null && webviewParams!.onJsConfirm != null) {
-            return (await webviewParams!.onJsConfirm!(
-              _controllerFromPlatform,
-              jsConfirmRequest,
-            ))?.toMap();
-          } else {
-            return (await _inAppBrowserEventHandler!.onJsConfirm(
-              jsConfirmRequest,
-            ))?.toMap();
-          }
-        }
-        break;
-      case "onJsPrompt":
-        if ((webviewParams != null && webviewParams!.onJsPrompt != null) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          JsPromptRequest jsPromptRequest = JsPromptRequest.fromMap(arguments)!;
-
-          if (webviewParams != null && webviewParams!.onJsPrompt != null) {
-            return (await webviewParams!.onJsPrompt!(
-              _controllerFromPlatform,
-              jsPromptRequest,
-            ))?.toMap();
-          } else {
-            return (await _inAppBrowserEventHandler!.onJsPrompt(
-              jsPromptRequest,
-            ))?.toMap();
-          }
-        }
-        break;
-      case "onJsBeforeUnload":
-        if ((webviewParams != null &&
-                (webviewParams!.onJsBeforeUnload != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnJsBeforeUnload != null)) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          JsBeforeUnloadRequest jsBeforeUnloadRequest =
-              JsBeforeUnloadRequest.fromMap(arguments)!;
-
-          if (webviewParams != null) {
-            if (webviewParams!.onJsBeforeUnload != null) {
-              return (await webviewParams!.onJsBeforeUnload!(
+          if (webviewParams != null && webviewParams!.onAjaxProgress != null) {
+            return jsonEncode(
+              (await webviewParams!.onAjaxProgress!(
                 _controllerFromPlatform,
-                jsBeforeUnloadRequest,
-              ))?.toMap();
-            } else {
-              // ignore: deprecated_member_use_from_same_package
-              return (await webviewParams!.androidOnJsBeforeUnload!(
-                _controllerFromPlatform,
-                jsBeforeUnloadRequest,
-              ))?.toMap();
-            }
+                request,
+              ))?.toNativeValue(),
+            );
           } else {
-            return ((await _inAppBrowserEventHandler!.onJsBeforeUnload(
-                      jsBeforeUnloadRequest,
-                    )) ??
-                    (await _inAppBrowserEventHandler!.androidOnJsBeforeUnload(
-                      jsBeforeUnloadRequest,
-                    )))
-                ?.toMap();
-          }
-        }
-        break;
-      case "onSafeBrowsingHit":
-        if ((webviewParams != null &&
-                (webviewParams!.onSafeBrowsingHit != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnSafeBrowsingHit != null)) ||
-            _inAppBrowserEventHandler != null) {
-          String url = call.arguments["url"];
-          SafeBrowsingThreat? threatType = SafeBrowsingThreat.fromNativeValue(
-            call.arguments["threatType"],
-          );
-          WebUri uri = WebUri(url);
-
-          if (webviewParams != null) {
-            if (webviewParams!.onSafeBrowsingHit != null) {
-              return (await webviewParams!.onSafeBrowsingHit!(
-                _controllerFromPlatform,
-                uri,
-                threatType,
-              ))?.toMap();
-            } else {
-              // ignore: deprecated_member_use_from_same_package
-              return (await webviewParams!.androidOnSafeBrowsingHit!(
-                _controllerFromPlatform,
-                uri,
-                threatType,
-              ))?.toMap();
-            }
-          } else {
-            return ((await _inAppBrowserEventHandler!.onSafeBrowsingHit(
-                      uri,
-                      threatType,
-                    )) ??
-                    (await _inAppBrowserEventHandler!.androidOnSafeBrowsingHit(
-                      uri,
-                      threatType,
-                    )))
-                ?.toMap();
-          }
-        }
-        break;
-      case "onReceivedLoginRequest":
-        if ((webviewParams != null &&
-                (webviewParams!.onReceivedLoginRequest != null ||
-                    // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnReceivedLoginRequest != null)) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          LoginRequest loginRequest = LoginRequest.fromMap(arguments)!;
-
-          if (webviewParams != null) {
-            if (webviewParams!.onReceivedLoginRequest != null) {
-              webviewParams!.onReceivedLoginRequest!(
-                _controllerFromPlatform,
-                loginRequest,
-              );
-            } else {
-              // ignore: deprecated_member_use_from_same_package
-              webviewParams!.androidOnReceivedLoginRequest!(
-                _controllerFromPlatform,
-                loginRequest,
-              );
-            }
-          } else {
-            _inAppBrowserEventHandler!.onReceivedLoginRequest(loginRequest);
-            // ignore: deprecated_member_use_from_same_package
-            _inAppBrowserEventHandler!.androidOnReceivedLoginRequest(
-              loginRequest,
+            return jsonEncode(
+              (await _inAppBrowserEventHandler!.onAjaxProgress(request))
+                  ?.toNativeValue(),
             );
           }
         }
-        break;
-      case "onPermissionRequestCanceled":
+        return null;
+      case "shouldInterceptFetchRequest":
         if ((webviewParams != null &&
-                webviewParams!.onPermissionRequestCanceled != null) ||
+                webviewParams!.shouldInterceptFetchRequest != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
+          Map<String, dynamic> arguments = handlerData.args[0]
               .cast<String, dynamic>();
-          PermissionRequest permissionRequest = PermissionRequest.fromMap(
-            arguments,
-          )!;
+          FetchRequest request = FetchRequest.fromMap(arguments)!;
 
           if (webviewParams != null &&
-              webviewParams!.onPermissionRequestCanceled != null) {
-            webviewParams!.onPermissionRequestCanceled!(
-              _controllerFromPlatform,
-              permissionRequest,
-            );
-          } else {
-            _inAppBrowserEventHandler!.onPermissionRequestCanceled(
-              permissionRequest,
-            );
-          }
-        }
-        break;
-      case "onRequestFocus":
-        if ((webviewParams != null && webviewParams!.onRequestFocus != null) ||
-            _inAppBrowserEventHandler != null) {
-          if (webviewParams != null && webviewParams!.onRequestFocus != null) {
-            webviewParams!.onRequestFocus!(_controllerFromPlatform);
-          } else {
-            _inAppBrowserEventHandler!.onRequestFocus();
-          }
-        }
-        break;
-      case "onReceivedHttpAuthRequest":
-        if ((webviewParams != null &&
-                webviewParams!.onReceivedHttpAuthRequest != null) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          HttpAuthenticationChallenge challenge =
-              HttpAuthenticationChallenge.fromMap(arguments)!;
-
-          if (webviewParams != null &&
-              webviewParams!.onReceivedHttpAuthRequest != null) {
-            return (await webviewParams!.onReceivedHttpAuthRequest!(
-              _controllerFromPlatform,
-              challenge,
-            ))?.toMap();
-          } else {
-            return (await _inAppBrowserEventHandler!.onReceivedHttpAuthRequest(
-              challenge,
-            ))?.toMap();
-          }
-        }
-        break;
-      case "onReceivedServerTrustAuthRequest":
-        if ((webviewParams != null &&
-                webviewParams!.onReceivedServerTrustAuthRequest != null) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          ServerTrustChallenge challenge = ServerTrustChallenge.fromMap(
-            arguments,
-          )!;
-
-          if (webviewParams != null &&
-              webviewParams!.onReceivedServerTrustAuthRequest != null) {
-            return (await webviewParams!.onReceivedServerTrustAuthRequest!(
-              _controllerFromPlatform,
-              challenge,
-            ))?.toMap();
-          } else {
-            return (await _inAppBrowserEventHandler!
-                    .onReceivedServerTrustAuthRequest(challenge))
-                ?.toMap();
-          }
-        }
-        break;
-      case "onReceivedClientCertRequest":
-        if ((webviewParams != null &&
-                webviewParams!.onReceivedClientCertRequest != null) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          ClientCertChallenge challenge = ClientCertChallenge.fromMap(
-            arguments,
-          )!;
-
-          if (webviewParams != null &&
-              webviewParams!.onReceivedClientCertRequest != null) {
-            return (await webviewParams!.onReceivedClientCertRequest!(
-              _controllerFromPlatform,
-              challenge,
-            ))?.toMap();
-          } else {
-            return (await _inAppBrowserEventHandler!
-                    .onReceivedClientCertRequest(challenge))
-                ?.toMap();
-          }
-        }
-        break;
-      case "onFindResultReceived":
-        break;
-      case "onPermissionRequest":
-        final callback = webviewParams?.onPermissionRequest;
-        final browser = webviewParams == null
-            ? _inAppBrowserEventHandler
-            : null;
-        if (callback == null && browser == null) break;
-        final permission = PermissionRequest.fromMap(
-          call.arguments.cast<String, dynamic>(),
-        )!;
-        return callback != null
-            ? (await callback(_controllerFromPlatform, permission))?.toMap()
-            : (await browser?.onPermissionRequest(permission))?.toMap();
-      case "onUpdateVisitedHistory":
-        if ((webviewParams != null &&
-                webviewParams!.onUpdateVisitedHistory != null) ||
-            _inAppBrowserEventHandler != null) {
-          String? url = call.arguments["url"];
-          bool? isReload = call.arguments["isReload"];
-          WebUri? uri = url != null ? WebUri(url) : null;
-          if (webviewParams != null &&
-              webviewParams!.onUpdateVisitedHistory != null) {
-            webviewParams!.onUpdateVisitedHistory!(
-              _controllerFromPlatform,
-              uri,
-              isReload,
-            );
-          } else {
-            _inAppBrowserEventHandler!.onUpdateVisitedHistory(uri, isReload);
-          }
-        }
-        break;
-      case "onWebContentProcessDidTerminate":
-        final onWebContentProcessDidTerminate =
-            webviewParams?.onWebContentProcessDidTerminate;
-        if (onWebContentProcessDidTerminate != null) {
-          onWebContentProcessDidTerminate(_controllerFromPlatform);
-        } else {
-          _inAppBrowserEventHandler?.onWebContentProcessDidTerminate();
-        }
-        break;
-      case "onPageCommitVisible":
-        if ((webviewParams != null &&
-                webviewParams!.onPageCommitVisible != null) ||
-            _inAppBrowserEventHandler != null) {
-          String? url = call.arguments["url"];
-          WebUri? uri = url != null ? WebUri(url) : null;
-          if (webviewParams != null &&
-              webviewParams!.onPageCommitVisible != null) {
-            webviewParams!.onPageCommitVisible!(_controllerFromPlatform, uri);
-          } else {
-            _inAppBrowserEventHandler!.onPageCommitVisible(uri);
-          }
-        }
-        break;
-      case "onDidReceiveServerRedirectForProvisionalNavigation":
-        final onRedirect =
-            webviewParams?.onDidReceiveServerRedirectForProvisionalNavigation;
-        if (onRedirect != null) {
-          onRedirect(_controllerFromPlatform);
-        } else {
-          _inAppBrowserEventHandler
-              ?.onDidReceiveServerRedirectForProvisionalNavigation();
-        }
-        break;
-      case "onNavigationResponse":
-        final callback = webviewParams?.onNavigationResponse;
-        final browser = webviewParams == null
-            ? _inAppBrowserEventHandler
-            : null;
-        if (callback == null && browser == null) break;
-        final response = NavigationResponse.fromMap(
-          call.arguments.cast<String, dynamic>(),
-        )!;
-        return callback != null
-            ? (await callback(
+              webviewParams!.shouldInterceptFetchRequest != null) {
+            return jsonEncode(
+              await webviewParams!.shouldInterceptFetchRequest!(
                 _controllerFromPlatform,
-                response,
-              ))?.toNativeValue()
-            : (await browser?.onNavigationResponse(response))?.toNativeValue();
-      case "shouldAllowDeprecatedTLS":
-        final callback = webviewParams?.shouldAllowDeprecatedTLS;
-        final browser = webviewParams == null
-            ? _inAppBrowserEventHandler
-            : null;
-        if (callback == null && browser == null) break;
-        final challenge = URLAuthenticationChallenge.fromMap(
-          call.arguments.cast<String, dynamic>(),
-        )!;
-        return callback != null
-            ? (await callback(
-                _controllerFromPlatform,
-                challenge,
-              ))?.toNativeValue()
-            : (await browser?.shouldAllowDeprecatedTLS(challenge))
-                  ?.toNativeValue();
-      case "onLongPressHitTestResult":
-        if ((webviewParams != null &&
-                webviewParams!.onLongPressHitTestResult != null) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          InAppWebViewHitTestResult hitTestResult =
-              InAppWebViewHitTestResult.fromMap(arguments)!;
-
-          if (webviewParams != null &&
-              webviewParams!.onLongPressHitTestResult != null) {
-            webviewParams!.onLongPressHitTestResult!(
-              _controllerFromPlatform,
-              hitTestResult,
+                request,
+              ),
             );
           } else {
-            _inAppBrowserEventHandler!.onLongPressHitTestResult(hitTestResult);
-          }
-        }
-        break;
-      case "onCreateContextMenu":
-        ContextMenu? contextMenu;
-        if (webviewParams != null && webviewParams!.contextMenu != null) {
-          contextMenu = webviewParams!.contextMenu;
-        } else if (_inAppBrowserEventHandler != null &&
-            _inAppBrowser!.contextMenu != null) {
-          contextMenu = _inAppBrowser!.contextMenu;
-        }
-
-        if (contextMenu != null && contextMenu.onCreateContextMenu != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          InAppWebViewHitTestResult hitTestResult =
-              InAppWebViewHitTestResult.fromMap(arguments)!;
-
-          contextMenu.onCreateContextMenu!(hitTestResult);
-        }
-        break;
-      case "onHideContextMenu":
-        ContextMenu? contextMenu;
-        if (webviewParams != null && webviewParams!.contextMenu != null) {
-          contextMenu = webviewParams!.contextMenu;
-        } else if (_inAppBrowserEventHandler != null &&
-            _inAppBrowser!.contextMenu != null) {
-          contextMenu = _inAppBrowser!.contextMenu;
-        }
-
-        if (contextMenu != null && contextMenu.onHideContextMenu != null) {
-          contextMenu.onHideContextMenu!();
-        }
-        break;
-      case "onContextMenuActionItemClicked":
-        ContextMenu? contextMenu;
-        if (webviewParams != null && webviewParams!.contextMenu != null) {
-          contextMenu = webviewParams!.contextMenu;
-        } else if (_inAppBrowserEventHandler != null &&
-            _inAppBrowser!.contextMenu != null) {
-          contextMenu = _inAppBrowser!.contextMenu;
-        }
-
-        if (contextMenu != null) {
-          int? androidId = call.arguments["androidId"];
-          String? iosId = call.arguments["iosId"];
-          dynamic id = call.arguments["id"];
-          String title = call.arguments["title"];
-
-          ContextMenuItem menuItemClicked = ContextMenuItem(
-            id: id,
-            // ignore: deprecated_member_use_from_same_package
-            androidId: androidId,
-            // ignore: deprecated_member_use_from_same_package
-            iosId: iosId,
-            title: title,
-            action: null,
-          );
-
-          for (var menuItem in contextMenu.menuItems) {
-            if (menuItem.id == id) {
-              menuItemClicked = menuItem;
-              if (menuItem.action != null) {
-                menuItem.action!();
-              }
-              break;
-            }
-          }
-
-          if (contextMenu.onContextMenuActionItemClicked != null) {
-            contextMenu.onContextMenuActionItemClicked!(menuItemClicked);
-          }
-        }
-        break;
-      case "onEnterFullscreen":
-        if (webviewParams != null && webviewParams!.onEnterFullscreen != null) {
-          webviewParams!.onEnterFullscreen!(_controllerFromPlatform);
-        } else if (_inAppBrowserEventHandler != null)
-          _inAppBrowserEventHandler!.onEnterFullscreen();
-        break;
-      case "onExitFullscreen":
-        if (webviewParams != null && webviewParams!.onExitFullscreen != null) {
-          webviewParams!.onExitFullscreen!(_controllerFromPlatform);
-        } else if (_inAppBrowserEventHandler != null)
-          _inAppBrowserEventHandler!.onExitFullscreen();
-        break;
-      case "onOverScrolled":
-        if ((webviewParams != null && webviewParams!.onOverScrolled != null) ||
-            _inAppBrowserEventHandler != null) {
-          int x = call.arguments["x"];
-          int y = call.arguments["y"];
-          bool clampedX = call.arguments["clampedX"];
-          bool clampedY = call.arguments["clampedY"];
-
-          if (webviewParams != null && webviewParams!.onOverScrolled != null) {
-            webviewParams!.onOverScrolled!(
-              _controllerFromPlatform,
-              x,
-              y,
-              clampedX,
-              clampedY,
+            return jsonEncode(
+              await _inAppBrowserEventHandler!.shouldInterceptFetchRequest(
+                request,
+              ),
             );
-          } else {
-            _inAppBrowserEventHandler!.onOverScrolled(x, y, clampedX, clampedY);
           }
         }
-        break;
+        return null;
       case "onWindowFocus":
         if (webviewParams != null && webviewParams!.onWindowFocus != null) {
           webviewParams!.onWindowFocus!(_controllerFromPlatform);
-        } else if (_inAppBrowserEventHandler != null)
+        } else if (_inAppBrowserEventHandler != null) {
           _inAppBrowserEventHandler!.onWindowFocus();
-        break;
+        }
+        return null;
       case "onWindowBlur":
         if (webviewParams != null && webviewParams!.onWindowBlur != null) {
           webviewParams!.onWindowBlur!(_controllerFromPlatform);
-        } else if (_inAppBrowserEventHandler != null)
+        } else if (_inAppBrowserEventHandler != null) {
           _inAppBrowserEventHandler!.onWindowBlur();
-        break;
-      case "onPrintRequest":
-        final callback = webviewParams?.onPrintRequest;
-        final browser = webviewParams == null
-            ? _inAppBrowserEventHandler
-            : null;
-        if (callback == null && browser == null) break;
-        final String? url = call.arguments['url'];
-        final String? printJobId = call.arguments['printJobId'];
-        final uri = url == null ? null : WebUri(url);
-        final printJob = printJobId == null
-            ? null
-            : AndroidPrintJobController(
-                AndroidPrintJobControllerCreationParams(id: printJobId),
-              );
-        return callback != null
-            ? await callback(_controllerFromPlatform, uri, printJob)
-            : await browser?.onPrintRequest(uri, printJob);
+        }
+        return null;
       case "onInjectedScriptLoaded":
-        String id = call.arguments[0];
+        String id = handlerData.args[0];
         var onLoadCallback = _injectedScriptsFromURL[id]?.onLoad;
         if ((webviewParams != null || _inAppBrowserEventHandler != null) &&
             onLoadCallback != null) {
           onLoadCallback();
         }
-        break;
+        return null;
       case "onInjectedScriptError":
-        String id = call.arguments[0];
+        String id = handlerData.args[0];
         var onErrorCallback = _injectedScriptsFromURL[id]?.onError;
         if ((webviewParams != null || _inAppBrowserEventHandler != null) &&
             onErrorCallback != null) {
           onErrorCallback();
         }
-        break;
-      case "onCameraCaptureStateChanged":
-        if ((webviewParams != null &&
-                webviewParams!.onCameraCaptureStateChanged != null) ||
-            _inAppBrowserEventHandler != null) {
-          var oldState = MediaCaptureState.fromNativeValue(
-            call.arguments["oldState"],
-          );
-          var newState = MediaCaptureState.fromNativeValue(
-            call.arguments["newState"],
-          );
+        return null;
+    }
 
-          if (webviewParams != null &&
-              webviewParams!.onCameraCaptureStateChanged != null) {
-            webviewParams!.onCameraCaptureStateChanged!(
-              _controllerFromPlatform,
-              oldState,
-              newState,
-            );
-          } else {
-            _inAppBrowserEventHandler!.onCameraCaptureStateChanged(
-              oldState,
-              newState,
-            );
+    if (_javaScriptHandlersMap.containsKey(handlerName)) {
+      // convert result to json
+      try {
+        dynamic jsHandlerResult;
+        if (_javaScriptHandlersMap[handlerName] is JavaScriptHandlerCallback) {
+          jsHandlerResult =
+              await (_javaScriptHandlersMap[handlerName]
+                  as JavaScriptHandlerCallback)(handlerData.args);
+        } else if (_javaScriptHandlersMap[handlerName]
+            is JavaScriptHandlerFunction) {
+          jsHandlerResult =
+              await (_javaScriptHandlersMap[handlerName]
+                  as JavaScriptHandlerFunction)(handlerData);
+        } else {
+          jsHandlerResult = await _javaScriptHandlersMap[handlerName]!();
+        }
+        return jsonEncode(jsHandlerResult);
+      } catch (error, stacktrace) {
+        developer.log(
+          '$error\n$stacktrace',
+          name: 'JavaScript Handler "$handlerName"',
+        );
+        throw Exception(error.toString().replaceFirst('Exception: ', ''));
+      }
+    }
+    return null;
+  }
+
+  // Typed events of part C (`InAppWebViewFlutterApi`): request interception,
+  // context menu and file chooser. The events that only exist on iOS
+  // (navigation response, deprecated TLS, web content process, server
+  // redirect, media capture state and content size) were never sent by Java
+  // and are gone with the old method call switch.
+
+  Future<Map<String?, Object?>?> _shouldInterceptRequest(
+    Map<String?, Object?> requestMap,
+  ) async {
+    _logEvent('shouldInterceptRequest', requestMap);
+    if ((webviewParams != null &&
+            (webviewParams!.shouldInterceptRequest != null ||
+                // ignore: deprecated_member_use_from_same_package
+                webviewParams!.androidShouldInterceptRequest != null)) ||
+        _inAppBrowserEventHandler != null) {
+      final request = WebResourceRequest.fromMap(
+        requestMap.cast<String, dynamic>(),
+      )!;
+
+      if (webviewParams != null) {
+        if (webviewParams!.shouldInterceptRequest != null) {
+          return (await webviewParams!.shouldInterceptRequest!(
+            _controllerFromPlatform,
+            request,
+          ))?.toMap();
+        } else {
+          // ignore: deprecated_member_use_from_same_package
+          return (await webviewParams!.androidShouldInterceptRequest!(
+            _controllerFromPlatform,
+            request,
+          ))?.toMap();
+        }
+      } else {
+        return ((await _inAppBrowserEventHandler!.shouldInterceptRequest(
+                  request,
+                )) ??
+                (await _inAppBrowserEventHandler!.androidShouldInterceptRequest(
+                  request,
+                )))
+            ?.toMap();
+      }
+    }
+    return null;
+  }
+
+  Future<pigeon.AndroidCustomSchemeResponse?> _onLoadResourceWithCustomScheme(
+    Map<String?, Object?> requestMap,
+  ) async {
+    _logEvent('onLoadResourceWithCustomScheme', {'request': requestMap});
+    final callback = webviewParams?.onLoadResourceWithCustomScheme;
+    final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
+    if (callback == null && browser == null) return null;
+    final request = WebResourceRequest.fromMap(
+      requestMap.cast<String, dynamic>(),
+    )!;
+    final response = callback != null
+        ? await callback(_controllerFromPlatform, request)
+        : await browser?.onLoadResourceWithCustomScheme(request);
+    if (response == null) return null;
+    return pigeon.AndroidCustomSchemeResponse(
+      data: response.data,
+      contentType: response.contentType,
+      contentEncoding: response.contentEncoding,
+    );
+  }
+
+  // The context menu of the WebView params wins over the one of the browser.
+  ContextMenu? get _eventContextMenu {
+    if (webviewParams != null && webviewParams!.contextMenu != null) {
+      return webviewParams!.contextMenu;
+    } else if (_inAppBrowserEventHandler != null &&
+        _inAppBrowser!.contextMenu != null) {
+      return _inAppBrowser!.contextMenu;
+    }
+    return null;
+  }
+
+  void _onCreateContextMenu(pigeon.AndroidHitTestResult data) {
+    final arguments = <String, dynamic>{'type': data.type, 'extra': data.extra};
+    _logEvent('onCreateContextMenu', arguments);
+    final contextMenu = _eventContextMenu;
+    if (contextMenu != null && contextMenu.onCreateContextMenu != null) {
+      final hitTestResult = InAppWebViewHitTestResult.fromMap(arguments)!;
+      contextMenu.onCreateContextMenu!(hitTestResult);
+    }
+  }
+
+  void _onHideContextMenu() {
+    _logEvent('onHideContextMenu', const <String, dynamic>{});
+    final contextMenu = _eventContextMenu;
+    if (contextMenu != null && contextMenu.onHideContextMenu != null) {
+      contextMenu.onHideContextMenu!();
+    }
+  }
+
+  void _onContextMenuActionItemClicked(int id, int androidId, String? title) {
+    _logEvent('onContextMenuActionItemClicked', <String, dynamic>{
+      'id': id,
+      'androidId': androidId,
+      'iosId': null,
+      'title': title,
+    });
+    final contextMenu = _eventContextMenu;
+    if (contextMenu != null) {
+      ContextMenuItem menuItemClicked = ContextMenuItem(
+        id: id,
+        // ignore: deprecated_member_use_from_same_package
+        androidId: androidId,
+        // ignore: deprecated_member_use_from_same_package
+        iosId: null,
+        title: title ?? '',
+        action: null,
+      );
+
+      for (var menuItem in contextMenu.menuItems) {
+        if (menuItem.id == id) {
+          menuItemClicked = menuItem;
+          if (menuItem.action != null) {
+            menuItem.action!();
           }
+          break;
         }
-        break;
-      case "onMicrophoneCaptureStateChanged":
-        if ((webviewParams != null &&
-                webviewParams!.onMicrophoneCaptureStateChanged != null) ||
-            _inAppBrowserEventHandler != null) {
-          var oldState = MediaCaptureState.fromNativeValue(
-            call.arguments["oldState"],
-          );
-          var newState = MediaCaptureState.fromNativeValue(
-            call.arguments["newState"],
-          );
+      }
 
-          if (webviewParams != null &&
-              webviewParams!.onMicrophoneCaptureStateChanged != null) {
-            webviewParams!.onMicrophoneCaptureStateChanged!(
-              _controllerFromPlatform,
-              oldState,
-              newState,
-            );
-          } else {
-            _inAppBrowserEventHandler!.onMicrophoneCaptureStateChanged(
-              oldState,
-              newState,
-            );
-          }
-        }
-        break;
-      case "onContentSizeChanged":
-        if ((webviewParams != null &&
-                webviewParams!.onContentSizeChanged != null) ||
-            _inAppBrowserEventHandler != null) {
-          var oldContentSize = MapSize.fromMap(
-            call.arguments["oldContentSize"]?.cast<String, dynamic>(),
-          )!;
-          var newContentSize = MapSize.fromMap(
-            call.arguments["newContentSize"]?.cast<String, dynamic>(),
-          )!;
+      if (contextMenu.onContextMenuActionItemClicked != null) {
+        contextMenu.onContextMenuActionItemClicked!(menuItemClicked);
+      }
+    }
+  }
 
-          if (webviewParams != null &&
-              webviewParams!.onContentSizeChanged != null) {
-            webviewParams!.onContentSizeChanged!(
-              _controllerFromPlatform,
-              oldContentSize,
-              newContentSize,
-            );
-          } else {
-            _inAppBrowserEventHandler!.onContentSizeChanged(
-              oldContentSize,
-              newContentSize,
-            );
-          }
-        }
-        break;
-      case "onShowFileChooser":
-        if ((webviewParams != null &&
-                webviewParams!.onShowFileChooser != null) ||
-            _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          ShowFileChooserRequest request = ShowFileChooserRequest.fromMap(
-            arguments,
-          )!;
+  Future<pigeon.AndroidShowFileChooserResponse?> _onShowFileChooser(
+    Map<String?, Object?> requestMap,
+  ) async {
+    _logEvent('onShowFileChooser', requestMap);
+    if ((webviewParams != null && webviewParams!.onShowFileChooser != null) ||
+        _inAppBrowserEventHandler != null) {
+      final request = ShowFileChooserRequest.fromMap(
+        requestMap.cast<String, dynamic>(),
+      )!;
 
-          if (webviewParams != null &&
-              webviewParams!.onShowFileChooser != null) {
-            return (await webviewParams!.onShowFileChooser!(
-              _controllerFromPlatform,
-              request,
-            ))?.toMap();
-          } else {
-            return (await _inAppBrowserEventHandler!.onShowFileChooser(request))
-                ?.toMap();
-          }
-        }
-        break;
-      case "onCallJsHandler":
-        String handlerName = call.arguments["handlerName"];
-        Map<String, dynamic> handlerDataMap = call.arguments["data"]
-            .cast<String, dynamic>();
-        // decode args to json
-        handlerDataMap["args"] = jsonDecode(handlerDataMap["args"]);
-        final handlerData = JavaScriptHandlerFunctionData.fromMap(
-          handlerDataMap,
-        )!;
-
-        _debugLog(handlerName, handlerData);
-
-        switch (handlerName) {
-          case "onLoadResource":
-            if ((webviewParams != null &&
-                    webviewParams!.onLoadResource != null) ||
-                _inAppBrowserEventHandler != null) {
-              Map<String, dynamic> arguments = handlerData.args[0]
-                  .cast<String, dynamic>();
-              arguments["startTime"] = arguments["startTime"] is int
-                  ? arguments["startTime"].toDouble()
-                  : arguments["startTime"];
-              arguments["duration"] = arguments["duration"] is int
-                  ? arguments["duration"].toDouble()
-                  : arguments["duration"];
-
-              var response = LoadedResource.fromMap(arguments)!;
-
-              if (webviewParams != null &&
-                  webviewParams!.onLoadResource != null) {
-                webviewParams!.onLoadResource!(
-                  _controllerFromPlatform,
-                  response,
-                );
-              } else {
-                _inAppBrowserEventHandler!.onLoadResource(response);
-              }
-            }
-            return null;
-          case "shouldInterceptAjaxRequest":
-            if ((webviewParams != null &&
-                    webviewParams!.shouldInterceptAjaxRequest != null) ||
-                _inAppBrowserEventHandler != null) {
-              Map<String, dynamic> arguments = handlerData.args[0]
-                  .cast<String, dynamic>();
-              AjaxRequest request = AjaxRequest.fromMap(arguments)!;
-
-              if (webviewParams != null &&
-                  webviewParams!.shouldInterceptAjaxRequest != null) {
-                return jsonEncode(
-                  await params.webviewParams!.shouldInterceptAjaxRequest!(
-                    _controllerFromPlatform,
-                    request,
-                  ),
-                );
-              } else {
-                return jsonEncode(
-                  await _inAppBrowserEventHandler!.shouldInterceptAjaxRequest(
-                    request,
-                  ),
-                );
-              }
-            }
-            return null;
-          case "onAjaxReadyStateChange":
-            if ((webviewParams != null &&
-                    webviewParams!.onAjaxReadyStateChange != null) ||
-                _inAppBrowserEventHandler != null) {
-              Map<String, dynamic> arguments = handlerData.args[0]
-                  .cast<String, dynamic>();
-              AjaxRequest request = AjaxRequest.fromMap(arguments)!;
-
-              if (webviewParams != null &&
-                  webviewParams!.onAjaxReadyStateChange != null) {
-                return jsonEncode(
-                  (await webviewParams!.onAjaxReadyStateChange!(
-                    _controllerFromPlatform,
-                    request,
-                  ))?.toNativeValue(),
-                );
-              } else {
-                return jsonEncode(
-                  (await _inAppBrowserEventHandler!.onAjaxReadyStateChange(
-                    request,
-                  ))?.toNativeValue(),
-                );
-              }
-            }
-            return null;
-          case "onAjaxProgress":
-            if ((webviewParams != null &&
-                    webviewParams!.onAjaxProgress != null) ||
-                _inAppBrowserEventHandler != null) {
-              Map<String, dynamic> arguments = handlerData.args[0]
-                  .cast<String, dynamic>();
-              AjaxRequest request = AjaxRequest.fromMap(arguments)!;
-
-              if (webviewParams != null &&
-                  webviewParams!.onAjaxProgress != null) {
-                return jsonEncode(
-                  (await webviewParams!.onAjaxProgress!(
-                    _controllerFromPlatform,
-                    request,
-                  ))?.toNativeValue(),
-                );
-              } else {
-                return jsonEncode(
-                  (await _inAppBrowserEventHandler!.onAjaxProgress(request))
-                      ?.toNativeValue(),
-                );
-              }
-            }
-            return null;
-          case "shouldInterceptFetchRequest":
-            if ((webviewParams != null &&
-                    webviewParams!.shouldInterceptFetchRequest != null) ||
-                _inAppBrowserEventHandler != null) {
-              Map<String, dynamic> arguments = handlerData.args[0]
-                  .cast<String, dynamic>();
-              FetchRequest request = FetchRequest.fromMap(arguments)!;
-
-              if (webviewParams != null &&
-                  webviewParams!.shouldInterceptFetchRequest != null) {
-                return jsonEncode(
-                  await webviewParams!.shouldInterceptFetchRequest!(
-                    _controllerFromPlatform,
-                    request,
-                  ),
-                );
-              } else {
-                return jsonEncode(
-                  await _inAppBrowserEventHandler!.shouldInterceptFetchRequest(
-                    request,
-                  ),
-                );
-              }
-            }
-            return null;
-          case "onWindowFocus":
-            if (webviewParams != null && webviewParams!.onWindowFocus != null) {
-              webviewParams!.onWindowFocus!(_controllerFromPlatform);
-            } else if (_inAppBrowserEventHandler != null)
-              _inAppBrowserEventHandler!.onWindowFocus();
-            return null;
-          case "onWindowBlur":
-            if (webviewParams != null && webviewParams!.onWindowBlur != null) {
-              webviewParams!.onWindowBlur!(_controllerFromPlatform);
-            } else if (_inAppBrowserEventHandler != null)
-              _inAppBrowserEventHandler!.onWindowBlur();
-            return null;
-          case "onInjectedScriptLoaded":
-            String id = handlerData.args[0];
-            var onLoadCallback = _injectedScriptsFromURL[id]?.onLoad;
-            if ((webviewParams != null || _inAppBrowserEventHandler != null) &&
-                onLoadCallback != null) {
-              onLoadCallback();
-            }
-            return null;
-          case "onInjectedScriptError":
-            String id = handlerData.args[0];
-            var onErrorCallback = _injectedScriptsFromURL[id]?.onError;
-            if ((webviewParams != null || _inAppBrowserEventHandler != null) &&
-                onErrorCallback != null) {
-              onErrorCallback();
-            }
-            return null;
-        }
-
-        if (_javaScriptHandlersMap.containsKey(handlerName)) {
-          // convert result to json
-          try {
-            var jsHandlerResult;
-            if (_javaScriptHandlersMap[handlerName]
-                is JavaScriptHandlerCallback) {
-              jsHandlerResult =
-                  await (_javaScriptHandlersMap[handlerName]
-                      as JavaScriptHandlerCallback)(handlerData.args);
-            } else if (_javaScriptHandlersMap[handlerName]
-                is JavaScriptHandlerFunction) {
-              jsHandlerResult =
-                  await (_javaScriptHandlersMap[handlerName]
-                      as JavaScriptHandlerFunction)(handlerData);
-            } else {
-              jsHandlerResult = await _javaScriptHandlersMap[handlerName]!();
-            }
-            return jsonEncode(jsHandlerResult);
-          } catch (error, stacktrace) {
-            developer.log(
-              '$error\n$stacktrace',
-              name: 'JavaScript Handler "$handlerName"',
-            );
-            throw Exception(error.toString().replaceFirst('Exception: ', ''));
-          }
-        }
-        break;
-      default:
-        throw UnimplementedError("Unimplemented ${call.method} method");
+      final ShowFileChooserResponse? response;
+      if (webviewParams != null && webviewParams!.onShowFileChooser != null) {
+        response = await webviewParams!.onShowFileChooser!(
+          _controllerFromPlatform,
+          request,
+        );
+      } else {
+        response = await _inAppBrowserEventHandler!.onShowFileChooser(request);
+      }
+      if (response == null) return null;
+      return pigeon.AndroidShowFileChooserResponse(
+        handledByClient: response.handledByClient,
+        filePaths: response.filePaths,
+      );
     }
     return null;
   }
@@ -2699,6 +2788,281 @@ class AndroidInAppWebViewControllerCreationParams
   }
 }
 
-extension InternalInAppWebViewController on AndroidInAppWebViewController {
-  Future<dynamic> Function(MethodCall call) get handleMethod => _handleMethod;
+/// Receives the typed `InAppWebViewFlutterApi` events of one WebView. After
+/// the controller is disposed (a keep alive WebView keeps its registration
+/// until the next controller replaces it) the events are ignored, like the old
+/// channel handler did.
+class _InAppWebViewEvents implements pigeon.InAppWebViewFlutterApi {
+  _InAppWebViewEvents(this._controller);
+
+  final AndroidInAppWebViewController _controller;
+
+  bool get _active => !_controller._disposed;
+
+  @override
+  void onLoadStart(String? url) => _notify(() => _controller._onLoadStart(url));
+
+  @override
+  void onLoadStop(String? url) => _notify(() => _controller._onLoadStop(url));
+
+  @override
+  void onProgressChanged(int progress) =>
+      _notify(() => _controller._onProgressChanged(progress));
+
+  @override
+  void onTitleChanged(String? title) =>
+      _notify(() => _controller._onTitleChanged(title));
+
+  @override
+  void onUpdateVisitedHistory(String? url, bool isReload) =>
+      _notify(() => _controller._onUpdateVisitedHistory(url, isReload));
+
+  @override
+  void onPageCommitVisible(String? url) =>
+      _notify(() => _controller._onPageCommitVisible(url));
+
+  @override
+  void onReceivedError(
+    Map<String?, Object?> request,
+    pigeon.AndroidWebResourceError error,
+  ) => _notify(() => _controller._onReceivedError(request, error));
+
+  @override
+  void onReceivedHttpError(
+    Map<String?, Object?> request,
+    Map<String?, Object?> errorResponse,
+  ) => _notify(() => _controller._onReceivedHttpError(request, errorResponse));
+
+  @override
+  void onConsoleMessage(String? message, int messageLevel) =>
+      _notify(() => _controller._onConsoleMessage(message, messageLevel));
+
+  @override
+  void onScrollChanged(int x, int y) =>
+      _notify(() => _controller._onScrollChanged(x, y));
+
+  @override
+  void onOverScrolled(int x, int y, bool clampedX, bool clampedY) =>
+      _notify(() => _controller._onOverScrolled(x, y, clampedX, clampedY));
+
+  @override
+  void onZoomScaleChanged(double oldScale, double newScale) =>
+      _notify(() => _controller._onZoomScaleChanged(oldScale, newScale));
+
+  @override
+  void onReceivedIcon(Uint8List icon) =>
+      _notify(() => _controller._onReceivedIcon(icon));
+
+  @override
+  void onReceivedTouchIconUrl(String url, bool precomposed) =>
+      _notify(() => _controller._onReceivedTouchIconUrl(url, precomposed));
+
+  @override
+  void onLongPressHitTestResult(pigeon.AndroidHitTestResult hitTestResult) =>
+      _notify(() => _controller._onLongPressHitTestResult(hitTestResult));
+
+  @override
+  void onEnterFullscreen() => _notify(_controller._onEnterFullscreen);
+
+  @override
+  void onExitFullscreen() => _notify(_controller._onExitFullscreen);
+
+  @override
+  void onRequestFocus() => _notify(_controller._onRequestFocus);
+
+  @override
+  void onCloseWindow() => _notify(_controller._onCloseWindow);
+
+  @override
+  void onGeolocationPermissionsHidePrompt() =>
+      _notify(_controller._onGeolocationPermissionsHidePrompt);
+
+  @override
+  void onPermissionRequestCanceled(String origin, List<String?> resources) =>
+      _notify(
+        () => _controller._onPermissionRequestCanceled(origin, resources),
+      );
+
+  @override
+  void onReceivedLoginRequest(String? realm, String? account, String? args) =>
+      _notify(() => _controller._onReceivedLoginRequest(realm, account, args));
+
+  @override
+  void onRenderProcessGone(bool didCrash, int rendererPriorityAtExit) =>
+      _notify(
+        () =>
+            _controller._onRenderProcessGone(didCrash, rendererPriorityAtExit),
+      );
+
+  @override
+  Future<void> onDownloadStarting(
+    Map<String?, Object?> downloadStartRequest,
+  ) async {
+    await _reply<void>(
+      () => _controller._onDownloadStarting(downloadStartRequest),
+    );
+  }
+
+  @override
+  void onFindResultReceived(
+    int activeMatchOrdinal,
+    int numberOfMatches,
+    bool isDoneCounting,
+  ) => _notify(_controller._onFindResultReceived);
+
+  /// Runs a notification like the old channel handler did: ignored once the
+  /// controller is disposed, and a Dart [Error] raised by the callbacks is
+  /// printed with its stack trace instead of only reaching Java's log.
+  void _notify(void Function() event) {
+    if (!_active) return;
+    try {
+      event();
+    } on Error catch (e) {
+      // ignore: avoid_print
+      print(e);
+      // ignore: avoid_print
+      print(e.stackTrace);
+    }
+  }
+
+  /// Runs an event that Dart answers like the old channel handler did: a
+  /// disposed controller has no answer (`null`), and a Dart [Error] raised by
+  /// the callbacks is printed and answered with `null` too. An [Exception]
+  /// still reaches Java as an error reply.
+  Future<T?> _reply<T>(Future<T?> Function() event) async {
+    if (!_active) return null;
+    try {
+      return await event();
+    } on Error catch (e) {
+      // ignore: avoid_print
+      print(e);
+      // ignore: avoid_print
+      print(e.stackTrace);
+      return null;
+    }
+  }
+
+  @override
+  Future<pigeon.AndroidJsAlertResponse?> onJsAlert(
+    String? url,
+    String? message,
+    bool? isMainFrame,
+  ) => _reply(() => _controller._onJsAlert(url, message, isMainFrame));
+
+  @override
+  Future<pigeon.AndroidJsConfirmResponse?> onJsConfirm(
+    String? url,
+    String? message,
+    bool? isMainFrame,
+  ) => _reply(() => _controller._onJsConfirm(url, message, isMainFrame));
+
+  @override
+  Future<pigeon.AndroidJsPromptResponse?> onJsPrompt(
+    String? url,
+    String? message,
+    String? defaultValue,
+    bool? isMainFrame,
+  ) => _reply(
+    () => _controller._onJsPrompt(url, message, defaultValue, isMainFrame),
+  );
+
+  @override
+  Future<pigeon.AndroidJsBeforeUnloadResponse?> onJsBeforeUnload(
+    String? url,
+    String? message,
+  ) => _reply(() => _controller._onJsBeforeUnload(url, message));
+
+  @override
+  Future<bool?> onCreateWindow(Map<String?, Object?> createWindowAction) =>
+      _reply(() => _controller._onCreateWindow(createWindowAction));
+
+  @override
+  Future<pigeon.AndroidGeolocationPermissionShowPromptResponse?>
+  onGeolocationPermissionsShowPrompt(String origin) =>
+      _reply(() => _controller._onGeolocationPermissionsShowPrompt(origin));
+
+  @override
+  Future<pigeon.AndroidPermissionResponse?> onPermissionRequest(
+    String origin,
+    List<String?> resources,
+  ) => _reply(() => _controller._onPermissionRequest(origin, resources));
+
+  @override
+  Future<int?> shouldOverrideUrlLoading(
+    Map<String?, Object?> navigationAction,
+  ) => _reply(() => _controller._shouldOverrideUrlLoading(navigationAction));
+
+  @override
+  Future<pigeon.AndroidHttpAuthResponse?> onReceivedHttpAuthRequest(
+    Map<String?, Object?> challenge,
+  ) => _reply(() => _controller._onReceivedHttpAuthRequest(challenge));
+
+  @override
+  Future<pigeon.AndroidServerTrustAuthResponse?>
+  onReceivedServerTrustAuthRequest(Map<String?, Object?> challenge) =>
+      _reply(() => _controller._onReceivedServerTrustAuthRequest(challenge));
+
+  @override
+  Future<pigeon.AndroidClientCertResponse?> onReceivedClientCertRequest(
+    Map<String?, Object?> challenge,
+  ) => _reply(() => _controller._onReceivedClientCertRequest(challenge));
+
+  @override
+  Future<pigeon.AndroidSafeBrowsingResponse?> onSafeBrowsingHit(
+    String url,
+    int threatType,
+  ) => _reply(() => _controller._onSafeBrowsingHit(url, threatType));
+
+  @override
+  Future<int?> onFormResubmission(String? url) =>
+      _reply(() => _controller._onFormResubmission(url));
+
+  @override
+  Future<int?> onRenderProcessUnresponsive(String? url) =>
+      _reply(() => _controller._onRenderProcessUnresponsive(url));
+
+  @override
+  Future<int?> onRenderProcessResponsive(String? url) =>
+      _reply(() => _controller._onRenderProcessResponsive(url));
+
+  @override
+  Future<bool?> onPrintRequest(String? url, String? printJobId) =>
+      _reply(() => _controller._onPrintRequest(url, printJobId));
+
+  @override
+  Future<String?> onCallJsHandler(
+    String handlerName,
+    pigeon.AndroidJavaScriptHandlerFunctionData data,
+  ) => _reply(() => _controller._onCallJsHandler(handlerName, data));
+
+  @override
+  Future<Map<String?, Object?>?> shouldInterceptRequest(
+    Map<String?, Object?> request,
+  ) => _reply(() => _controller._shouldInterceptRequest(request));
+
+  @override
+  Future<pigeon.AndroidCustomSchemeResponse?> onLoadResourceWithCustomScheme(
+    Map<String?, Object?> request,
+  ) => _reply(() => _controller._onLoadResourceWithCustomScheme(request));
+
+  @override
+  void onCreateContextMenu(pigeon.AndroidHitTestResult hitTestResult) {
+    if (_active) _controller._onCreateContextMenu(hitTestResult);
+  }
+
+  @override
+  void onHideContextMenu() {
+    if (_active) _controller._onHideContextMenu();
+  }
+
+  @override
+  void onContextMenuActionItemClicked(int id, int androidId, String? title) {
+    if (_active)
+      _controller._onContextMenuActionItemClicked(id, androidId, title);
+  }
+
+  @override
+  Future<pigeon.AndroidShowFileChooserResponse?> onShowFileChooser(
+    Map<String?, Object?> request,
+  ) => _reply(() => _controller._onShowFileChooser(request));
 }

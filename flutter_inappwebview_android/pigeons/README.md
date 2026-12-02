@@ -16,8 +16,11 @@ Every method takes `String target` (the old `MethodChannel` name) and a
 `MethodChannel` interface on top of them, and `generate.dart` writes the
 routing switches (`android_routes.g.dart` and `AndroidRoutes.java`).
 
-The tests in `test/` pin this wire contract (method, target and argument
-keys). They must keep passing while a module migrates.
+Both APIs are empty now (the last module, the WebView, moved to
+`in_app_webview_api.dart` in slice 4e). Only the adapter classes remain; slice 5
+removes them.
+
+The tests in `test/pigeon/` pin the adapter classes until then.
 
 ## Convention for a typed module
 

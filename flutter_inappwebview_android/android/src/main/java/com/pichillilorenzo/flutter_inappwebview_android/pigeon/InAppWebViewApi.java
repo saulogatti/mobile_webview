@@ -211,6 +211,11 @@ public class InAppWebViewApi {
     return errorList;
   }
 
+  @NonNull
+  protected static FlutterError createConnectionError(@NonNull String channelName) {
+    return new FlutterError("channel-error",  "Unable to establish connection on channel: " + channelName + ".", "");
+  }
+
   @Target(METHOD)
   @Retention(CLASS)
   @interface CanIgnoreReturnValue {}
@@ -617,6 +622,1847 @@ public class InAppWebViewApi {
     }
   }
 
+  /**
+   * The `WebResourceError` of `onReceivedError`: the native error code and its
+   * description.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidWebResourceError {
+    private @NonNull Long type;
+
+    public @NonNull Long getType() {
+      return type;
+    }
+
+    public void setType(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"type\" is null.");
+      }
+      this.type = setterArg;
+    }
+
+    private @Nullable String description;
+
+    public @Nullable String getDescription() {
+      return description;
+    }
+
+    public void setDescription(@Nullable String setterArg) {
+      this.description = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidWebResourceError() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidWebResourceError that = (AndroidWebResourceError) o;
+      return pigeonDeepEquals(type, that.type) && pigeonDeepEquals(description, that.description);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), type, description};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidWebResourceError{" + "type=" + type + ", " + "description=" + description + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Long type;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setType(@NonNull Long setterArg) {
+        this.type = setterArg;
+        return this;
+      }
+
+      private @Nullable String description;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setDescription(@Nullable String setterArg) {
+        this.description = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidWebResourceError build() {
+        AndroidWebResourceError pigeonReturn = new AndroidWebResourceError();
+        pigeonReturn.setType(type);
+        pigeonReturn.setDescription(description);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(type);
+      toListResult.add(description);
+      return toListResult;
+    }
+
+    static @NonNull AndroidWebResourceError fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidWebResourceError pigeonResult = new AndroidWebResourceError();
+      Object type = pigeonVar_list.get(0);
+      pigeonResult.setType((Long) type);
+      Object description = pigeonVar_list.get(1);
+      pigeonResult.setDescription((String) description);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onJsAlert`. [action] is the native value of
+   * `JsAlertResponseAction`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidJsAlertResponse {
+    private @NonNull String message;
+
+    public @NonNull String getMessage() {
+      return message;
+    }
+
+    public void setMessage(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"message\" is null.");
+      }
+      this.message = setterArg;
+    }
+
+    private @NonNull String confirmButtonTitle;
+
+    public @NonNull String getConfirmButtonTitle() {
+      return confirmButtonTitle;
+    }
+
+    public void setConfirmButtonTitle(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"confirmButtonTitle\" is null.");
+      }
+      this.confirmButtonTitle = setterArg;
+    }
+
+    private @NonNull Boolean handledByClient;
+
+    public @NonNull Boolean getHandledByClient() {
+      return handledByClient;
+    }
+
+    public void setHandledByClient(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"handledByClient\" is null.");
+      }
+      this.handledByClient = setterArg;
+    }
+
+    private @Nullable Long action;
+
+    public @Nullable Long getAction() {
+      return action;
+    }
+
+    public void setAction(@Nullable Long setterArg) {
+      this.action = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidJsAlertResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidJsAlertResponse that = (AndroidJsAlertResponse) o;
+      return pigeonDeepEquals(message, that.message) && pigeonDeepEquals(confirmButtonTitle, that.confirmButtonTitle) && pigeonDeepEquals(handledByClient, that.handledByClient) && pigeonDeepEquals(action, that.action);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), message, confirmButtonTitle, handledByClient, action};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidJsAlertResponse{" + "message=" + message + ", " + "confirmButtonTitle=" + confirmButtonTitle + ", " + "handledByClient=" + handledByClient + ", " + "action=" + action + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String message;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setMessage(@NonNull String setterArg) {
+        this.message = setterArg;
+        return this;
+      }
+
+      private @Nullable String confirmButtonTitle;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setConfirmButtonTitle(@NonNull String setterArg) {
+        this.confirmButtonTitle = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean handledByClient;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHandledByClient(@NonNull Boolean setterArg) {
+        this.handledByClient = setterArg;
+        return this;
+      }
+
+      private @Nullable Long action;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAction(@Nullable Long setterArg) {
+        this.action = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidJsAlertResponse build() {
+        AndroidJsAlertResponse pigeonReturn = new AndroidJsAlertResponse();
+        pigeonReturn.setMessage(message);
+        pigeonReturn.setConfirmButtonTitle(confirmButtonTitle);
+        pigeonReturn.setHandledByClient(handledByClient);
+        pigeonReturn.setAction(action);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(4);
+      toListResult.add(message);
+      toListResult.add(confirmButtonTitle);
+      toListResult.add(handledByClient);
+      toListResult.add(action);
+      return toListResult;
+    }
+
+    static @NonNull AndroidJsAlertResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidJsAlertResponse pigeonResult = new AndroidJsAlertResponse();
+      Object message = pigeonVar_list.get(0);
+      pigeonResult.setMessage((String) message);
+      Object confirmButtonTitle = pigeonVar_list.get(1);
+      pigeonResult.setConfirmButtonTitle((String) confirmButtonTitle);
+      Object handledByClient = pigeonVar_list.get(2);
+      pigeonResult.setHandledByClient((Boolean) handledByClient);
+      Object action = pigeonVar_list.get(3);
+      pigeonResult.setAction((Long) action);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onJsConfirm`. [action] is the native value of
+   * `JsConfirmResponseAction`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidJsConfirmResponse {
+    private @NonNull String message;
+
+    public @NonNull String getMessage() {
+      return message;
+    }
+
+    public void setMessage(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"message\" is null.");
+      }
+      this.message = setterArg;
+    }
+
+    private @NonNull String confirmButtonTitle;
+
+    public @NonNull String getConfirmButtonTitle() {
+      return confirmButtonTitle;
+    }
+
+    public void setConfirmButtonTitle(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"confirmButtonTitle\" is null.");
+      }
+      this.confirmButtonTitle = setterArg;
+    }
+
+    private @NonNull String cancelButtonTitle;
+
+    public @NonNull String getCancelButtonTitle() {
+      return cancelButtonTitle;
+    }
+
+    public void setCancelButtonTitle(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"cancelButtonTitle\" is null.");
+      }
+      this.cancelButtonTitle = setterArg;
+    }
+
+    private @NonNull Boolean handledByClient;
+
+    public @NonNull Boolean getHandledByClient() {
+      return handledByClient;
+    }
+
+    public void setHandledByClient(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"handledByClient\" is null.");
+      }
+      this.handledByClient = setterArg;
+    }
+
+    private @Nullable Long action;
+
+    public @Nullable Long getAction() {
+      return action;
+    }
+
+    public void setAction(@Nullable Long setterArg) {
+      this.action = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidJsConfirmResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidJsConfirmResponse that = (AndroidJsConfirmResponse) o;
+      return pigeonDeepEquals(message, that.message) && pigeonDeepEquals(confirmButtonTitle, that.confirmButtonTitle) && pigeonDeepEquals(cancelButtonTitle, that.cancelButtonTitle) && pigeonDeepEquals(handledByClient, that.handledByClient) && pigeonDeepEquals(action, that.action);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), message, confirmButtonTitle, cancelButtonTitle, handledByClient, action};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidJsConfirmResponse{" + "message=" + message + ", " + "confirmButtonTitle=" + confirmButtonTitle + ", " + "cancelButtonTitle=" + cancelButtonTitle + ", " + "handledByClient=" + handledByClient + ", " + "action=" + action + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String message;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setMessage(@NonNull String setterArg) {
+        this.message = setterArg;
+        return this;
+      }
+
+      private @Nullable String confirmButtonTitle;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setConfirmButtonTitle(@NonNull String setterArg) {
+        this.confirmButtonTitle = setterArg;
+        return this;
+      }
+
+      private @Nullable String cancelButtonTitle;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCancelButtonTitle(@NonNull String setterArg) {
+        this.cancelButtonTitle = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean handledByClient;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHandledByClient(@NonNull Boolean setterArg) {
+        this.handledByClient = setterArg;
+        return this;
+      }
+
+      private @Nullable Long action;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAction(@Nullable Long setterArg) {
+        this.action = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidJsConfirmResponse build() {
+        AndroidJsConfirmResponse pigeonReturn = new AndroidJsConfirmResponse();
+        pigeonReturn.setMessage(message);
+        pigeonReturn.setConfirmButtonTitle(confirmButtonTitle);
+        pigeonReturn.setCancelButtonTitle(cancelButtonTitle);
+        pigeonReturn.setHandledByClient(handledByClient);
+        pigeonReturn.setAction(action);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(5);
+      toListResult.add(message);
+      toListResult.add(confirmButtonTitle);
+      toListResult.add(cancelButtonTitle);
+      toListResult.add(handledByClient);
+      toListResult.add(action);
+      return toListResult;
+    }
+
+    static @NonNull AndroidJsConfirmResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidJsConfirmResponse pigeonResult = new AndroidJsConfirmResponse();
+      Object message = pigeonVar_list.get(0);
+      pigeonResult.setMessage((String) message);
+      Object confirmButtonTitle = pigeonVar_list.get(1);
+      pigeonResult.setConfirmButtonTitle((String) confirmButtonTitle);
+      Object cancelButtonTitle = pigeonVar_list.get(2);
+      pigeonResult.setCancelButtonTitle((String) cancelButtonTitle);
+      Object handledByClient = pigeonVar_list.get(3);
+      pigeonResult.setHandledByClient((Boolean) handledByClient);
+      Object action = pigeonVar_list.get(4);
+      pigeonResult.setAction((Long) action);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onJsPrompt`. [action] is the native value of
+   * `JsPromptResponseAction`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidJsPromptResponse {
+    private @NonNull String message;
+
+    public @NonNull String getMessage() {
+      return message;
+    }
+
+    public void setMessage(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"message\" is null.");
+      }
+      this.message = setterArg;
+    }
+
+    private @NonNull String defaultValue;
+
+    public @NonNull String getDefaultValue() {
+      return defaultValue;
+    }
+
+    public void setDefaultValue(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"defaultValue\" is null.");
+      }
+      this.defaultValue = setterArg;
+    }
+
+    private @NonNull String confirmButtonTitle;
+
+    public @NonNull String getConfirmButtonTitle() {
+      return confirmButtonTitle;
+    }
+
+    public void setConfirmButtonTitle(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"confirmButtonTitle\" is null.");
+      }
+      this.confirmButtonTitle = setterArg;
+    }
+
+    private @NonNull String cancelButtonTitle;
+
+    public @NonNull String getCancelButtonTitle() {
+      return cancelButtonTitle;
+    }
+
+    public void setCancelButtonTitle(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"cancelButtonTitle\" is null.");
+      }
+      this.cancelButtonTitle = setterArg;
+    }
+
+    private @NonNull Boolean handledByClient;
+
+    public @NonNull Boolean getHandledByClient() {
+      return handledByClient;
+    }
+
+    public void setHandledByClient(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"handledByClient\" is null.");
+      }
+      this.handledByClient = setterArg;
+    }
+
+    private @Nullable String value;
+
+    public @Nullable String getValue() {
+      return value;
+    }
+
+    public void setValue(@Nullable String setterArg) {
+      this.value = setterArg;
+    }
+
+    private @Nullable Long action;
+
+    public @Nullable Long getAction() {
+      return action;
+    }
+
+    public void setAction(@Nullable Long setterArg) {
+      this.action = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidJsPromptResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidJsPromptResponse that = (AndroidJsPromptResponse) o;
+      return pigeonDeepEquals(message, that.message) && pigeonDeepEquals(defaultValue, that.defaultValue) && pigeonDeepEquals(confirmButtonTitle, that.confirmButtonTitle) && pigeonDeepEquals(cancelButtonTitle, that.cancelButtonTitle) && pigeonDeepEquals(handledByClient, that.handledByClient) && pigeonDeepEquals(value, that.value) && pigeonDeepEquals(action, that.action);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), message, defaultValue, confirmButtonTitle, cancelButtonTitle, handledByClient, value, action};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidJsPromptResponse{" + "message=" + message + ", " + "defaultValue=" + defaultValue + ", " + "confirmButtonTitle=" + confirmButtonTitle + ", " + "cancelButtonTitle=" + cancelButtonTitle + ", " + "handledByClient=" + handledByClient + ", " + "value=" + value + ", " + "action=" + action + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String message;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setMessage(@NonNull String setterArg) {
+        this.message = setterArg;
+        return this;
+      }
+
+      private @Nullable String defaultValue;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setDefaultValue(@NonNull String setterArg) {
+        this.defaultValue = setterArg;
+        return this;
+      }
+
+      private @Nullable String confirmButtonTitle;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setConfirmButtonTitle(@NonNull String setterArg) {
+        this.confirmButtonTitle = setterArg;
+        return this;
+      }
+
+      private @Nullable String cancelButtonTitle;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCancelButtonTitle(@NonNull String setterArg) {
+        this.cancelButtonTitle = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean handledByClient;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHandledByClient(@NonNull Boolean setterArg) {
+        this.handledByClient = setterArg;
+        return this;
+      }
+
+      private @Nullable String value;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setValue(@Nullable String setterArg) {
+        this.value = setterArg;
+        return this;
+      }
+
+      private @Nullable Long action;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAction(@Nullable Long setterArg) {
+        this.action = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidJsPromptResponse build() {
+        AndroidJsPromptResponse pigeonReturn = new AndroidJsPromptResponse();
+        pigeonReturn.setMessage(message);
+        pigeonReturn.setDefaultValue(defaultValue);
+        pigeonReturn.setConfirmButtonTitle(confirmButtonTitle);
+        pigeonReturn.setCancelButtonTitle(cancelButtonTitle);
+        pigeonReturn.setHandledByClient(handledByClient);
+        pigeonReturn.setValue(value);
+        pigeonReturn.setAction(action);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(7);
+      toListResult.add(message);
+      toListResult.add(defaultValue);
+      toListResult.add(confirmButtonTitle);
+      toListResult.add(cancelButtonTitle);
+      toListResult.add(handledByClient);
+      toListResult.add(value);
+      toListResult.add(action);
+      return toListResult;
+    }
+
+    static @NonNull AndroidJsPromptResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidJsPromptResponse pigeonResult = new AndroidJsPromptResponse();
+      Object message = pigeonVar_list.get(0);
+      pigeonResult.setMessage((String) message);
+      Object defaultValue = pigeonVar_list.get(1);
+      pigeonResult.setDefaultValue((String) defaultValue);
+      Object confirmButtonTitle = pigeonVar_list.get(2);
+      pigeonResult.setConfirmButtonTitle((String) confirmButtonTitle);
+      Object cancelButtonTitle = pigeonVar_list.get(3);
+      pigeonResult.setCancelButtonTitle((String) cancelButtonTitle);
+      Object handledByClient = pigeonVar_list.get(4);
+      pigeonResult.setHandledByClient((Boolean) handledByClient);
+      Object value = pigeonVar_list.get(5);
+      pigeonResult.setValue((String) value);
+      Object action = pigeonVar_list.get(6);
+      pigeonResult.setAction((Long) action);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onJsBeforeUnload`. [action] is the native value of
+   * `JsBeforeUnloadResponseAction`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidJsBeforeUnloadResponse {
+    private @NonNull String message;
+
+    public @NonNull String getMessage() {
+      return message;
+    }
+
+    public void setMessage(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"message\" is null.");
+      }
+      this.message = setterArg;
+    }
+
+    private @NonNull String confirmButtonTitle;
+
+    public @NonNull String getConfirmButtonTitle() {
+      return confirmButtonTitle;
+    }
+
+    public void setConfirmButtonTitle(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"confirmButtonTitle\" is null.");
+      }
+      this.confirmButtonTitle = setterArg;
+    }
+
+    private @NonNull String cancelButtonTitle;
+
+    public @NonNull String getCancelButtonTitle() {
+      return cancelButtonTitle;
+    }
+
+    public void setCancelButtonTitle(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"cancelButtonTitle\" is null.");
+      }
+      this.cancelButtonTitle = setterArg;
+    }
+
+    private @NonNull Boolean handledByClient;
+
+    public @NonNull Boolean getHandledByClient() {
+      return handledByClient;
+    }
+
+    public void setHandledByClient(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"handledByClient\" is null.");
+      }
+      this.handledByClient = setterArg;
+    }
+
+    private @Nullable Long action;
+
+    public @Nullable Long getAction() {
+      return action;
+    }
+
+    public void setAction(@Nullable Long setterArg) {
+      this.action = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidJsBeforeUnloadResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidJsBeforeUnloadResponse that = (AndroidJsBeforeUnloadResponse) o;
+      return pigeonDeepEquals(message, that.message) && pigeonDeepEquals(confirmButtonTitle, that.confirmButtonTitle) && pigeonDeepEquals(cancelButtonTitle, that.cancelButtonTitle) && pigeonDeepEquals(handledByClient, that.handledByClient) && pigeonDeepEquals(action, that.action);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), message, confirmButtonTitle, cancelButtonTitle, handledByClient, action};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidJsBeforeUnloadResponse{" + "message=" + message + ", " + "confirmButtonTitle=" + confirmButtonTitle + ", " + "cancelButtonTitle=" + cancelButtonTitle + ", " + "handledByClient=" + handledByClient + ", " + "action=" + action + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String message;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setMessage(@NonNull String setterArg) {
+        this.message = setterArg;
+        return this;
+      }
+
+      private @Nullable String confirmButtonTitle;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setConfirmButtonTitle(@NonNull String setterArg) {
+        this.confirmButtonTitle = setterArg;
+        return this;
+      }
+
+      private @Nullable String cancelButtonTitle;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCancelButtonTitle(@NonNull String setterArg) {
+        this.cancelButtonTitle = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean handledByClient;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHandledByClient(@NonNull Boolean setterArg) {
+        this.handledByClient = setterArg;
+        return this;
+      }
+
+      private @Nullable Long action;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAction(@Nullable Long setterArg) {
+        this.action = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidJsBeforeUnloadResponse build() {
+        AndroidJsBeforeUnloadResponse pigeonReturn = new AndroidJsBeforeUnloadResponse();
+        pigeonReturn.setMessage(message);
+        pigeonReturn.setConfirmButtonTitle(confirmButtonTitle);
+        pigeonReturn.setCancelButtonTitle(cancelButtonTitle);
+        pigeonReturn.setHandledByClient(handledByClient);
+        pigeonReturn.setAction(action);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(5);
+      toListResult.add(message);
+      toListResult.add(confirmButtonTitle);
+      toListResult.add(cancelButtonTitle);
+      toListResult.add(handledByClient);
+      toListResult.add(action);
+      return toListResult;
+    }
+
+    static @NonNull AndroidJsBeforeUnloadResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidJsBeforeUnloadResponse pigeonResult = new AndroidJsBeforeUnloadResponse();
+      Object message = pigeonVar_list.get(0);
+      pigeonResult.setMessage((String) message);
+      Object confirmButtonTitle = pigeonVar_list.get(1);
+      pigeonResult.setConfirmButtonTitle((String) confirmButtonTitle);
+      Object cancelButtonTitle = pigeonVar_list.get(2);
+      pigeonResult.setCancelButtonTitle((String) cancelButtonTitle);
+      Object handledByClient = pigeonVar_list.get(3);
+      pigeonResult.setHandledByClient((Boolean) handledByClient);
+      Object action = pigeonVar_list.get(4);
+      pigeonResult.setAction((Long) action);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onGeolocationPermissionsShowPrompt`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidGeolocationPermissionShowPromptResponse {
+    private @NonNull String origin;
+
+    public @NonNull String getOrigin() {
+      return origin;
+    }
+
+    public void setOrigin(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"origin\" is null.");
+      }
+      this.origin = setterArg;
+    }
+
+    private @NonNull Boolean allow;
+
+    public @NonNull Boolean getAllow() {
+      return allow;
+    }
+
+    public void setAllow(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"allow\" is null.");
+      }
+      this.allow = setterArg;
+    }
+
+    private @NonNull Boolean retain;
+
+    public @NonNull Boolean getRetain() {
+      return retain;
+    }
+
+    public void setRetain(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"retain\" is null.");
+      }
+      this.retain = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidGeolocationPermissionShowPromptResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidGeolocationPermissionShowPromptResponse that = (AndroidGeolocationPermissionShowPromptResponse) o;
+      return pigeonDeepEquals(origin, that.origin) && pigeonDeepEquals(allow, that.allow) && pigeonDeepEquals(retain, that.retain);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), origin, allow, retain};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidGeolocationPermissionShowPromptResponse{" + "origin=" + origin + ", " + "allow=" + allow + ", " + "retain=" + retain + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String origin;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setOrigin(@NonNull String setterArg) {
+        this.origin = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean allow;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAllow(@NonNull Boolean setterArg) {
+        this.allow = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean retain;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setRetain(@NonNull Boolean setterArg) {
+        this.retain = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidGeolocationPermissionShowPromptResponse build() {
+        AndroidGeolocationPermissionShowPromptResponse pigeonReturn = new AndroidGeolocationPermissionShowPromptResponse();
+        pigeonReturn.setOrigin(origin);
+        pigeonReturn.setAllow(allow);
+        pigeonReturn.setRetain(retain);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(3);
+      toListResult.add(origin);
+      toListResult.add(allow);
+      toListResult.add(retain);
+      return toListResult;
+    }
+
+    static @NonNull AndroidGeolocationPermissionShowPromptResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidGeolocationPermissionShowPromptResponse pigeonResult = new AndroidGeolocationPermissionShowPromptResponse();
+      Object origin = pigeonVar_list.get(0);
+      pigeonResult.setOrigin((String) origin);
+      Object allow = pigeonVar_list.get(1);
+      pigeonResult.setAllow((Boolean) allow);
+      Object retain = pigeonVar_list.get(2);
+      pigeonResult.setRetain((Boolean) retain);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onPermissionRequest`: the native resources (the Android
+   * `PermissionRequest` resource strings) and the native value of
+   * `PermissionResponseAction`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidPermissionResponse {
+    private @NonNull List<String> resources;
+
+    public @NonNull List<String> getResources() {
+      return resources;
+    }
+
+    public void setResources(@NonNull List<String> setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"resources\" is null.");
+      }
+      this.resources = setterArg;
+    }
+
+    private @Nullable Long action;
+
+    public @Nullable Long getAction() {
+      return action;
+    }
+
+    public void setAction(@Nullable Long setterArg) {
+      this.action = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidPermissionResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidPermissionResponse that = (AndroidPermissionResponse) o;
+      return pigeonDeepEquals(resources, that.resources) && pigeonDeepEquals(action, that.action);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), resources, action};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidPermissionResponse{" + "resources=" + resources + ", " + "action=" + action + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable List<String> resources;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setResources(@NonNull List<String> setterArg) {
+        this.resources = setterArg;
+        return this;
+      }
+
+      private @Nullable Long action;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAction(@Nullable Long setterArg) {
+        this.action = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidPermissionResponse build() {
+        AndroidPermissionResponse pigeonReturn = new AndroidPermissionResponse();
+        pigeonReturn.setResources(resources);
+        pigeonReturn.setAction(action);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(resources);
+      toListResult.add(action);
+      return toListResult;
+    }
+
+    static @NonNull AndroidPermissionResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidPermissionResponse pigeonResult = new AndroidPermissionResponse();
+      Object resources = pigeonVar_list.get(0);
+      pigeonResult.setResources((List<String>) resources);
+      Object action = pigeonVar_list.get(1);
+      pigeonResult.setAction((Long) action);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onReceivedHttpAuthRequest`. [action] is the native value of
+   * `HttpAuthResponseAction`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidHttpAuthResponse {
+    private @NonNull String username;
+
+    public @NonNull String getUsername() {
+      return username;
+    }
+
+    public void setUsername(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"username\" is null.");
+      }
+      this.username = setterArg;
+    }
+
+    private @NonNull String password;
+
+    public @NonNull String getPassword() {
+      return password;
+    }
+
+    public void setPassword(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"password\" is null.");
+      }
+      this.password = setterArg;
+    }
+
+    private @NonNull Boolean permanentPersistence;
+
+    public @NonNull Boolean getPermanentPersistence() {
+      return permanentPersistence;
+    }
+
+    public void setPermanentPersistence(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"permanentPersistence\" is null.");
+      }
+      this.permanentPersistence = setterArg;
+    }
+
+    private @Nullable Long action;
+
+    public @Nullable Long getAction() {
+      return action;
+    }
+
+    public void setAction(@Nullable Long setterArg) {
+      this.action = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidHttpAuthResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidHttpAuthResponse that = (AndroidHttpAuthResponse) o;
+      return pigeonDeepEquals(username, that.username) && pigeonDeepEquals(password, that.password) && pigeonDeepEquals(permanentPersistence, that.permanentPersistence) && pigeonDeepEquals(action, that.action);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), username, password, permanentPersistence, action};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidHttpAuthResponse{" + "username=" + username + ", " + "password=" + password + ", " + "permanentPersistence=" + permanentPersistence + ", " + "action=" + action + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String username;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setUsername(@NonNull String setterArg) {
+        this.username = setterArg;
+        return this;
+      }
+
+      private @Nullable String password;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setPassword(@NonNull String setterArg) {
+        this.password = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean permanentPersistence;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setPermanentPersistence(@NonNull Boolean setterArg) {
+        this.permanentPersistence = setterArg;
+        return this;
+      }
+
+      private @Nullable Long action;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAction(@Nullable Long setterArg) {
+        this.action = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidHttpAuthResponse build() {
+        AndroidHttpAuthResponse pigeonReturn = new AndroidHttpAuthResponse();
+        pigeonReturn.setUsername(username);
+        pigeonReturn.setPassword(password);
+        pigeonReturn.setPermanentPersistence(permanentPersistence);
+        pigeonReturn.setAction(action);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(4);
+      toListResult.add(username);
+      toListResult.add(password);
+      toListResult.add(permanentPersistence);
+      toListResult.add(action);
+      return toListResult;
+    }
+
+    static @NonNull AndroidHttpAuthResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidHttpAuthResponse pigeonResult = new AndroidHttpAuthResponse();
+      Object username = pigeonVar_list.get(0);
+      pigeonResult.setUsername((String) username);
+      Object password = pigeonVar_list.get(1);
+      pigeonResult.setPassword((String) password);
+      Object permanentPersistence = pigeonVar_list.get(2);
+      pigeonResult.setPermanentPersistence((Boolean) permanentPersistence);
+      Object action = pigeonVar_list.get(3);
+      pigeonResult.setAction((Long) action);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onReceivedServerTrustAuthRequest`. [action] is the native
+   * value of `ServerTrustAuthResponseAction`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidServerTrustAuthResponse {
+    private @Nullable Long action;
+
+    public @Nullable Long getAction() {
+      return action;
+    }
+
+    public void setAction(@Nullable Long setterArg) {
+      this.action = setterArg;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidServerTrustAuthResponse that = (AndroidServerTrustAuthResponse) o;
+      return pigeonDeepEquals(action, that.action);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), action};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidServerTrustAuthResponse{" + "action=" + action + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Long action;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAction(@Nullable Long setterArg) {
+        this.action = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidServerTrustAuthResponse build() {
+        AndroidServerTrustAuthResponse pigeonReturn = new AndroidServerTrustAuthResponse();
+        pigeonReturn.setAction(action);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(1);
+      toListResult.add(action);
+      return toListResult;
+    }
+
+    static @NonNull AndroidServerTrustAuthResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidServerTrustAuthResponse pigeonResult = new AndroidServerTrustAuthResponse();
+      Object action = pigeonVar_list.get(0);
+      pigeonResult.setAction((Long) action);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onReceivedClientCertRequest`. [action] is the native value of
+   * `ClientCertResponseAction`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidClientCertResponse {
+    private @NonNull String certificatePath;
+
+    public @NonNull String getCertificatePath() {
+      return certificatePath;
+    }
+
+    public void setCertificatePath(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"certificatePath\" is null.");
+      }
+      this.certificatePath = setterArg;
+    }
+
+    private @Nullable String certificatePassword;
+
+    public @Nullable String getCertificatePassword() {
+      return certificatePassword;
+    }
+
+    public void setCertificatePassword(@Nullable String setterArg) {
+      this.certificatePassword = setterArg;
+    }
+
+    private @Nullable String keyStoreType;
+
+    public @Nullable String getKeyStoreType() {
+      return keyStoreType;
+    }
+
+    public void setKeyStoreType(@Nullable String setterArg) {
+      this.keyStoreType = setterArg;
+    }
+
+    private @Nullable Long action;
+
+    public @Nullable Long getAction() {
+      return action;
+    }
+
+    public void setAction(@Nullable Long setterArg) {
+      this.action = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidClientCertResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidClientCertResponse that = (AndroidClientCertResponse) o;
+      return pigeonDeepEquals(certificatePath, that.certificatePath) && pigeonDeepEquals(certificatePassword, that.certificatePassword) && pigeonDeepEquals(keyStoreType, that.keyStoreType) && pigeonDeepEquals(action, that.action);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), certificatePath, certificatePassword, keyStoreType, action};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidClientCertResponse{" + "certificatePath=" + certificatePath + ", " + "certificatePassword=" + certificatePassword + ", " + "keyStoreType=" + keyStoreType + ", " + "action=" + action + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String certificatePath;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCertificatePath(@NonNull String setterArg) {
+        this.certificatePath = setterArg;
+        return this;
+      }
+
+      private @Nullable String certificatePassword;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCertificatePassword(@Nullable String setterArg) {
+        this.certificatePassword = setterArg;
+        return this;
+      }
+
+      private @Nullable String keyStoreType;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setKeyStoreType(@Nullable String setterArg) {
+        this.keyStoreType = setterArg;
+        return this;
+      }
+
+      private @Nullable Long action;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAction(@Nullable Long setterArg) {
+        this.action = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidClientCertResponse build() {
+        AndroidClientCertResponse pigeonReturn = new AndroidClientCertResponse();
+        pigeonReturn.setCertificatePath(certificatePath);
+        pigeonReturn.setCertificatePassword(certificatePassword);
+        pigeonReturn.setKeyStoreType(keyStoreType);
+        pigeonReturn.setAction(action);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(4);
+      toListResult.add(certificatePath);
+      toListResult.add(certificatePassword);
+      toListResult.add(keyStoreType);
+      toListResult.add(action);
+      return toListResult;
+    }
+
+    static @NonNull AndroidClientCertResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidClientCertResponse pigeonResult = new AndroidClientCertResponse();
+      Object certificatePath = pigeonVar_list.get(0);
+      pigeonResult.setCertificatePath((String) certificatePath);
+      Object certificatePassword = pigeonVar_list.get(1);
+      pigeonResult.setCertificatePassword((String) certificatePassword);
+      Object keyStoreType = pigeonVar_list.get(2);
+      pigeonResult.setKeyStoreType((String) keyStoreType);
+      Object action = pigeonVar_list.get(3);
+      pigeonResult.setAction((Long) action);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onSafeBrowsingHit`. [action] is the native value of
+   * `SafeBrowsingResponseAction`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidSafeBrowsingResponse {
+    private @NonNull Boolean report;
+
+    public @NonNull Boolean getReport() {
+      return report;
+    }
+
+    public void setReport(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"report\" is null.");
+      }
+      this.report = setterArg;
+    }
+
+    private @Nullable Long action;
+
+    public @Nullable Long getAction() {
+      return action;
+    }
+
+    public void setAction(@Nullable Long setterArg) {
+      this.action = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidSafeBrowsingResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidSafeBrowsingResponse that = (AndroidSafeBrowsingResponse) o;
+      return pigeonDeepEquals(report, that.report) && pigeonDeepEquals(action, that.action);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), report, action};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidSafeBrowsingResponse{" + "report=" + report + ", " + "action=" + action + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Boolean report;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setReport(@NonNull Boolean setterArg) {
+        this.report = setterArg;
+        return this;
+      }
+
+      private @Nullable Long action;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAction(@Nullable Long setterArg) {
+        this.action = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidSafeBrowsingResponse build() {
+        AndroidSafeBrowsingResponse pigeonReturn = new AndroidSafeBrowsingResponse();
+        pigeonReturn.setReport(report);
+        pigeonReturn.setAction(action);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(report);
+      toListResult.add(action);
+      return toListResult;
+    }
+
+    static @NonNull AndroidSafeBrowsingResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidSafeBrowsingResponse pigeonResult = new AndroidSafeBrowsingResponse();
+      Object report = pigeonVar_list.get(0);
+      pigeonResult.setReport((Boolean) report);
+      Object action = pigeonVar_list.get(1);
+      pigeonResult.setAction((Long) action);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The data of a call from a JavaScript handler: [args] is the JSON text of
+   * the arguments, decoded by Dart.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidJavaScriptHandlerFunctionData {
+    private @NonNull String origin;
+
+    public @NonNull String getOrigin() {
+      return origin;
+    }
+
+    public void setOrigin(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"origin\" is null.");
+      }
+      this.origin = setterArg;
+    }
+
+    private @NonNull String requestUrl;
+
+    public @NonNull String getRequestUrl() {
+      return requestUrl;
+    }
+
+    public void setRequestUrl(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"requestUrl\" is null.");
+      }
+      this.requestUrl = setterArg;
+    }
+
+    private @NonNull Boolean isMainFrame;
+
+    public @NonNull Boolean getIsMainFrame() {
+      return isMainFrame;
+    }
+
+    public void setIsMainFrame(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"isMainFrame\" is null.");
+      }
+      this.isMainFrame = setterArg;
+    }
+
+    private @NonNull String args;
+
+    public @NonNull String getArgs() {
+      return args;
+    }
+
+    public void setArgs(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"args\" is null.");
+      }
+      this.args = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidJavaScriptHandlerFunctionData() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidJavaScriptHandlerFunctionData that = (AndroidJavaScriptHandlerFunctionData) o;
+      return pigeonDeepEquals(origin, that.origin) && pigeonDeepEquals(requestUrl, that.requestUrl) && pigeonDeepEquals(isMainFrame, that.isMainFrame) && pigeonDeepEquals(args, that.args);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), origin, requestUrl, isMainFrame, args};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidJavaScriptHandlerFunctionData{" + "origin=" + origin + ", " + "requestUrl=" + requestUrl + ", " + "isMainFrame=" + isMainFrame + ", " + "args=" + args + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String origin;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setOrigin(@NonNull String setterArg) {
+        this.origin = setterArg;
+        return this;
+      }
+
+      private @Nullable String requestUrl;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setRequestUrl(@NonNull String setterArg) {
+        this.requestUrl = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean isMainFrame;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIsMainFrame(@NonNull Boolean setterArg) {
+        this.isMainFrame = setterArg;
+        return this;
+      }
+
+      private @Nullable String args;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setArgs(@NonNull String setterArg) {
+        this.args = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidJavaScriptHandlerFunctionData build() {
+        AndroidJavaScriptHandlerFunctionData pigeonReturn = new AndroidJavaScriptHandlerFunctionData();
+        pigeonReturn.setOrigin(origin);
+        pigeonReturn.setRequestUrl(requestUrl);
+        pigeonReturn.setIsMainFrame(isMainFrame);
+        pigeonReturn.setArgs(args);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(4);
+      toListResult.add(origin);
+      toListResult.add(requestUrl);
+      toListResult.add(isMainFrame);
+      toListResult.add(args);
+      return toListResult;
+    }
+
+    static @NonNull AndroidJavaScriptHandlerFunctionData fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidJavaScriptHandlerFunctionData pigeonResult = new AndroidJavaScriptHandlerFunctionData();
+      Object origin = pigeonVar_list.get(0);
+      pigeonResult.setOrigin((String) origin);
+      Object requestUrl = pigeonVar_list.get(1);
+      pigeonResult.setRequestUrl((String) requestUrl);
+      Object isMainFrame = pigeonVar_list.get(2);
+      pigeonResult.setIsMainFrame((Boolean) isMainFrame);
+      Object args = pigeonVar_list.get(3);
+      pigeonResult.setArgs((String) args);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onLoadResourceWithCustomScheme`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidCustomSchemeResponse {
+    private @NonNull byte[] data;
+
+    public @NonNull byte[] getData() {
+      return data;
+    }
+
+    public void setData(@NonNull byte[] setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"data\" is null.");
+      }
+      this.data = setterArg;
+    }
+
+    private @NonNull String contentType;
+
+    public @NonNull String getContentType() {
+      return contentType;
+    }
+
+    public void setContentType(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"contentType\" is null.");
+      }
+      this.contentType = setterArg;
+    }
+
+    private @NonNull String contentEncoding;
+
+    public @NonNull String getContentEncoding() {
+      return contentEncoding;
+    }
+
+    public void setContentEncoding(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"contentEncoding\" is null.");
+      }
+      this.contentEncoding = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidCustomSchemeResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidCustomSchemeResponse that = (AndroidCustomSchemeResponse) o;
+      return pigeonDeepEquals(data, that.data) && pigeonDeepEquals(contentType, that.contentType) && pigeonDeepEquals(contentEncoding, that.contentEncoding);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), data, contentType, contentEncoding};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidCustomSchemeResponse{" + "data=" + java.util.Arrays.toString(data) + ", " + "contentType=" + contentType + ", " + "contentEncoding=" + contentEncoding + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable byte[] data;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setData(@NonNull byte[] setterArg) {
+        this.data = setterArg;
+        return this;
+      }
+
+      private @Nullable String contentType;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setContentType(@NonNull String setterArg) {
+        this.contentType = setterArg;
+        return this;
+      }
+
+      private @Nullable String contentEncoding;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setContentEncoding(@NonNull String setterArg) {
+        this.contentEncoding = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidCustomSchemeResponse build() {
+        AndroidCustomSchemeResponse pigeonReturn = new AndroidCustomSchemeResponse();
+        pigeonReturn.setData(data);
+        pigeonReturn.setContentType(contentType);
+        pigeonReturn.setContentEncoding(contentEncoding);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(3);
+      toListResult.add(data);
+      toListResult.add(contentType);
+      toListResult.add(contentEncoding);
+      return toListResult;
+    }
+
+    static @NonNull AndroidCustomSchemeResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidCustomSchemeResponse pigeonResult = new AndroidCustomSchemeResponse();
+      Object data = pigeonVar_list.get(0);
+      pigeonResult.setData((byte[]) data);
+      Object contentType = pigeonVar_list.get(1);
+      pigeonResult.setContentType((String) contentType);
+      Object contentEncoding = pigeonVar_list.get(2);
+      pigeonResult.setContentEncoding((String) contentEncoding);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The reply of `onShowFileChooser`. When [handledByClient] is false Java runs
+   * the default file chooser; otherwise [filePaths] are the chosen files (null
+   * cancels the chooser).
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidShowFileChooserResponse {
+    private @NonNull Boolean handledByClient;
+
+    public @NonNull Boolean getHandledByClient() {
+      return handledByClient;
+    }
+
+    public void setHandledByClient(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"handledByClient\" is null.");
+      }
+      this.handledByClient = setterArg;
+    }
+
+    private @Nullable List<String> filePaths;
+
+    public @Nullable List<String> getFilePaths() {
+      return filePaths;
+    }
+
+    public void setFilePaths(@Nullable List<String> setterArg) {
+      this.filePaths = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidShowFileChooserResponse() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidShowFileChooserResponse that = (AndroidShowFileChooserResponse) o;
+      return pigeonDeepEquals(handledByClient, that.handledByClient) && pigeonDeepEquals(filePaths, that.filePaths);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), handledByClient, filePaths};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidShowFileChooserResponse{" + "handledByClient=" + handledByClient + ", " + "filePaths=" + filePaths + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Boolean handledByClient;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHandledByClient(@NonNull Boolean setterArg) {
+        this.handledByClient = setterArg;
+        return this;
+      }
+
+      private @Nullable List<String> filePaths;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setFilePaths(@Nullable List<String> setterArg) {
+        this.filePaths = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidShowFileChooserResponse build() {
+        AndroidShowFileChooserResponse pigeonReturn = new AndroidShowFileChooserResponse();
+        pigeonReturn.setHandledByClient(handledByClient);
+        pigeonReturn.setFilePaths(filePaths);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(handledByClient);
+      toListResult.add(filePaths);
+      return toListResult;
+    }
+
+    static @NonNull AndroidShowFileChooserResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidShowFileChooserResponse pigeonResult = new AndroidShowFileChooserResponse();
+      Object handledByClient = pigeonVar_list.get(0);
+      pigeonResult.setHandledByClient((Boolean) handledByClient);
+      Object filePaths = pigeonVar_list.get(1);
+      pigeonResult.setFilePaths((List<String>) filePaths);
+      return pigeonResult;
+    }
+  }
+
   private static class PigeonCodec extends StandardMessageCodec {
     public static final PigeonCodec INSTANCE = new PigeonCodec();
 
@@ -633,6 +2479,34 @@ public class InAppWebViewApi {
           return AndroidRequestFocusNodeHrefResult.fromList((ArrayList<Object>) readValue(buffer));
         case (byte) 132:
           return AndroidRequestImageRefResult.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 133:
+          return AndroidWebResourceError.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 134:
+          return AndroidJsAlertResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 135:
+          return AndroidJsConfirmResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 136:
+          return AndroidJsPromptResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 137:
+          return AndroidJsBeforeUnloadResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 138:
+          return AndroidGeolocationPermissionShowPromptResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 139:
+          return AndroidPermissionResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 140:
+          return AndroidHttpAuthResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 141:
+          return AndroidServerTrustAuthResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 142:
+          return AndroidClientCertResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 143:
+          return AndroidSafeBrowsingResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 144:
+          return AndroidJavaScriptHandlerFunctionData.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 145:
+          return AndroidCustomSchemeResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 146:
+          return AndroidShowFileChooserResponse.fromList((ArrayList<Object>) readValue(buffer));
         default:
           return super.readValueOfType(type, buffer);
       }
@@ -652,6 +2526,48 @@ public class InAppWebViewApi {
       } else if (value instanceof AndroidRequestImageRefResult) {
         stream.write(132);
         writeValue(stream, ((AndroidRequestImageRefResult) value).toList());
+      } else if (value instanceof AndroidWebResourceError) {
+        stream.write(133);
+        writeValue(stream, ((AndroidWebResourceError) value).toList());
+      } else if (value instanceof AndroidJsAlertResponse) {
+        stream.write(134);
+        writeValue(stream, ((AndroidJsAlertResponse) value).toList());
+      } else if (value instanceof AndroidJsConfirmResponse) {
+        stream.write(135);
+        writeValue(stream, ((AndroidJsConfirmResponse) value).toList());
+      } else if (value instanceof AndroidJsPromptResponse) {
+        stream.write(136);
+        writeValue(stream, ((AndroidJsPromptResponse) value).toList());
+      } else if (value instanceof AndroidJsBeforeUnloadResponse) {
+        stream.write(137);
+        writeValue(stream, ((AndroidJsBeforeUnloadResponse) value).toList());
+      } else if (value instanceof AndroidGeolocationPermissionShowPromptResponse) {
+        stream.write(138);
+        writeValue(stream, ((AndroidGeolocationPermissionShowPromptResponse) value).toList());
+      } else if (value instanceof AndroidPermissionResponse) {
+        stream.write(139);
+        writeValue(stream, ((AndroidPermissionResponse) value).toList());
+      } else if (value instanceof AndroidHttpAuthResponse) {
+        stream.write(140);
+        writeValue(stream, ((AndroidHttpAuthResponse) value).toList());
+      } else if (value instanceof AndroidServerTrustAuthResponse) {
+        stream.write(141);
+        writeValue(stream, ((AndroidServerTrustAuthResponse) value).toList());
+      } else if (value instanceof AndroidClientCertResponse) {
+        stream.write(142);
+        writeValue(stream, ((AndroidClientCertResponse) value).toList());
+      } else if (value instanceof AndroidSafeBrowsingResponse) {
+        stream.write(143);
+        writeValue(stream, ((AndroidSafeBrowsingResponse) value).toList());
+      } else if (value instanceof AndroidJavaScriptHandlerFunctionData) {
+        stream.write(144);
+        writeValue(stream, ((AndroidJavaScriptHandlerFunctionData) value).toList());
+      } else if (value instanceof AndroidCustomSchemeResponse) {
+        stream.write(145);
+        writeValue(stream, ((AndroidCustomSchemeResponse) value).toList());
+      } else if (value instanceof AndroidShowFileChooserResponse) {
+        stream.write(146);
+        writeValue(stream, ((AndroidShowFileChooserResponse) value).toList());
       } else {
         super.writeValue(stream, value);
       }
@@ -690,7 +2606,7 @@ public class InAppWebViewApi {
    * `com.pichillilorenzo/` prefix: `flutter_inappwebview_<id>` for an
    * `InAppWebView` or a headless WebView and `flutter_inappbrowser_<id>` for the
    * WebView of an `InAppBrowser`, so a browser and a WebView with the same id
-   * never collide. WebView events still use the adapter until slice 4e2.
+   * never collide. The events of the WebView are in [InAppWebViewFlutterApi].
    *
    * [getCopyBackForwardList] and [getCertificate] keep the old maps (`list`,
    * `currentIndex`; `issuedBy`, `issuedTo`, ...) that the platform interface
@@ -2506,6 +4422,1064 @@ public class InAppWebViewApi {
           channel.setMessageHandler(null);
         }
       }
+    }
+  }
+  /**
+   * Events of one WebView (Java to Dart), with the same
+   * `messageChannelSuffix` as [InAppWebViewHostApi].
+   *
+   * Part A (notifications): none of these waits for a reply, except that Dart
+   * awaits the `onDownloadStarting` callback. The request, response and download
+   * maps keep the old keys that the platform interface parses with `fromMap`
+   * until slice 4f types them.
+   *
+   * Generated class from Pigeon that represents Flutter messages that can be called from Java.
+   */
+  public static class InAppWebViewFlutterApi {
+    private final @NonNull BinaryMessenger binaryMessenger;
+    private final String messageChannelSuffix;
+
+    public InAppWebViewFlutterApi(@NonNull BinaryMessenger argBinaryMessenger) {
+      this(argBinaryMessenger, "");
+    }
+    public InAppWebViewFlutterApi(@NonNull BinaryMessenger argBinaryMessenger, @NonNull String messageChannelSuffix) {
+      this.binaryMessenger = argBinaryMessenger;
+      this.messageChannelSuffix = messageChannelSuffix.isEmpty() ? "" : "." + messageChannelSuffix;
+    }
+
+    /**
+     * Public interface for sending reply.
+     * The codec used by InAppWebViewFlutterApi.
+     */
+    static @NonNull MessageCodec<Object> getCodec() {
+      return PigeonCodec.INSTANCE;
+    }
+    public void onLoadStart(@Nullable String urlArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onLoadStart" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(urlArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onLoadStop(@Nullable String urlArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onLoadStop" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(urlArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onProgressChanged(@NonNull Long progressArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onProgressChanged" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(progressArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onTitleChanged(@Nullable String titleArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onTitleChanged" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(titleArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onUpdateVisitedHistory(@Nullable String urlArg, @NonNull Boolean isReloadArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onUpdateVisitedHistory" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(urlArg, isReloadArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onPageCommitVisible(@Nullable String urlArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onPageCommitVisible" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(urlArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onReceivedError(@NonNull Map<String, Object> requestArg, @NonNull AndroidWebResourceError errorArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedError" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(requestArg, errorArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onReceivedHttpError(@NonNull Map<String, Object> requestArg, @NonNull Map<String, Object> errorResponseArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedHttpError" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(requestArg, errorResponseArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onConsoleMessage(@Nullable String messageArg, @NonNull Long messageLevelArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onConsoleMessage" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(messageArg, messageLevelArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onScrollChanged(@NonNull Long xArg, @NonNull Long yArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onScrollChanged" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(xArg, yArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onOverScrolled(@NonNull Long xArg, @NonNull Long yArg, @NonNull Boolean clampedXArg, @NonNull Boolean clampedYArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onOverScrolled" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(xArg, yArg, clampedXArg, clampedYArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onZoomScaleChanged(@NonNull Double oldScaleArg, @NonNull Double newScaleArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onZoomScaleChanged" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(oldScaleArg, newScaleArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onReceivedIcon(@NonNull byte[] iconArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedIcon" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(iconArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onReceivedTouchIconUrl(@NonNull String urlArg, @NonNull Boolean precomposedArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedTouchIconUrl" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(urlArg, precomposedArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onLongPressHitTestResult(@NonNull AndroidHitTestResult hitTestResultArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onLongPressHitTestResult" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(hitTestResultArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onEnterFullscreen(@NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onEnterFullscreen" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          null,
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onExitFullscreen(@NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onExitFullscreen" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          null,
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onRequestFocus(@NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onRequestFocus" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          null,
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onCloseWindow(@NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onCloseWindow" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          null,
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onGeolocationPermissionsHidePrompt(@NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onGeolocationPermissionsHidePrompt" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          null,
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onPermissionRequestCanceled(@NonNull String originArg, @NonNull List<String> resourcesArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onPermissionRequestCanceled" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(originArg, resourcesArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onReceivedLoginRequest(@Nullable String realmArg, @Nullable String accountArg, @Nullable String argsArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedLoginRequest" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(realmArg, accountArg, argsArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onRenderProcessGone(@NonNull Boolean didCrashArg, @NonNull Long rendererPriorityAtExitArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onRenderProcessGone" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(didCrashArg, rendererPriorityAtExitArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onDownloadStarting(@NonNull Map<String, Object> downloadStartRequestArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onDownloadStarting" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(downloadStartRequestArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /**
+     * Deprecated WebView-level find event; Dart ignores it (the
+     * `FindInteractionController` has its own event).
+     */
+    public void onFindResultReceived(@NonNull Long activeMatchOrdinalArg, @NonNull Long numberOfMatchesArg, @NonNull Boolean isDoneCountingArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onFindResultReceived" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(activeMatchOrdinalArg, numberOfMatchesArg, isDoneCountingArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onJsAlert(@Nullable String urlArg, @Nullable String messageArg, @Nullable Boolean isMainFrameArg, @NonNull NullableResult<AndroidJsAlertResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onJsAlert" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(urlArg, messageArg, isMainFrameArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidJsAlertResponse output = (AndroidJsAlertResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onJsConfirm(@Nullable String urlArg, @Nullable String messageArg, @Nullable Boolean isMainFrameArg, @NonNull NullableResult<AndroidJsConfirmResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onJsConfirm" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(urlArg, messageArg, isMainFrameArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidJsConfirmResponse output = (AndroidJsConfirmResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onJsPrompt(@Nullable String urlArg, @Nullable String messageArg, @Nullable String defaultValueArg, @Nullable Boolean isMainFrameArg, @NonNull NullableResult<AndroidJsPromptResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onJsPrompt" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(urlArg, messageArg, defaultValueArg, isMainFrameArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidJsPromptResponse output = (AndroidJsPromptResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onJsBeforeUnload(@Nullable String urlArg, @Nullable String messageArg, @NonNull NullableResult<AndroidJsBeforeUnloadResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onJsBeforeUnload" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(urlArg, messageArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidJsBeforeUnloadResponse output = (AndroidJsBeforeUnloadResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onCreateWindow(@NonNull Map<String, Object> createWindowActionArg, @NonNull NullableResult<Boolean> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onCreateWindow" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(createWindowActionArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                Boolean output = (Boolean) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onGeolocationPermissionsShowPrompt(@NonNull String originArg, @NonNull NullableResult<AndroidGeolocationPermissionShowPromptResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onGeolocationPermissionsShowPrompt" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(originArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidGeolocationPermissionShowPromptResponse output = (AndroidGeolocationPermissionShowPromptResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onPermissionRequest(@NonNull String originArg, @NonNull List<String> resourcesArg, @NonNull NullableResult<AndroidPermissionResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onPermissionRequest" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(originArg, resourcesArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidPermissionResponse output = (AndroidPermissionResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /** The reply is the native value of `NavigationActionPolicy`. */
+    public void shouldOverrideUrlLoading(@NonNull Map<String, Object> navigationActionArg, @NonNull NullableResult<Long> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.shouldOverrideUrlLoading" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(navigationActionArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                Long output = (Long) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onReceivedHttpAuthRequest(@NonNull Map<String, Object> challengeArg, @NonNull NullableResult<AndroidHttpAuthResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedHttpAuthRequest" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(challengeArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidHttpAuthResponse output = (AndroidHttpAuthResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onReceivedServerTrustAuthRequest(@NonNull Map<String, Object> challengeArg, @NonNull NullableResult<AndroidServerTrustAuthResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedServerTrustAuthRequest" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(challengeArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidServerTrustAuthResponse output = (AndroidServerTrustAuthResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onReceivedClientCertRequest(@NonNull Map<String, Object> challengeArg, @NonNull NullableResult<AndroidClientCertResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedClientCertRequest" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(challengeArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidClientCertResponse output = (AndroidClientCertResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onSafeBrowsingHit(@NonNull String urlArg, @NonNull Long threatTypeArg, @NonNull NullableResult<AndroidSafeBrowsingResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onSafeBrowsingHit" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(urlArg, threatTypeArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidSafeBrowsingResponse output = (AndroidSafeBrowsingResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /** The reply is the native value of `FormResubmissionAction`. */
+    public void onFormResubmission(@Nullable String urlArg, @NonNull NullableResult<Long> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onFormResubmission" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(urlArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                Long output = (Long) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /** The reply is the native value of `WebViewRenderProcessAction`. */
+    public void onRenderProcessUnresponsive(@Nullable String urlArg, @NonNull NullableResult<Long> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onRenderProcessUnresponsive" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(urlArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                Long output = (Long) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /** The reply is the native value of `WebViewRenderProcessAction`. */
+    public void onRenderProcessResponsive(@Nullable String urlArg, @NonNull NullableResult<Long> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onRenderProcessResponsive" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(urlArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                Long output = (Long) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /**
+     * [printJobId] is the id of the `PrintJobController` created for the
+     * request. The reply tells whether Dart handled the print job.
+     */
+    public void onPrintRequest(@Nullable String urlArg, @Nullable String printJobIdArg, @NonNull NullableResult<Boolean> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onPrintRequest" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(urlArg, printJobIdArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                Boolean output = (Boolean) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /**
+     * The reply is the JSON text of the handler result, spliced as it is into
+     * the JavaScript promise resolution.
+     */
+    public void onCallJsHandler(@NonNull String handlerNameArg, @NonNull AndroidJavaScriptHandlerFunctionData dataArg, @NonNull NullableResult<String> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onCallJsHandler" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(handlerNameArg, dataArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                String output = (String) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /**
+     * The reply is the `WebResourceResponse` map. Java calls this from the
+     * WebView IO thread and blocks it until the reply (or an error) arrives; a
+     * null reply or an error lets the request continue.
+     */
+    public void shouldInterceptRequest(@NonNull Map<String, Object> requestArg, @NonNull NullableResult<Map<String, Object>> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.shouldInterceptRequest" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(requestArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                Map<String, Object> output = (Map<String, Object>) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /** Like [shouldInterceptRequest] for the schemes of `resourceCustomSchemes`. */
+    public void onLoadResourceWithCustomScheme(@NonNull Map<String, Object> requestArg, @NonNull NullableResult<AndroidCustomSchemeResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onLoadResourceWithCustomScheme" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(requestArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidCustomSchemeResponse output = (AndroidCustomSchemeResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onCreateContextMenu(@NonNull AndroidHitTestResult hitTestResultArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onCreateContextMenu" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(hitTestResultArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    public void onHideContextMenu(@NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onHideContextMenu" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          null,
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /** [id] and [androidId] are the native menu item id. */
+    public void onContextMenuActionItemClicked(@NonNull Long idArg, @NonNull Long androidIdArg, @Nullable String titleArg, @NonNull VoidResult result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onContextMenuActionItemClicked" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Arrays.asList(idArg, androidIdArg, titleArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                result.success();
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
+    }
+    /**
+     * [request] has `mode`, `acceptTypes`, `isCaptureEnabled`, `title` and
+     * `filenameHint`. A null reply opens the default file chooser.
+     */
+    public void onShowFileChooser(@NonNull Map<String, Object> requestArg, @NonNull NullableResult<AndroidShowFileChooserResponse> result) {
+      final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onShowFileChooser" + messageChannelSuffix;
+      BasicMessageChannel<Object> channel =
+          new BasicMessageChannel<>(
+              binaryMessenger, channelName, getCodec());
+      channel.send(
+          new ArrayList<>(Collections.singletonList(requestArg)),
+          channelReply -> {
+            if (channelReply instanceof List) {
+              List<Object> listReply = (List<Object>) channelReply;
+              if (listReply.size() > 1) {
+                result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
+              } else {
+                @SuppressWarnings("ConstantConditions")
+                AndroidShowFileChooserResponse output = (AndroidShowFileChooserResponse) listReply.get(0);
+                result.success(output);
+              }
+            }  else {
+              result.error(createConnectionError(channelName));
+            } 
+          });
     }
   }
 }

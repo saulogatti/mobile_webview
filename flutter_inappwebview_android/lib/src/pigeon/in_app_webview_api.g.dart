@@ -34,6 +34,20 @@ Object? _extractReplyValueOrThrow(
   return replyList.firstOrNull;
 }
 
+List<Object?> wrapResponse({
+  Object? result,
+  PlatformException? error,
+  bool empty = false,
+}) {
+  if (empty) {
+    return <Object?>[];
+  }
+  if (error == null) {
+    return <Object?>[result];
+  }
+  return <Object?>[error.code, error.message, error.details];
+}
+
 bool _deepEquals(Object? a, Object? b) {
   if (identical(a, b)) {
     return true;
@@ -294,6 +308,842 @@ class AndroidRequestImageRefResult {
   }
 }
 
+/// The `WebResourceError` of `onReceivedError`: the native error code and its
+/// description.
+class AndroidWebResourceError {
+  AndroidWebResourceError({required this.type, this.description});
+
+  int type;
+
+  String? description;
+
+  List<Object?> _toList() {
+    return <Object?>[type, description];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidWebResourceError decode(Object result) {
+    result as List<Object?>;
+    return AndroidWebResourceError(
+      type: result[0]! as int,
+      description: result[1] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidWebResourceError || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(type, other.type) &&
+        _deepEquals(description, other.description);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidWebResourceError(type: $type, description: $description)';
+  }
+}
+
+/// The reply of `onJsAlert`. [action] is the native value of
+/// `JsAlertResponseAction`.
+class AndroidJsAlertResponse {
+  AndroidJsAlertResponse({
+    required this.message,
+    required this.confirmButtonTitle,
+    required this.handledByClient,
+    this.action,
+  });
+
+  String message;
+
+  String confirmButtonTitle;
+
+  bool handledByClient;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[message, confirmButtonTitle, handledByClient, action];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidJsAlertResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidJsAlertResponse(
+      message: result[0]! as String,
+      confirmButtonTitle: result[1]! as String,
+      handledByClient: result[2]! as bool,
+      action: result[3] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidJsAlertResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(message, other.message) &&
+        _deepEquals(confirmButtonTitle, other.confirmButtonTitle) &&
+        _deepEquals(handledByClient, other.handledByClient) &&
+        _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidJsAlertResponse(message: $message, confirmButtonTitle: $confirmButtonTitle, handledByClient: $handledByClient, action: $action)';
+  }
+}
+
+/// The reply of `onJsConfirm`. [action] is the native value of
+/// `JsConfirmResponseAction`.
+class AndroidJsConfirmResponse {
+  AndroidJsConfirmResponse({
+    required this.message,
+    required this.confirmButtonTitle,
+    required this.cancelButtonTitle,
+    required this.handledByClient,
+    this.action,
+  });
+
+  String message;
+
+  String confirmButtonTitle;
+
+  String cancelButtonTitle;
+
+  bool handledByClient;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      message,
+      confirmButtonTitle,
+      cancelButtonTitle,
+      handledByClient,
+      action,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidJsConfirmResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidJsConfirmResponse(
+      message: result[0]! as String,
+      confirmButtonTitle: result[1]! as String,
+      cancelButtonTitle: result[2]! as String,
+      handledByClient: result[3]! as bool,
+      action: result[4] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidJsConfirmResponse ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(message, other.message) &&
+        _deepEquals(confirmButtonTitle, other.confirmButtonTitle) &&
+        _deepEquals(cancelButtonTitle, other.cancelButtonTitle) &&
+        _deepEquals(handledByClient, other.handledByClient) &&
+        _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidJsConfirmResponse(message: $message, confirmButtonTitle: $confirmButtonTitle, cancelButtonTitle: $cancelButtonTitle, handledByClient: $handledByClient, action: $action)';
+  }
+}
+
+/// The reply of `onJsPrompt`. [action] is the native value of
+/// `JsPromptResponseAction`.
+class AndroidJsPromptResponse {
+  AndroidJsPromptResponse({
+    required this.message,
+    required this.defaultValue,
+    required this.confirmButtonTitle,
+    required this.cancelButtonTitle,
+    required this.handledByClient,
+    this.value,
+    this.action,
+  });
+
+  String message;
+
+  String defaultValue;
+
+  String confirmButtonTitle;
+
+  String cancelButtonTitle;
+
+  bool handledByClient;
+
+  String? value;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      message,
+      defaultValue,
+      confirmButtonTitle,
+      cancelButtonTitle,
+      handledByClient,
+      value,
+      action,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidJsPromptResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidJsPromptResponse(
+      message: result[0]! as String,
+      defaultValue: result[1]! as String,
+      confirmButtonTitle: result[2]! as String,
+      cancelButtonTitle: result[3]! as String,
+      handledByClient: result[4]! as bool,
+      value: result[5] as String?,
+      action: result[6] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidJsPromptResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(message, other.message) &&
+        _deepEquals(defaultValue, other.defaultValue) &&
+        _deepEquals(confirmButtonTitle, other.confirmButtonTitle) &&
+        _deepEquals(cancelButtonTitle, other.cancelButtonTitle) &&
+        _deepEquals(handledByClient, other.handledByClient) &&
+        _deepEquals(value, other.value) &&
+        _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidJsPromptResponse(message: $message, defaultValue: $defaultValue, confirmButtonTitle: $confirmButtonTitle, cancelButtonTitle: $cancelButtonTitle, handledByClient: $handledByClient, value: $value, action: $action)';
+  }
+}
+
+/// The reply of `onJsBeforeUnload`. [action] is the native value of
+/// `JsBeforeUnloadResponseAction`.
+class AndroidJsBeforeUnloadResponse {
+  AndroidJsBeforeUnloadResponse({
+    required this.message,
+    required this.confirmButtonTitle,
+    required this.cancelButtonTitle,
+    required this.handledByClient,
+    this.action,
+  });
+
+  String message;
+
+  String confirmButtonTitle;
+
+  String cancelButtonTitle;
+
+  bool handledByClient;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      message,
+      confirmButtonTitle,
+      cancelButtonTitle,
+      handledByClient,
+      action,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidJsBeforeUnloadResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidJsBeforeUnloadResponse(
+      message: result[0]! as String,
+      confirmButtonTitle: result[1]! as String,
+      cancelButtonTitle: result[2]! as String,
+      handledByClient: result[3]! as bool,
+      action: result[4] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidJsBeforeUnloadResponse ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(message, other.message) &&
+        _deepEquals(confirmButtonTitle, other.confirmButtonTitle) &&
+        _deepEquals(cancelButtonTitle, other.cancelButtonTitle) &&
+        _deepEquals(handledByClient, other.handledByClient) &&
+        _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidJsBeforeUnloadResponse(message: $message, confirmButtonTitle: $confirmButtonTitle, cancelButtonTitle: $cancelButtonTitle, handledByClient: $handledByClient, action: $action)';
+  }
+}
+
+/// The reply of `onGeolocationPermissionsShowPrompt`.
+class AndroidGeolocationPermissionShowPromptResponse {
+  AndroidGeolocationPermissionShowPromptResponse({
+    required this.origin,
+    required this.allow,
+    required this.retain,
+  });
+
+  String origin;
+
+  bool allow;
+
+  bool retain;
+
+  List<Object?> _toList() {
+    return <Object?>[origin, allow, retain];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidGeolocationPermissionShowPromptResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidGeolocationPermissionShowPromptResponse(
+      origin: result[0]! as String,
+      allow: result[1]! as bool,
+      retain: result[2]! as bool,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidGeolocationPermissionShowPromptResponse ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(origin, other.origin) &&
+        _deepEquals(allow, other.allow) &&
+        _deepEquals(retain, other.retain);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidGeolocationPermissionShowPromptResponse(origin: $origin, allow: $allow, retain: $retain)';
+  }
+}
+
+/// The reply of `onPermissionRequest`: the native resources (the Android
+/// `PermissionRequest` resource strings) and the native value of
+/// `PermissionResponseAction`.
+class AndroidPermissionResponse {
+  AndroidPermissionResponse({required this.resources, this.action});
+
+  List<String?> resources;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[resources, action];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidPermissionResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidPermissionResponse(
+      resources: (result[0]! as List<Object?>).cast<String?>(),
+      action: result[1] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidPermissionResponse ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(resources, other.resources) &&
+        _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidPermissionResponse(resources: $resources, action: $action)';
+  }
+}
+
+/// The reply of `onReceivedHttpAuthRequest`. [action] is the native value of
+/// `HttpAuthResponseAction`.
+class AndroidHttpAuthResponse {
+  AndroidHttpAuthResponse({
+    required this.username,
+    required this.password,
+    required this.permanentPersistence,
+    this.action,
+  });
+
+  String username;
+
+  String password;
+
+  bool permanentPersistence;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[username, password, permanentPersistence, action];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidHttpAuthResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidHttpAuthResponse(
+      username: result[0]! as String,
+      password: result[1]! as String,
+      permanentPersistence: result[2]! as bool,
+      action: result[3] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidHttpAuthResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(username, other.username) &&
+        _deepEquals(password, other.password) &&
+        _deepEquals(permanentPersistence, other.permanentPersistence) &&
+        _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidHttpAuthResponse(username: $username, password: $password, permanentPersistence: $permanentPersistence, action: $action)';
+  }
+}
+
+/// The reply of `onReceivedServerTrustAuthRequest`. [action] is the native
+/// value of `ServerTrustAuthResponseAction`.
+class AndroidServerTrustAuthResponse {
+  AndroidServerTrustAuthResponse({this.action});
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[action];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidServerTrustAuthResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidServerTrustAuthResponse(action: result[0] as int?);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidServerTrustAuthResponse ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidServerTrustAuthResponse(action: $action)';
+  }
+}
+
+/// The reply of `onReceivedClientCertRequest`. [action] is the native value of
+/// `ClientCertResponseAction`.
+class AndroidClientCertResponse {
+  AndroidClientCertResponse({
+    required this.certificatePath,
+    this.certificatePassword,
+    this.keyStoreType,
+    this.action,
+  });
+
+  String certificatePath;
+
+  String? certificatePassword;
+
+  String? keyStoreType;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      certificatePath,
+      certificatePassword,
+      keyStoreType,
+      action,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidClientCertResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidClientCertResponse(
+      certificatePath: result[0]! as String,
+      certificatePassword: result[1] as String?,
+      keyStoreType: result[2] as String?,
+      action: result[3] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidClientCertResponse ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(certificatePath, other.certificatePath) &&
+        _deepEquals(certificatePassword, other.certificatePassword) &&
+        _deepEquals(keyStoreType, other.keyStoreType) &&
+        _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidClientCertResponse(certificatePath: $certificatePath, certificatePassword: $certificatePassword, keyStoreType: $keyStoreType, action: $action)';
+  }
+}
+
+/// The reply of `onSafeBrowsingHit`. [action] is the native value of
+/// `SafeBrowsingResponseAction`.
+class AndroidSafeBrowsingResponse {
+  AndroidSafeBrowsingResponse({required this.report, this.action});
+
+  bool report;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[report, action];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidSafeBrowsingResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidSafeBrowsingResponse(
+      report: result[0]! as bool,
+      action: result[1] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidSafeBrowsingResponse ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(report, other.report) &&
+        _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidSafeBrowsingResponse(report: $report, action: $action)';
+  }
+}
+
+/// The data of a call from a JavaScript handler: [args] is the JSON text of
+/// the arguments, decoded by Dart.
+class AndroidJavaScriptHandlerFunctionData {
+  AndroidJavaScriptHandlerFunctionData({
+    required this.origin,
+    required this.requestUrl,
+    required this.isMainFrame,
+    required this.args,
+  });
+
+  String origin;
+
+  String requestUrl;
+
+  bool isMainFrame;
+
+  String args;
+
+  List<Object?> _toList() {
+    return <Object?>[origin, requestUrl, isMainFrame, args];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidJavaScriptHandlerFunctionData decode(Object result) {
+    result as List<Object?>;
+    return AndroidJavaScriptHandlerFunctionData(
+      origin: result[0]! as String,
+      requestUrl: result[1]! as String,
+      isMainFrame: result[2]! as bool,
+      args: result[3]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidJavaScriptHandlerFunctionData ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(origin, other.origin) &&
+        _deepEquals(requestUrl, other.requestUrl) &&
+        _deepEquals(isMainFrame, other.isMainFrame) &&
+        _deepEquals(args, other.args);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidJavaScriptHandlerFunctionData(origin: $origin, requestUrl: $requestUrl, isMainFrame: $isMainFrame, args: $args)';
+  }
+}
+
+/// The reply of `onLoadResourceWithCustomScheme`.
+class AndroidCustomSchemeResponse {
+  AndroidCustomSchemeResponse({
+    required this.data,
+    required this.contentType,
+    required this.contentEncoding,
+  });
+
+  Uint8List data;
+
+  String contentType;
+
+  String contentEncoding;
+
+  List<Object?> _toList() {
+    return <Object?>[data, contentType, contentEncoding];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidCustomSchemeResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidCustomSchemeResponse(
+      data: result[0]! as Uint8List,
+      contentType: result[1]! as String,
+      contentEncoding: result[2]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidCustomSchemeResponse ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(data, other.data) &&
+        _deepEquals(contentType, other.contentType) &&
+        _deepEquals(contentEncoding, other.contentEncoding);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidCustomSchemeResponse(data: $data, contentType: $contentType, contentEncoding: $contentEncoding)';
+  }
+}
+
+/// The reply of `onShowFileChooser`. When [handledByClient] is false Java runs
+/// the default file chooser; otherwise [filePaths] are the chosen files (null
+/// cancels the chooser).
+class AndroidShowFileChooserResponse {
+  AndroidShowFileChooserResponse({
+    required this.handledByClient,
+    this.filePaths,
+  });
+
+  bool handledByClient;
+
+  List<String?>? filePaths;
+
+  List<Object?> _toList() {
+    return <Object?>[handledByClient, filePaths];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidShowFileChooserResponse decode(Object result) {
+    result as List<Object?>;
+    return AndroidShowFileChooserResponse(
+      handledByClient: result[0]! as bool,
+      filePaths: (result[1] as List<Object?>?)?.cast<String?>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidShowFileChooserResponse ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(handledByClient, other.handledByClient) &&
+        _deepEquals(filePaths, other.filePaths);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidShowFileChooserResponse(handledByClient: $handledByClient, filePaths: $filePaths)';
+  }
+}
+
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -313,6 +1163,48 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is AndroidRequestImageRefResult) {
       buffer.putUint8(132);
       writeValue(buffer, value.encode());
+    } else if (value is AndroidWebResourceError) {
+      buffer.putUint8(133);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidJsAlertResponse) {
+      buffer.putUint8(134);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidJsConfirmResponse) {
+      buffer.putUint8(135);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidJsPromptResponse) {
+      buffer.putUint8(136);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidJsBeforeUnloadResponse) {
+      buffer.putUint8(137);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidGeolocationPermissionShowPromptResponse) {
+      buffer.putUint8(138);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidPermissionResponse) {
+      buffer.putUint8(139);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidHttpAuthResponse) {
+      buffer.putUint8(140);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidServerTrustAuthResponse) {
+      buffer.putUint8(141);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidClientCertResponse) {
+      buffer.putUint8(142);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidSafeBrowsingResponse) {
+      buffer.putUint8(143);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidJavaScriptHandlerFunctionData) {
+      buffer.putUint8(144);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidCustomSchemeResponse) {
+      buffer.putUint8(145);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidShowFileChooserResponse) {
+      buffer.putUint8(146);
+      writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
     }
@@ -329,6 +1221,36 @@ class _PigeonCodec extends StandardMessageCodec {
         return AndroidRequestFocusNodeHrefResult.decode(readValue(buffer)!);
       case 132:
         return AndroidRequestImageRefResult.decode(readValue(buffer)!);
+      case 133:
+        return AndroidWebResourceError.decode(readValue(buffer)!);
+      case 134:
+        return AndroidJsAlertResponse.decode(readValue(buffer)!);
+      case 135:
+        return AndroidJsConfirmResponse.decode(readValue(buffer)!);
+      case 136:
+        return AndroidJsPromptResponse.decode(readValue(buffer)!);
+      case 137:
+        return AndroidJsBeforeUnloadResponse.decode(readValue(buffer)!);
+      case 138:
+        return AndroidGeolocationPermissionShowPromptResponse.decode(
+          readValue(buffer)!,
+        );
+      case 139:
+        return AndroidPermissionResponse.decode(readValue(buffer)!);
+      case 140:
+        return AndroidHttpAuthResponse.decode(readValue(buffer)!);
+      case 141:
+        return AndroidServerTrustAuthResponse.decode(readValue(buffer)!);
+      case 142:
+        return AndroidClientCertResponse.decode(readValue(buffer)!);
+      case 143:
+        return AndroidSafeBrowsingResponse.decode(readValue(buffer)!);
+      case 144:
+        return AndroidJavaScriptHandlerFunctionData.decode(readValue(buffer)!);
+      case 145:
+        return AndroidCustomSchemeResponse.decode(readValue(buffer)!);
+      case 146:
+        return AndroidShowFileChooserResponse.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }
@@ -341,7 +1263,7 @@ class _PigeonCodec extends StandardMessageCodec {
 /// `com.pichillilorenzo/` prefix: `flutter_inappwebview_<id>` for an
 /// `InAppWebView` or a headless WebView and `flutter_inappbrowser_<id>` for the
 /// WebView of an `InAppBrowser`, so a browser and a WebView with the same id
-/// never collide. WebView events still use the adapter until slice 4e2.
+/// never collide. The events of the WebView are in [InAppWebViewFlutterApi].
 ///
 /// [getCopyBackForwardList] and [getCertificate] keep the old maps (`list`,
 /// `currentIndex`; `issuedBy`, `issuedTo`, ...) that the platform interface
@@ -1709,5 +2631,1464 @@ class InAppWebViewHostApi {
       isNullValid: false,
     );
     return pigeonVar_replyValue! as bool;
+  }
+}
+
+/// Events of one WebView (Java to Dart), with the same
+/// `messageChannelSuffix` as [InAppWebViewHostApi].
+///
+/// Part A (notifications): none of these waits for a reply, except that Dart
+/// awaits the `onDownloadStarting` callback. The request, response and download
+/// maps keep the old keys that the platform interface parses with `fromMap`
+/// until slice 4f types them.
+abstract class InAppWebViewFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  void onLoadStart(String? url);
+
+  void onLoadStop(String? url);
+
+  void onProgressChanged(int progress);
+
+  void onTitleChanged(String? title);
+
+  void onUpdateVisitedHistory(String? url, bool isReload);
+
+  void onPageCommitVisible(String? url);
+
+  void onReceivedError(
+    Map<String?, Object?> request,
+    AndroidWebResourceError error,
+  );
+
+  void onReceivedHttpError(
+    Map<String?, Object?> request,
+    Map<String?, Object?> errorResponse,
+  );
+
+  void onConsoleMessage(String? message, int messageLevel);
+
+  void onScrollChanged(int x, int y);
+
+  void onOverScrolled(int x, int y, bool clampedX, bool clampedY);
+
+  void onZoomScaleChanged(double oldScale, double newScale);
+
+  void onReceivedIcon(Uint8List icon);
+
+  void onReceivedTouchIconUrl(String url, bool precomposed);
+
+  void onLongPressHitTestResult(AndroidHitTestResult hitTestResult);
+
+  void onEnterFullscreen();
+
+  void onExitFullscreen();
+
+  void onRequestFocus();
+
+  void onCloseWindow();
+
+  void onGeolocationPermissionsHidePrompt();
+
+  void onPermissionRequestCanceled(String origin, List<String?> resources);
+
+  void onReceivedLoginRequest(String? realm, String? account, String? args);
+
+  void onRenderProcessGone(bool didCrash, int rendererPriorityAtExit);
+
+  Future<void> onDownloadStarting(Map<String?, Object?> downloadStartRequest);
+
+  /// Deprecated WebView-level find event; Dart ignores it (the
+  /// `FindInteractionController` has its own event).
+  void onFindResultReceived(
+    int activeMatchOrdinal,
+    int numberOfMatches,
+    bool isDoneCounting,
+  );
+
+  Future<AndroidJsAlertResponse?> onJsAlert(
+    String? url,
+    String? message,
+    bool? isMainFrame,
+  );
+
+  Future<AndroidJsConfirmResponse?> onJsConfirm(
+    String? url,
+    String? message,
+    bool? isMainFrame,
+  );
+
+  Future<AndroidJsPromptResponse?> onJsPrompt(
+    String? url,
+    String? message,
+    String? defaultValue,
+    bool? isMainFrame,
+  );
+
+  Future<AndroidJsBeforeUnloadResponse?> onJsBeforeUnload(
+    String? url,
+    String? message,
+  );
+
+  Future<bool?> onCreateWindow(Map<String?, Object?> createWindowAction);
+
+  Future<AndroidGeolocationPermissionShowPromptResponse?>
+  onGeolocationPermissionsShowPrompt(String origin);
+
+  Future<AndroidPermissionResponse?> onPermissionRequest(
+    String origin,
+    List<String?> resources,
+  );
+
+  /// The reply is the native value of `NavigationActionPolicy`.
+  Future<int?> shouldOverrideUrlLoading(Map<String?, Object?> navigationAction);
+
+  Future<AndroidHttpAuthResponse?> onReceivedHttpAuthRequest(
+    Map<String?, Object?> challenge,
+  );
+
+  Future<AndroidServerTrustAuthResponse?> onReceivedServerTrustAuthRequest(
+    Map<String?, Object?> challenge,
+  );
+
+  Future<AndroidClientCertResponse?> onReceivedClientCertRequest(
+    Map<String?, Object?> challenge,
+  );
+
+  Future<AndroidSafeBrowsingResponse?> onSafeBrowsingHit(
+    String url,
+    int threatType,
+  );
+
+  /// The reply is the native value of `FormResubmissionAction`.
+  Future<int?> onFormResubmission(String? url);
+
+  /// The reply is the native value of `WebViewRenderProcessAction`.
+  Future<int?> onRenderProcessUnresponsive(String? url);
+
+  /// The reply is the native value of `WebViewRenderProcessAction`.
+  Future<int?> onRenderProcessResponsive(String? url);
+
+  /// [printJobId] is the id of the `PrintJobController` created for the
+  /// request. The reply tells whether Dart handled the print job.
+  Future<bool?> onPrintRequest(String? url, String? printJobId);
+
+  /// The reply is the JSON text of the handler result, spliced as it is into
+  /// the JavaScript promise resolution.
+  Future<String?> onCallJsHandler(
+    String handlerName,
+    AndroidJavaScriptHandlerFunctionData data,
+  );
+
+  /// The reply is the `WebResourceResponse` map. Java calls this from the
+  /// WebView IO thread and blocks it until the reply (or an error) arrives; a
+  /// null reply or an error lets the request continue.
+  Future<Map<String?, Object?>?> shouldInterceptRequest(
+    Map<String?, Object?> request,
+  );
+
+  /// Like [shouldInterceptRequest] for the schemes of `resourceCustomSchemes`.
+  Future<AndroidCustomSchemeResponse?> onLoadResourceWithCustomScheme(
+    Map<String?, Object?> request,
+  );
+
+  void onCreateContextMenu(AndroidHitTestResult hitTestResult);
+
+  void onHideContextMenu();
+
+  /// [id] and [androidId] are the native menu item id.
+  void onContextMenuActionItemClicked(int id, int androidId, String? title);
+
+  /// [request] has `mode`, `acceptTypes`, `isCaptureEnabled`, `title` and
+  /// `filenameHint`. A null reply opens the default file chooser.
+  Future<AndroidShowFileChooserResponse?> onShowFileChooser(
+    Map<String?, Object?> request,
+  );
+
+  static void setUp(
+    InAppWebViewFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty
+        ? '.$messageChannelSuffix'
+        : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onLoadStart$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          try {
+            api.onLoadStart(arg_url);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onLoadStop$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          try {
+            api.onLoadStop(arg_url);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onProgressChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int arg_progress = args[0]! as int;
+          try {
+            api.onProgressChanged(arg_progress);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onTitleChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_title = args[0] as String?;
+          try {
+            api.onTitleChanged(arg_title);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onUpdateVisitedHistory$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          final bool arg_isReload = args[1]! as bool;
+          try {
+            api.onUpdateVisitedHistory(arg_url, arg_isReload);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onPageCommitVisible$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          try {
+            api.onPageCommitVisible(arg_url);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedError$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_request =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final AndroidWebResourceError arg_error =
+              args[1]! as AndroidWebResourceError;
+          try {
+            api.onReceivedError(arg_request, arg_error);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedHttpError$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_request =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          final Map<String?, Object?> arg_errorResponse =
+              (args[1]! as Map<Object?, Object?>).cast<String?, Object?>();
+          try {
+            api.onReceivedHttpError(arg_request, arg_errorResponse);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onConsoleMessage$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_message = args[0] as String?;
+          final int arg_messageLevel = args[1]! as int;
+          try {
+            api.onConsoleMessage(arg_message, arg_messageLevel);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onScrollChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int arg_x = args[0]! as int;
+          final int arg_y = args[1]! as int;
+          try {
+            api.onScrollChanged(arg_x, arg_y);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onOverScrolled$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int arg_x = args[0]! as int;
+          final int arg_y = args[1]! as int;
+          final bool arg_clampedX = args[2]! as bool;
+          final bool arg_clampedY = args[3]! as bool;
+          try {
+            api.onOverScrolled(arg_x, arg_y, arg_clampedX, arg_clampedY);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onZoomScaleChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final double arg_oldScale = args[0]! as double;
+          final double arg_newScale = args[1]! as double;
+          try {
+            api.onZoomScaleChanged(arg_oldScale, arg_newScale);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedIcon$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Uint8List arg_icon = args[0]! as Uint8List;
+          try {
+            api.onReceivedIcon(arg_icon);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedTouchIconUrl$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String arg_url = args[0]! as String;
+          final bool arg_precomposed = args[1]! as bool;
+          try {
+            api.onReceivedTouchIconUrl(arg_url, arg_precomposed);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onLongPressHitTestResult$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final AndroidHitTestResult arg_hitTestResult =
+              args[0]! as AndroidHitTestResult;
+          try {
+            api.onLongPressHitTestResult(arg_hitTestResult);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onEnterFullscreen$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            api.onEnterFullscreen();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onExitFullscreen$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            api.onExitFullscreen();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onRequestFocus$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            api.onRequestFocus();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onCloseWindow$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            api.onCloseWindow();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onGeolocationPermissionsHidePrompt$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            api.onGeolocationPermissionsHidePrompt();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onPermissionRequestCanceled$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String arg_origin = args[0]! as String;
+          final List<String?> arg_resources = (args[1]! as List<Object?>)
+              .cast<String?>();
+          try {
+            api.onPermissionRequestCanceled(arg_origin, arg_resources);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedLoginRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_realm = args[0] as String?;
+          final String? arg_account = args[1] as String?;
+          final String? arg_args = args[2] as String?;
+          try {
+            api.onReceivedLoginRequest(arg_realm, arg_account, arg_args);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onRenderProcessGone$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final bool arg_didCrash = args[0]! as bool;
+          final int arg_rendererPriorityAtExit = args[1]! as int;
+          try {
+            api.onRenderProcessGone(arg_didCrash, arg_rendererPriorityAtExit);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onDownloadStarting$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_downloadStartRequest =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          try {
+            await api.onDownloadStarting(arg_downloadStartRequest);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onFindResultReceived$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int arg_activeMatchOrdinal = args[0]! as int;
+          final int arg_numberOfMatches = args[1]! as int;
+          final bool arg_isDoneCounting = args[2]! as bool;
+          try {
+            api.onFindResultReceived(
+              arg_activeMatchOrdinal,
+              arg_numberOfMatches,
+              arg_isDoneCounting,
+            );
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onJsAlert$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          final String? arg_message = args[1] as String?;
+          final bool? arg_isMainFrame = args[2] as bool?;
+          try {
+            final AndroidJsAlertResponse? output = await api.onJsAlert(
+              arg_url,
+              arg_message,
+              arg_isMainFrame,
+            );
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onJsConfirm$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          final String? arg_message = args[1] as String?;
+          final bool? arg_isMainFrame = args[2] as bool?;
+          try {
+            final AndroidJsConfirmResponse? output = await api.onJsConfirm(
+              arg_url,
+              arg_message,
+              arg_isMainFrame,
+            );
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onJsPrompt$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          final String? arg_message = args[1] as String?;
+          final String? arg_defaultValue = args[2] as String?;
+          final bool? arg_isMainFrame = args[3] as bool?;
+          try {
+            final AndroidJsPromptResponse? output = await api.onJsPrompt(
+              arg_url,
+              arg_message,
+              arg_defaultValue,
+              arg_isMainFrame,
+            );
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onJsBeforeUnload$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          final String? arg_message = args[1] as String?;
+          try {
+            final AndroidJsBeforeUnloadResponse? output = await api
+                .onJsBeforeUnload(arg_url, arg_message);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onCreateWindow$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_createWindowAction =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          try {
+            final bool? output = await api.onCreateWindow(
+              arg_createWindowAction,
+            );
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onGeolocationPermissionsShowPrompt$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String arg_origin = args[0]! as String;
+          try {
+            final AndroidGeolocationPermissionShowPromptResponse? output =
+                await api.onGeolocationPermissionsShowPrompt(arg_origin);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onPermissionRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String arg_origin = args[0]! as String;
+          final List<String?> arg_resources = (args[1]! as List<Object?>)
+              .cast<String?>();
+          try {
+            final AndroidPermissionResponse? output = await api
+                .onPermissionRequest(arg_origin, arg_resources);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.shouldOverrideUrlLoading$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_navigationAction =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          try {
+            final int? output = await api.shouldOverrideUrlLoading(
+              arg_navigationAction,
+            );
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedHttpAuthRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_challenge =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          try {
+            final AndroidHttpAuthResponse? output = await api
+                .onReceivedHttpAuthRequest(arg_challenge);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedServerTrustAuthRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_challenge =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          try {
+            final AndroidServerTrustAuthResponse? output = await api
+                .onReceivedServerTrustAuthRequest(arg_challenge);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedClientCertRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_challenge =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          try {
+            final AndroidClientCertResponse? output = await api
+                .onReceivedClientCertRequest(arg_challenge);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onSafeBrowsingHit$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String arg_url = args[0]! as String;
+          final int arg_threatType = args[1]! as int;
+          try {
+            final AndroidSafeBrowsingResponse? output = await api
+                .onSafeBrowsingHit(arg_url, arg_threatType);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onFormResubmission$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          try {
+            final int? output = await api.onFormResubmission(arg_url);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onRenderProcessUnresponsive$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          try {
+            final int? output = await api.onRenderProcessUnresponsive(arg_url);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onRenderProcessResponsive$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          try {
+            final int? output = await api.onRenderProcessResponsive(arg_url);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onPrintRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          final String? arg_printJobId = args[1] as String?;
+          try {
+            final bool? output = await api.onPrintRequest(
+              arg_url,
+              arg_printJobId,
+            );
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onCallJsHandler$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String arg_handlerName = args[0]! as String;
+          final AndroidJavaScriptHandlerFunctionData arg_data =
+              args[1]! as AndroidJavaScriptHandlerFunctionData;
+          try {
+            final String? output = await api.onCallJsHandler(
+              arg_handlerName,
+              arg_data,
+            );
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.shouldInterceptRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_request =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          try {
+            final Map<String?, Object?>? output = await api
+                .shouldInterceptRequest(arg_request);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onLoadResourceWithCustomScheme$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_request =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          try {
+            final AndroidCustomSchemeResponse? output = await api
+                .onLoadResourceWithCustomScheme(arg_request);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onCreateContextMenu$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final AndroidHitTestResult arg_hitTestResult =
+              args[0]! as AndroidHitTestResult;
+          try {
+            api.onCreateContextMenu(arg_hitTestResult);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onHideContextMenu$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            api.onHideContextMenu();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onContextMenuActionItemClicked$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int arg_id = args[0]! as int;
+          final int arg_androidId = args[1]! as int;
+          final String? arg_title = args[2] as String?;
+          try {
+            api.onContextMenuActionItemClicked(
+              arg_id,
+              arg_androidId,
+              arg_title,
+            );
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onShowFileChooser$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final Map<String?, Object?> arg_request =
+              (args[0]! as Map<Object?, Object?>).cast<String?, Object?>();
+          try {
+            final AndroidShowFileChooserResponse? output = await api
+                .onShowFileChooser(arg_request);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
   }
 }

@@ -1280,7 +1280,7 @@ public class InAppWebViewChromeClient extends WebChromeClient implements PluginR
 
       if (inAppWebView != null && inAppWebView.channelDelegate != null) {
         inAppWebView.channelDelegate.onPermissionRequest(request.getOrigin().toString(),
-                Arrays.asList(request.getResources()), null, callback);
+                Arrays.asList(request.getResources()), callback);
       } else {
         callback.defaultBehaviour(null);
       }

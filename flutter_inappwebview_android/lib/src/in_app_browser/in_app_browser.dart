@@ -2,10 +2,8 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import '../pigeon/android_pigeon_channel.dart';
 import '../pigeon/in_app_browser_api.g.dart' as pigeon;
 import '../find_interaction/find_interaction_controller.dart';
 import '../in_app_webview/in_app_webview_controller.dart';
@@ -52,7 +50,7 @@ class AndroidInAppBrowserCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowser}
-class AndroidInAppBrowser extends PlatformInAppBrowser with ChannelController {
+class AndroidInAppBrowser extends PlatformInAppBrowser {
   @override
   final String id = IdGenerator.generate();
 
@@ -111,16 +109,10 @@ class AndroidInAppBrowser extends PlatformInAppBrowser with ChannelController {
       messageChannelSuffix: id,
     );
 
-    // The embedded WebView keeps talking on the adapter channel.
-    channel = AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappbrowser_$id',
-    );
-    handler = _handleMethod;
-    initMethodCallHandler();
-
+    // The embedded WebView registers its own typed events
+    // (`flutter_inappbrowser_<id>`) before anything is sent to Java.
     _webViewController = AndroidInAppWebViewController.fromInAppBrowser(
       AndroidInAppWebViewControllerCreationParams(id: id),
-      channel!,
       this,
       initialUserScripts,
     );
@@ -136,10 +128,6 @@ class AndroidInAppBrowser extends PlatformInAppBrowser with ChannelController {
       method: method,
       args: args,
     );
-  }
-
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    return _webViewController?.handleMethod(call);
   }
 
   void _onBrowserCreated() {
@@ -346,7 +334,6 @@ class AndroidInAppBrowser extends PlatformInAppBrowser with ChannelController {
       pigeon.InAppBrowserFlutterApi.setUp(null, messageChannelSuffix: id);
       _hostApi = null;
     }
-    disposeChannel();
     _webViewController?.dispose();
     _webViewController = null;
     pullToRefreshController?.dispose();
