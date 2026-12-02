@@ -1,6 +1,7 @@
 package com.pichillilorenzo.flutter_inappwebview_android.headless_in_app_webview;
 
 import android.app.Activity;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -10,23 +11,24 @@ import androidx.annotation.Nullable;
 
 import com.pichillilorenzo.flutter_inappwebview_android.InAppWebViewFlutterPlugin;
 import com.pichillilorenzo.flutter_inappwebview_android.Util;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.HeadlessInAppWebViewApi;
 import com.pichillilorenzo.flutter_inappwebview_android.types.Disposable;
 import com.pichillilorenzo.flutter_inappwebview_android.types.Size2D;
 import com.pichillilorenzo.flutter_inappwebview_android.webview.in_app_webview.FlutterWebView;
 
 import java.util.Map;
 
-import io.flutter.plugin.common.MethodChannel;
+import io.flutter.plugin.common.BinaryMessenger;
 
-public class HeadlessInAppWebView implements Disposable {
+public class HeadlessInAppWebView implements Disposable, HeadlessInAppWebViewApi.HeadlessInAppWebViewHostApi {
   protected static final String LOG_TAG = "HeadlessInAppWebView";
-  public static final String METHOD_CHANNEL_NAME_PREFIX = "com.pichillilorenzo/flutter_headless_inappwebview_";
-  
+
   @NonNull
   public final String id;
   @Nullable
-  public HeadlessWebViewChannelDelegate channelDelegate;
+  private BinaryMessenger messenger;
+  @Nullable
+  private HeadlessInAppWebViewApi.HeadlessInAppWebViewFlutterApi flutterApi;
   @Nullable
   public FlutterWebView flutterWebView;
   @Nullable
@@ -36,13 +38,48 @@ public class HeadlessInAppWebView implements Disposable {
     this.id = id;
     this.plugin = plugin;
     this.flutterWebView = flutterWebView;
-    final MethodChannel channel = new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME_PREFIX + id);
-    this.channelDelegate = new HeadlessWebViewChannelDelegate(this, channel);
+    this.messenger = plugin.messenger;
+    this.flutterApi = new HeadlessInAppWebViewApi.HeadlessInAppWebViewFlutterApi(plugin.messenger, id);
+    HeadlessInAppWebViewApi.HeadlessInAppWebViewHostApi.setUp(plugin.messenger, id, this);
   }
 
   public void onWebViewCreated() {
-    if (channelDelegate != null) {
-      channelDelegate.onWebViewCreated();
+    if (flutterApi == null) return;
+    flutterApi.onWebViewCreated(new HeadlessInAppWebViewApi.VoidResult() {
+      @Override
+      public void success() {
+      }
+
+      @Override
+      public void error(@NonNull Throwable error) {
+        Log.e(LOG_TAG, "onWebViewCreated failed", error);
+      }
+    });
+  }
+
+  @Override
+  public void setSize(@NonNull HeadlessInAppWebViewApi.AndroidHeadlessSize size) {
+    try {
+      setSize(new Size2D(size.getWidth(), size.getHeight()));
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public HeadlessInAppWebViewApi.AndroidHeadlessSize getSize() {
+    try {
+      Size2D size = getSize2D();
+      if (size == null) {
+        return null;
+      }
+      return new HeadlessInAppWebViewApi.AndroidHeadlessSize.Builder()
+              .setWidth(size.getWidth())
+              .setHeight(size.getHeight())
+              .build();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
     }
   }
 
@@ -89,7 +126,7 @@ public class HeadlessInAppWebView implements Disposable {
   }
 
   @Nullable
-  public Size2D getSize() {
+  public Size2D getSize2D() {
     if (flutterWebView != null && flutterWebView.webView != null) {
       View view = flutterWebView.getView();
       if (view != null) {
@@ -127,11 +164,13 @@ public class HeadlessInAppWebView implements Disposable {
     return newFlutterWebView;
   }
 
+  @Override
   public void dispose() {
-    if (channelDelegate != null) {
-      channelDelegate.dispose();
-      channelDelegate = null;
+    if (messenger != null) {
+      HeadlessInAppWebViewApi.HeadlessInAppWebViewHostApi.setUp(messenger, id, null);
+      messenger = null;
     }
+    flutterApi = null;
     if (plugin != null) {
       HeadlessInAppWebViewManager headlessInAppWebViewManager = plugin.headlessInAppWebViewManager;
       if (headlessInAppWebViewManager != null && headlessInAppWebViewManager.webViews.containsKey(id)) {
@@ -156,5 +195,13 @@ public class HeadlessInAppWebView implements Disposable {
     }
     flutterWebView = null;
     plugin = null;
+  }
+
+  @NonNull
+  private static HeadlessInAppWebViewApi.FlutterError asFlutterError(@NonNull RuntimeException e) {
+    if (e instanceof HeadlessInAppWebViewApi.FlutterError) {
+      return (HeadlessInAppWebViewApi.FlutterError) e;
+    }
+    return new HeadlessInAppWebViewApi.FlutterError("error", e.getMessage(), Log.getStackTraceString(e));
   }
 }

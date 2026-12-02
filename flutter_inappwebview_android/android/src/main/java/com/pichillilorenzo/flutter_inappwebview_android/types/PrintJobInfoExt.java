@@ -40,6 +40,38 @@ public class PrintJobInfoExt {
     return printJobInfoExt;
   }
 
+  public int getState() {
+    return state;
+  }
+
+  public int getCopies() {
+    return copies;
+  }
+
+  @Nullable
+  public Integer getNumberOfPages() {
+    return numberOfPages;
+  }
+
+  public long getCreationTime() {
+    return creationTime;
+  }
+
+  @NonNull
+  public String getLabel() {
+    return label;
+  }
+
+  @Nullable
+  public String getPrinterId() {
+    return printerId;
+  }
+
+  @Nullable
+  public PrintAttributesExt getAttributes() {
+    return attributes;
+  }
+
   public Map<String, Object> toMap() {
     Map<String, Object> obj = new HashMap<>();
     obj.put("state", state);

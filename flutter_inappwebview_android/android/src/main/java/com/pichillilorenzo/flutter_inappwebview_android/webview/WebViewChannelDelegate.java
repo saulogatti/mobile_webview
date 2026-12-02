@@ -13,7 +13,7 @@ import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
 import com.pichillilorenzo.flutter_inappwebview_android.Util;
-import com.pichillilorenzo.flutter_inappwebview_android.find_interaction.FindInteractionChannelDelegate;
+import com.pichillilorenzo.flutter_inappwebview_android.find_interaction.FindInteractionController;
 import com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.InAppBrowserActivity;
 import com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.InAppBrowserSettings;
 import com.pichillilorenzo.flutter_inappwebview_android.print_job.PrintJobSettings;
@@ -731,7 +731,7 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl {
   }
 
   /**
-   * @deprecated Use {@link FindInteractionChannelDelegate#onFindResultReceived} instead.
+   * @deprecated Use {@link FindInteractionController#onFindResultReceived} instead.
    */
   @Deprecated
   public void onFindResultReceived(int activeMatchOrdinal, int numberOfMatches, boolean isDoneCounting) {

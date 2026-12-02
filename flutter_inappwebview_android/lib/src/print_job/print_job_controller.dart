@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
+
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import '../pigeon/android_pigeon_channel.dart';
+import '../pigeon/print_job_controller_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidPrintJobController].
 ///
@@ -26,23 +26,27 @@ class AndroidPrintJobControllerCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformPrintJobController}
-class AndroidPrintJobController extends PlatformPrintJobController
-    with ChannelController {
+class AndroidPrintJobController extends PlatformPrintJobController {
   /// Constructs a [AndroidPrintJobController].
   AndroidPrintJobController(PlatformPrintJobControllerCreationParams params)
-    : super.implementation(
+    : _hostApi = pigeon.PrintJobControllerHostApi(
+        messageChannelSuffix: params.id,
+      ),
+      super.implementation(
         params is AndroidPrintJobControllerCreationParams
             ? params
             : AndroidPrintJobControllerCreationParams.fromPlatformPrintJobControllerCreationParams(
                 params,
               ),
       ) {
-    channel = AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_printjobcontroller_${params.id}',
+    pigeon.PrintJobControllerFlutterApi.setUp(
+      _PrintJobEvents(this),
+      messageChannelSuffix: params.id,
     );
-    handler = _handleMethod;
-    initMethodCallHandler();
   }
+
+  /// Null after [dispose], so later calls are no-ops as with the old channel.
+  pigeon.PrintJobControllerHostApi? _hostApi;
 
   static final AndroidPrintJobController _staticValue =
       AndroidPrintJobController(
@@ -54,44 +58,51 @@ class AndroidPrintJobController extends PlatformPrintJobController
     return _staticValue;
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    switch (call.method) {
-      case "onComplete":
-        bool completed = call.arguments["completed"];
-        String? error = call.arguments["error"];
-        onComplete?.call(completed, error);
-        break;
-      default:
-        throw UnimplementedError("Unimplemented ${call.method} method");
-    }
-  }
+  @override
+  Future<void> cancel() async => _hostApi?.cancel();
 
   @override
-  Future<void> cancel() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('cancel', args);
-  }
-
-  @override
-  Future<void> restart() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('restart', args);
-  }
+  Future<void> restart() async => _hostApi?.restart();
 
   @override
   Future<PrintJobInfo?> getInfo() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic>? infoMap = (await channel?.invokeMethod(
-      'getInfo',
-      args,
-    ))?.cast<String, dynamic>();
-    return PrintJobInfo.fromMap(infoMap);
+    final info = await _hostApi?.getInfo();
+    if (info == null) {
+      return null;
+    }
+    return PrintJobInfo.fromMap(<String, dynamic>{
+      'state': info.state,
+      'copies': info.copies,
+      'numberOfPages': info.numberOfPages,
+      'creationTime': info.creationTime,
+      'label': info.label,
+      'printer': <String, dynamic>{'id': info.printerId},
+      'attributes': info.attributes?.cast<String, dynamic>(),
+    });
   }
 
   @override
   Future<void> dispose() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('dispose', args);
-    disposeChannel();
+    final hostApi = _hostApi;
+    _hostApi = null;
+    try {
+      await hostApi?.dispose();
+    } finally {
+      pigeon.PrintJobControllerFlutterApi.setUp(
+        null,
+        messageChannelSuffix: params.id,
+      );
+    }
+  }
+}
+
+class _PrintJobEvents implements pigeon.PrintJobControllerFlutterApi {
+  _PrintJobEvents(this._controller);
+
+  final AndroidPrintJobController _controller;
+
+  @override
+  void onComplete(bool completed, String? error) {
+    _controller.onComplete?.call(completed, error);
   }
 }
