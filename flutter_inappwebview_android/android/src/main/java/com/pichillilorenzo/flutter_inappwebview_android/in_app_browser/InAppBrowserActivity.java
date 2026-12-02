@@ -149,9 +149,11 @@ public class InAppBrowserActivity extends AppCompatActivity implements InAppBrow
     webView.findInteractionController = findInteractionController;
     findInteractionController.prepare();
 
-    final MethodChannel channel = new AndroidPigeonChannel(manager.plugin.messenger, METHOD_CHANNEL_NAME_PREFIX + id);
+    final String channelName = METHOD_CHANNEL_NAME_PREFIX + id;
+    final MethodChannel channel = new AndroidPigeonChannel(manager.plugin.messenger, channelName);
     channelDelegate = new InAppBrowserChannelDelegate(this, manager.plugin.messenger, id);
-    webView.channelDelegate = new WebViewChannelDelegate(webView, channel);
+    webView.channelDelegate = new WebViewChannelDelegate(webView, channel, manager.plugin.messenger,
+            WebViewChannelDelegate.messageChannelSuffix(channelName));
 
     fromActivity = b.getString("fromActivity");
 

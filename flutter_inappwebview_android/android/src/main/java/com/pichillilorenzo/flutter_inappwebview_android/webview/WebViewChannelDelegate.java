@@ -2,6 +2,7 @@ package com.pichillilorenzo.flutter_inappwebview_android.webview;
 
 import android.net.Uri;
 import android.os.Build;
+import android.util.Log;
 import android.webkit.ValueCallback;
 import android.webkit.WebView;
 
@@ -16,6 +17,8 @@ import com.pichillilorenzo.flutter_inappwebview_android.Util;
 import com.pichillilorenzo.flutter_inappwebview_android.find_interaction.FindInteractionController;
 import com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.InAppBrowserActivity;
 import com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.InAppBrowserSettings;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.InAppWebViewApi;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.PigeonValues;
 import com.pichillilorenzo.flutter_inappwebview_android.print_job.PrintJobSettings;
 import com.pichillilorenzo.flutter_inappwebview_android.types.BaseCallbackResultImpl;
 import com.pichillilorenzo.flutter_inappwebview_android.types.ChannelDelegateImpl;
@@ -63,636 +66,974 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import io.flutter.plugin.common.BinaryMessenger;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 
-public class WebViewChannelDelegate extends ChannelDelegateImpl {
+/**
+ * Channel delegate of one WebView. All the commands are handled through
+ * {@link InAppWebViewApi.InAppWebViewHostApi}, registered with the same suffix that Dart uses
+ * (the old channel name without the {@code com.pichillilorenzo/} prefix, for example
+ * {@code flutter_inappwebview_<id>} or {@code flutter_inappbrowser_<id>}). Only the events still
+ * use the legacy channel (until slice 4e2), so this class no longer handles method calls.
+ */
+public class WebViewChannelDelegate extends ChannelDelegateImpl implements InAppWebViewApi.InAppWebViewHostApi {
   static final String LOG_TAG = "WebViewChannelDelegate";
+  private static final String CHANNEL_NAME_PREFIX = "com.pichillilorenzo/";
 
   @Nullable
   private InAppWebView webView;
+  @Nullable
+  private BinaryMessenger messenger;
+  @NonNull
+  private final String messageChannelSuffix;
 
-  public WebViewChannelDelegate(@NonNull InAppWebView webView, @NonNull MethodChannel channel) {
+  /** The Pigeon suffix of a WebView channel name: the name without the {@code com.pichillilorenzo/} prefix. */
+  @NonNull
+  public static String messageChannelSuffix(@NonNull String channelName) {
+    return channelName.startsWith(CHANNEL_NAME_PREFIX) ? channelName.substring(CHANNEL_NAME_PREFIX.length()) : channelName;
+  }
+
+  public WebViewChannelDelegate(@NonNull InAppWebView webView, @NonNull MethodChannel channel,
+                                @NonNull BinaryMessenger messenger, @NonNull String messageChannelSuffix) {
     super(channel);
     this.webView = webView;
+    this.messenger = messenger;
+    this.messageChannelSuffix = messageChannelSuffix;
+    InAppWebViewApi.InAppWebViewHostApi.setUp(messenger, messageChannelSuffix, this);
+  }
+
+  /** Commands go through InAppWebViewHostApi; the old channel only sends events. */
+  @Override
+  public void onMethodCall(@NonNull MethodCall call, @NonNull MethodChannel.Result result) {
+    result.notImplemented();
   }
 
   @Override
-  public void onMethodCall(@NonNull MethodCall call, @NonNull final MethodChannel.Result result) {
-    WebViewChannelDelegateMethods method = null;
+  public void loadUrl(@NonNull InAppWebViewApi.AndroidURLRequest urlRequest) {
     try {
-      method = WebViewChannelDelegateMethods.valueOf(call.method);
-    } catch (IllegalArgumentException e) {
-      result.notImplemented();
-      return;
+      if (webView != null) {
+        String url = urlRequest.getUrl();
+        if (url == null) {
+          url = "about:blank";
+        }
+        webView.loadUrl(new URLRequest(url, urlRequest.getMethod(), urlRequest.getBody(), urlRequest.getHeaders()));
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
     }
-    switch (method) {
-      case getUrl:
-        result.success((webView != null) ? webView.getUrl() : null);
-        break;
-      case getTitle:
-        result.success((webView != null) ? webView.getTitle() : null);
-        break;
-      case getProgress:
-        result.success((webView != null) ? webView.getProgress() : null);
-        break;
-      case loadUrl:
-        if (webView != null) {
-          Map<String, Object> urlRequest = (Map<String, Object>) call.argument("urlRequest");
-          webView.loadUrl(URLRequest.fromMap(urlRequest));
+  }
+
+  @Override
+  public void postUrl(@NonNull String url, @NonNull byte[] postData) {
+    try {
+      if (webView != null) {
+        webView.postUrl(url, postData);
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void loadData(@NonNull String data, @NonNull String mimeType, @NonNull String encoding,
+                       @NonNull String baseUrl, @NonNull String historyUrl) {
+    try {
+      if (webView != null) {
+        webView.loadDataWithBaseURL(baseUrl, data, mimeType, encoding, historyUrl);
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void loadFile(@NonNull String assetFilePath) {
+    try {
+      if (webView != null) {
+        try {
+          webView.loadFile(assetFilePath);
+        } catch (IOException e) {
+          e.printStackTrace();
+          throw new InAppWebViewApi.FlutterError(LOG_TAG, e.getMessage(), null);
         }
-        result.success(true);
-        break;
-      case postUrl:
-        if (webView != null) {
-          String url = (String) call.argument("url");
-          byte[] postData = (byte[]) call.argument("postData");
-          webView.postUrl(url, postData);
-        }
-        result.success(true);
-        break;
-      case loadData:
-        if (webView != null) {
-          String data = (String) call.argument("data");
-          String mimeType = (String) call.argument("mimeType");
-          String encoding = (String) call.argument("encoding");
-          String baseUrl = (String) call.argument("baseUrl");
-          String historyUrl = (String) call.argument("historyUrl");
-          webView.loadDataWithBaseURL(baseUrl, data, mimeType, encoding, historyUrl);
-        }
-        result.success(true);
-        break;
-      case loadFile:
-        if (webView != null) {
-          String assetFilePath = (String) call.argument("assetFilePath");
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void reload() {
+    try {
+      if (webView != null) {
+        webView.reload();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void goBack() {
+    try {
+      if (webView != null) {
+        webView.goBack();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void goForward() {
+    try {
+      if (webView != null) {
+        webView.goForward();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void goBackOrForward(@NonNull Long steps) {
+    try {
+      if (webView != null) {
+        webView.goBackOrForward(steps.intValue());
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean canGoBack() {
+    try {
+      return (webView != null) && webView.canGoBack();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean canGoForward() {
+    try {
+      return (webView != null) && webView.canGoForward();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean canGoBackOrForward(@NonNull Long steps) {
+    try {
+      return (webView != null) && webView.canGoBackOrForward(steps.intValue());
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void stopLoading() {
+    try {
+      if (webView != null) {
+        webView.stopLoading();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean isLoading() {
+    try {
+      return (webView != null) && webView.isLoading();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public String getUrl() {
+    try {
+      return (webView != null) ? webView.getUrl() : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public String getTitle() {
+    try {
+      return (webView != null) ? webView.getTitle() : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public Long getProgress() {
+    try {
+      return (webView != null) ? Long.valueOf(webView.getProgress()) : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public String getOriginalUrl() {
+    try {
+      return (webView != null) ? webView.getOriginalUrl() : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public Map<String, Object> getCopyBackForwardList() {
+    try {
+      return (webView != null) ? webView.getCopyBackForwardList() : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void clearHistory() {
+    try {
+      if (webView != null) {
+        webView.clearHistory();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public byte[] saveState() {
+    try {
+      return (webView != null) ? webView.saveState() : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean restoreState(@Nullable byte[] state) {
+    try {
+      return (webView != null) && webView.restoreState(state);
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public Map<String, Object> getCertificate() {
+    try {
+      return (webView != null) ? SslCertificateExt.toMap(webView.getCertificate()) : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void isSecureContext(@NonNull final InAppWebViewApi.Result<Boolean> result) {
+    try {
+      if (webView != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        webView.isSecureContext(new ValueCallback<Boolean>() {
+          @Override
+          public void onReceiveValue(Boolean value) {
+            result.success(value);
+          }
+        });
+      } else {
+        result.success(false);
+      }
+    } catch (RuntimeException e) {
+      result.error(asFlutterError(e));
+    }
+  }
+
+  @Override
+  public void clearSslPreferences() {
+    try {
+      if (webView != null) {
+        webView.clearSslPreferences();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void clearFormData() {
+    try {
+      if (webView != null) {
+        webView.clearFormData();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void evaluateJavascript(@NonNull String source, @Nullable Map<String, Object> contentWorld,
+                                 @NonNull final InAppWebViewApi.NullableResult<String> result) {
+    try {
+      if (webView != null) {
+        webView.evaluateJavascript(source, ContentWorld.fromMap(contentWorld), new ValueCallback<String>() {
+          @Override
+          public void onReceiveValue(String value) {
+            result.success(value);
+          }
+        });
+      } else {
+        result.success(null);
+      }
+    } catch (RuntimeException e) {
+      result.error(asFlutterError(e));
+    }
+  }
+
+  @Override
+  public void callAsyncJavaScript(@NonNull String functionBody, @NonNull Map<String, Object> arguments,
+                                  @Nullable Map<String, Object> contentWorld,
+                                  @NonNull final InAppWebViewApi.NullableResult<String> result) {
+    try {
+      if (webView != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        webView.callAsyncJavaScript(functionBody, PigeonValues.restoreMap(arguments),
+                ContentWorld.fromMap(contentWorld), new ValueCallback<String>() {
+                  @Override
+                  public void onReceiveValue(String value) {
+                    result.success(value);
+                  }
+                });
+      } else {
+        result.success(null);
+      }
+    } catch (RuntimeException e) {
+      result.error(asFlutterError(e));
+    }
+  }
+
+  @Override
+  public void injectJavascriptFileFromUrl(@NonNull String urlFile,
+                                          @Nullable Map<String, Object> scriptHtmlTagAttributes) {
+    try {
+      if (webView != null) {
+        webView.injectJavascriptFileFromUrl(urlFile, PigeonValues.restoreNullableMap(scriptHtmlTagAttributes));
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void injectCSSCode(@NonNull String source) {
+    try {
+      if (webView != null) {
+        webView.injectCSSCode(source);
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void injectCSSFileFromUrl(@NonNull String urlFile,
+                                   @Nullable Map<String, Object> cssLinkHtmlTagAttributes) {
+    try {
+      if (webView != null) {
+        webView.injectCSSFileFromUrl(urlFile, PigeonValues.restoreNullableMap(cssLinkHtmlTagAttributes));
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void addUserScript(@NonNull Map<String, Object> userScript) {
+    try {
+      if (webView != null && webView.getUserContentController() != null) {
+        webView.getUserContentController().addUserOnlyScript(UserScript.fromMap(PigeonValues.restoreMap(userScript)));
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void removeUserScript(@NonNull Map<String, Object> userScript, @NonNull Long index) {
+    try {
+      if (webView != null && webView.getUserContentController() != null) {
+        UserScript script = UserScript.fromMap(PigeonValues.restoreMap(userScript));
+        webView.getUserContentController().removeUserOnlyScriptAt(index.intValue(), script.getInjectionTime());
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void removeUserScriptsByGroupName(@NonNull String groupName) {
+    try {
+      if (webView != null && webView.getUserContentController() != null) {
+        webView.getUserContentController().removeUserOnlyScriptsByGroupName(groupName);
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void removeAllUserScripts() {
+    try {
+      if (webView != null && webView.getUserContentController() != null) {
+        webView.getUserContentController().removeAllUserOnlyScripts();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public Map<String, Object> createWebMessageChannel() {
+    try {
+      if (webView != null && webView instanceof InAppWebView
+              && WebViewFeature.isFeatureSupported(WebViewFeature.CREATE_WEB_MESSAGE_CHANNEL)) {
+        return webView.createCompatWebMessageChannel().toMap();
+      }
+      return null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void addWebMessageListener(@NonNull Map<String, Object> webMessageListenerMap) {
+    try {
+      if (webView != null) {
+        WebMessageListener webMessageListener = WebMessageListener.fromMap(webView, webView.getPlugin().messenger,
+                PigeonValues.restoreMap(webMessageListenerMap));
+        if (webView instanceof InAppWebView && WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
           try {
-            webView.loadFile(assetFilePath);
-          } catch (IOException e) {
-            e.printStackTrace();
-            result.error(LOG_TAG, e.getMessage(), null);
-            return;
+            webView.addWebMessageListener(webMessageListener);
+          } catch (Exception e) {
+            throw new InAppWebViewApi.FlutterError(LOG_TAG, e.getMessage(), null);
           }
         }
-        result.success(true);
-        break;
-      case evaluateJavascript:
-        if (webView != null) {
-          String source = (String) call.argument("source");
-          Map<String, Object> contentWorldMap = (Map<String, Object>) call.argument("contentWorld");
-          ContentWorld contentWorld = ContentWorld.fromMap(contentWorldMap);
-          webView.evaluateJavascript(source, contentWorld, new ValueCallback<String>() {
-            @Override
-            public void onReceiveValue(String value) {
-              result.success(value);
-            }
-          });
-        } else {
-          result.success(null);
-        }
-        break;
-      case injectJavascriptFileFromUrl:
-        if (webView != null) {
-          String urlFile = (String) call.argument("urlFile");
-          Map<String, Object> scriptHtmlTagAttributes = (Map<String, Object>) call.argument("scriptHtmlTagAttributes");
-          webView.injectJavascriptFileFromUrl(urlFile, scriptHtmlTagAttributes);
-        }
-        result.success(true);
-        break;
-      case injectCSSCode:
-        if (webView != null) {
-          String source = (String) call.argument("source");
-          webView.injectCSSCode(source);
-        }
-        result.success(true);
-        break;
-      case injectCSSFileFromUrl:
-        if (webView != null) {
-          String urlFile = (String) call.argument("urlFile");
-          Map<String, Object> cssLinkHtmlTagAttributes = (Map<String, Object>) call.argument("cssLinkHtmlTagAttributes");
-          webView.injectCSSFileFromUrl(urlFile, cssLinkHtmlTagAttributes);
-        }
-        result.success(true);
-        break;
-      case reload:
-        if (webView != null)
-          webView.reload();
-        result.success(true);
-        break;
-      case goBack:
-        if (webView != null)
-          webView.goBack();
-        result.success(true);
-        break;
-      case canGoBack:
-        result.success((webView != null) && webView.canGoBack());
-        break;
-      case goForward:
-        if (webView != null)
-          webView.goForward();
-        result.success(true);
-        break;
-      case canGoForward:
-        result.success((webView != null) && webView.canGoForward());
-        break;
-      case goBackOrForward:
-        if (webView != null)
-          webView.goBackOrForward((Integer) call.argument("steps"));
-        result.success(true);
-        break;
-      case canGoBackOrForward:
-        result.success((webView != null) && webView.canGoBackOrForward((Integer) call.argument("steps")));
-        break;
-      case stopLoading:
-        if (webView != null)
-          webView.stopLoading();
-        result.success(true);
-        break;
-      case isLoading:
-        result.success((webView != null) && webView.isLoading());
-        break;
-      case takeScreenshot:
-        if (webView != null) {
-          Map<String, Object> screenshotConfiguration = (Map<String, Object>) call.argument("screenshotConfiguration");
-          webView.takeScreenshot(screenshotConfiguration, result);
-        } else
-          result.success(null);
-        break;
-      case setSettings:
-        if (webView != null && webView.getInAppBrowserDelegate() instanceof InAppBrowserActivity) {
-          InAppBrowserActivity inAppBrowserActivity = (InAppBrowserActivity) webView.getInAppBrowserDelegate();
-          InAppBrowserSettings inAppBrowserSettings = new InAppBrowserSettings();
-          HashMap<String, Object> inAppBrowserSettingsMap = (HashMap<String, Object>) call.argument("settings");
-          inAppBrowserSettings.parse(inAppBrowserSettingsMap);
-          inAppBrowserActivity.setSettings(inAppBrowserSettings, inAppBrowserSettingsMap);
-        } else if (webView != null) {
-          InAppWebViewSettings inAppWebViewSettings = new InAppWebViewSettings();
-          HashMap<String, Object> inAppWebViewSettingsMap = (HashMap<String, Object>) call.argument("settings");
-          inAppWebViewSettings.parse(inAppWebViewSettingsMap);
-          webView.setSettings(inAppWebViewSettings, inAppWebViewSettingsMap);
-        }
-        result.success(true);
-        break;
-      case getSettings:
-        if (webView != null && webView.getInAppBrowserDelegate() instanceof InAppBrowserActivity) {
-          InAppBrowserActivity inAppBrowserActivity = (InAppBrowserActivity) webView.getInAppBrowserDelegate();
-          result.success(inAppBrowserActivity.getCustomSettingsMap());
-        } else {
-          result.success((webView != null) ? webView.getCustomSettingsMap() : null);
-        }
-        break;
-      case getCopyBackForwardList:
-        result.success((webView != null) ? webView.getCopyBackForwardList() : null);
-        break;
-      case startSafeBrowsing:
-        if (webView != null && WebViewFeature.isFeatureSupported(WebViewFeature.START_SAFE_BROWSING)) {
-          WebViewCompat.startSafeBrowsing(webView.getContext(), new ValueCallback<Boolean>() {
-            @Override
-            public void onReceiveValue(Boolean success) {
-              result.success(success);
-            }
-          });
-        } else {
-          result.success(false);
-        }
-        break;
-      case clearCache:
-        if (webView != null)
-          webView.clearAllCache();
-        result.success(true);
-        break;
-      case clearSslPreferences:
-        if (webView != null)
-          webView.clearSslPreferences();
-        result.success(true);
-        break;
-      case findAll:
-        if (webView != null) {
-          String find = (String) call.argument("find");
-          webView.findAllAsync(find);
-        }
-        result.success(true);
-        break;
-      case findNext:
-        if (webView != null) {
-          Boolean forward = (Boolean) call.argument("forward");
-          webView.findNext(forward);
-        }
-        result.success(true);
-        break;
-      case clearMatches:
-        if (webView != null) {
-          webView.clearMatches();
-        }
-        result.success(true);
-        break;
-      case scrollTo:
-        if (webView != null) {
-          Integer x = (Integer) call.argument("x");
-          Integer y = (Integer) call.argument("y");
-          Boolean animated = (Boolean) call.argument("animated");
-          webView.scrollTo(x, y, animated);
-        }
-        result.success(true);
-        break;
-      case scrollBy:
-        if (webView != null) {
-          Integer x = (Integer) call.argument("x");
-          Integer y = (Integer) call.argument("y");
-          Boolean animated = (Boolean) call.argument("animated");
-          webView.scrollBy(x, y, animated);
-        }
-        result.success(true);
-        break;
-      case pause:
-        if (webView != null) {
-          webView.onPause();
-        }
-        result.success(true);
-        break;
-      case resume:
-        if (webView != null) {
-          webView.onResume();
-        }
-        result.success(true);
-        break;
-      case pauseTimers:
-        if (webView != null) {
-          webView.pauseTimers();
-        }
-        result.success(true);
-        break;
-      case resumeTimers:
-        if (webView != null) {
-          webView.resumeTimers();
-        }
-        result.success(true);
-        break;
-      case printCurrentPage:
-        if (webView != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-          PrintJobSettings settings = new PrintJobSettings();
-          Map<String, Object> settingsMap = (Map<String, Object>) call.argument("settings");
-          if (settingsMap != null) {
-            settings.parse(settingsMap);
-          }
-          result.success(webView.printCurrentPage(settings));
-        } else {
-          result.success(null);
-        }
-        break;
-      case getContentHeight:
-        if (webView instanceof InAppWebView) {
-          result.success(webView.getContentHeight());
-        } else {
-          result.success(null);
-        }
-        break;
-      case getContentWidth:
-        if (webView instanceof InAppWebView) {
-          webView.getContentWidth(new ValueCallback<Integer>() {
-            @Override
-            public void onReceiveValue(@Nullable Integer contentWidth) {
-              result.success(contentWidth);
-            }
-          });
-        } else {
-          result.success(null);
-        }
-        break;
-      case zoomBy:
-        if (webView != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-          double zoomFactor = (double) call.argument("zoomFactor");
-          webView.zoomBy((float) zoomFactor);
-        }
-        result.success(true);
-        break;
-      case getOriginalUrl:
-        result.success((webView != null) ? webView.getOriginalUrl() : null);
-        break;
-      case getZoomScale:
-        if (webView instanceof InAppWebView) {
-          result.success(webView.getZoomScale());
-        } else {
-          result.success(null);
-        }
-        break;
-      case getSelectedText:
-        if ((webView instanceof InAppWebView && Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT)) {
-          webView.getSelectedText(new ValueCallback<String>() {
-            @Override
-            public void onReceiveValue(String value) {
-              result.success(value);
-            }
-          });
-        } else {
-          result.success(null);
-        }
-        break;
-      case getHitTestResult:
-        if (webView instanceof InAppWebView) {
-          result.success(HitTestResult.fromWebViewHitTestResult(webView.getHitTestResult()).toMap());
-        } else {
-          result.success(null);
-        }
-        break;
-      case pageDown:
-        if (webView != null) {
-          boolean bottom = (boolean) call.argument("bottom");
-          result.success(webView.pageDown(bottom));
-        } else {
-          result.success(false);
-        }
-        break;
-      case pageUp:
-        if (webView != null) {
-          boolean top = (boolean) call.argument("top");
-          result.success(webView.pageUp(top));
-        } else {
-          result.success(false);
-        }
-        break;
-      case saveWebArchive:
-        if (webView != null) {
-          String filePath = (String) call.argument("filePath");
-          boolean autoname = (boolean) call.argument("autoname");
-          webView.saveWebArchive(filePath, autoname, new ValueCallback<String>() {
-            @Override
-            public void onReceiveValue(String value) {
-              result.success(value);
-            }
-          });
-        } else {
-          result.success(null);
-        }
-        break;
-      case zoomIn:
-        if (webView != null) {
-          result.success(webView.zoomIn());
-        } else {
-          result.success(false);
-        }
-        break;
-      case zoomOut:
-        if (webView != null) {
-          result.success(webView.zoomOut());
-        } else {
-          result.success(false);
-        }
-        break;
-      case clearFocus:
-        if (webView != null) {
-          webView.clearFocus();
-        }
-        result.success(true);
-        break;
-      case requestFocus:
-        if (webView != null) {
-          boolean resultValue = false;
-          Integer direction = (Integer) call.argument("direction");
-          InAppWebViewRect previouslyFocusedRect = InAppWebViewRect.fromMap((Map<String, Object>) call.argument("previouslyFocusedRect"));
-          if (direction != null && previouslyFocusedRect != null) {
-            resultValue = webView.requestFocus(direction, previouslyFocusedRect.toRect());
-          } else if (direction != null) {
-            resultValue = webView.requestFocus(direction);
-          } else {
-            resultValue = webView.requestFocus();
-          }
-          result.success(resultValue);
-        } else {
-          result.success(false);
-        }
-        break;
-      case setContextMenu:
-        if (webView != null) {
-          Map<String, Object> contextMenu = (Map<String, Object>) call.argument("contextMenu");
-          webView.setContextMenu(contextMenu);
-        }
-        result.success(true);
-        break;
-      case requestFocusNodeHref:
-        if (webView != null) {
-          result.success(webView.requestFocusNodeHref());
-        } else {
-          result.success(null);
-        }
-        break;
-      case requestImageRef:
-        if (webView != null) {
-          result.success(webView.requestImageRef());
-        } else {
-          result.success(null);
-        }
-        break;
-      case getScrollX:
-        if (webView != null) {
-          result.success(webView.getScrollX());
-        } else {
-          result.success(null);
-        }
-        break;
-      case getScrollY:
-        if (webView != null) {
-          result.success(webView.getScrollY());
-        } else {
-          result.success(null);
-        }
-        break;
-      case getCertificate:
-        if (webView != null) {
-          result.success(SslCertificateExt.toMap(webView.getCertificate()));
-        } else {
-          result.success(null);
-        }
-        break;
-      case clearHistory:
-        if (webView != null) {
-          webView.clearHistory();
-        }
-        result.success(true);
-        break;
-      case addUserScript:
-        if (webView != null && webView.getUserContentController() != null) {
-          Map<String, Object> userScriptMap = (Map<String, Object>) call.argument("userScript");
-          UserScript userScript = UserScript.fromMap(userScriptMap);
-          result.success(webView.getUserContentController().addUserOnlyScript(userScript));
-        } else {
-          result.success(false);
-        }
-        break;
-      case removeUserScript:
-        if (webView != null && webView.getUserContentController() != null) {
-          Integer index = (Integer) call.argument("index");
-          Map<String, Object> userScriptMap = (Map<String, Object>) call.argument("userScript");
-          UserScript userScript = UserScript.fromMap(userScriptMap);
-          result.success(webView.getUserContentController().removeUserOnlyScriptAt(index, userScript.getInjectionTime()));
-        } else {
-          result.success(false);
-        }
-        break;
-      case removeUserScriptsByGroupName:
-        if (webView != null && webView.getUserContentController() != null) {
-          String groupName = (String) call.argument("groupName");
-          webView.getUserContentController().removeUserOnlyScriptsByGroupName(groupName);
-        }
-        result.success(true);
-        break;
-      case removeAllUserScripts:
-        if (webView != null && webView.getUserContentController() != null) {
-          webView.getUserContentController().removeAllUserOnlyScripts();
-        }
-        result.success(true);
-        break;
-      case callAsyncJavaScript:
-        if (webView != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-          String functionBody = (String) call.argument("functionBody");
-          Map<String, Object> functionArguments = (Map<String, Object>) call.argument("arguments");
-          Map<String, Object> contentWorldMap = (Map<String, Object>) call.argument("contentWorld");
-          ContentWorld contentWorld = ContentWorld.fromMap(contentWorldMap);
-          webView.callAsyncJavaScript(functionBody, functionArguments, contentWorld, new ValueCallback<String>() {
-            @Override
-            public void onReceiveValue(String value) {
-              result.success(value);
-            }
-          });
-        } else {
-          result.success(null);
-        }
-        break;
-      case isSecureContext:
-        if (webView != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-          webView.isSecureContext(new ValueCallback<Boolean>() {
-            @Override
-            public void onReceiveValue(Boolean value) {
-              result.success(value);
-            }
-          });
-        } else {
-          result.success(false);
-        }
-        break;
-      case createWebMessageChannel:
-        if (webView != null) {
-          if (webView instanceof InAppWebView && WebViewFeature.isFeatureSupported(WebViewFeature.CREATE_WEB_MESSAGE_CHANNEL)) {
-            result.success(webView.createCompatWebMessageChannel().toMap());
-          } else {
-            result.success(null);
-          }
-        } else {
-          result.success(null);
-        }
-        break;
-      case postWebMessage:
-        if (webView != null && WebViewFeature.isFeatureSupported(WebViewFeature.POST_WEB_MESSAGE)) {
-          WebMessageCompatExt message = WebMessageCompatExt.fromMap((Map<String, Object>) call.argument("message"));
-          String targetOrigin = (String) call.argument("targetOrigin");
-          List<WebMessagePortCompat> compatPorts = new ArrayList<>();
-          List<WebMessagePortCompatExt> portsExt = message.getPorts();
-          if (portsExt != null) {
-            for (WebMessagePortCompatExt portExt : portsExt) {
-              WebMessageChannel webMessageChannel = webView.getWebMessageChannels().get(portExt.getWebMessageChannelId());
-              if (webMessageChannel != null) {
-                if (webView instanceof InAppWebView) {
-                  compatPorts.add(webMessageChannel.compatPorts.get(portExt.getIndex()));
-                }
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void postWebMessage(@NonNull Map<String, Object> messageMap, @NonNull String targetOrigin) {
+    try {
+      if (webView != null && WebViewFeature.isFeatureSupported(WebViewFeature.POST_WEB_MESSAGE)) {
+        WebMessageCompatExt message = WebMessageCompatExt.fromMap(PigeonValues.restoreMap(messageMap));
+        List<WebMessagePortCompat> compatPorts = new ArrayList<>();
+        List<WebMessagePortCompatExt> portsExt = message.getPorts();
+        if (portsExt != null) {
+          for (WebMessagePortCompatExt portExt : portsExt) {
+            WebMessageChannel webMessageChannel = webView.getWebMessageChannels().get(portExt.getWebMessageChannelId());
+            if (webMessageChannel != null) {
+              if (webView instanceof InAppWebView) {
+                compatPorts.add(webMessageChannel.compatPorts.get(portExt.getIndex()));
               }
             }
           }
-          Object data = message.getData();
-          if (webView instanceof InAppWebView) {
-            try {
-              if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_ARRAY_BUFFER) && data != null &&
-                      message.getType() == WebMessageCompat.TYPE_ARRAY_BUFFER) {
-                WebViewCompat.postWebMessage((WebView) webView,
-                        new WebMessageCompat((byte[]) data, compatPorts.toArray(new WebMessagePortCompat[0])),
-                        Uri.parse(targetOrigin));
-              } else {
-                WebViewCompat.postWebMessage((WebView) webView,
-                        new WebMessageCompat(data != null ? data.toString() : null, compatPorts.toArray(new WebMessagePortCompat[0])),
-                        Uri.parse(targetOrigin));
-              }
-              result.success(true);
-            } catch (Exception e) {
-              result.error(LOG_TAG, e.getMessage(), null);
+        }
+        Object data = message.getData();
+        if (webView instanceof InAppWebView) {
+          try {
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_ARRAY_BUFFER) && data != null &&
+                    message.getType() == WebMessageCompat.TYPE_ARRAY_BUFFER) {
+              WebViewCompat.postWebMessage((WebView) webView,
+                      new WebMessageCompat((byte[]) data, compatPorts.toArray(new WebMessagePortCompat[0])),
+                      Uri.parse(targetOrigin));
+            } else {
+              WebViewCompat.postWebMessage((WebView) webView,
+                      new WebMessageCompat(data != null ? data.toString() : null, compatPorts.toArray(new WebMessagePortCompat[0])),
+                      Uri.parse(targetOrigin));
             }
+          } catch (Exception e) {
+            throw new InAppWebViewApi.FlutterError(LOG_TAG, e.getMessage(), null);
           }
-        } else {
-          result.success(true);
         }
-        break;
-      case addWebMessageListener:
-        if (webView != null) {
-          Map<String, Object> webMessageListenerMap = (Map<String, Object>) call.argument("webMessageListener");
-          WebMessageListener webMessageListener = WebMessageListener.fromMap(webView, webView.getPlugin().messenger, webMessageListenerMap);
-          if (webView instanceof InAppWebView && WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
-            try {
-              webView.addWebMessageListener(webMessageListener);
-              result.success(true);
-            } catch (Exception e) {
-              result.error(LOG_TAG, e.getMessage(), null);
-            }
-          } else {
-            result.success(true);
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void setContextMenu(@Nullable Map<String, Object> contextMenu) {
+    try {
+      if (webView != null) {
+        webView.setContextMenu(PigeonValues.restoreNullableMap(contextMenu));
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public InAppWebViewApi.AndroidRequestFocusNodeHrefResult requestFocusNodeHref() {
+    try {
+      if (webView == null) {
+        return null;
+      }
+      Map<String, Object> map = webView.requestFocusNodeHref();
+      return new InAppWebViewApi.AndroidRequestFocusNodeHrefResult.Builder()
+              .setUrl((String) map.get("url"))
+              .setTitle((String) map.get("title"))
+              .setSrc((String) map.get("src"))
+              .build();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public InAppWebViewApi.AndroidRequestImageRefResult requestImageRef() {
+    try {
+      if (webView == null) {
+        return null;
+      }
+      Map<String, Object> map = webView.requestImageRef();
+      return new InAppWebViewApi.AndroidRequestImageRefResult.Builder()
+              .setUrl((String) map.get("url"))
+              .build();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public InAppWebViewApi.AndroidHitTestResult getHitTestResult() {
+    try {
+      if (webView == null) {
+        return null;
+      }
+      // A null native result used to fail with a NullPointerException (code "error"): keep it.
+      HitTestResult hitTestResult = HitTestResult.fromWebViewHitTestResult(webView.getHitTestResult());
+      return new InAppWebViewApi.AndroidHitTestResult.Builder()
+              .setType((long) hitTestResult.getType())
+              .setExtra(hitTestResult.getExtra())
+              .build();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void getSelectedText(@NonNull final InAppWebViewApi.NullableResult<String> result) {
+    try {
+      if (webView != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+        webView.getSelectedText(new ValueCallback<String>() {
+          @Override
+          public void onReceiveValue(String value) {
+            result.success(value);
           }
-        } else {
-          result.success(true);
+        });
+      } else {
+        result.success(null);
+      }
+    } catch (RuntimeException e) {
+      result.error(asFlutterError(e));
+    }
+  }
+
+  // The old channel turned an uncaught RuntimeException into the code "error".
+  @NonNull
+  private static InAppWebViewApi.FlutterError asFlutterError(@NonNull RuntimeException e) {
+    if (e instanceof InAppWebViewApi.FlutterError) {
+      return (InAppWebViewApi.FlutterError) e;
+    }
+    Log.e(LOG_TAG, "Failed to handle a WebView command", e);
+    return new InAppWebViewApi.FlutterError("error", e.getMessage(), null);
+  }
+
+  @Override
+  public void scrollTo(@NonNull Long x, @NonNull Long y, @NonNull Boolean animated) {
+    try {
+      if (webView != null) {
+        webView.scrollTo(x.intValue(), y.intValue(), animated);
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void scrollBy(@NonNull Long x, @NonNull Long y, @NonNull Boolean animated) {
+    try {
+      if (webView != null) {
+        webView.scrollBy(x.intValue(), y.intValue(), animated);
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public Long getScrollX() {
+    try {
+      return (webView != null) ? Long.valueOf(webView.getScrollX()) : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public Long getScrollY() {
+    try {
+      return (webView != null) ? Long.valueOf(webView.getScrollY()) : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public Long getContentHeight() {
+    try {
+      return (webView != null) ? Long.valueOf(webView.getContentHeight()) : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void getContentWidth(@NonNull final InAppWebViewApi.NullableResult<Long> result) {
+    try {
+      if (webView != null) {
+        webView.getContentWidth(new ValueCallback<Integer>() {
+          @Override
+          public void onReceiveValue(@Nullable Integer contentWidth) {
+            result.success(contentWidth != null ? Long.valueOf(contentWidth) : null);
+          }
+        });
+      } else {
+        result.success(null);
+      }
+    } catch (RuntimeException e) {
+      result.error(asFlutterError(e));
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean canScrollVertically() {
+    try {
+      return (webView != null) && webView.canScrollVertically();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean canScrollHorizontally() {
+    try {
+      return (webView != null) && webView.canScrollHorizontally();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void zoomBy(@NonNull Double zoomFactor) {
+    try {
+      if (webView != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        webView.zoomBy(zoomFactor.floatValue());
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean zoomIn() {
+    try {
+      return (webView != null) && webView.zoomIn();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean zoomOut() {
+    try {
+      return (webView != null) && webView.zoomOut();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public Double getZoomScale() {
+    try {
+      return (webView != null) ? Double.valueOf(webView.getZoomScale()) : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean pageUp(@NonNull Boolean top) {
+    try {
+      return (webView != null) && webView.pageUp(top);
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean pageDown(@NonNull Boolean bottom) {
+    try {
+      return (webView != null) && webView.pageDown(bottom);
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void pause() {
+    try {
+      if (webView != null) {
+        webView.onPause();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void resume() {
+    try {
+      if (webView != null) {
+        webView.onResume();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void pauseTimers() {
+    try {
+      if (webView != null) {
+        webView.pauseTimers();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void resumeTimers() {
+    try {
+      if (webView != null) {
+        webView.resumeTimers();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void takeScreenshot(@Nullable Map<String, Object> screenshotConfiguration,
+                             @NonNull final InAppWebViewApi.NullableResult<byte[]> result) {
+    try {
+      if (webView != null) {
+        webView.takeScreenshot(PigeonValues.restoreNullableMap(screenshotConfiguration), new ValueCallback<byte[]>() {
+          @Override
+          public void onReceiveValue(byte[] value) {
+            result.success(value);
+          }
+        });
+      } else {
+        result.success(null);
+      }
+    } catch (RuntimeException e) {
+      result.error(asFlutterError(e));
+    }
+  }
+
+  @Nullable
+  @Override
+  public String printCurrentPage(@Nullable Map<String, Object> settingsMap) {
+    try {
+      if (webView != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        PrintJobSettings settings = new PrintJobSettings();
+        if (settingsMap != null) {
+          settings.parse(PigeonValues.restoreMap(settingsMap));
         }
-        break;
-      case canScrollVertically:
-        if (webView != null) {
-          result.success(webView.canScrollVertically());
-        } else {
-          result.success(false);
-        }
-        break;
-      case canScrollHorizontally:
-        if (webView != null) {
-          result.success(webView.canScrollHorizontally());
-        } else {
-          result.success(false);
-        }
-        break;
-      case isInFullscreen:
-        if (webView != null) {
-          result.success(webView.isInFullscreen());
-        } else {
-          result.success(false);
-        }
-        break;
-      case clearFormData:
-        if (webView != null) {
-          webView.clearFormData();
-        }
-        result.success(true);
-      case hideInputMethod:
-        if (webView != null) {
-          webView.hideInputMethod();
-          result.success(true);
-        } else {
-          result.success(false);
-        }
-        break;
-      case showInputMethod:
-        if (webView != null) {
-          webView.showInputMethod();
-          result.success(true);
-        } else {
-          result.success(false);
-        }
-        break;
-      case saveState:
-        if (webView != null) {
-          result.success(webView.saveState());
-        } else {
-          result.success(null);
-        }
-        break;
-      case restoreState:
-        if (webView != null) {
-          byte[] state = (byte[]) call.argument("state");
-          result.success(webView.restoreState(state));
-        } else {
-          result.success(false);
-        }
-        break;
+        return webView.printCurrentPage(settings);
+      }
+      return null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void saveWebArchive(@NonNull String filePath, @NonNull Boolean autoname,
+                             @NonNull final InAppWebViewApi.NullableResult<String> result) {
+    try {
+      if (webView != null) {
+        webView.saveWebArchive(filePath, autoname, new ValueCallback<String>() {
+          @Override
+          public void onReceiveValue(String value) {
+            result.success(value);
+          }
+        });
+      } else {
+        result.success(null);
+      }
+    } catch (RuntimeException e) {
+      result.error(asFlutterError(e));
+    }
+  }
+
+  @Override
+  public void clearFocus() {
+    try {
+      if (webView != null) {
+        webView.clearFocus();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean requestFocus(@Nullable Long direction, @Nullable Map<String, Object> previouslyFocusedRectMap) {
+    try {
+      if (webView == null) {
+        return false;
+      }
+      InAppWebViewRect previouslyFocusedRect = InAppWebViewRect.fromMap(previouslyFocusedRectMap);
+      if (direction != null && previouslyFocusedRect != null) {
+        return webView.requestFocus(direction.intValue(), previouslyFocusedRect.toRect());
+      } else if (direction != null) {
+        return webView.requestFocus(direction.intValue());
+      }
+      return webView.requestFocus();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void showInputMethod() {
+    try {
+      if (webView != null) {
+        webView.showInputMethod();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void hideInputMethod() {
+    try {
+      if (webView != null) {
+        webView.hideInputMethod();
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @NonNull
+  @Override
+  public Boolean isInFullscreen() {
+    try {
+      return (webView != null) && webView.isInFullscreen();
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Nullable
+  @Override
+  public Map<String, Object> getSettings() {
+    try {
+      if (webView != null && webView.getInAppBrowserDelegate() instanceof InAppBrowserActivity) {
+        InAppBrowserActivity inAppBrowserActivity = (InAppBrowserActivity) webView.getInAppBrowserDelegate();
+        return inAppBrowserActivity.getCustomSettingsMap();
+      }
+      return (webView != null) ? webView.getCustomSettingsMap() : null;
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void setSettings(@NonNull Map<String, Object> settings) {
+    try {
+      if (webView != null && webView.getInAppBrowserDelegate() instanceof InAppBrowserActivity) {
+        InAppBrowserActivity inAppBrowserActivity = (InAppBrowserActivity) webView.getInAppBrowserDelegate();
+        InAppBrowserSettings inAppBrowserSettings = new InAppBrowserSettings();
+        HashMap<String, Object> inAppBrowserSettingsMap = PigeonValues.restoreMap(settings);
+        inAppBrowserSettings.parse(inAppBrowserSettingsMap);
+        inAppBrowserActivity.setSettings(inAppBrowserSettings, inAppBrowserSettingsMap);
+      } else if (webView != null) {
+        InAppWebViewSettings inAppWebViewSettings = new InAppWebViewSettings();
+        HashMap<String, Object> inAppWebViewSettingsMap = PigeonValues.restoreMap(settings);
+        inAppWebViewSettings.parse(inAppWebViewSettingsMap);
+        webView.setSettings(inAppWebViewSettings, inAppWebViewSettingsMap);
+      }
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void startSafeBrowsing(@NonNull final InAppWebViewApi.Result<Boolean> result) {
+    try {
+      if (webView != null && WebViewFeature.isFeatureSupported(WebViewFeature.START_SAFE_BROWSING)) {
+        WebViewCompat.startSafeBrowsing(webView.getContext(), new ValueCallback<Boolean>() {
+          @Override
+          public void onReceiveValue(Boolean success) {
+            result.success(success);
+          }
+        });
+      } else {
+        result.success(false);
+      }
+    } catch (RuntimeException e) {
+      result.error(asFlutterError(e));
     }
   }
 
@@ -1347,6 +1688,10 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl {
 
   @Override
   public void dispose() {
+    if (messenger != null) {
+      InAppWebViewApi.InAppWebViewHostApi.setUp(messenger, messageChannelSuffix, null);
+      messenger = null;
+    }
     super.dispose();
     webView = null;
   }

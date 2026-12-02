@@ -9,11 +9,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
 import '../pigeon/android_pigeon_channel.dart';
+import '../pigeon/in_app_webview_api.g.dart' as pigeon;
+import '../pigeon/in_app_webview_manager_api.g.dart' as pigeon;
 import '../in_app_browser/in_app_browser.dart';
 import '../print_job/main.dart';
 import '../web_message/main.dart';
 import '../web_storage/web_storage.dart';
-import '_static_channel.dart';
 import 'headless_in_app_webview.dart';
 
 ///Controls a WebView, such as an [InAppWebView] widget instance, a [AndroidHeadlessInAppWebView] instance or [AndroidInAppBrowser] WebView instance.
@@ -22,7 +23,8 @@ import 'headless_in_app_webview.dart';
 ///callback. Instead, if you are using an [AndroidInAppBrowser] instance, you can get it through the [AndroidInAppBrowser.webViewController] attribute.
 class AndroidInAppWebViewController extends PlatformInAppWebViewController
     with ChannelController {
-  static final MethodChannel _staticChannel = IN_APP_WEBVIEW_STATIC_CHANNEL;
+  static final pigeon.InAppWebViewManagerHostApi _managerApi =
+      pigeon.InAppWebViewManagerHostApi();
 
   // static map that contains the properties to be saved and restored for keep alive feature
   static final Map<InAppWebViewKeepAlive, InAppWebViewControllerKeepAliveProps?>
@@ -48,6 +50,15 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   dynamic _controllerFromPlatform;
 
+  // Typed commands of this WebView. The suffix is the old channel name without
+  // the `com.pichillilorenzo/` prefix, and Java builds the same one.
+  late final pigeon.InAppWebViewHostApi _hostApi;
+
+  /// The typed command API, or `null` once the controller is disposed (the old
+  /// `channel?.invokeMethod` calls did nothing after dispose). Reading
+  /// [channel] keeps the debug assertion against use after dispose.
+  pigeon.InAppWebViewHostApi? get _api => channel == null ? null : _hostApi;
+
   @override
   late AndroidWebStorage webStorage;
 
@@ -62,6 +73,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       ) {
     channel = AndroidPigeonChannel(
       'com.pichillilorenzo/flutter_inappwebview_$id',
+    );
+    _hostApi = pigeon.InAppWebViewHostApi(
+      messageChannelSuffix: 'flutter_inappwebview_$id',
     );
     handler = handleMethod;
     initMethodCallHandler();
@@ -98,6 +112,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
               ),
       ) {
     this.channel = channel;
+    _hostApi = pigeon.InAppWebViewHostApi(
+      messageChannelSuffix: 'flutter_inappbrowser_$id',
+    );
     _inAppBrowser = inAppBrowser;
 
     if (initialUserScripts != null) {
@@ -148,12 +165,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<void> addUserScript({required UserScript userScript}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('userScript', () => userScript.toMap());
     if (!(_userScripts[userScript.injectionTime]?.contains(userScript) ??
         false)) {
       _userScripts[userScript.injectionTime]?.add(userScript);
-      await channel?.invokeMethod('addUserScript', args);
+      await _api?.addUserScript(userScript.toMap().cast<String?, Object?>());
     }
   }
 
@@ -181,9 +196,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     _webMessageListeners.add(webMessageListener as AndroidWebMessageListener);
     _webMessageListenerObjNames.add(webMessageListener.params.jsObjectName);
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('webMessageListener', () => webMessageListener.toMap());
-    await channel?.invokeMethod('addWebMessageListener', args);
+    await _api?.addWebMessageListener(
+      webMessageListener.toMap().cast<String?, Object?>(),
+    );
   }
 
   @override
@@ -192,15 +207,15 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     Map<String, dynamic> arguments = const <String, dynamic>{},
     ContentWorld? contentWorld,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('functionBody', () => functionBody);
-    args.putIfAbsent('arguments', () => arguments);
-    args.putIfAbsent('contentWorld', () => contentWorld?.toMap());
-    var data = await channel?.invokeMethod('callAsyncJavaScript', args);
-    if (data == null) {
+    final result = await _api?.callAsyncJavaScript(
+      functionBody,
+      arguments.cast<String?, Object?>(),
+      contentWorld?.toMap().cast<String?, Object?>(),
+    );
+    if (result == null) {
       return null;
     }
-    data = json.decode(data);
+    final data = json.decode(result);
     return CallAsyncJavaScriptResult(
       value: data["value"],
       error: data["error"],
@@ -209,82 +224,63 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<bool> canGoBack() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('canGoBack', args) ?? false;
+    return await _api?.canGoBack() ?? false;
   }
 
   @override
   Future<bool> canGoBackOrForward({required int steps}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('steps', () => steps);
-    return await channel?.invokeMethod<bool>('canGoBackOrForward', args) ??
-        false;
+    return await _api?.canGoBackOrForward(steps) ?? false;
   }
 
   @override
   Future<bool> canGoForward() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('canGoForward', args) ?? false;
+    return await _api?.canGoForward() ?? false;
   }
 
   @override
   Future<bool> canScrollHorizontally() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('canScrollHorizontally', args) ??
-        false;
+    return await _api?.canScrollHorizontally() ?? false;
   }
 
   @override
   Future<bool> canScrollVertically() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('canScrollVertically', args) ??
-        false;
+    return await _api?.canScrollVertically() ?? false;
   }
 
   @override
   Future<void> clearAllCache({bool includeDiskFiles = true}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('includeDiskFiles', () => includeDiskFiles);
-    await _staticChannel.invokeMethod('clearAllCache', args);
+    await _managerApi.clearAllCache(includeDiskFiles);
   }
 
   @override
   Future<void> clearClientCertPreferences() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await _staticChannel.invokeMethod('clearClientCertPreferences', args);
+    await _managerApi.clearClientCertPreferences();
   }
 
   @override
   Future<void> clearFocus() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod('clearFocus', args);
+    await _api?.clearFocus();
   }
 
   @override
   Future<void> clearFormData() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod('clearFormData', args);
+    return await _api?.clearFormData();
   }
 
   @override
   Future<void> clearHistory() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod('clearHistory', args);
+    return await _api?.clearHistory();
   }
 
   @override
   Future<void> clearSslPreferences() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('clearSslPreferences', args);
+    await _api?.clearSslPreferences();
   }
 
   @override
   Future<AndroidWebMessageChannel?> createWebMessageChannel() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic>? result = (await channel?.invokeMethod(
-      'createWebMessageChannel',
-      args,
-    ))?.cast<String, dynamic>();
+    Map<String, dynamic>? result = (await _api?.createWebMessageChannel())
+        ?.cast<String, dynamic>();
     final webMessageChannel = AndroidWebMessageChannel.static().fromMap(result);
     if (webMessageChannel != null) {
       _webMessageChannels.add(webMessageChannel);
@@ -294,8 +290,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<void> disableWebView() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await _staticChannel.invokeMethod('disableWebView', args);
+    await _managerApi.disableWebView();
   }
 
   @override
@@ -322,16 +317,13 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<void> disposeKeepAlive(InAppWebViewKeepAlive keepAlive) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('keepAliveId', () => keepAlive.id);
-    await _staticChannel.invokeMethod('disposeKeepAlive', args);
+    await _managerApi.disposeKeepAlive(keepAlive.id);
     _keepAliveMap[keepAlive] = null;
   }
 
   @override
   Future<void> enableSlowWholeDocumentDraw() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await _staticChannel.invokeMethod('enableSlowWholeDocumentDraw', args);
+    await _managerApi.enableSlowWholeDocumentDraw();
   }
 
   @override
@@ -339,10 +331,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     required String source,
     ContentWorld? contentWorld,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('source', () => source);
-    args.putIfAbsent('contentWorld', () => contentWorld?.toMap());
-    var data = await channel?.invokeMethod('evaluateJavascript', args);
+    dynamic data = await _api?.evaluateJavascript(
+      source,
+      contentWorld?.toMap().cast<String?, Object?>(),
+    );
     if (data != null) {
       try {
         // try to json decode the data coming from JavaScript
@@ -355,18 +347,14 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<SslCertificate?> getCertificate() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic>? sslCertificateMap = (await channel?.invokeMethod(
-      'getCertificate',
-      args,
-    ))?.cast<String, dynamic>();
+    Map<String, dynamic>? sslCertificateMap = (await _api?.getCertificate())
+        ?.cast<String, dynamic>();
     return SslCertificate.fromMap(sslCertificateMap);
   }
 
   @override
   Future<int?> getContentHeight() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    var height = await channel?.invokeMethod('getContentHeight', args);
+    var height = await _api?.getContentHeight();
     if (height == null || height == 0) {
       // try to use javascript
       var scrollHeight = await evaluateJavascript(
@@ -381,8 +369,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<int?> getContentWidth() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    var height = await channel?.invokeMethod('getContentWidth', args);
+    var height = await _api?.getContentWidth();
     if (height == null || height == 0) {
       // try to use javascript
       var scrollHeight = await evaluateJavascript(
@@ -397,32 +384,26 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<WebHistory?> getCopyBackForwardList() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic>? result = (await channel?.invokeMethod(
-      'getCopyBackForwardList',
-      args,
-    ))?.cast<String, dynamic>();
+    Map<String, dynamic>? result = (await _api?.getCopyBackForwardList())
+        ?.cast<String, dynamic>();
     return WebHistory.fromMap(result);
   }
 
   @override
   Future<WebViewPackageInfo?> getCurrentWebViewPackage() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic>? packageInfo = (await _staticChannel.invokeMethod(
-      'getCurrentWebViewPackage',
-      args,
-    ))?.cast<String, dynamic>();
-    return WebViewPackageInfo.fromMap(packageInfo);
+    final packageInfo = await _managerApi.getCurrentWebViewPackage();
+    if (packageInfo == null) {
+      return null;
+    }
+    return WebViewPackageInfo(
+      packageName: packageInfo.packageName,
+      versionName: packageInfo.versionName,
+    );
   }
 
   @override
   Future<String> getDefaultUserAgent() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await _staticChannel.invokeMethod<String>(
-          'getDefaultUserAgent',
-          args,
-        ) ??
-        '';
+    return await _managerApi.getDefaultUserAgent() ?? '';
   }
 
   @override
@@ -578,24 +559,15 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<InAppWebViewHitTestResult?> getHitTestResult() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<dynamic, dynamic>? hitTestResultMap = await channel?.invokeMethod(
-      'getHitTestResult',
-      args,
-    );
+    final hitTestResult = await _api?.getHitTestResult();
 
-    if (hitTestResultMap == null) {
+    if (hitTestResult == null) {
       return null;
     }
 
-    hitTestResultMap = hitTestResultMap.cast<String, dynamic>();
-
     InAppWebViewHitTestResultType? type =
-        InAppWebViewHitTestResultType.fromNativeValue(
-          hitTestResultMap["type"]?.toInt(),
-        );
-    String? extra = hitTestResultMap["extra"];
-    return InAppWebViewHitTestResult(type: type, extra: extra);
+        InAppWebViewHitTestResultType.fromNativeValue(hitTestResult.type);
+    return InAppWebViewHitTestResult(type: type, extra: hitTestResult.extra);
   }
 
   @override
@@ -639,12 +611,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<String> getJavaScriptBridgeName() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await _staticChannel.invokeMethod<String>(
-          'getJavaScriptBridgeName',
-          args,
-        ) ??
-        '';
+    return await _managerApi.getJavaScriptBridgeName() ?? '';
   }
 
   @override
@@ -721,17 +688,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
   Future<Color?> getMetaThemeColor() async {
     Color? themeColor;
 
-    try {
-      Map<String, dynamic> args = <String, dynamic>{};
-      themeColor = UtilColor.fromStringRepresentation(
-        await channel?.invokeMethod('getMetaThemeColor', args),
-      );
-      return themeColor;
-    } catch (e) {
-      // not implemented
-    }
-
-    // try using javascript
+    // Android has no native `getMetaThemeColor` (the old channel answered "not
+    // implemented" and this fell back to JavaScript), so it reads the meta tag
+    // with JavaScript directly.
     var metaTags = await getMetaTags();
     MetaTag? metaTagThemeColor;
 
@@ -757,53 +716,39 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<WebUri?> getOriginalUrl() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    String? url = await channel?.invokeMethod<String?>('getOriginalUrl', args);
+    String? url = await _api?.getOriginalUrl();
     return url != null ? WebUri(url) : null;
   }
 
   @override
   Future<int?> getProgress() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<int?>('getProgress', args);
+    return await _api?.getProgress();
   }
 
   @override
   Future<WebUri?> getSafeBrowsingPrivacyPolicyUrl() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    String? url = await _staticChannel.invokeMethod(
-      'getSafeBrowsingPrivacyPolicyUrl',
-      args,
-    );
+    String? url = await _managerApi.getSafeBrowsingPrivacyPolicyUrl();
     return url != null ? WebUri(url) : null;
   }
 
   @override
   Future<int?> getScrollX() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<int?>('getScrollX', args);
+    return await _api?.getScrollX();
   }
 
   @override
   Future<int?> getScrollY() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<int?>('getScrollY', args);
+    return await _api?.getScrollY();
   }
 
   @override
   Future<String?> getSelectedText() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<String?>('getSelectedText', args);
+    return await _api?.getSelectedText();
   }
 
   @override
   Future<InAppWebViewSettings?> getSettings() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-
-    Map<dynamic, dynamic>? settings = await channel?.invokeMethod(
-      'getSettings',
-      args,
-    );
+    Map<dynamic, dynamic>? settings = await _api?.getSettings();
     if (settings != null) {
       settings = settings.cast<String, dynamic>();
       return InAppWebViewSettings.fromMap(settings as Map<String, dynamic>);
@@ -814,24 +759,18 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<String?> getTitle() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<String?>('getTitle', args);
+    return await _api?.getTitle();
   }
 
   @override
   Future<WebUri?> getUrl() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    String? url = await channel?.invokeMethod<String?>('getUrl', args);
+    String? url = await _api?.getUrl();
     return url != null ? WebUri(url) : null;
   }
 
   @override
   Future<String?> getVariationsHeader() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await _staticChannel.invokeMethod<String?>(
-      'getVariationsHeader',
-      args,
-    );
+    return await _managerApi.getVariationsHeader();
   }
 
   @override
@@ -841,27 +780,22 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<double?> getZoomScale() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<double?>('getZoomScale', args);
+    return await _api?.getZoomScale();
   }
 
   @override
   Future<void> goBack() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('goBack', args);
+    await _api?.goBack();
   }
 
   @override
   Future<void> goBackOrForward({required int steps}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('steps', () => steps);
-    await channel?.invokeMethod('goBackOrForward', args);
+    await _api?.goBackOrForward(steps);
   }
 
   @override
   Future<void> goForward() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('goForward', args);
+    await _api?.goForward();
   }
 
   @override
@@ -893,15 +827,12 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<void> hideInputMethod() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod('hideInputMethod', args);
+    await _api?.hideInputMethod();
   }
 
   @override
   Future<void> injectCSSCode({required String source}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('source', () => source);
-    await channel?.invokeMethod('injectCSSCode', args);
+    await _api?.injectCSSCode(source);
   }
 
   @override
@@ -916,13 +847,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     CSSLinkHtmlTagAttributes? cssLinkHtmlTagAttributes,
   }) async {
     assert(urlFile.toString().isNotEmpty);
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('urlFile', () => urlFile.toString());
-    args.putIfAbsent(
-      'cssLinkHtmlTagAttributes',
-      () => cssLinkHtmlTagAttributes?.toMap(),
+    await _api?.injectCSSFileFromUrl(
+      urlFile.toString(),
+      cssLinkHtmlTagAttributes?.toMap().cast<String?, Object?>(),
     );
-    await channel?.invokeMethod('injectCSSFileFromUrl', args);
   }
 
   @override
@@ -943,41 +871,30 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     if (scriptHtmlTagAttributes != null && id != null) {
       _injectedScriptsFromURL[id] = scriptHtmlTagAttributes;
     }
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('urlFile', () => urlFile.toString());
-    args.putIfAbsent(
-      'scriptHtmlTagAttributes',
-      () => scriptHtmlTagAttributes?.toMap(),
+    await _api?.injectJavascriptFileFromUrl(
+      urlFile.toString(),
+      scriptHtmlTagAttributes?.toMap().cast<String?, Object?>(),
     );
-    await channel?.invokeMethod('injectJavascriptFileFromUrl', args);
   }
 
   @override
   Future<bool> isInFullscreen() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('isInFullscreen', args) ?? false;
+    return await _api?.isInFullscreen() ?? false;
   }
 
   @override
   Future<bool> isLoading() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('isLoading', args) ?? false;
+    return await _api?.isLoading() ?? false;
   }
 
   @override
   Future<bool> isMultiProcessEnabled() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await _staticChannel.invokeMethod<bool>(
-          'isMultiProcessEnabled',
-          args,
-        ) ??
-        false;
+    return await _managerApi.isMultiProcessEnabled();
   }
 
   @override
   Future<bool> isSecureContext() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('isSecureContext', args) ?? false;
+    return await _api?.isSecureContext() ?? false;
   }
 
   @override
@@ -993,28 +910,20 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       allowingReadAccessTo == null || allowingReadAccessTo.isScheme("file"),
     );
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('data', () => data);
-    args.putIfAbsent('mimeType', () => mimeType);
-    args.putIfAbsent('encoding', () => encoding);
-    args.putIfAbsent('baseUrl', () => baseUrl?.toString() ?? "about:blank");
-    args.putIfAbsent(
-      'historyUrl',
-      () => historyUrl?.toString() ?? "about:blank",
+    // `allowingReadAccessTo` is iOS only: Android never read it.
+    await _api?.loadData(
+      data,
+      mimeType,
+      encoding,
+      baseUrl?.toString() ?? "about:blank",
+      historyUrl?.toString() ?? "about:blank",
     );
-    args.putIfAbsent(
-      'allowingReadAccessTo',
-      () => allowingReadAccessTo?.toString(),
-    );
-    await channel?.invokeMethod('loadData', args);
   }
 
   @override
   Future<void> loadFile({required String assetFilePath}) async {
     assert(assetFilePath.isNotEmpty);
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('assetFilePath', () => assetFilePath);
-    await channel?.invokeMethod('loadFile', args);
+    await _api?.loadFile(assetFilePath);
   }
 
   @override
@@ -1027,39 +936,35 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       allowingReadAccessTo == null || allowingReadAccessTo.isScheme("file"),
     );
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('urlRequest', () => urlRequest.toMap());
-    args.putIfAbsent(
-      'allowingReadAccessTo',
-      () => allowingReadAccessTo?.toString(),
+    // `allowingReadAccessTo` is iOS only: Android never read it.
+    await _api?.loadUrl(
+      pigeon.AndroidURLRequest(
+        url: urlRequest.url?.toString(),
+        method: urlRequest.method,
+        body: urlRequest.body,
+        headers: urlRequest.headers?.cast<String?, String?>(),
+      ),
     );
-    await channel?.invokeMethod('loadUrl', args);
   }
 
   @override
   Future<bool> pageDown({required bool bottom}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("bottom", () => bottom);
-    return await channel?.invokeMethod<bool>('pageDown', args) ?? false;
+    return await _api?.pageDown(bottom) ?? false;
   }
 
   @override
   Future<bool> pageUp({required bool top}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("top", () => top);
-    return await channel?.invokeMethod<bool>('pageUp', args) ?? false;
+    return await _api?.pageUp(top) ?? false;
   }
 
   @override
   Future<void> pause() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('pause', args);
+    await _api?.pause();
   }
 
   @override
   Future<void> pauseTimers() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('pauseTimers', args);
+    await _api?.pauseTimers();
   }
 
   @override
@@ -1068,10 +973,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     required Uint8List postData,
   }) async {
     assert(url.toString().isNotEmpty);
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('url', () => url.toString());
-    args.putIfAbsent('postData', () => postData);
-    await channel?.invokeMethod('postUrl', args);
+    await _api?.postUrl(url.toString(), postData);
   }
 
   @override
@@ -1080,21 +982,18 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     WebUri? targetOrigin,
   }) async {
     targetOrigin ??= WebUri('');
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('message', () => message.toMap());
-    args.putIfAbsent('targetOrigin', () => targetOrigin.toString());
-    await channel?.invokeMethod('postWebMessage', args);
+    await _api?.postWebMessage(
+      message.toMap().cast<String?, Object?>(),
+      targetOrigin.toString(),
+    );
   }
 
   @override
   Future<AndroidPrintJobController?> printCurrentPage({
     PrintJobSettings? settings,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("settings", () => settings?.toMap());
-    String? jobId = await channel?.invokeMethod<String?>(
-      'printCurrentPage',
-      args,
+    String? jobId = await _api?.printCurrentPage(
+      settings?.toMap().cast<String?, Object?>(),
     );
     if (jobId != null) {
       return AndroidPrintJobController(
@@ -1106,8 +1005,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<void> reload() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('reload', args);
+    await _api?.reload();
   }
 
   @override
@@ -1115,8 +1013,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     _userScripts[UserScriptInjectionTime.AT_DOCUMENT_START]?.clear();
     _userScripts[UserScriptInjectionTime.AT_DOCUMENT_END]?.clear();
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('removeAllUserScripts', args);
+    await _api?.removeAllUserScripts();
   }
 
   @override
@@ -1132,10 +1029,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     }
 
     _userScripts[userScript.injectionTime]?.remove(userScript);
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('userScript', () => userScript.toMap());
-    args.putIfAbsent('index', () => index);
-    await channel?.invokeMethod('removeUserScript', args);
+    await _api?.removeUserScript(
+      userScript.toMap().cast<String?, Object?>(),
+      index,
+    );
 
     return true;
   }
@@ -1169,9 +1066,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       }
     }
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('groupName', () => groupName);
-    await channel?.invokeMethod('removeUserScriptsByGroupName', args);
+    await _api?.removeUserScriptsByGroupName(groupName);
   }
 
   @override
@@ -1179,68 +1074,52 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     FocusDirection? direction,
     InAppWebViewRect? previouslyFocusedRect,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("direction", () => direction?.toNativeValue());
-    args.putIfAbsent(
-      "previouslyFocusedRect",
-      () => previouslyFocusedRect?.toMap(),
+    return await _api?.requestFocus(
+      direction?.toNativeValue(),
+      previouslyFocusedRect?.toMap().cast<String?, Object?>(),
     );
-    return await channel?.invokeMethod<bool>('requestFocus', args);
   }
 
   @override
   Future<RequestFocusNodeHrefResult?> requestFocusNodeHref() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<dynamic, dynamic>? result = await channel?.invokeMethod(
-      'requestFocusNodeHref',
-      args,
-    );
+    final result = await _api?.requestFocusNodeHref();
     return result != null
         ? RequestFocusNodeHrefResult(
-            url: result['url'] != null ? WebUri(result['url']) : null,
-            title: result['title'],
-            src: result['src'],
+            url: result.url != null ? WebUri(result.url!) : null,
+            title: result.title,
+            src: result.src,
           )
         : null;
   }
 
   @override
   Future<RequestImageRefResult?> requestImageRef() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<dynamic, dynamic>? result = await channel?.invokeMethod(
-      'requestImageRef',
-      args,
-    );
+    final result = await _api?.requestImageRef();
     return result != null
         ? RequestImageRefResult(
-            url: result['url'] != null ? WebUri(result['url']) : null,
+            url: result.url != null ? WebUri(result.url!) : null,
           )
         : null;
   }
 
   @override
   Future<bool> restoreState(Uint8List? state) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('state', () => state);
-    return await channel?.invokeMethod<bool>('restoreState', args) ?? false;
+    return await _api?.restoreState(state) ?? false;
   }
 
   @override
   Future<void> resume() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('resume', args);
+    await _api?.resume();
   }
 
   @override
   Future<void> resumeTimers() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('resumeTimers', args);
+    await _api?.resumeTimers();
   }
 
   @override
   Future<Uint8List?> saveState() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<Uint8List?>('saveState', args);
+    return await _api?.saveState();
   }
 
   @override
@@ -1255,10 +1134,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       );
     }
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("filePath", () => filePath);
-    args.putIfAbsent("autoname", () => autoname);
-    return await channel?.invokeMethod<String?>('saveWebArchive', args);
+    return await _api?.saveWebArchive(filePath, autoname);
   }
 
   @override
@@ -1267,11 +1143,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     required int y,
     bool animated = false,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('x', () => x);
-    args.putIfAbsent('y', () => y);
-    args.putIfAbsent('animated', () => animated);
-    await channel?.invokeMethod('scrollBy', args);
+    await _api?.scrollBy(x, y, animated);
   }
 
   @override
@@ -1280,18 +1152,12 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     required int y,
     bool animated = false,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('x', () => x);
-    args.putIfAbsent('y', () => y);
-    args.putIfAbsent('animated', () => animated);
-    await channel?.invokeMethod('scrollTo', args);
+    await _api?.scrollTo(x, y, animated);
   }
 
   @override
   Future<void> setContextMenu(ContextMenu? contextMenu) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("contextMenu", () => contextMenu?.toMap());
-    await channel?.invokeMethod('setContextMenu', args);
+    await _api?.setContextMenu(contextMenu?.toMap().cast<String?, Object?>());
     _inAppBrowser?.setContextMenu(contextMenu);
   }
 
@@ -1301,20 +1167,12 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       RegExp(r'^[a-zA-Z_]\w*$').hasMatch(bridgeName),
       'bridgeName must be a non-empty string with only alphanumeric and underscore characters. It can\'t start with a number.',
     );
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('bridgeName', () => bridgeName);
-    await _staticChannel.invokeMethod('setJavaScriptBridgeName', args);
+    await _managerApi.setJavaScriptBridgeName(bridgeName);
   }
 
   @override
   Future<bool> setSafeBrowsingAllowlist({required List<String> hosts}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('hosts', () => hosts);
-    return await _staticChannel.invokeMethod<bool>(
-          'setSafeBrowsingAllowlist',
-          args,
-        ) ??
-        false;
+    return await _managerApi.setSafeBrowsingAllowlist(hosts);
   }
 
   @override
@@ -1325,51 +1183,36 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
   @override
   Future<void> setSettings({required InAppWebViewSettings settings}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-
-    args.putIfAbsent('settings', () => settings.toMap());
-    await channel?.invokeMethod('setSettings', args);
+    await _api?.setSettings(settings.toMap().cast<String?, Object?>());
   }
 
   @override
   Future<void> setWebContentsDebuggingEnabled(bool debuggingEnabled) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('debuggingEnabled', () => debuggingEnabled);
-    return await _staticChannel.invokeMethod(
-      'setWebContentsDebuggingEnabled',
-      args,
-    );
+    await _managerApi.setWebContentsDebuggingEnabled(debuggingEnabled);
   }
 
   @override
   Future<void> showInputMethod() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod('showInputMethod', args);
+    await _api?.showInputMethod();
   }
 
   @override
   Future<bool> startSafeBrowsing() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('startSafeBrowsing', args) ??
-        false;
+    return await _api?.startSafeBrowsing() ?? false;
   }
 
   @override
   Future<void> stopLoading() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('stopLoading', args);
+    await _api?.stopLoading();
   }
 
   @override
   Future<Uint8List?> takeScreenshot({
     ScreenshotConfiguration? screenshotConfiguration,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent(
-      'screenshotConfiguration',
-      () => screenshotConfiguration?.toMap(),
+    return await _api?.takeScreenshot(
+      screenshotConfiguration?.toMap().cast<String?, Object?>(),
     );
-    return await channel?.invokeMethod<Uint8List?>('takeScreenshot', args);
   }
 
   @override
@@ -1379,22 +1222,17 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
   }) async {
     assert(zoomFactor > 0.01 && zoomFactor <= 100.0);
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('zoomFactor', () => zoomFactor);
-    args.putIfAbsent('animated', () => animated);
-    return await channel?.invokeMethod('zoomBy', args);
+    await _api?.zoomBy(zoomFactor);
   }
 
   @override
   Future<bool> zoomIn() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('zoomIn', args) ?? false;
+    return await _api?.zoomIn() ?? false;
   }
 
   @override
   Future<bool> zoomOut() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('zoomOut', args) ?? false;
+    return await _api?.zoomOut() ?? false;
   }
 
   List<Favicon> _createFavicons(
