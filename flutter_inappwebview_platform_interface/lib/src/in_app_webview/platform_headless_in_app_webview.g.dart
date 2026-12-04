@@ -38,10 +38,6 @@ enum PlatformHeadlessInAppWebViewCreationParamsProperty {
   ///Use the [PlatformHeadlessInAppWebViewCreationParams.isPropertySupported] method to check if this property is supported at runtime.
   ///{@endtemplate}
   initialSize,
-
-  ///Can be used to check if the [PlatformHeadlessInAppWebViewCreationParams.webViewEnvironment] property is supported at runtime.
-  ///
-  webViewEnvironment,
 }
 
 extension _PlatformHeadlessInAppWebViewCreationParamsPropertySupported
@@ -56,9 +52,6 @@ extension _PlatformHeadlessInAppWebViewCreationParamsPropertySupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformHeadlessInAppWebViewCreationParamsProperty
-          .webViewEnvironment:
-        return false;
     }
   }
 }

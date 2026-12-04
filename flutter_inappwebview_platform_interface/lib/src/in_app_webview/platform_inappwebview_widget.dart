@@ -6,7 +6,6 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import '../inappwebview_platform.dart';
 import '../types/disposable.dart';
-import '../webview_environment/platform_webview_environment.dart';
 import 'in_app_webview_keep_alive.dart';
 import 'platform_headless_in_app_webview.dart';
 import 'platform_inappwebview_controller.dart';
@@ -44,7 +43,6 @@ class PlatformInAppWebViewWidgetCreationParams
     this.headlessWebView,
     this.keepAlive,
     this.preventGestureDelay,
-    this.webViewEnvironment,
     super.controllerFromPlatform,
     super.windowId,
     super.onWebViewCreated,
@@ -129,11 +127,9 @@ class PlatformInAppWebViewWidgetCreationParams
     super.onCameraCaptureStateChanged,
     super.onMicrophoneCaptureStateChanged,
     super.onContentSizeChanged,
-    super.onNotificationReceived,
     super.onSaveAsUIShowing,
     super.onSaveFileSecurityCheckStarting,
     super.onScreenCaptureStarting,
-    super.onProcessFailed,
     super.onAcceleratorKeyPressed,
     super.onShowFileChooser,
     super.initialUrlRequest,
@@ -202,31 +198,14 @@ class PlatformInAppWebViewWidgetCreationParams
   )
   final InAppWebViewKeepAlive? keepAlive;
 
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewWidgetCreationParams.webViewEnvironment}
+  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewWidgetCreationParams.preventGestureDelay}
   ///Used to prevent gesture delay on iOS caused by Flutter's gestures handling
   ///between native/platform views.
   ///{@endtemplate}
   ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformInAppWebViewWidgetCreationParams.webViewEnvironment.supported_platforms}
+  ///{@macro flutter_inappwebview_platform_interface.PlatformInAppWebViewWidgetCreationParams.preventGestureDelay.supported_platforms}
   @SupportedPlatforms(platforms: [IOSPlatform()])
   final bool? preventGestureDelay;
-
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewWidgetCreationParams.webViewEnvironment}
-  ///Used to create the [PlatformInAppWebViewWidget] using the specified environment.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformInAppWebViewWidgetCreationParams.webViewEnvironment.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(),
-      LinuxPlatform(
-        apiName: 'WebKitWebContext',
-        apiUrl:
-            'https://wpewebkit.org/reference/stable/wpe-webkit-2.0/class.WebContext.html',
-      ),
-    ],
-  )
-  final PlatformWebViewEnvironment? webViewEnvironment;
 
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppWebViewWidgetCreationParams.isClassSupported}
   ///Check if the current class is supported by the [defaultTargetPlatform] or a specific [platform].

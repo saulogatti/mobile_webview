@@ -86,10 +86,6 @@ enum PlatformInAppBrowserProperty {
   ///{@endtemplate}
   pullToRefreshController,
 
-  ///Can be used to check if the [PlatformInAppBrowser.webViewEnvironment] property is supported at runtime.
-  ///
-  webViewEnvironment,
-
   ///Can be used to check if the [PlatformInAppBrowser.windowId] property is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowser.windowId.supported_platforms}
@@ -134,8 +130,6 @@ extension _PlatformInAppBrowserPropertySupported on PlatformInAppBrowser {
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppBrowserProperty.webViewEnvironment:
-        return false;
       case PlatformInAppBrowserProperty.windowId:
         return [
           TargetPlatform.android,
@@ -1111,16 +1105,6 @@ enum PlatformInAppBrowserEventsMethod {
   ///{@endtemplate}
   onNavigationResponse,
 
-  ///Can be used to check if the [PlatformInAppBrowserEvents.onNotificationReceived] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onNotificationReceived.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [request]: all platforms
-  ///
-  ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  onNotificationReceived,
-
   ///Can be used to check if the [PlatformInAppBrowserEvents.onOverScrolled] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onOverScrolled.supported_platforms}
@@ -1199,16 +1183,6 @@ enum PlatformInAppBrowserEventsMethod {
   ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   onPrintRequest,
-
-  ///Can be used to check if the [PlatformInAppBrowserEvents.onProcessFailed] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onProcessFailed.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [detail]: all platforms
-  ///
-  ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  onProcessFailed,
 
   ///Can be used to check if the [PlatformInAppBrowserEvents.onProgressChanged] method is supported at runtime.
   ///
@@ -1803,8 +1777,6 @@ extension _PlatformInAppBrowserEventsMethodSupported
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PlatformInAppBrowserEventsMethod.onNavigationResponse:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppBrowserEventsMethod.onNotificationReceived:
-        return false;
       case PlatformInAppBrowserEventsMethod.onOverScrolled:
         return [
           TargetPlatform.android,
@@ -1828,8 +1800,6 @@ extension _PlatformInAppBrowserEventsMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppBrowserEventsMethod.onProcessFailed:
-        return false;
       case PlatformInAppBrowserEventsMethod.onProgressChanged:
         return [
           TargetPlatform.android,

@@ -126,8 +126,6 @@ class _WebViewTesterScreenState extends State<WebViewTesterScreen>
               compact: true,
               onEditSettingsProfile: () =>
                   Navigator.pushNamed(context, '/settings'),
-              onEditEnvironmentProfile: () =>
-                  Navigator.pushNamed(context, '/environment-settings'),
             ),
           Container(height: _dividerHeight, color: Colors.grey.shade300),
           SizedBox(height: _minTabsHeight, child: _buildBottomTabs()),
@@ -168,8 +166,6 @@ class _WebViewTesterScreenState extends State<WebViewTesterScreen>
                 compact: true,
                 onEditSettingsProfile: () =>
                     Navigator.pushNamed(context, '/settings'),
-                onEditEnvironmentProfile: () =>
-                    Navigator.pushNamed(context, '/environment-settings'),
               ),
             _buildResizeHandle(
               onDrag: (delta) {
@@ -395,8 +391,6 @@ class _WebViewTesterScreenState extends State<WebViewTesterScreen>
                 compact: true,
                 onEditSettingsProfile: () =>
                     Navigator.pushNamed(context, '/settings'),
-                onEditEnvironmentProfile: () =>
-                    Navigator.pushNamed(context, '/environment-settings'),
               ),
             ],
           ],
@@ -513,11 +507,8 @@ class _WebViewTesterScreenState extends State<WebViewTesterScreen>
         InAppWebViewSettings();
 
     return InAppWebView(
-      key: ValueKey(
-        'webview-${settingsManager.settingsRevision}-${settingsManager.environmentRevision}',
-      ),
+      key: ValueKey('webview-${settingsManager.settingsRevision}'),
       initialUrlRequest: URLRequest(url: WebUri(_urlController.text)),
-      webViewEnvironment: settingsManager.webViewEnvironment,
       initialSettings: mergedSettings,
 
       // ============================================================
@@ -1312,19 +1303,6 @@ class _WebViewTesterScreenState extends State<WebViewTesterScreen>
       // ============================================================
       // SYSTEM EVENTS (2)
       // ============================================================
-
-      // 57. onProcessFailed
-      onProcessFailed: (controller, detail) {
-        _logEvent(
-          EventType.error,
-          PlatformWebViewCreationParamsProperty.onProcessFailed.name,
-          data: {
-            'kind': detail.kind.name(),
-            'reason': detail.reason?.name(),
-            'exitCode': detail.exitCode,
-          },
-        );
-      },
 
       // 58. onAcceleratorKeyPressed
       onAcceleratorKeyPressed: (controller, keyEventInfo) {

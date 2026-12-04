@@ -3,6 +3,12 @@
 - Removed macOS, Windows, Linux and Web: dropped `flutter_inappwebview_macos` from the plugin
   platforms and the workspace, and removed the `macos`, `linux`, `windows` and `web` folders of
   the example app.
+- **Breaking:** removed the Windows/Linux-only APIs `WebViewEnvironment`, `WebViewEnvironmentSettings`,
+  `WebNotificationController`, the `webViewEnvironment` parameter of `InAppWebView`,
+  `HeadlessInAppWebView`, `InAppBrowser` and `CookieManager.instance()`,
+  `CookieManager.isPropertySupported`, the `onProcessFailed` and `onNotificationReceived` events, and
+  their types (`NotificationReceivedRequest/Response`, `WebNotification`, `ProcessFailed*`,
+  `BrowserProcess*`, `Environment*`, `CustomSchemeRegistration`).
 
 ## 6.2.0-beta.3
 

@@ -6,7 +6,6 @@ import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_pla
 
 import '../find_interaction/find_interaction_controller.dart';
 import '../pull_to_refresh/pull_to_refresh_controller.dart';
-import '../webview_environment/webview_environment.dart';
 import 'in_app_webview_controller.dart';
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformHeadlessInAppWebView}
@@ -53,7 +52,6 @@ class HeadlessInAppWebView {
     HeadlessInAppWebView? headlessWebView,
     InAppWebViewKeepAlive? keepAlive,
     bool? preventGestureDelay,
-    WebViewEnvironment? webViewEnvironment,
     @Deprecated('Use onGeolocationPermissionsHidePrompt instead')
     void Function(InAppWebViewController controller)?
     androidOnGeolocationPermissionsHidePrompt,
@@ -365,16 +363,6 @@ class HeadlessInAppWebView {
       Size newContentSize,
     )?
     onContentSizeChanged,
-    void Function(
-      InAppWebViewController controller,
-      ProcessFailedDetail detail,
-    )?
-    onProcessFailed,
-    FutureOr<NotificationReceivedResponse?> Function(
-      InAppWebViewController controller,
-      NotificationReceivedRequest request,
-    )?
-    onNotificationReceived,
     FutureOr<SaveAsUIShowingResponse?> Function(
       InAppWebViewController controller,
       SaveAsUIShowingRequest request,
@@ -420,7 +408,6 @@ class HeadlessInAppWebView {
            pullToRefreshController: pullToRefreshController?.platform,
            findInteractionController: findInteractionController?.platform,
            contextMenu: contextMenu,
-           webViewEnvironment: webViewEnvironment?.platform,
            onWebViewCreated: onWebViewCreated != null
                ? (controller) => onWebViewCreated.call(controller)
                : null,
@@ -716,14 +703,6 @@ class HeadlessInAppWebView {
                        oldContentSize,
                        newContentSize,
                      )
-               : null,
-           onProcessFailed: onProcessFailed != null
-               ? (controller, detail) =>
-                     onProcessFailed.call(controller, detail)
-               : null,
-           onNotificationReceived: onNotificationReceived != null
-               ? (controller, request) =>
-                     onNotificationReceived.call(controller, request)
                : null,
            onSaveAsUIShowing: onSaveAsUIShowing != null
                ? (controller, request) =>

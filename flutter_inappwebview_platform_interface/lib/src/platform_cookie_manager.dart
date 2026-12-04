@@ -9,7 +9,6 @@ import 'in_app_webview/platform_inappwebview_controller.dart';
 import 'inappwebview_platform.dart';
 import 'types/main.dart';
 import 'web_uri.dart';
-import 'webview_environment/platform_webview_environment.dart';
 
 part 'platform_cookie_manager.g.dart';
 
@@ -34,33 +33,13 @@ part 'platform_cookie_manager.g.dart';
 @immutable
 class PlatformCookieManagerCreationParams {
   /// Used by the platform implementation to create a new [PlatformCookieManager].
-  const PlatformCookieManagerCreationParams({this.webViewEnvironment});
-
-  ///{@template flutter_inappwebview_platform_interface.PlatformCookieManagerCreationParams.webViewEnvironment}
-  ///Used to create the [PlatformCookieManager] using the specified environment.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformCookieManagerCreationParams.webViewEnvironment.supported_platforms}
-  @SupportedPlatforms(platforms: [WindowsPlatform()])
-  final PlatformWebViewEnvironment? webViewEnvironment;
+  const PlatformCookieManagerCreationParams();
 
   ///{@template flutter_inappwebview_platform_interface.PlatformCookieManagerCreationParams.isClassSupported}
   ///Check if the current class is supported by the [defaultTargetPlatform] or a specific [platform].
   ///{@endtemplate}
   bool isClassSupported({TargetPlatform? platform}) =>
       _PlatformCookieManagerCreationParamsClassSupported.isClassSupported(
-        platform: platform,
-      );
-
-  ///{@template flutter_inappwebview_platform_interface.PlatformCookieManagerCreationParams.isPropertySupported}
-  ///Check if the given [property] is supported by the [defaultTargetPlatform] or a specific [platform].
-  ///{@endtemplate}
-  bool isPropertySupported(
-    PlatformCookieManagerCreationParamsProperty property, {
-    TargetPlatform? platform,
-  }) =>
-      _PlatformCookieManagerCreationParamsPropertySupported.isPropertySupported(
-        property,
         platform: platform,
       );
 }
@@ -669,12 +648,6 @@ In this case, this method will return always `true`.""",
   ///{@macro flutter_inappwebview_platform_interface.PlatformCookieManagerCreationParams.isClassSupported}
   bool isClassSupported({TargetPlatform? platform}) =>
       params.isClassSupported(platform: platform);
-
-  ///{@macro flutter_inappwebview_platform_interface.PlatformCookieManagerCreationParams.isPropertySupported}
-  bool isPropertySupported(
-    PlatformCookieManagerCreationParamsProperty property, {
-    TargetPlatform? platform,
-  }) => params.isPropertySupported(property, platform: platform);
 
   ///{@template flutter_inappwebview_platform_interface.PlatformCookieManager.isMethodSupported}
   ///Check if the given [method] is supported by the [defaultTargetPlatform] or a specific [platform].

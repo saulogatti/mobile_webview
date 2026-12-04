@@ -11,7 +11,6 @@ import '../find_interaction/find_interaction_controller.dart';
 import '../pull_to_refresh/main.dart';
 
 import '../in_app_webview/in_app_webview_controller.dart';
-import '../webview_environment/webview_environment.dart';
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformInAppBrowser}
 ///
@@ -28,7 +27,6 @@ class InAppBrowser implements PlatformInAppBrowserEvents {
     FindInteractionController? findInteractionController,
     UnmodifiableListView<UserScript>? initialUserScripts,
     int? windowId,
-    WebViewEnvironment? webViewEnvironment,
   }) : this.fromPlatformCreationParams(
          PlatformInAppBrowserCreationParams(
            contextMenu: contextMenu,
@@ -36,7 +34,6 @@ class InAppBrowser implements PlatformInAppBrowserEvents {
            findInteractionController: findInteractionController?.platform,
            initialUserScripts: initialUserScripts,
            windowId: windowId,
-           webViewEnvironment: webViewEnvironment?.platform,
          ),
        );
 
@@ -530,13 +527,6 @@ class InAppBrowser implements PlatformInAppBrowserEvents {
   void onReceivedTouchIconUrl(WebUri url, bool precomposed) {}
 
   @override
-  FutureOr<NotificationReceivedResponse?>? onNotificationReceived(
-    NotificationReceivedRequest request,
-  ) {
-    return null;
-  }
-
-  @override
   FutureOr<SaveAsUIShowingResponse?>? onSaveAsUIShowing(
     SaveAsUIShowingRequest request,
   ) {
@@ -649,9 +639,6 @@ class InAppBrowser implements PlatformInAppBrowserEvents {
 
   @override
   void onMainWindowWillClose() {}
-
-  @override
-  void onProcessFailed(ProcessFailedDetail detail) {}
 
   @override
   void onAcceleratorKeyPressed(AcceleratorKeyPressedDetail detail) {}

@@ -42,8 +42,6 @@ class _HeadlessWebViewScreenState extends State<HeadlessWebViewScreen> {
   Uint8List? _screenshotData;
   String? _currentUrl;
   String? _currentTitle;
-  bool _isInitialized = false;
-  int _lastEnvironmentRevision = -1;
 
   final Map<String, List<MethodResultEntry>> _methodHistory = {};
   final Map<String, int> _selectedHistoryIndex = {};
@@ -56,25 +54,6 @@ class _HeadlessWebViewScreenState extends State<HeadlessWebViewScreen> {
     _heightController.dispose();
     _headlessWebView?.dispose();
     super.dispose();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final settingsManager = context.watch<SettingsManager>();
-
-    if (!_isInitialized) {
-      _isInitialized = true;
-      _lastEnvironmentRevision = settingsManager.environmentRevision;
-      return;
-    }
-
-    if (_lastEnvironmentRevision != settingsManager.environmentRevision) {
-      _lastEnvironmentRevision = settingsManager.environmentRevision;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _resetForEnvironmentChange();
-      });
-    }
   }
 
   void _logEvent(EventType type, String message, {Map<String, dynamic>? data}) {
@@ -114,7 +93,6 @@ class _HeadlessWebViewScreenState extends State<HeadlessWebViewScreen> {
       _headlessWebView = HeadlessInAppWebView(
         initialSize: Size(width, height),
         initialUrlRequest: URLRequest(url: WebUri(url)),
-        webViewEnvironment: settingsManager.webViewEnvironment,
         initialSettings: mergedSettings,
         onWebViewCreated: (controller) {
           _webViewController = controller;
@@ -503,21 +481,6 @@ class _HeadlessWebViewScreenState extends State<HeadlessWebViewScreen> {
       }
       _methodHistory[methodName] = entries;
       _selectedHistoryIndex[methodName] = 0;
-    });
-  }
-
-  Future<void> _resetForEnvironmentChange() async {
-    if (_headlessWebView != null) {
-      await _headlessWebView?.dispose();
-    }
-    setState(() {
-      _headlessWebView = null;
-      _webViewController = null;
-      _isRunning = false;
-      _currentSize = null;
-      _screenshotData = null;
-      _currentUrl = null;
-      _currentTitle = null;
     });
   }
 

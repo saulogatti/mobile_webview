@@ -10,7 +10,6 @@ import 'package:material_ui/material_ui.dart';
 import '../find_interaction/find_interaction_controller.dart';
 import '../pull_to_refresh/main.dart';
 import '../pull_to_refresh/pull_to_refresh_controller.dart';
-import '../webview_environment/webview_environment.dart';
 import 'headless_in_app_webview.dart';
 import 'in_app_webview_controller.dart';
 
@@ -32,7 +31,6 @@ class InAppWebView extends StatefulWidget {
     InAppWebViewKeepAlive? keepAlive,
     bool? preventGestureDelay,
     TextDirection? layoutDirection,
-    WebViewEnvironment? webViewEnvironment,
     @Deprecated('Use onGeolocationPermissionsHidePrompt instead')
     void Function(InAppWebViewController controller)? androidOnGeolocationPermissionsHidePrompt,
     @Deprecated('Use onGeolocationPermissionsShowPrompt instead')
@@ -248,12 +246,6 @@ class InAppWebView extends StatefulWidget {
     onMicrophoneCaptureStateChanged,
     void Function(InAppWebViewController controller, Size oldContentSize, Size newContentSize)?
     onContentSizeChanged,
-    void Function(InAppWebViewController controller, ProcessFailedDetail detail)? onProcessFailed,
-    FutureOr<NotificationReceivedResponse?> Function(
-      InAppWebViewController controller,
-      NotificationReceivedRequest request,
-    )?
-    onNotificationReceived,
     FutureOr<SaveAsUIShowingResponse?> Function(
       InAppWebViewController controller,
       SaveAsUIShowingRequest request,
@@ -297,7 +289,6 @@ class InAppWebView extends StatefulWidget {
            findInteractionController: findInteractionController?.platform,
            contextMenu: contextMenu,
            layoutDirection: layoutDirection,
-           webViewEnvironment: webViewEnvironment?.platform,
            onWebViewCreated: onWebViewCreated != null
                ? (controller) => onWebViewCreated.call(controller)
                : null,
@@ -520,12 +511,6 @@ class InAppWebView extends StatefulWidget {
            onContentSizeChanged: onContentSizeChanged != null
                ? (controller, oldContentSize, newContentSize) =>
                      onContentSizeChanged.call(controller, oldContentSize, newContentSize)
-               : null,
-           onProcessFailed: onProcessFailed != null
-               ? (controller, detail) => onProcessFailed.call(controller, detail)
-               : null,
-           onNotificationReceived: onNotificationReceived != null
-               ? (controller, request) => onNotificationReceived.call(controller, request)
                : null,
            onSaveAsUIShowing: onSaveAsUIShowing != null
                ? (controller, request) => onSaveAsUIShowing.call(controller, request)

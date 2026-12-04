@@ -2151,52 +2151,6 @@ In that case, after the `window.addEventListener("flutterInAppWebViewPlatformRea
   final void Function(T controller, Size oldContentSize, Size newContentSize)?
   onContentSizeChanged;
 
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onProcessFailed}
-  ///Invoked when any of the processes in the WebView Process Group encounters one of the following conditions:
-  ///- Unexpected exit: The process indicated by the event args has exited unexpectedly (usually due to a crash).
-  ///The failure might or might not be recoverable and some failures are auto-recoverable.
-  ///- Unresponsiveness: The process indicated by the event args has become unresponsive to user input.
-  ///This is only reported for renderer processes, and will run every few seconds until the process becomes responsive again.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onProcessFailed.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2.add_ProcessFailed',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.2849.39#add_processfailed',
-      ),
-    ],
-  )
-  final void Function(T controller, ProcessFailedDetail detail)?
-  onProcessFailed;
-
-  ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onNotificationReceived}
-  ///Event fired when a web notification is received.
-  ///
-  ///The [request] contains the [NotificationReceivedRequest.senderOrigin] (the origin of the web content
-  ///that sends the notification) and the [NotificationReceivedRequest.notificationController] which provides
-  ///methods to report the notification status (shown, clicked, closed) back to the web content,
-  ///as well as listen for the close event when the notification is closed by web code.
-  ///{@endtemplate}
-  ///
-  ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onNotificationReceived.supported_platforms}
-  @SupportedPlatforms(
-    platforms: [
-      WindowsPlatform(
-        apiName: 'ICoreWebView2_24.add_NotificationReceived',
-        apiUrl:
-            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_24?view=webview2-1.0.2849.39#add_notificationreceived',
-      ),
-    ],
-  )
-  final FutureOr<NotificationReceivedResponse?> Function(
-    T controller,
-    NotificationReceivedRequest request,
-  )?
-  onNotificationReceived;
-
   ///{@template flutter_inappwebview_platform_interface.PlatformWebViewCreationParams.onSaveAsUIShowing}
   ///Event fired when Save As UI is showing.
   ///{@endtemplate}
@@ -2556,8 +2510,6 @@ This is a limitation of the native WebKit APIs.""",
     this.onCameraCaptureStateChanged,
     this.onMicrophoneCaptureStateChanged,
     this.onContentSizeChanged,
-    this.onProcessFailed,
-    this.onNotificationReceived,
     this.onSaveAsUIShowing,
     this.onSaveFileSecurityCheckStarting,
     this.onScreenCaptureStarting,

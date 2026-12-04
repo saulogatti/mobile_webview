@@ -19,7 +19,7 @@ import 'package:flutter_inappwebview_example/widgets/common/profile_selector_car
 class TestInAppBrowser extends InAppBrowser {
   final void Function(String event, Map<String, dynamic>? data)? onEvent;
 
-  TestInAppBrowser({this.onEvent, super.webViewEnvironment});
+  TestInAppBrowser({this.onEvent});
 
   @override
   void onBrowserCreated() {
@@ -98,8 +98,6 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
   bool _isLoading = false;
   bool _browserOpened = false;
   final List<InAppBrowserMenuItem> _menuItems = [];
-  bool _isInitialized = false;
-  int _lastEnvironmentRevision = -1;
 
   final Map<String, List<MethodResultEntry>> _methodHistory = {};
   final Map<String, int> _selectedHistoryIndex = {};
@@ -107,10 +105,9 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
 
   String get _initStatusKey => PlatformInAppBrowserMethod.openUrlRequest.name;
 
-  void _initBrowser(WebViewEnvironment? webViewEnvironment) {
+  void _initBrowser() {
     try {
       _browser = TestInAppBrowser(
-        webViewEnvironment: webViewEnvironment,
         onEvent: (event, data) {
           _logEvent(EventType.ui, event, data: data);
           if (event == PlatformInAppBrowserEventsMethod.onExit.name) {
@@ -130,24 +127,7 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
   @override
   void initState() {
     super.initState();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final settingsManager = context.watch<SettingsManager>();
-
-    if (!_isInitialized) {
-      _isInitialized = true;
-      _lastEnvironmentRevision = settingsManager.environmentRevision;
-      _initBrowser(settingsManager.webViewEnvironment);
-      return;
-    }
-
-    if (_lastEnvironmentRevision != settingsManager.environmentRevision) {
-      _lastEnvironmentRevision = settingsManager.environmentRevision;
-      _handleEnvironmentChange(settingsManager.webViewEnvironment);
-    }
+    _initBrowser();
   }
 
   @override
@@ -651,15 +631,6 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
 
   void _showInitError(String message) {
     _recordMethodResult(_initStatusKey, message, isError: true);
-  }
-
-  void _handleEnvironmentChange(WebViewEnvironment? environment) {
-    if (_browserOpened) {
-      _browser?.close();
-    }
-    _browser?.dispose();
-    _initBrowser(environment);
-    setState(() => _browserOpened = false);
   }
 
   Widget _buildInitStatusSection() {
