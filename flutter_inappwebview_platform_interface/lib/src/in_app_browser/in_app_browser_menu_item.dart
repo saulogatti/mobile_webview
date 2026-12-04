@@ -33,7 +33,7 @@ dynamic _deserializeIcon(dynamic icon, {EnumMethod? enumMethod}) {
 
 ///Class that represents a custom menu item for a [PlatformInAppBrowser] instance.
 @SupportedPlatforms(
-  platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+  platforms: [AndroidPlatform(), IOSPlatform()],
 )
 @ExchangeableObject()
 class InAppBrowserMenuItem_ {
@@ -55,7 +55,6 @@ class InAppBrowserMenuItem_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(available: "13.0"),
-      MacOSPlatform(),
     ],
   )
   Color_? iconColor;

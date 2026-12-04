@@ -25,10 +25,6 @@ part 'platform_inappwebview_widget.g.dart';
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WebPlatform(requiresSameOrigin: false),
-    WindowsPlatform(),
-    LinuxPlatform(),
   ],
 )
 class PlatformInAppWebViewWidgetCreationParams
@@ -48,14 +44,11 @@ class PlatformInAppWebViewWidgetCreationParams
     super.onWebViewCreated,
     super.onLoadStart,
     super.onLoadStop,
-    super.onContentLoading,
-    super.onDOMContentLoaded,
     super.onReceivedError,
     super.onReceivedHttpError,
     super.onProgressChanged,
     super.onConsoleMessage,
     super.shouldOverrideUrlLoading,
-    super.onLaunchingExternalUriScheme,
     super.onLoadResource,
     super.onFaviconChanged,
     super.onScrollChanged,
@@ -127,10 +120,6 @@ class PlatformInAppWebViewWidgetCreationParams
     super.onCameraCaptureStateChanged,
     super.onMicrophoneCaptureStateChanged,
     super.onContentSizeChanged,
-    super.onSaveAsUIShowing,
-    super.onSaveFileSecurityCheckStarting,
-    super.onScreenCaptureStarting,
-    super.onAcceleratorKeyPressed,
     super.onShowFileChooser,
     super.initialUrlRequest,
     super.initialFile,
@@ -174,9 +163,6 @@ class PlatformInAppWebViewWidgetCreationParams
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WebPlatform(requiresSameOrigin: false),
-      WindowsPlatform(),
     ],
   )
   final PlatformHeadlessInAppWebView? headlessWebView;
@@ -192,8 +178,6 @@ class PlatformInAppWebViewWidgetCreationParams
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   final InAppWebViewKeepAlive? keepAlive;

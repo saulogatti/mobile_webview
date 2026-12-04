@@ -77,10 +77,6 @@ class HeadlessInAppWebView {
     FindInteractionController? findInteractionController,
     ContextMenu? contextMenu,
     void Function(InAppWebViewController controller, WebUri? url)?
-    onContentLoading,
-    void Function(InAppWebViewController controller, WebUri? url)?
-    onDOMContentLoaded,
-    void Function(InAppWebViewController controller, WebUri? url)?
     onPageCommitVisible,
     void Function(InAppWebViewController controller, String? title)?
     onTitleChanged,
@@ -113,7 +109,7 @@ class HeadlessInAppWebView {
     @Deprecated('Use onReceivedTouchIconUrl instead')
     void Function(InAppWebViewController controller, Uri url, bool precomposed)?
     androidOnReceivedTouchIconUrl,
-    FutureOr<DownloadStartResponse?> Function(
+    FutureOr<void> Function(
       InAppWebViewController controller,
       DownloadStartRequest downloadStartRequest,
     )?
@@ -363,36 +359,11 @@ class HeadlessInAppWebView {
       Size newContentSize,
     )?
     onContentSizeChanged,
-    FutureOr<SaveAsUIShowingResponse?> Function(
-      InAppWebViewController controller,
-      SaveAsUIShowingRequest request,
-    )?
-    onSaveAsUIShowing,
-    FutureOr<SaveFileSecurityCheckStartingResponse?> Function(
-      InAppWebViewController controller,
-      SaveFileSecurityCheckStartingRequest request,
-    )?
-    onSaveFileSecurityCheckStarting,
-    FutureOr<ScreenCaptureStartingResponse?> Function(
-      InAppWebViewController controller,
-      ScreenCaptureStartingRequest request,
-    )?
-    onScreenCaptureStarting,
-    void Function(
-      InAppWebViewController controller,
-      AcceleratorKeyPressedDetail detail,
-    )?
-    onAcceleratorKeyPressed,
     FutureOr<ShowFileChooserResponse?> Function(
       InAppWebViewController controller,
       ShowFileChooserRequest request,
     )?
     onShowFileChooser,
-    FutureOr<LaunchingExternalUriSchemeResponse?> Function(
-      InAppWebViewController controller,
-      LaunchingExternalUriSchemeRequest request,
-    )?
-    onLaunchingExternalUriScheme,
   }) : this.fromPlatformCreationParams(
          params: PlatformHeadlessInAppWebViewCreationParams(
            controllerFromPlatform:
@@ -518,12 +489,6 @@ class HeadlessInAppWebView {
                : null,
            onExitFullscreen: onExitFullscreen != null
                ? (controller) => onExitFullscreen.call(controller)
-               : null,
-           onContentLoading: onContentLoading != null
-               ? (controller, url) => onContentLoading.call(controller, url)
-               : null,
-           onDOMContentLoaded: onDOMContentLoaded != null
-               ? (controller, url) => onDOMContentLoaded.call(controller, url)
                : null,
            onPageCommitVisible: onPageCommitVisible != null
                ? (controller, url) => onPageCommitVisible.call(controller, url)
@@ -704,30 +669,9 @@ class HeadlessInAppWebView {
                        newContentSize,
                      )
                : null,
-           onSaveAsUIShowing: onSaveAsUIShowing != null
-               ? (controller, request) =>
-                     onSaveAsUIShowing.call(controller, request)
-               : null,
-           onSaveFileSecurityCheckStarting:
-               onSaveFileSecurityCheckStarting != null
-               ? (controller, request) =>
-                     onSaveFileSecurityCheckStarting.call(controller, request)
-               : null,
-           onScreenCaptureStarting: onScreenCaptureStarting != null
-               ? (controller, request) =>
-                     onScreenCaptureStarting.call(controller, request)
-               : null,
-           onAcceleratorKeyPressed: onAcceleratorKeyPressed != null
-               ? (controller, detail) =>
-                     onAcceleratorKeyPressed.call(controller, detail)
-               : null,
            onShowFileChooser: onShowFileChooser != null
                ? (controller, request) =>
                      onShowFileChooser.call(controller, request)
-               : null,
-           onLaunchingExternalUriScheme: onLaunchingExternalUriScheme != null
-               ? (controller, request) =>
-                     onLaunchingExternalUriScheme.call(controller, request)
                : null,
          ),
        );

@@ -14,8 +14,6 @@ class DownloadStartRequest_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   WebUri url;
@@ -25,7 +23,7 @@ class DownloadStartRequest_ {
   String? userAgent;
 
   ///Content-disposition http header, if present.
-  @SupportedPlatforms(platforms: [AndroidPlatform(), WindowsPlatform()])
+  @SupportedPlatforms(platforms: [AndroidPlatform()])
   String? contentDisposition;
 
   ///The mimetype of the content reported by the server.
@@ -33,8 +31,6 @@ class DownloadStartRequest_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   String? mimeType;
@@ -44,8 +40,6 @@ class DownloadStartRequest_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   int contentLength;
@@ -55,15 +49,13 @@ class DownloadStartRequest_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   String? suggestedFilename;
 
   ///The name of the text encoding of the receiver, or `null` if no text encoding was specified.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   String? textEncodingName;
 

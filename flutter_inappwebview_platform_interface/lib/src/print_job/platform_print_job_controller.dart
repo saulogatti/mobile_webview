@@ -22,8 +22,6 @@ part 'platform_print_job_controller.g.dart';
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WindowsPlatform(),
   ],
 )
 @immutable
@@ -40,8 +38,6 @@ class PlatformPrintJobControllerCreationParams {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   final String id;
@@ -80,8 +76,6 @@ typedef PrintJobCompletionHandler =
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WindowsPlatform(),
   ],
 )
 abstract class PlatformPrintJobController extends PlatformInterface
@@ -154,12 +148,6 @@ abstract class PlatformPrintJobController extends PlatformInterface
         apiUrl:
             'https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller/completionhandler',
       ),
-      MacOSPlatform(
-        apiName: 'NSPrintOperation.runModal',
-        apiUrl:
-            'https://developer.apple.com/documentation/appkit/nsprintoperation/1532065-runmodal',
-      ),
-      WindowsPlatform(),
     ],
   )
   PrintJobCompletionHandler? onComplete;
@@ -240,8 +228,6 @@ abstract class PlatformPrintJobController extends PlatformInterface
             'https://developer.android.com/reference/android/print/PrintJob#getInfo()',
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   Future<PrintJobInfo?> getInfo() {
@@ -259,8 +245,6 @@ abstract class PlatformPrintJobController extends PlatformInterface
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   @override

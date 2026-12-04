@@ -676,16 +676,6 @@ enum PlatformInAppBrowserEventsMethod {
   @Deprecated('Use shouldInterceptRequest instead')
   androidShouldInterceptRequest,
 
-  ///Can be used to check if the [PlatformInAppBrowserEvents.onAcceleratorKeyPressed] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onAcceleratorKeyPressed.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [detail]: all platforms
-  ///
-  ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  onAcceleratorKeyPressed,
-
   ///Can be used to check if the [PlatformInAppBrowserEvents.onAjaxProgress] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onAjaxProgress.supported_platforms}
@@ -773,16 +763,6 @@ enum PlatformInAppBrowserEventsMethod {
   ///{@endtemplate}
   onConsoleMessage,
 
-  ///Can be used to check if the [PlatformInAppBrowserEvents.onContentLoading] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onContentLoading.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [url]: all platforms
-  ///
-  ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  onContentLoading,
-
   ///Can be used to check if the [PlatformInAppBrowserEvents.onContentSizeChanged] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onContentSizeChanged.supported_platforms}
@@ -814,16 +794,6 @@ enum PlatformInAppBrowserEventsMethod {
   ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   onCreateWindow,
-
-  ///Can be used to check if the [PlatformInAppBrowserEvents.onDOMContentLoaded] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onDOMContentLoaded.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [url]: all platforms
-  ///
-  ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  onDOMContentLoaded,
 
   ///Can be used to check if the [PlatformInAppBrowserEvents.onDidReceiveServerRedirectForProvisionalNavigation] method is supported at runtime.
   ///
@@ -985,16 +955,6 @@ enum PlatformInAppBrowserEventsMethod {
   ///{@endtemplate}
   onJsPrompt,
 
-  ///Can be used to check if the [PlatformInAppBrowserEvents.onLaunchingExternalUriScheme] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onLaunchingExternalUriScheme.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [request]: all platforms
-  ///
-  ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  onLaunchingExternalUriScheme,
-
   ///Can be used to check if the [PlatformInAppBrowserEvents.onLoadResource] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onLoadResource.supported_platforms}
@@ -1071,10 +1031,6 @@ enum PlatformInAppBrowserEventsMethod {
   ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
   ///{@endtemplate}
   onLongPressHitTestResult,
-
-  ///Can be used to check if the [PlatformInAppBrowserEvents.onMainWindowWillClose] method is supported at runtime.
-  ///
-  onMainWindowWillClose,
 
   ///Can be used to check if the [PlatformInAppBrowserEvents.onMicrophoneCaptureStateChanged] method is supported at runtime.
   ///
@@ -1389,36 +1345,6 @@ enum PlatformInAppBrowserEventsMethod {
   ///{@endtemplate}
   onSafeBrowsingHit,
 
-  ///Can be used to check if the [PlatformInAppBrowserEvents.onSaveAsUIShowing] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onSaveAsUIShowing.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [request]: all platforms
-  ///
-  ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  onSaveAsUIShowing,
-
-  ///Can be used to check if the [PlatformInAppBrowserEvents.onSaveFileSecurityCheckStarting] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onSaveFileSecurityCheckStarting.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [request]: all platforms
-  ///
-  ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  onSaveFileSecurityCheckStarting,
-
-  ///Can be used to check if the [PlatformInAppBrowserEvents.onScreenCaptureStarting] method is supported at runtime.
-  ///
-  ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onScreenCaptureStarting.supported_platforms}
-  ///**Parameters - Officially Supported Platforms/Implementations**:
-  ///- [request]: all platforms
-  ///
-  ///Use the [PlatformInAppBrowserEvents.isMethodSupported] method to check if this method is supported at runtime.
-  ///{@endtemplate}
-  onScreenCaptureStarting,
-
   ///Can be used to check if the [PlatformInAppBrowserEvents.onScrollChanged] method is supported at runtime.
   ///
   ///{@template flutter_inappwebview_platform_interface.PlatformInAppBrowserEvents.onScrollChanged.supported_platforms}
@@ -1654,8 +1580,6 @@ extension _PlatformInAppBrowserEventsMethodSupported
       case PlatformInAppBrowserEventsMethod.androidShouldInterceptRequest:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppBrowserEventsMethod.onAcceleratorKeyPressed:
-        return false;
       case PlatformInAppBrowserEventsMethod.onAjaxProgress:
         return [
           TargetPlatform.android,
@@ -1683,8 +1607,6 @@ extension _PlatformInAppBrowserEventsMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppBrowserEventsMethod.onContentLoading:
-        return false;
       case PlatformInAppBrowserEventsMethod.onContentSizeChanged:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PlatformInAppBrowserEventsMethod.onCreateWindow:
@@ -1692,8 +1614,6 @@ extension _PlatformInAppBrowserEventsMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppBrowserEventsMethod.onDOMContentLoaded:
-        return false;
       case PlatformInAppBrowserEventsMethod
           .onDidReceiveServerRedirectForProvisionalNavigation:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
@@ -1744,8 +1664,6 @@ extension _PlatformInAppBrowserEventsMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppBrowserEventsMethod.onLaunchingExternalUriScheme:
-        return false;
       case PlatformInAppBrowserEventsMethod.onLoadResource:
         return [
           TargetPlatform.android,
@@ -1771,8 +1689,6 @@ extension _PlatformInAppBrowserEventsMethodSupported
           TargetPlatform.android,
           TargetPlatform.iOS,
         ].contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppBrowserEventsMethod.onMainWindowWillClose:
-        return false;
       case PlatformInAppBrowserEventsMethod.onMicrophoneCaptureStateChanged:
         return [TargetPlatform.iOS].contains(platform ?? defaultTargetPlatform);
       case PlatformInAppBrowserEventsMethod.onNavigationResponse:
@@ -1854,12 +1770,6 @@ extension _PlatformInAppBrowserEventsMethodSupported
       case PlatformInAppBrowserEventsMethod.onSafeBrowsingHit:
         return [TargetPlatform.android]
             .contains(platform ?? defaultTargetPlatform);
-      case PlatformInAppBrowserEventsMethod.onSaveAsUIShowing:
-        return false;
-      case PlatformInAppBrowserEventsMethod.onSaveFileSecurityCheckStarting:
-        return false;
-      case PlatformInAppBrowserEventsMethod.onScreenCaptureStarting:
-        return false;
       case PlatformInAppBrowserEventsMethod.onScrollChanged:
         return [
           TargetPlatform.android,

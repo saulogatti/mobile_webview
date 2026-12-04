@@ -1340,27 +1340,6 @@ class SupportChecker {
           className: className,
           category: 'Media',
         ),
-        ApiMethodDefinition(
-          name: PlatformInAppWebViewControllerMethod.isPlayingAudio.name,
-          signature: 'Future<bool?> isPlayingAudio()',
-          description: 'Checks if audio is currently playing.',
-          className: className,
-          category: 'Media',
-        ),
-        ApiMethodDefinition(
-          name: PlatformInAppWebViewControllerMethod.isMuted.name,
-          signature: 'Future<bool?> isMuted()',
-          description: 'Checks if audio is muted.',
-          className: className,
-          category: 'Media',
-        ),
-        ApiMethodDefinition(
-          name: PlatformInAppWebViewControllerMethod.setMuted.name,
-          signature: 'Future<void> setMuted({required bool muted})',
-          description: 'Sets the muted state.',
-          className: className,
-          category: 'Media',
-        ),
 
         // Camera/Mic methods
         ApiMethodDefinition(
@@ -1468,61 +1447,10 @@ class SupportChecker {
           className: className,
           category: 'iOS/macOS',
         ),
-        ApiMethodDefinition(
-          name: PlatformInAppWebViewControllerMethod.terminateWebProcess.name,
-          signature: 'Future<void> terminateWebProcess()',
-          description: 'Terminates the web content process.',
-          className: className,
-          category: 'iOS/macOS',
-        ),
 
         // Windows-specific methods
-        ApiMethodDefinition(
-          name: PlatformInAppWebViewControllerMethod.openDevTools.name,
-          signature: 'Future<void> openDevTools()',
-          description: 'Opens the browser DevTools.',
-          className: className,
-          category: 'Windows',
-        ),
-        ApiMethodDefinition(
-          name: PlatformInAppWebViewControllerMethod
-              .callDevToolsProtocolMethod
-              .name,
-          signature:
-              'Future<dynamic> callDevToolsProtocolMethod({required String methodName, ...})',
-          description: 'Calls a DevTools Protocol method.',
-          className: className,
-          category: 'Windows',
-        ),
-        ApiMethodDefinition(
-          name: PlatformInAppWebViewControllerMethod
-              .addDevToolsProtocolEventListener
-              .name,
-          signature:
-              'Future<void> addDevToolsProtocolEventListener({required String eventName, ...})',
-          description: 'Adds a DevTools Protocol event listener.',
-          className: className,
-          category: 'Windows',
-        ),
-        ApiMethodDefinition(
-          name: PlatformInAppWebViewControllerMethod
-              .removeDevToolsProtocolEventListener
-              .name,
-          signature:
-              'Future<void> removeDevToolsProtocolEventListener({required String eventName})',
-          description: 'Removes a DevTools Protocol event listener.',
-          className: className,
-          category: 'Windows',
-        ),
 
         // Web-specific methods
-        ApiMethodDefinition(
-          name: PlatformInAppWebViewControllerMethod.getIFrameId.name,
-          signature: 'Future<String?> getIFrameId()',
-          description: 'Gets the iframe ID on web platform.',
-          className: className,
-          category: 'Web',
-        ),
 
         // Other methods
         ApiMethodDefinition(
@@ -2232,11 +2160,6 @@ class SupportChecker {
         ApiEventDefinition(
           name: PlatformInAppBrowserEventsMethod.onExit.name,
           description: 'Called when the browser exits.',
-          className: className,
-        ),
-        ApiEventDefinition(
-          name: PlatformInAppBrowserEventsMethod.onMainWindowWillClose.name,
-          description: 'Called when the main window will close.',
           className: className,
         ),
       ],

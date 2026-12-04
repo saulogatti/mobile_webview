@@ -17,18 +17,6 @@ class PermissionResourceType {
     Function nativeValue,
   ) => PermissionResourceType._internal(value, nativeValue());
 
-  ///Indicates permission to play audio and video automatically on sites.
-  ///This permission affects the autoplay attribute and play method of the audio
-  ///and video HTML elements, and the start method of the Web Audio API.
-  ///See the [Autoplay guide for media and Web Audio APIs](https://developer.mozilla.org/docs/Web/Media/Autoplay_guide)
-  ///for details.
-  static final AUTOPLAY = PermissionResourceType._internalMultiPlatform(
-    'AUTOPLAY',
-    () {
-      return null;
-    },
-  );
-
   ///Resource belongs to video capture device, like camera.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -67,14 +55,6 @@ class PermissionResourceType {
         },
       );
 
-  ///Indicates permission to read the system clipboard without a user gesture.
-  static final CLIPBOARD_READ = PermissionResourceType._internalMultiPlatform(
-    'CLIPBOARD_READ',
-    () {
-      return null;
-    },
-  );
-
   ///Resource belongs to the device’s orientation and motion.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -92,35 +72,6 @@ class PermissionResourceType {
           return null;
         },
       );
-
-  ///Indicates permission to read and write to files or folders on the device.
-  ///Permission is requested when developers use the [File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API)
-  ///to show the file or folder picker to the end user, and then request
-  ///"readwrite" permission for the user's selection.
-  static final FILE_READ_WRITE = PermissionResourceType._internalMultiPlatform(
-    'FILE_READ_WRITE',
-    () {
-      return null;
-    },
-  );
-
-  ///Indicates permission to access geolocation.
-  static final GEOLOCATION = PermissionResourceType._internalMultiPlatform(
-    'GEOLOCATION',
-    () {
-      return null;
-    },
-  );
-
-  ///Indicates permission to use fonts on the device.
-  ///Permission is requested when developers use the [Local Font Access API](https://wicg.github.io/local-font-access/)
-  ///to query the system fonts available for styling web content.
-  static final LOCAL_FONTS = PermissionResourceType._internalMultiPlatform(
-    'LOCAL_FONTS',
-    () {
-      return null;
-    },
-  );
 
   ///Resource belongs to audio capture device, like microphone.
   ///
@@ -161,32 +112,6 @@ class PermissionResourceType {
     },
   );
 
-  ///Indicates permission to automatically download multiple files.
-  ///Permission is requested when multiple downloads are triggered in quick succession.
-  static final MULTIPLE_AUTOMATIC_DOWNLOADS =
-      PermissionResourceType._internalMultiPlatform(
-        'MULTIPLE_AUTOMATIC_DOWNLOADS',
-        () {
-          return null;
-        },
-      );
-
-  ///Indicates permission to send web notifications.
-  static final NOTIFICATIONS = PermissionResourceType._internalMultiPlatform(
-    'NOTIFICATIONS',
-    () {
-      return null;
-    },
-  );
-
-  ///Indicates permission to access generic sensor. Generic Sensor covers ambient-light-sensor, accelerometer, gyroscope, and magnetometer.
-  static final OTHER_SENSORS = PermissionResourceType._internalMultiPlatform(
-    'OTHER_SENSORS',
-    () {
-      return null;
-    },
-  );
-
   ///Resource belongs to protected media identifier. After the user grants this resource, the origin can use EME APIs to generate the license requests.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -202,40 +127,14 @@ class PermissionResourceType {
         return null;
       });
 
-  ///Indicates an unknown permission.
-  static final UNKNOWN = PermissionResourceType._internalMultiPlatform(
-    'UNKNOWN',
-    () {
-      return null;
-    },
-  );
-
-  ///Indicates permission to open and place windows on the screen.
-  ///Permission is requested when developers use the [Multi-Screen Window Placement API](https://www.w3.org/TR/window-placement/)
-  ///to get screen details.
-  static final WINDOW_MANAGEMENT =
-      PermissionResourceType._internalMultiPlatform('WINDOW_MANAGEMENT', () {
-        return null;
-      });
-
   ///Set of all values of [PermissionResourceType].
   static final Set<PermissionResourceType> values = [
-    PermissionResourceType.AUTOPLAY,
     PermissionResourceType.CAMERA,
     PermissionResourceType.CAMERA_AND_MICROPHONE,
-    PermissionResourceType.CLIPBOARD_READ,
     PermissionResourceType.DEVICE_ORIENTATION_AND_MOTION,
-    PermissionResourceType.FILE_READ_WRITE,
-    PermissionResourceType.GEOLOCATION,
-    PermissionResourceType.LOCAL_FONTS,
     PermissionResourceType.MICROPHONE,
     PermissionResourceType.MIDI_SYSEX,
-    PermissionResourceType.MULTIPLE_AUTOMATIC_DOWNLOADS,
-    PermissionResourceType.NOTIFICATIONS,
-    PermissionResourceType.OTHER_SENSORS,
     PermissionResourceType.PROTECTED_MEDIA_ID,
-    PermissionResourceType.UNKNOWN,
-    PermissionResourceType.WINDOW_MANAGEMENT,
   ].toSet();
 
   ///Gets a possible [PermissionResourceType] instance from [String] value.
@@ -306,38 +205,18 @@ class PermissionResourceType {
   ///Gets the name of the value.
   String name() {
     switch (_value) {
-      case 'AUTOPLAY':
-        return 'AUTOPLAY';
       case 'CAMERA':
         return 'CAMERA';
       case 'CAMERA_AND_MICROPHONE':
         return 'CAMERA_AND_MICROPHONE';
-      case 'CLIPBOARD_READ':
-        return 'CLIPBOARD_READ';
       case 'DEVICE_ORIENTATION_AND_MOTION':
         return 'DEVICE_ORIENTATION_AND_MOTION';
-      case 'FILE_READ_WRITE':
-        return 'FILE_READ_WRITE';
-      case 'GEOLOCATION':
-        return 'GEOLOCATION';
-      case 'LOCAL_FONTS':
-        return 'LOCAL_FONTS';
       case 'MICROPHONE':
         return 'MICROPHONE';
       case 'MIDI_SYSEX':
         return 'MIDI_SYSEX';
-      case 'MULTIPLE_AUTOMATIC_DOWNLOADS':
-        return 'MULTIPLE_AUTOMATIC_DOWNLOADS';
-      case 'NOTIFICATIONS':
-        return 'NOTIFICATIONS';
-      case 'OTHER_SENSORS':
-        return 'OTHER_SENSORS';
       case 'PROTECTED_MEDIA_ID':
         return 'PROTECTED_MEDIA_ID';
-      case 'UNKNOWN':
-        return 'UNKNOWN';
-      case 'WINDOW_MANAGEMENT':
-        return 'WINDOW_MANAGEMENT';
     }
     return _value.toString();
   }

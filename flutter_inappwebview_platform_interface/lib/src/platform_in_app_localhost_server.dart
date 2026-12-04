@@ -20,9 +20,6 @@ part 'platform_in_app_localhost_server.g.dart';
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WindowsPlatform(),
-    LinuxPlatform(),
   ],
 )
 @immutable
@@ -71,9 +68,6 @@ class PlatformInAppLocalhostServerCreationParams {
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WindowsPlatform(),
-    LinuxPlatform(),
   ],
 )
 abstract class PlatformInAppLocalhostServer extends PlatformInterface {
@@ -179,9 +173,6 @@ abstract class PlatformInAppLocalhostServer extends PlatformInterface {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> start() {
@@ -199,9 +190,6 @@ abstract class PlatformInAppLocalhostServer extends PlatformInterface {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> close() {
@@ -219,9 +207,6 @@ abstract class PlatformInAppLocalhostServer extends PlatformInterface {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   bool isRunning() {

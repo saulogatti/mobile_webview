@@ -30,8 +30,6 @@ class UserScript_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   bool forMainFrameOnly;
@@ -48,8 +46,6 @@ class UserScript_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   late Set<String> allowedOriginRules;

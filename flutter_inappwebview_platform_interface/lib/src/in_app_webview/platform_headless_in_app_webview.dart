@@ -22,10 +22,6 @@ part 'platform_headless_in_app_webview.g.dart';
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WebPlatform(requiresSameOrigin: false),
-    WindowsPlatform(),
-    LinuxPlatform(),
   ],
 )
 class PlatformHeadlessInAppWebViewCreationParams
@@ -40,14 +36,11 @@ class PlatformHeadlessInAppWebViewCreationParams
     super.onWebViewCreated,
     super.onLoadStart,
     super.onLoadStop,
-    super.onContentLoading,
-    super.onDOMContentLoaded,
     super.onReceivedError,
     super.onReceivedHttpError,
     super.onProgressChanged,
     super.onConsoleMessage,
     super.shouldOverrideUrlLoading,
-    super.onLaunchingExternalUriScheme,
     super.onLoadResource,
     super.onScrollChanged,
     super.onDownloadStarting,
@@ -119,10 +112,6 @@ class PlatformHeadlessInAppWebViewCreationParams
     super.onCameraCaptureStateChanged,
     super.onMicrophoneCaptureStateChanged,
     super.onContentSizeChanged,
-    super.onSaveAsUIShowing,
-    super.onSaveFileSecurityCheckStarting,
-    super.onScreenCaptureStarting,
-    super.onAcceleratorKeyPressed,
     super.onShowFileChooser,
     super.initialUrlRequest,
     super.initialFile,
@@ -149,10 +138,6 @@ class PlatformHeadlessInAppWebViewCreationParams
             '`Size` width and height values will be converted to `int` values because they cannot have `double` values.',
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      WebPlatform(requiresSameOrigin: false),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   final Size initialSize;
@@ -192,10 +177,6 @@ class PlatformHeadlessInAppWebViewCreationParams
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    WebPlatform(requiresSameOrigin: false),
-    WindowsPlatform(),
-    LinuxPlatform(),
   ],
 )
 abstract class PlatformHeadlessInAppWebView extends PlatformInterface
@@ -271,13 +252,6 @@ abstract class PlatformHeadlessInAppWebView extends PlatformInterface
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WebPlatform(
-        requiresSameOrigin: false,
-        note: 'It will append a new `iframe` to the body.',
-      ),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> run() {
@@ -293,10 +267,6 @@ abstract class PlatformHeadlessInAppWebView extends PlatformInterface
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WebPlatform(requiresSameOrigin: false),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   bool isRunning() {
@@ -322,9 +292,6 @@ abstract class PlatformHeadlessInAppWebView extends PlatformInterface
             '`Size` width and height values will be converted to `int` values because they cannot have `double` values.',
       ),
       IOSPlatform(),
-      MacOSPlatform(),
-      WebPlatform(requiresSameOrigin: false),
-      LinuxPlatform(),
     ],
   )
   Future<void> setSize(Size size) {
@@ -344,9 +311,6 @@ abstract class PlatformHeadlessInAppWebView extends PlatformInterface
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WebPlatform(requiresSameOrigin: false),
-      LinuxPlatform(),
     ],
   )
   Future<Size?> getSize() {
@@ -365,10 +329,6 @@ abstract class PlatformHeadlessInAppWebView extends PlatformInterface
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WebPlatform(requiresSameOrigin: false),
-      WindowsPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> dispose() {

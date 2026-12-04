@@ -17,8 +17,6 @@ class ScreenshotConfiguration_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   InAppWebViewRect_? rect;
@@ -29,7 +27,7 @@ class ScreenshotConfiguration_ {
   ///
   ///The default value of this property is `null`, which returns an image whose size matches the original size of the captured rectangle.
   @SupportedPlatforms(
-    platforms: [AndroidPlatform(), IOSPlatform(), MacOSPlatform()],
+    platforms: [AndroidPlatform(), IOSPlatform()],
   )
   double? snapshotWidth;
 
@@ -39,8 +37,6 @@ class ScreenshotConfiguration_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   CompressFormat_ compressFormat;
@@ -51,8 +47,6 @@ class ScreenshotConfiguration_ {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      WindowsPlatform(),
     ],
   )
   int quality;
@@ -67,7 +61,6 @@ class ScreenshotConfiguration_ {
   @SupportedPlatforms(
     platforms: [
       IOSPlatform(available: '13.0'),
-      MacOSPlatform(available: '10.15'),
     ],
   )
   bool afterScreenUpdates;

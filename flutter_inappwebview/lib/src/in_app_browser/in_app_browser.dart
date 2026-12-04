@@ -366,11 +366,9 @@ class InAppBrowser implements PlatformInAppBrowserEvents {
   void onDidReceiveServerRedirectForProvisionalNavigation() {}
 
   @override
-  FutureOr<DownloadStartResponse?>? onDownloadStarting(
+  FutureOr<void> onDownloadStarting(
     DownloadStartRequest downloadStartRequest,
-  ) {
-    return null;
-  }
+  ) {}
 
   @override
   void onEnterFullscreen() {}
@@ -380,12 +378,6 @@ class InAppBrowser implements PlatformInAppBrowserEvents {
 
   @override
   void onExitFullscreen() {}
-
-  @override
-  void onContentLoading(WebUri? url) {}
-
-  @override
-  void onDOMContentLoaded(WebUri? url) {}
 
   @override
   FutureOr<FormResubmissionAction?>? onFormResubmission(WebUri? url) {
@@ -527,35 +519,6 @@ class InAppBrowser implements PlatformInAppBrowserEvents {
   void onReceivedTouchIconUrl(WebUri url, bool precomposed) {}
 
   @override
-  FutureOr<SaveAsUIShowingResponse?>? onSaveAsUIShowing(
-    SaveAsUIShowingRequest request,
-  ) {
-    return null;
-  }
-
-  @override
-  FutureOr<SaveFileSecurityCheckStartingResponse?>?
-  onSaveFileSecurityCheckStarting(
-    SaveFileSecurityCheckStartingRequest request,
-  ) {
-    return null;
-  }
-
-  @override
-  FutureOr<ScreenCaptureStartingResponse?>? onScreenCaptureStarting(
-    ScreenCaptureStartingRequest request,
-  ) {
-    return null;
-  }
-
-  @override
-  FutureOr<LaunchingExternalUriSchemeResponse?>? onLaunchingExternalUriScheme(
-    LaunchingExternalUriSchemeRequest request,
-  ) {
-    return null;
-  }
-
-  @override
   void onRenderProcessGone(RenderProcessGoneDetail detail) {}
 
   @override
@@ -636,12 +599,6 @@ class InAppBrowser implements PlatformInAppBrowserEvents {
   ) {
     return null;
   }
-
-  @override
-  void onMainWindowWillClose() {}
-
-  @override
-  void onAcceleratorKeyPressed(AcceleratorKeyPressedDetail detail) {}
 
   @override
   FutureOr<ShowFileChooserResponse?> onShowFileChooser(

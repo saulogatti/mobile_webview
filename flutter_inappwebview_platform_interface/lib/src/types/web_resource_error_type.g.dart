@@ -327,29 +327,6 @@ class WebResourceErrorType {
     },
   );
 
-  ///The MIME type of the resource is not supported.
-  static final CANNOT_SHOW_MIME_TYPE =
-      WebResourceErrorType._internalMultiPlatform('CANNOT_SHOW_MIME_TYPE', () {
-        return null;
-      });
-
-  ///The URI cannot be shown.
-  static final CANNOT_SHOW_URI = WebResourceErrorType._internalMultiPlatform(
-    'CANNOT_SHOW_URI',
-    () {
-      return null;
-    },
-  );
-
-  ///The port is restricted.
-  static final CANNOT_USE_RESTRICTED_PORT =
-      WebResourceErrorType._internalMultiPlatform(
-        'CANNOT_USE_RESTRICTED_PORT',
-        () {
-          return null;
-        },
-      );
-
   ///A download task was unable to write to the downloaded file on disk.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -401,14 +378,6 @@ class WebResourceErrorType {
         },
       );
 
-  ///Indicates that the connection was stopped.
-  static final CONNECTION_ABORTED = WebResourceErrorType._internalMultiPlatform(
-    'CONNECTION_ABORTED',
-    () {
-      return null;
-    },
-  );
-
   ///The length of the resource data exceeds the maximum allowed.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -444,15 +413,6 @@ class WebResourceErrorType {
     },
   );
 
-  ///Download was cancelled by user.
-  static final DOWNLOAD_CANCELLED_BY_USER =
-      WebResourceErrorType._internalMultiPlatform(
-        'DOWNLOAD_CANCELLED_BY_USER',
-        () {
-          return null;
-        },
-      );
-
   ///A download task failed to decode an encoded file during the download.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -485,24 +445,6 @@ class WebResourceErrorType {
             default:
               break;
           }
-          return null;
-        },
-      );
-
-  ///Download failure due to destination error.
-  static final DOWNLOAD_DESTINATION_FAILED =
-      WebResourceErrorType._internalMultiPlatform(
-        'DOWNLOAD_DESTINATION_FAILED',
-        () {
-          return null;
-        },
-      );
-
-  ///Download failure due to network error.
-  static final DOWNLOAD_NETWORK_FAILED =
-      WebResourceErrorType._internalMultiPlatform(
-        'DOWNLOAD_NETWORK_FAILED',
-        () {
           return null;
         },
       );
@@ -558,15 +500,6 @@ class WebResourceErrorType {
       return null;
     },
   );
-
-  ///Frame load was interrupted by a policy change.
-  static final FRAME_LOAD_INTERRUPTED_BY_POLICY_CHANGE =
-      WebResourceErrorType._internalMultiPlatform(
-        'FRAME_LOAD_INTERRUPTED_BY_POLICY_CHANGE',
-        () {
-          return null;
-        },
-      );
 
   ///Generic file error.
   ///
@@ -691,14 +624,6 @@ class WebResourceErrorType {
         },
       );
 
-  ///Generic policy error.
-  static final POLICY_FAILED = WebResourceErrorType._internalMultiPlatform(
-    'POLICY_FAILED',
-    () {
-      return null;
-    },
-  );
-
   ///User authentication failed on proxy.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -713,14 +638,6 @@ class WebResourceErrorType {
         }
         return null;
       });
-
-  ///Indicates that the request redirect failed.
-  static final REDIRECT_FAILED = WebResourceErrorType._internalMultiPlatform(
-    'REDIRECT_FAILED',
-    () {
-      return null;
-    },
-  );
 
   ///A redirect was specified by way of server response code, but the server didn’t accompany this code with a redirect URL.
   ///
@@ -758,11 +675,6 @@ class WebResourceErrorType {
         },
       );
 
-  ///Indicates that the connection was reset.
-  static final RESET = WebResourceErrorType._internalMultiPlatform('RESET', () {
-    return null;
-  });
-
   ///A requested resource couldn't be retrieved.
   ///This error can indicate a file-not-found situation, or decoding problems that prevent data from being processed correctly.
   ///
@@ -793,15 +705,6 @@ class WebResourceErrorType {
             default:
               break;
           }
-          return null;
-        },
-      );
-
-  ///The certificate does not match the expected identity of the site.
-  static final SERVER_CERTIFICATE_BAD_IDENTITY =
-      WebResourceErrorType._internalMultiPlatform(
-        'SERVER_CERTIFICATE_BAD_IDENTITY',
-        () {
           return null;
         },
       );
@@ -860,15 +763,6 @@ class WebResourceErrorType {
         },
       );
 
-  ///The certificate has been revoked.
-  static final SERVER_CERTIFICATE_REVOKED =
-      WebResourceErrorType._internalMultiPlatform(
-        'SERVER_CERTIFICATE_REVOKED',
-        () {
-          return null;
-        },
-      );
-
   ///A server certificate was signed by a root server that isn’t trusted.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -886,14 +780,6 @@ class WebResourceErrorType {
           return null;
         },
       );
-
-  ///Indicates that the host is unreachable.
-  static final SERVER_UNREACHABLE = WebResourceErrorType._internalMultiPlatform(
-    'SERVER_UNREACHABLE',
-    () {
-      return null;
-    },
-  );
 
   ///Connection timed out.
   ///
@@ -914,15 +800,6 @@ class WebResourceErrorType {
       return null;
     },
   );
-
-  ///Some other error occurred validating the certificate.
-  static final TLS_CERTIFICATE_GENERIC_ERROR =
-      WebResourceErrorType._internalMultiPlatform(
-        'TLS_CERTIFICATE_GENERIC_ERROR',
-        () {
-          return null;
-        },
-      );
 
   ///A redirect loop has been detected or the threshold for number of allowable redirects has been exceeded (currently `16` on iOS).
   ///
@@ -957,14 +834,6 @@ class WebResourceErrorType {
         default:
           break;
       }
-      return null;
-    },
-  );
-
-  ///Indicates that an unexpected error occurred.
-  static final UNEXPECTED_ERROR = WebResourceErrorType._internalMultiPlatform(
-    'UNEXPECTED_ERROR',
-    () {
       return null;
     },
   );
@@ -1100,15 +969,6 @@ class WebResourceErrorType {
         },
       );
 
-  ///Indicates that user lacks proper authentication credentials for a proxy server.
-  static final VALID_PROXY_AUTHENTICATION_REQUIRED =
-      WebResourceErrorType._internalMultiPlatform(
-        'VALID_PROXY_AUTHENTICATION_REQUIRED',
-        () {
-          return null;
-        },
-      );
-
   ///A server reported that a URL has a non-zero content length, but terminated the network connection gracefully without sending any data.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -1146,24 +1006,16 @@ class WebResourceErrorType {
     WebResourceErrorType.CANNOT_OPEN_FILE,
     WebResourceErrorType.CANNOT_PARSE_RESPONSE,
     WebResourceErrorType.CANNOT_REMOVE_FILE,
-    WebResourceErrorType.CANNOT_SHOW_MIME_TYPE,
-    WebResourceErrorType.CANNOT_SHOW_URI,
-    WebResourceErrorType.CANNOT_USE_RESTRICTED_PORT,
     WebResourceErrorType.CANNOT_WRITE_TO_FILE,
     WebResourceErrorType.CLIENT_CERTIFICATE_REJECTED,
     WebResourceErrorType.CLIENT_CERTIFICATE_REQUIRED,
-    WebResourceErrorType.CONNECTION_ABORTED,
     WebResourceErrorType.DATA_LENGTH_EXCEEDS_MAXIMUM,
     WebResourceErrorType.DATA_NOT_ALLOWED,
-    WebResourceErrorType.DOWNLOAD_CANCELLED_BY_USER,
     WebResourceErrorType.DOWNLOAD_DECODING_FAILED_MID_STREAM,
     WebResourceErrorType.DOWNLOAD_DECODING_FAILED_TO_COMPLETE,
-    WebResourceErrorType.DOWNLOAD_DESTINATION_FAILED,
-    WebResourceErrorType.DOWNLOAD_NETWORK_FAILED,
     WebResourceErrorType.FAILED_SSL_HANDSHAKE,
     WebResourceErrorType.FILE_IS_DIRECTORY,
     WebResourceErrorType.FILE_NOT_FOUND,
-    WebResourceErrorType.FRAME_LOAD_INTERRUPTED_BY_POLICY_CHANGE,
     WebResourceErrorType.GENERIC_FILE_ERROR,
     WebResourceErrorType.HOST_LOOKUP,
     WebResourceErrorType.INTERNATIONAL_ROAMING_OFF,
@@ -1171,26 +1023,18 @@ class WebResourceErrorType {
     WebResourceErrorType.NETWORK_CONNECTION_LOST,
     WebResourceErrorType.NOT_CONNECTED_TO_INTERNET,
     WebResourceErrorType.NO_PERMISSIONS_TO_READ_FILE,
-    WebResourceErrorType.POLICY_FAILED,
     WebResourceErrorType.PROXY_AUTHENTICATION,
-    WebResourceErrorType.REDIRECT_FAILED,
     WebResourceErrorType.REDIRECT_TO_NON_EXISTENT_LOCATION,
     WebResourceErrorType.REQUEST_BODY_STREAM_EXHAUSTED,
-    WebResourceErrorType.RESET,
     WebResourceErrorType.RESOURCE_UNAVAILABLE,
     WebResourceErrorType.SECURE_CONNECTION_FAILED,
-    WebResourceErrorType.SERVER_CERTIFICATE_BAD_IDENTITY,
     WebResourceErrorType.SERVER_CERTIFICATE_HAS_BAD_DATE,
     WebResourceErrorType.SERVER_CERTIFICATE_HAS_UNKNOWN_ROOT,
     WebResourceErrorType.SERVER_CERTIFICATE_NOT_YET_VALID,
-    WebResourceErrorType.SERVER_CERTIFICATE_REVOKED,
     WebResourceErrorType.SERVER_CERTIFICATE_UNTRUSTED,
-    WebResourceErrorType.SERVER_UNREACHABLE,
     WebResourceErrorType.TIMEOUT,
-    WebResourceErrorType.TLS_CERTIFICATE_GENERIC_ERROR,
     WebResourceErrorType.TOO_MANY_REDIRECTS,
     WebResourceErrorType.TOO_MANY_REQUESTS,
-    WebResourceErrorType.UNEXPECTED_ERROR,
     WebResourceErrorType.UNKNOWN,
     WebResourceErrorType.UNSAFE_RESOURCE,
     WebResourceErrorType.UNSUPPORTED_AUTH_SCHEME,
@@ -1198,7 +1042,6 @@ class WebResourceErrorType {
     WebResourceErrorType.USER_AUTHENTICATION_FAILED,
     WebResourceErrorType.USER_AUTHENTICATION_REQUIRED,
     WebResourceErrorType.USER_CANCELLED_AUTHENTICATION,
-    WebResourceErrorType.VALID_PROXY_AUTHENTICATION_REQUIRED,
     WebResourceErrorType.ZERO_BYTE_RESOURCE,
   ].toSet();
 
@@ -1306,42 +1149,26 @@ class WebResourceErrorType {
         return 'CANNOT_PARSE_RESPONSE';
       case 'CANNOT_REMOVE_FILE':
         return 'CANNOT_REMOVE_FILE';
-      case 'CANNOT_SHOW_MIME_TYPE':
-        return 'CANNOT_SHOW_MIME_TYPE';
-      case 'CANNOT_SHOW_URI':
-        return 'CANNOT_SHOW_URI';
-      case 'CANNOT_USE_RESTRICTED_PORT':
-        return 'CANNOT_USE_RESTRICTED_PORT';
       case 'CANNOT_WRITE_TO_FILE':
         return 'CANNOT_WRITE_TO_FILE';
       case 'CLIENT_CERTIFICATE_REJECTED':
         return 'CLIENT_CERTIFICATE_REJECTED';
       case 'CLIENT_CERTIFICATE_REQUIRED':
         return 'CLIENT_CERTIFICATE_REQUIRED';
-      case 'CONNECTION_ABORTED':
-        return 'CONNECTION_ABORTED';
       case 'DATA_LENGTH_EXCEEDS_MAXIMUM':
         return 'DATA_LENGTH_EXCEEDS_MAXIMUM';
       case 'DATA_NOT_ALLOWED':
         return 'DATA_NOT_ALLOWED';
-      case 'DOWNLOAD_CANCELLED_BY_USER':
-        return 'DOWNLOAD_CANCELLED_BY_USER';
       case 'DOWNLOAD_DECODING_FAILED_MID_STREAM':
         return 'DOWNLOAD_DECODING_FAILED_MID_STREAM';
       case 'DOWNLOAD_DECODING_FAILED_TO_COMPLETE':
         return 'DOWNLOAD_DECODING_FAILED_TO_COMPLETE';
-      case 'DOWNLOAD_DESTINATION_FAILED':
-        return 'DOWNLOAD_DESTINATION_FAILED';
-      case 'DOWNLOAD_NETWORK_FAILED':
-        return 'DOWNLOAD_NETWORK_FAILED';
       case 'FAILED_SSL_HANDSHAKE':
         return 'FAILED_SSL_HANDSHAKE';
       case 'FILE_IS_DIRECTORY':
         return 'FILE_IS_DIRECTORY';
       case 'FILE_NOT_FOUND':
         return 'FILE_NOT_FOUND';
-      case 'FRAME_LOAD_INTERRUPTED_BY_POLICY_CHANGE':
-        return 'FRAME_LOAD_INTERRUPTED_BY_POLICY_CHANGE';
       case 'GENERIC_FILE_ERROR':
         return 'GENERIC_FILE_ERROR';
       case 'HOST_LOOKUP':
@@ -1356,46 +1183,30 @@ class WebResourceErrorType {
         return 'NOT_CONNECTED_TO_INTERNET';
       case 'NO_PERMISSIONS_TO_READ_FILE':
         return 'NO_PERMISSIONS_TO_READ_FILE';
-      case 'POLICY_FAILED':
-        return 'POLICY_FAILED';
       case 'PROXY_AUTHENTICATION':
         return 'PROXY_AUTHENTICATION';
-      case 'REDIRECT_FAILED':
-        return 'REDIRECT_FAILED';
       case 'REDIRECT_TO_NON_EXISTENT_LOCATION':
         return 'REDIRECT_TO_NON_EXISTENT_LOCATION';
       case 'REQUEST_BODY_STREAM_EXHAUSTED':
         return 'REQUEST_BODY_STREAM_EXHAUSTED';
-      case 'RESET':
-        return 'RESET';
       case 'RESOURCE_UNAVAILABLE':
         return 'RESOURCE_UNAVAILABLE';
       case 'SECURE_CONNECTION_FAILED':
         return 'SECURE_CONNECTION_FAILED';
-      case 'SERVER_CERTIFICATE_BAD_IDENTITY':
-        return 'SERVER_CERTIFICATE_BAD_IDENTITY';
       case 'SERVER_CERTIFICATE_HAS_BAD_DATE':
         return 'SERVER_CERTIFICATE_HAS_BAD_DATE';
       case 'SERVER_CERTIFICATE_HAS_UNKNOWN_ROOT':
         return 'SERVER_CERTIFICATE_HAS_UNKNOWN_ROOT';
       case 'SERVER_CERTIFICATE_NOT_YET_VALID':
         return 'SERVER_CERTIFICATE_NOT_YET_VALID';
-      case 'SERVER_CERTIFICATE_REVOKED':
-        return 'SERVER_CERTIFICATE_REVOKED';
       case 'SERVER_CERTIFICATE_UNTRUSTED':
         return 'SERVER_CERTIFICATE_UNTRUSTED';
-      case 'SERVER_UNREACHABLE':
-        return 'SERVER_UNREACHABLE';
       case 'TIMEOUT':
         return 'TIMEOUT';
-      case 'TLS_CERTIFICATE_GENERIC_ERROR':
-        return 'TLS_CERTIFICATE_GENERIC_ERROR';
       case 'TOO_MANY_REDIRECTS':
         return 'TOO_MANY_REDIRECTS';
       case 'TOO_MANY_REQUESTS':
         return 'TOO_MANY_REQUESTS';
-      case 'UNEXPECTED_ERROR':
-        return 'UNEXPECTED_ERROR';
       case 'UNKNOWN':
         return 'UNKNOWN';
       case 'UNSAFE_RESOURCE':
@@ -1410,8 +1221,6 @@ class WebResourceErrorType {
         return 'USER_AUTHENTICATION_REQUIRED';
       case 'USER_CANCELLED_AUTHENTICATION':
         return 'USER_CANCELLED_AUTHENTICATION';
-      case 'VALID_PROXY_AUTHENTICATION_REQUIRED':
-        return 'VALID_PROXY_AUTHENTICATION_REQUIRED';
       case 'ZERO_BYTE_RESOURCE':
         return 'ZERO_BYTE_RESOURCE';
     }

@@ -6,14 +6,12 @@ part of 'ui_image.dart';
 // ExchangeableObjectGenerator
 // **************************************************************************
 
-///Class that represents an object that manages iOS and MacOS image data in your app.
+///Class that represents an object that manages iOS image data in your app.
 ///
 ///Check iOS [UIKit.UIImage](https://developer.apple.com/documentation/uikit/uiimage) for more details.
-///Check MacOS [AppKit.NSImage](https://developer.apple.com/documentation/appkit/nsimage) for more details.
 ///
 ///**Officially Supported Platforms/Implementations**:
 ///- iOS
-///- MacOS
 class UIImage {
   ///The data object containing the image data.
   Uint8List? data;

@@ -20,8 +20,6 @@ part 'platform_http_auth_credentials_database.g.dart';
   platforms: [
     AndroidPlatform(),
     IOSPlatform(),
-    MacOSPlatform(),
-    LinuxPlatform(),
   ],
 )
 @immutable
@@ -52,14 +50,6 @@ class PlatformHttpAuthCredentialDatabaseCreationParams {
     IOSPlatform(
       note:
           'It is implemented using the [URLCredentialStorage](https://developer.apple.com/documentation/foundation/urlcredentialstorage) class.',
-    ),
-    MacOSPlatform(
-      note:
-          'It is implemented using the [URLCredentialStorage](https://developer.apple.com/documentation/foundation/urlcredentialstorage) class.',
-    ),
-    LinuxPlatform(
-      note:
-          'Implemented using libsecret for secure credential storage in the system keyring (gnome-keyring, KDE Wallet, etc.).',
     ),
   ],
 )
@@ -128,12 +118,6 @@ abstract class PlatformHttpAuthCredentialDatabase extends PlatformInterface {
         apiUrl:
             'https://developer.apple.com/documentation/foundation/urlcredentialstorage/1413859-allcredentials',
       ),
-      MacOSPlatform(
-        apiName: 'URLCredentialStorage.allCredentials',
-        apiUrl:
-            'https://developer.apple.com/documentation/foundation/urlcredentialstorage/1413859-allcredentials',
-      ),
-      LinuxPlatform(note: 'Implemented using libsecret for secure storage.'),
     ],
   )
   Future<List<URLProtectionSpaceHttpAuthCredentials>> getAllAuthCredentials() {
@@ -151,8 +135,6 @@ abstract class PlatformHttpAuthCredentialDatabase extends PlatformInterface {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<List<URLCredential>> getHttpAuthCredentials({
@@ -176,12 +158,6 @@ abstract class PlatformHttpAuthCredentialDatabase extends PlatformInterface {
         apiUrl:
             'https://developer.apple.com/documentation/foundation/urlcredentialstorage/1407227-set',
       ),
-      MacOSPlatform(
-        apiName: 'URLCredentialStorage.set',
-        apiUrl:
-            'https://developer.apple.com/documentation/foundation/urlcredentialstorage/1407227-set',
-      ),
-      LinuxPlatform(note: 'Implemented using libsecret for secure storage.'),
     ],
   )
   Future<void> setHttpAuthCredential({
@@ -206,12 +182,6 @@ abstract class PlatformHttpAuthCredentialDatabase extends PlatformInterface {
         apiUrl:
             'https://developer.apple.com/documentation/foundation/urlcredentialstorage/1408664-remove',
       ),
-      MacOSPlatform(
-        apiName: 'URLCredentialStorage.remove',
-        apiUrl:
-            'https://developer.apple.com/documentation/foundation/urlcredentialstorage/1408664-remove',
-      ),
-      LinuxPlatform(note: 'Implemented using libsecret for secure storage.'),
     ],
   )
   Future<void> removeHttpAuthCredential({
@@ -232,8 +202,6 @@ abstract class PlatformHttpAuthCredentialDatabase extends PlatformInterface {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> removeHttpAuthCredentials({
@@ -253,8 +221,6 @@ abstract class PlatformHttpAuthCredentialDatabase extends PlatformInterface {
     platforms: [
       AndroidPlatform(),
       IOSPlatform(),
-      MacOSPlatform(),
-      LinuxPlatform(),
     ],
   )
   Future<void> clearAllAuthCredentials() {

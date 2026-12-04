@@ -18,14 +18,6 @@ class SslErrorType {
     Function nativeValue,
   ) => SslErrorType._internal(value, nativeValue());
 
-  ///Indicates that the SSL certificate common name does not match the web address.
-  static final COMMON_NAME_IS_INCORRECT = SslErrorType._internalMultiPlatform(
-    'COMMON_NAME_IS_INCORRECT',
-    () {
-      return null;
-    },
-  );
-
   ///The date of the certificate is invalid.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -196,11 +188,6 @@ class SslErrorType {
     },
   );
 
-  ///Indicates that the SSL certificate has been revoked.
-  static final REVOKED = SslErrorType._internalMultiPlatform('REVOKED', () {
-    return null;
-  });
-
   ///Indicates the evaluation succeeded and the certificate is implicitly trusted, but user intent was not explicitly specified.
   ///
   ///This value indicates that evaluation reached an (implicitly trusted) anchor certificate without any evaluation failures,
@@ -241,7 +228,6 @@ class SslErrorType {
 
   ///Set of all values of [SslErrorType].
   static final Set<SslErrorType> values = [
-    SslErrorType.COMMON_NAME_IS_INCORRECT,
     SslErrorType.DATE_INVALID,
     SslErrorType.DENY,
     SslErrorType.EXPIRED,
@@ -251,7 +237,6 @@ class SslErrorType {
     SslErrorType.NOT_YET_VALID,
     SslErrorType.OTHER_ERROR,
     SslErrorType.RECOVERABLE_TRUST_FAILURE,
-    SslErrorType.REVOKED,
     SslErrorType.UNSPECIFIED,
     SslErrorType.UNTRUSTED,
   ].toSet();
@@ -323,8 +308,6 @@ class SslErrorType {
   ///Gets the name of the value.
   String name() {
     switch (_value) {
-      case 'COMMON_NAME_IS_INCORRECT':
-        return 'COMMON_NAME_IS_INCORRECT';
       case 'DATE_INVALID':
         return 'DATE_INVALID';
       case 'DENY':
@@ -343,8 +326,6 @@ class SslErrorType {
         return 'OTHER_ERROR';
       case 'RECOVERABLE_TRUST_FAILURE':
         return 'RECOVERABLE_TRUST_FAILURE';
-      case 'REVOKED':
-        return 'REVOKED';
       case 'UNSPECIFIED':
         return 'UNSPECIFIED';
       case 'UNTRUSTED':

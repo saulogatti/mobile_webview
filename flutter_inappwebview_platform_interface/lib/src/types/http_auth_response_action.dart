@@ -17,8 +17,6 @@ class HttpAuthResponseAction_ {
     platforms: [
       EnumAndroidPlatform(),
       EnumIOSPlatform(),
-      EnumMacOSPlatform(),
-      EnumWindowsPlatform(),
     ],
   )
   static const CANCEL = HttpAuthResponseAction_._internal(0);
@@ -28,15 +26,13 @@ class HttpAuthResponseAction_ {
     platforms: [
       EnumAndroidPlatform(),
       EnumIOSPlatform(),
-      EnumMacOSPlatform(),
-      EnumWindowsPlatform(),
     ],
   )
   static const PROCEED = HttpAuthResponseAction_._internal(1);
 
   ///Uses the credentials stored for the current host.
   @EnumSupportedPlatforms(
-    platforms: [EnumAndroidPlatform(), EnumIOSPlatform(), EnumMacOSPlatform()],
+    platforms: [EnumAndroidPlatform(), EnumIOSPlatform()],
   )
   static const USE_SAVED_HTTP_AUTH_CREDENTIALS =
       HttpAuthResponseAction_._internal(2);

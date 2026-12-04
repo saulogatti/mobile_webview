@@ -362,13 +362,6 @@ Map<String, List<SettingDefinition>> getSettingDefinitions() {
         defaultValue: false,
         property: InAppWebViewSettingsProperty.displayZoomControls,
       ),
-      SettingDefinition(
-        name: 'Pinch Zoom',
-        description: 'Enable pinch-to-zoom gesture',
-        type: SettingType.boolean,
-        defaultValue: true,
-        property: InAppWebViewSettingsProperty.pinchZoomEnabled,
-      ),
     ],
     'Interaction': [
       SettingDefinition(
@@ -412,36 +405,8 @@ Map<String, List<SettingDefinition>> getSettingDefinitions() {
       ),
     ],
     'Forms': [
-      SettingDefinition(
-        name: 'General Autofill',
-        description: 'Enable autofill for forms',
-        type: SettingType.boolean,
-        defaultValue: true,
-        property: InAppWebViewSettingsProperty.generalAutofillEnabled,
-      ),
-      SettingDefinition(
-        name: 'Password Autosave',
-        description: 'Enable password autosave',
-        type: SettingType.boolean,
-        defaultValue: false,
-        property: InAppWebViewSettingsProperty.passwordAutosaveEnabled,
-      ),
     ],
     'UI': [
-      SettingDefinition(
-        name: 'Status Bar',
-        description: 'Show status bar',
-        type: SettingType.boolean,
-        defaultValue: true,
-        property: InAppWebViewSettingsProperty.statusBarEnabled,
-      ),
-      SettingDefinition(
-        name: 'Browser Accelerator Keys',
-        description: 'Enable browser keyboard shortcuts',
-        type: SettingType.boolean,
-        defaultValue: true,
-        property: InAppWebViewSettingsProperty.browserAcceleratorKeysEnabled,
-      ),
     ],
     'Developer': [
       SettingDefinition(

@@ -1392,9 +1392,12 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         final request = DownloadStartRequest.fromMap(
           call.arguments.cast<String, dynamic>(),
         )!;
-        return callback != null
-            ? (await callback(_controllerFromPlatform, request))?.toMap()
-            : (await browser?.onDownloadStarting(request))?.toMap();
+        if (callback != null) {
+          await callback(_controllerFromPlatform, request);
+        } else {
+          await browser?.onDownloadStarting(request);
+        }
+        break;
       case "onLoadResourceWithCustomScheme":
         final callback = webviewParams?.onLoadResourceWithCustomScheme;
         final browser = webviewParams == null
