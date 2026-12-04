@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import '../pigeon/android_pigeon_channel.dart';
+import '../pigeon/find_interaction_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidFindInteractionController].
 ///
@@ -30,8 +29,8 @@ class AndroidFindInteractionControllerCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformFindInteractionController}
-class AndroidFindInteractionController extends PlatformFindInteractionController
-    with ChannelController {
+class AndroidFindInteractionController
+    extends PlatformFindInteractionController {
   /// Constructs a [AndroidFindInteractionController].
   AndroidFindInteractionController(
     PlatformFindInteractionControllerCreationParams params,
@@ -53,6 +52,11 @@ class AndroidFindInteractionController extends PlatformFindInteractionController
     return _staticValue;
   }
 
+  /// Set by [InternalFindInteractionController.init]; null before it and after
+  /// [dispose], when every call is a no-op like the old closed channel.
+  pigeon.FindInteractionHostApi? _hostApi;
+  String? _suffix;
+
   void _debugLog(String method, dynamic args) {
     debugLog(
       className: runtimeType.toString(),
@@ -63,92 +67,112 @@ class AndroidFindInteractionController extends PlatformFindInteractionController
     );
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    _debugLog(call.method, call.arguments);
-
-    switch (call.method) {
-      case "onFindResultReceived":
-        if (onFindResultReceived != null) {
-          int activeMatchOrdinal = call.arguments["activeMatchOrdinal"];
-          int numberOfMatches = call.arguments["numberOfMatches"];
-          bool isDoneCounting = call.arguments["isDoneCounting"];
-          onFindResultReceived!(
-            this,
-            activeMatchOrdinal,
-            numberOfMatches,
-            isDoneCounting,
-          );
-        }
-        break;
-      default:
-        throw UnimplementedError("Unimplemented ${call.method} method");
-    }
-    return null;
+  void _onFindResultReceived(
+    int activeMatchOrdinal,
+    int numberOfMatches,
+    bool isDoneCounting,
+  ) {
+    _debugLog('onFindResultReceived', <String, dynamic>{
+      'activeMatchOrdinal': activeMatchOrdinal,
+      'numberOfMatches': numberOfMatches,
+      'isDoneCounting': isDoneCounting,
+    });
+    onFindResultReceived?.call(
+      this,
+      activeMatchOrdinal,
+      numberOfMatches,
+      isDoneCounting,
+    );
   }
 
   ///{@macro flutter_inappwebview_platform_interface.PlatformFindInteractionController.findAll}
   @override
   Future<void> findAll({String? find}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('find', () => find);
-    await channel?.invokeMethod('findAll', args);
+    await _hostApi?.findAll(find);
   }
 
   ///{@macro flutter_inappwebview_platform_interface.PlatformFindInteractionController.findNext}
   @override
   Future<void> findNext({bool forward = true}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('forward', () => forward);
-    await channel?.invokeMethod('findNext', args);
+    await _hostApi?.findNext(forward);
   }
 
   ///{@macro flutter_inappwebview_platform_interface.PlatformFindInteractionController.clearMatches}
   @override
   Future<void> clearMatches() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('clearMatches', args);
+    await _hostApi?.clearMatches();
   }
 
   ///{@macro flutter_inappwebview_platform_interface.PlatformFindInteractionController.setSearchText}
   @override
   Future<void> setSearchText(String? searchText) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('searchText', () => searchText);
-    await channel?.invokeMethod('setSearchText', args);
+    await _hostApi?.setSearchText(searchText);
   }
 
   ///{@macro flutter_inappwebview_platform_interface.PlatformFindInteractionController.getSearchText}
   @override
   Future<String?> getSearchText() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<String?>('getSearchText', args);
+    return await _hostApi?.getSearchText();
   }
 
   ///{@macro flutter_inappwebview_platform_interface.PlatformFindInteractionController.getActiveFindSession}
   @override
   Future<FindSession?> getActiveFindSession() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic>? result = (await channel?.invokeMethod(
-      'getActiveFindSession',
-      args,
-    ))?.cast<String, dynamic>();
-    return FindSession.fromMap(result);
+    final session = await _hostApi?.getActiveFindSession();
+    if (session == null) {
+      return null;
+    }
+    return FindSession.fromMap(<String, dynamic>{
+      'resultCount': session.resultCount,
+      'highlightedResultIndex': session.highlightedResultIndex,
+      'searchResultDisplayStyle': session.searchResultDisplayStyle,
+    });
   }
 
   ///{@macro flutter_inappwebview_platform_interface.PlatformFindInteractionController.dispose}
   @override
   void dispose({bool isKeepAlive = false}) {
-    disposeChannel(removeMethodCallHandler: !isKeepAlive);
+    final suffix = _suffix;
+    // A keep-alive WebView keeps sending find results while detached.
+    if (suffix != null && !isKeepAlive) {
+      pigeon.FindInteractionFlutterApi.setUp(
+        null,
+        messageChannelSuffix: suffix,
+      );
+    }
+    _hostApi = null;
+    _suffix = null;
+  }
+}
+
+class _FindInteractionEvents implements pigeon.FindInteractionFlutterApi {
+  _FindInteractionEvents(this._controller);
+
+  final AndroidFindInteractionController _controller;
+
+  @override
+  void onFindResultReceived(
+    int activeMatchOrdinal,
+    int numberOfMatches,
+    bool isDoneCounting,
+  ) {
+    _controller._onFindResultReceived(
+      activeMatchOrdinal,
+      numberOfMatches,
+      isDoneCounting,
+    );
   }
 }
 
 extension InternalFindInteractionController
     on AndroidFindInteractionController {
   void init(dynamic id) {
-    channel = AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_find_interaction_$id',
+    final suffix = '$id';
+    _suffix = suffix;
+    _hostApi = pigeon.FindInteractionHostApi(messageChannelSuffix: suffix);
+    pigeon.FindInteractionFlutterApi.setUp(
+      _FindInteractionEvents(this),
+      messageChannelSuffix: suffix,
     );
-    handler = _handleMethod;
-    initMethodCallHandler();
   }
 }

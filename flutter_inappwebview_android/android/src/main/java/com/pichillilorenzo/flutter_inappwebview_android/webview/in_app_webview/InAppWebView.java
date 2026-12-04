@@ -487,8 +487,8 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
     setFindListener(new FindListener() {
       @Override
       public void onFindResultReceived(int activeMatchOrdinal, int numberOfMatches, boolean isDoneCounting) {
-        if (findInteractionController != null && findInteractionController.channelDelegate != null)
-          findInteractionController.channelDelegate.onFindResultReceived(activeMatchOrdinal, numberOfMatches, isDoneCounting);
+        if (findInteractionController != null)
+          findInteractionController.onFindResultReceived(activeMatchOrdinal, numberOfMatches, isDoneCounting);
         if (channelDelegate != null)
           channelDelegate.onFindResultReceived(activeMatchOrdinal, numberOfMatches, isDoneCounting);
       }

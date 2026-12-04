@@ -17,7 +17,6 @@ final class AndroidRoutes {
       case "onCallJsHandler": api.onCallJsHandler(target, arguments, result); return true;
       case "onCloseWindow": api.onCloseWindow(target, arguments, result); return true;
       case "onClosed": api.onClosed(target, arguments, result); return true;
-      case "onComplete": api.onComplete(target, arguments, result); return true;
       case "onCompletedInitialLoad": api.onCompletedInitialLoad(target, arguments, result); return true;
       case "onConsoleMessage": api.onConsoleMessage(target, arguments, result); return true;
       case "onContextMenuActionItemClicked": api.onContextMenuActionItemClicked(target, arguments, result); return true;
@@ -62,7 +61,6 @@ final class AndroidRoutes {
       case "onReceivedLoginRequest": api.onReceivedLoginRequest(target, arguments, result); return true;
       case "onReceivedServerTrustAuthRequest": api.onReceivedServerTrustAuthRequest(target, arguments, result); return true;
       case "onReceivedTouchIconUrl": api.onReceivedTouchIconUrl(target, arguments, result); return true;
-      case "onRefresh": api.onRefresh(target, arguments, result); return true;
       case "onRelationshipValidationResult": api.onRelationshipValidationResult(target, arguments, result); return true;
       case "onRenderProcessGone": api.onRenderProcessGone(target, arguments, result); return true;
       case "onRenderProcessResponsive": api.onRenderProcessResponsive(target, arguments, result); return true;
@@ -77,7 +75,6 @@ final class AndroidRoutes {
       case "onTitleChanged": api.onTitleChanged(target, arguments, result); return true;
       case "onUpdateVisitedHistory": api.onUpdateVisitedHistory(target, arguments, result); return true;
       case "onVerticalScrollEvent": api.onVerticalScrollEvent(target, arguments, result); return true;
-      case "onWebViewCreated": api.onWebViewCreated(target, arguments, result); return true;
       case "onZoomScaleChanged": api.onZoomScaleChanged(target, arguments, result); return true;
       case "shouldInterceptRequest": api.shouldInterceptRequest(target, arguments, result); return true;
       case "shouldOverrideUrlLoading": api.shouldOverrideUrlLoading(target, arguments, result); return true;
@@ -130,11 +127,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void cancel(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("cancel", target, arguments, result);
-    }
-
-    @Override
     public void clearAllCache(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("clearAllCache", target, arguments, result);
     }
@@ -165,11 +157,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void clearMatches(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("clearMatches", target, arguments, result);
-    }
-
-    @Override
     public void clearSslPreferences(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("clearSslPreferences", target, arguments, result);
     }
@@ -190,11 +177,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void dispose(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("dispose", target, arguments, result);
-    }
-
-    @Override
     public void disposeKeepAlive(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("disposeKeepAlive", target, arguments, result);
     }
@@ -207,21 +189,6 @@ final class AndroidRoutes {
     @Override
     public void evaluateJavascript(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("evaluateJavascript", target, arguments, result);
-    }
-
-    @Override
-    public void findAll(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("findAll", target, arguments, result);
-    }
-
-    @Override
-    public void findNext(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("findNext", target, arguments, result);
-    }
-
-    @Override
-    public void getActiveFindSession(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getActiveFindSession", target, arguments, result);
     }
 
     @Override
@@ -250,11 +217,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void getDefaultSlingshotDistance(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getDefaultSlingshotDistance", target, arguments, result);
-    }
-
-    @Override
     public void getDefaultUserAgent(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getDefaultUserAgent", target, arguments, result);
     }
@@ -262,11 +224,6 @@ final class AndroidRoutes {
     @Override
     public void getHitTestResult(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getHitTestResult", target, arguments, result);
-    }
-
-    @Override
-    public void getInfo(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getInfo", target, arguments, result);
     }
 
     @Override
@@ -315,11 +272,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void getSearchText(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getSearchText", target, arguments, result);
-    }
-
-    @Override
     public void getSelectedText(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getSelectedText", target, arguments, result);
     }
@@ -327,11 +279,6 @@ final class AndroidRoutes {
     @Override
     public void getSettings(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getSettings", target, arguments, result);
-    }
-
-    @Override
-    public void getSize(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getSize", target, arguments, result);
     }
 
     @Override
@@ -400,11 +347,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void isEnabled(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("isEnabled", target, arguments, result);
-    }
-
-    @Override
     public void isEngagementSignalsApiAvailable(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("isEngagementSignalsApiAvailable", target, arguments, result);
     }
@@ -427,11 +369,6 @@ final class AndroidRoutes {
     @Override
     public void isMultiProcessEnabled(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("isMultiProcessEnabled", target, arguments, result);
-    }
-
-    @Override
-    public void isRefreshing(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("isRefreshing", target, arguments, result);
     }
 
     @Override
@@ -555,11 +492,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void restart(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("restart", target, arguments, result);
-    }
-
-    @Override
     public void restoreState(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("restoreState", target, arguments, result);
     }
@@ -572,11 +504,6 @@ final class AndroidRoutes {
     @Override
     public void resumeTimers(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("resumeTimers", target, arguments, result);
-    }
-
-    @Override
-    public void run(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("run", target, arguments, result);
     }
 
     @Override
@@ -600,28 +527,8 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void setBackgroundColor(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setBackgroundColor", target, arguments, result);
-    }
-
-    @Override
-    public void setColor(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setColor", target, arguments, result);
-    }
-
-    @Override
     public void setContextMenu(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("setContextMenu", target, arguments, result);
-    }
-
-    @Override
-    public void setDistanceToTriggerSync(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setDistanceToTriggerSync", target, arguments, result);
-    }
-
-    @Override
-    public void setEnabled(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setEnabled", target, arguments, result);
     }
 
     @Override
@@ -630,33 +537,13 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void setRefreshing(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setRefreshing", target, arguments, result);
-    }
-
-    @Override
     public void setSafeBrowsingAllowlist(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("setSafeBrowsingAllowlist", target, arguments, result);
     }
 
     @Override
-    public void setSearchText(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setSearchText", target, arguments, result);
-    }
-
-    @Override
     public void setSettings(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("setSettings", target, arguments, result);
-    }
-
-    @Override
-    public void setSize(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setSize", target, arguments, result);
-    }
-
-    @Override
-    public void setSlingshotDistance(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setSlingshotDistance", target, arguments, result);
     }
 
     @Override

@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
+
+import 'dart:ui' show Size;
+
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import '../pigeon/android_pigeon_channel.dart';
+import '../pigeon/headless_in_app_webview_api.g.dart' as pigeon;
 import '../find_interaction/find_interaction_controller.dart';
 import '../pull_to_refresh/pull_to_refresh_controller.dart';
 import 'in_app_webview_controller.dart';
@@ -213,17 +215,19 @@ class AndroidHeadlessInAppWebViewCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformHeadlessInAppWebView}
-class AndroidHeadlessInAppWebView extends PlatformHeadlessInAppWebView
-    with ChannelController {
+class AndroidHeadlessInAppWebView extends PlatformHeadlessInAppWebView {
   @override
   late final String id;
 
   bool _started = false;
   bool _running = false;
 
-  static const MethodChannel _sharedChannel = AndroidPigeonChannel(
-    'com.pichillilorenzo/flutter_headless_inappwebview',
-  );
+  static final pigeon.HeadlessInAppWebViewManagerHostApi _managerApi =
+      pigeon.HeadlessInAppWebViewManagerHostApi();
+
+  /// Set by [_init], cleared by [dispose]; null makes every call a no-op like
+  /// the old closed channel.
+  pigeon.HeadlessInAppWebViewHostApi? _hostApi;
 
   AndroidInAppWebViewController? _webViewController;
 
@@ -266,24 +270,19 @@ class AndroidHeadlessInAppWebView extends PlatformHeadlessInAppWebView
         _webViewController!;
     _androidParams.pullToRefreshController?.init(id);
     _androidParams.findInteractionController?.init(id);
-    channel = AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_headless_inappwebview_$id',
+    // The handler must be registered before `run`, or `onWebViewCreated`
+    // (sent by Java while it handles `run`) would be lost.
+    _hostApi = pigeon.HeadlessInAppWebViewHostApi(messageChannelSuffix: id);
+    pigeon.HeadlessInAppWebViewFlutterApi.setUp(
+      _HeadlessEvents(this),
+      messageChannelSuffix: id,
     );
-    handler = _handleMethod;
-    initMethodCallHandler();
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    switch (call.method) {
-      case "onWebViewCreated":
-        if (params.onWebViewCreated != null && _webViewController != null) {
-          params.onWebViewCreated!(_controllerFromPlatform);
-        }
-        break;
-      default:
-        throw UnimplementedError("Unimplemented ${call.method} method");
+  void _onWebViewCreated() {
+    if (params.onWebViewCreated != null && _webViewController != null) {
+      params.onWebViewCreated!(_controllerFromPlatform);
     }
-    return null;
   }
 
   @override
@@ -303,24 +302,18 @@ class AndroidHeadlessInAppWebView extends PlatformHeadlessInAppWebView
         _androidParams.pullToRefreshController?.params.settings.toMap() ??
         PullToRefreshSettings(enabled: false).toMap();
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('id', () => id);
-    args.putIfAbsent(
-      'params',
-      () => <String, dynamic>{
-        'initialUrlRequest': params.initialUrlRequest?.toMap(),
-        'initialFile': params.initialFile,
-        'initialData': params.initialData?.toMap(),
-        'initialSettings': settingsMap,
-        'contextMenu': params.contextMenu?.toMap() ?? {},
-        'windowId': params.windowId,
-        'initialUserScripts':
-            params.initialUserScripts?.map((e) => e.toMap()).toList() ?? [],
-        'pullToRefreshSettings': pullToRefreshSettings,
-        'initialSize': params.initialSize.toMap(),
-      },
-    );
-    await _sharedChannel.invokeMethod('run', args);
+    await _managerApi.run(id, <String?, Object?>{
+      'initialUrlRequest': params.initialUrlRequest?.toMap(),
+      'initialFile': params.initialFile,
+      'initialData': params.initialData?.toMap(),
+      'initialSettings': settingsMap,
+      'contextMenu': params.contextMenu?.toMap() ?? {},
+      'windowId': params.windowId,
+      'initialUserScripts':
+          params.initialUserScripts?.map((e) => e.toMap()).toList() ?? [],
+      'pullToRefreshSettings': pullToRefreshSettings,
+      'initialSize': params.initialSize.toMap(),
+    });
     _running = true;
   }
 
@@ -381,9 +374,9 @@ class AndroidHeadlessInAppWebView extends PlatformHeadlessInAppWebView
       return;
     }
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('size', () => size.toMap());
-    await channel?.invokeMethod('setSize', args);
+    await _hostApi?.setSize(
+      pigeon.AndroidHeadlessSize(width: size.width, height: size.height),
+    );
   }
 
   @override
@@ -392,12 +385,8 @@ class AndroidHeadlessInAppWebView extends PlatformHeadlessInAppWebView
       return null;
     }
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic> sizeMap = (await channel?.invokeMethod(
-      'getSize',
-      args,
-    ))?.cast<String, dynamic>();
-    return MapSize.fromMap(sizeMap);
+    final size = await _hostApi?.getSize();
+    return size == null ? null : Size(size.width, size.height);
   }
 
   @override
@@ -405,9 +394,9 @@ class AndroidHeadlessInAppWebView extends PlatformHeadlessInAppWebView
     if (!_running) {
       return;
     }
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('dispose', args);
-    disposeChannel();
+    await _hostApi?.dispose();
+    pigeon.HeadlessInAppWebViewFlutterApi.setUp(null, messageChannelSuffix: id);
+    _hostApi = null;
     _started = false;
     _running = false;
     _webViewController?.dispose();
@@ -415,6 +404,17 @@ class AndroidHeadlessInAppWebView extends PlatformHeadlessInAppWebView
     _controllerFromPlatform = null;
     _androidParams.pullToRefreshController?.dispose();
     _androidParams.findInteractionController?.dispose();
+  }
+}
+
+class _HeadlessEvents implements pigeon.HeadlessInAppWebViewFlutterApi {
+  _HeadlessEvents(this._webView);
+
+  final AndroidHeadlessInAppWebView _webView;
+
+  @override
+  void onWebViewCreated() {
+    _webView._onWebViewCreated();
   }
 }
 

@@ -10,26 +10,21 @@ import androidx.annotation.Nullable;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.pichillilorenzo.flutter_inappwebview_android.InAppWebViewFlutterPlugin;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
 import com.pichillilorenzo.flutter_inappwebview_android.types.Disposable;
 import com.pichillilorenzo.flutter_inappwebview_android.webview.in_app_webview.InAppWebView;
 
-import io.flutter.plugin.common.MethodChannel;
-
 public class PullToRefreshLayout extends SwipeRefreshLayout implements Disposable {
   static final String LOG_TAG = "PullToRefreshLayout";
-  public static final String METHOD_CHANNEL_NAME_PREFIX = "com.pichillilorenzo/flutter_inappwebview_pull_to_refresh_";
-  
+
   @Nullable
-  public PullToRefreshChannelDelegate channelDelegate;
+  public PullToRefreshController controller;
   public PullToRefreshSettings settings = new PullToRefreshSettings();
 
-  public PullToRefreshLayout(@NonNull Context context, @NonNull InAppWebViewFlutterPlugin plugin, 
+  public PullToRefreshLayout(@NonNull Context context, @NonNull InAppWebViewFlutterPlugin plugin,
                              @NonNull Object id, @NonNull PullToRefreshSettings settings) {
     super(context);
     this.settings = settings;
-    final MethodChannel channel = new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME_PREFIX + id);
-    this.channelDelegate = new PullToRefreshChannelDelegate(this, channel);
+    this.controller = new PullToRefreshController(this, plugin, id);
   }
 
   public PullToRefreshLayout(@NonNull Context context) {
@@ -60,11 +55,11 @@ public class PullToRefreshLayout extends SwipeRefreshLayout implements Disposabl
     setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
       @Override
       public void onRefresh() {
-        if (channelDelegate == null) {
+        if (controller == null) {
           self.setRefreshing(false);
           return;
         }
-        channelDelegate.onRefresh();
+        controller.onRefresh();
       }
     });
     if (settings.color != null)
@@ -80,9 +75,9 @@ public class PullToRefreshLayout extends SwipeRefreshLayout implements Disposabl
   }
 
   public void dispose() {
-    if (channelDelegate != null) {
-      channelDelegate.dispose();
-      channelDelegate = null;
+    if (controller != null) {
+      controller.dispose();
+      controller = null;
     }
     removeAllViews();
   }

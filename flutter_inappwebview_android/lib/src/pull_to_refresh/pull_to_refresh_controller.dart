@@ -1,9 +1,8 @@
 import 'dart:ui';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import '../pigeon/android_pigeon_channel.dart';
+import '../pigeon/pull_to_refresh_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidPullToRefreshController].
 ///
@@ -32,8 +31,7 @@ class AndroidPullToRefreshControllerCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformPullToRefreshController}
-class AndroidPullToRefreshController extends PlatformPullToRefreshController
-    with ChannelController {
+class AndroidPullToRefreshController extends PlatformPullToRefreshController {
   /// Constructs a [AndroidPullToRefreshController].
   AndroidPullToRefreshController(
     PlatformPullToRefreshControllerCreationParams params,
@@ -55,6 +53,11 @@ class AndroidPullToRefreshController extends PlatformPullToRefreshController
     return _staticValue;
   }
 
+  /// Set by [InternalPullToRefreshController.init]; null before it and after
+  /// [dispose], when every call is a no-op like the old closed channel.
+  pigeon.PullToRefreshHostApi? _hostApi;
+  String? _suffix;
+
   void _debugLog(String method, dynamic args) {
     debugLog(
       className: runtimeType.toString(),
@@ -65,119 +68,104 @@ class AndroidPullToRefreshController extends PlatformPullToRefreshController
     );
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    _debugLog(call.method, call.arguments);
-
-    switch (call.method) {
-      case "onRefresh":
-        if (params.onRefresh != null) params.onRefresh!();
-        break;
-      default:
-        throw UnimplementedError("Unimplemented ${call.method} method");
-    }
-    return null;
+  void _onRefresh() {
+    _debugLog('onRefresh', null);
+    if (params.onRefresh != null) params.onRefresh!();
   }
 
   @override
   Future<void> setEnabled(bool enabled) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('enabled', () => enabled);
-    await channel?.invokeMethod('setEnabled', args);
+    await _hostApi?.setEnabled(enabled);
   }
 
   @override
   Future<bool> isEnabled() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('isEnabled', args) ?? false;
-  }
-
-  Future<void> _setRefreshing(bool refreshing) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('refreshing', () => refreshing);
-    await channel?.invokeMethod('setRefreshing', args);
+    return await _hostApi?.isEnabled() ?? false;
   }
 
   @override
   Future<void> beginRefreshing() async {
-    return await _setRefreshing(true);
+    await _hostApi?.setRefreshing(true);
   }
 
   @override
   Future<void> endRefreshing() async {
-    await _setRefreshing(false);
+    await _hostApi?.setRefreshing(false);
   }
 
   @override
   Future<bool> isRefreshing() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('isRefreshing', args) ?? false;
+    return await _hostApi?.isRefreshing() ?? false;
   }
 
   @override
   Future<void> setColor(Color color) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('color', () => color.toHex());
-    await channel?.invokeMethod('setColor', args);
+    await _hostApi?.setColor(color.toHex());
   }
 
   @override
   Future<void> setBackgroundColor(Color color) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('color', () => color.toHex());
-    await channel?.invokeMethod('setBackgroundColor', args);
+    await _hostApi?.setBackgroundColor(color.toHex());
   }
 
   @override
   Future<void> setDistanceToTriggerSync(int distanceToTriggerSync) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('distanceToTriggerSync', () => distanceToTriggerSync);
-    await channel?.invokeMethod('setDistanceToTriggerSync', args);
+    await _hostApi?.setDistanceToTriggerSync(distanceToTriggerSync);
   }
 
   @override
   Future<void> setSlingshotDistance(int slingshotDistance) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('slingshotDistance', () => slingshotDistance);
-    await channel?.invokeMethod('setSlingshotDistance', args);
+    await _hostApi?.setSlingshotDistance(slingshotDistance);
   }
 
   @override
   Future<int> getDefaultSlingshotDistance() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<int>(
-          'getDefaultSlingshotDistance',
-          args,
-        ) ??
-        0;
+    return await _hostApi?.getDefaultSlingshotDistance() ?? 0;
   }
 
   @Deprecated("Use setIndicatorSize instead")
   @override
   Future<void> setSize(AndroidPullToRefreshSize size) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('size', () => size.toNativeValue());
-    await channel?.invokeMethod('setSize', args);
+    await _hostApi?.setSize(size.toNativeValue()!);
   }
 
   @override
   Future<void> setIndicatorSize(PullToRefreshSize size) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('size', () => size.toNativeValue());
-    await channel?.invokeMethod('setSize', args);
+    await _hostApi?.setSize(size.toNativeValue()!);
   }
 
   @override
   void dispose({bool isKeepAlive = false}) {
-    disposeChannel(removeMethodCallHandler: !isKeepAlive);
+    final suffix = _suffix;
+    // With keep-alive the native layout survives, so its events keep flowing
+    // to this controller (the old channel handler was kept too).
+    if (suffix != null && !isKeepAlive) {
+      pigeon.PullToRefreshFlutterApi.setUp(null, messageChannelSuffix: suffix);
+    }
+    _hostApi = null;
+    _suffix = null;
+  }
+}
+
+class _PullToRefreshEvents implements pigeon.PullToRefreshFlutterApi {
+  _PullToRefreshEvents(this._controller);
+
+  final AndroidPullToRefreshController _controller;
+
+  @override
+  void onRefresh() {
+    _controller._onRefresh();
   }
 }
 
 extension InternalPullToRefreshController on AndroidPullToRefreshController {
   void init(dynamic id) {
-    channel = AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_pull_to_refresh_$id',
+    final suffix = '$id';
+    _suffix = suffix;
+    _hostApi = pigeon.PullToRefreshHostApi(messageChannelSuffix: suffix);
+    pigeon.PullToRefreshFlutterApi.setUp(
+      _PullToRefreshEvents(this),
+      messageChannelSuffix: suffix,
     );
-    handler = _handleMethod;
-    initMethodCallHandler();
   }
 }

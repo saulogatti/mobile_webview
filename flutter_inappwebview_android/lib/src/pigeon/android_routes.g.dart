@@ -18,7 +18,6 @@ Future<Object?> invokeAndroidCommand(
   'canGoForward' => api.canGoForward(target, arguments),
   'canScrollHorizontally' => api.canScrollHorizontally(target, arguments),
   'canScrollVertically' => api.canScrollVertically(target, arguments),
-  'cancel' => api.cancel(target, arguments),
   'clearAllCache' => api.clearAllCache(target, arguments),
   'clearCache' => api.clearCache(target, arguments),
   'clearClientCertPreferences' => api.clearClientCertPreferences(
@@ -28,33 +27,23 @@ Future<Object?> invokeAndroidCommand(
   'clearFocus' => api.clearFocus(target, arguments),
   'clearFormData' => api.clearFormData(target, arguments),
   'clearHistory' => api.clearHistory(target, arguments),
-  'clearMatches' => api.clearMatches(target, arguments),
   'clearSslPreferences' => api.clearSslPreferences(target, arguments),
   'close' => api.close(target, arguments),
   'createWebMessageChannel' => api.createWebMessageChannel(target, arguments),
   'disableWebView' => api.disableWebView(target, arguments),
-  'dispose' => api.dispose(target, arguments),
   'disposeKeepAlive' => api.disposeKeepAlive(target, arguments),
   'enableSlowWholeDocumentDraw' => api.enableSlowWholeDocumentDraw(
     target,
     arguments,
   ),
   'evaluateJavascript' => api.evaluateJavascript(target, arguments),
-  'findAll' => api.findAll(target, arguments),
-  'findNext' => api.findNext(target, arguments),
-  'getActiveFindSession' => api.getActiveFindSession(target, arguments),
   'getCertificate' => api.getCertificate(target, arguments),
   'getContentHeight' => api.getContentHeight(target, arguments),
   'getContentWidth' => api.getContentWidth(target, arguments),
   'getCopyBackForwardList' => api.getCopyBackForwardList(target, arguments),
   'getCurrentWebViewPackage' => api.getCurrentWebViewPackage(target, arguments),
-  'getDefaultSlingshotDistance' => api.getDefaultSlingshotDistance(
-    target,
-    arguments,
-  ),
   'getDefaultUserAgent' => api.getDefaultUserAgent(target, arguments),
   'getHitTestResult' => api.getHitTestResult(target, arguments),
-  'getInfo' => api.getInfo(target, arguments),
   'getJavaScriptBridgeName' => api.getJavaScriptBridgeName(target, arguments),
   'getMaxToolbarItems' => api.getMaxToolbarItems(target, arguments),
   'getMetaThemeColor' => api.getMetaThemeColor(target, arguments),
@@ -67,10 +56,8 @@ Future<Object?> invokeAndroidCommand(
   ),
   'getScrollX' => api.getScrollX(target, arguments),
   'getScrollY' => api.getScrollY(target, arguments),
-  'getSearchText' => api.getSearchText(target, arguments),
   'getSelectedText' => api.getSelectedText(target, arguments),
   'getSettings' => api.getSettings(target, arguments),
-  'getSize' => api.getSize(target, arguments),
   'getTitle' => api.getTitle(target, arguments),
   'getUrl' => api.getUrl(target, arguments),
   'getVariationsHeader' => api.getVariationsHeader(target, arguments),
@@ -87,7 +74,6 @@ Future<Object?> invokeAndroidCommand(
     arguments,
   ),
   'isAvailable' => api.isAvailable(target, arguments),
-  'isEnabled' => api.isEnabled(target, arguments),
   'isEngagementSignalsApiAvailable' => api.isEngagementSignalsApiAvailable(
     target,
     arguments,
@@ -96,7 +82,6 @@ Future<Object?> invokeAndroidCommand(
   'isInFullscreen' => api.isInFullscreen(target, arguments),
   'isLoading' => api.isLoading(target, arguments),
   'isMultiProcessEnabled' => api.isMultiProcessEnabled(target, arguments),
-  'isRefreshing' => api.isRefreshing(target, arguments),
   'isSecureContext' => api.isSecureContext(target, arguments),
   'launchUrl' => api.launchUrl(target, arguments),
   'loadData' => api.loadData(target, arguments),
@@ -127,27 +112,17 @@ Future<Object?> invokeAndroidCommand(
     target,
     arguments,
   ),
-  'restart' => api.restart(target, arguments),
   'restoreState' => api.restoreState(target, arguments),
   'resume' => api.resume(target, arguments),
   'resumeTimers' => api.resumeTimers(target, arguments),
-  'run' => api.run(target, arguments),
   'saveState' => api.saveState(target, arguments),
   'saveWebArchive' => api.saveWebArchive(target, arguments),
   'scrollBy' => api.scrollBy(target, arguments),
   'scrollTo' => api.scrollTo(target, arguments),
-  'setBackgroundColor' => api.setBackgroundColor(target, arguments),
-  'setColor' => api.setColor(target, arguments),
   'setContextMenu' => api.setContextMenu(target, arguments),
-  'setDistanceToTriggerSync' => api.setDistanceToTriggerSync(target, arguments),
-  'setEnabled' => api.setEnabled(target, arguments),
   'setJavaScriptBridgeName' => api.setJavaScriptBridgeName(target, arguments),
-  'setRefreshing' => api.setRefreshing(target, arguments),
   'setSafeBrowsingAllowlist' => api.setSafeBrowsingAllowlist(target, arguments),
-  'setSearchText' => api.setSearchText(target, arguments),
   'setSettings' => api.setSettings(target, arguments),
-  'setSize' => api.setSize(target, arguments),
-  'setSlingshotDistance' => api.setSlingshotDistance(target, arguments),
   'setWebContentsDebuggingEnabled' => api.setWebContentsDebuggingEnabled(
     target,
     arguments,
@@ -197,10 +172,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
   @override
   Future<Object?> onClosed(String target, Map<String?, Object?>? arguments) =>
       dispatch('onClosed', target, arguments);
-
-  @override
-  Future<Object?> onComplete(String target, Map<String?, Object?>? arguments) =>
-      dispatch('onComplete', target, arguments);
 
   @override
   Future<Object?> onCompletedInitialLoad(
@@ -455,10 +426,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
   ) => dispatch('onReceivedTouchIconUrl', target, arguments);
 
   @override
-  Future<Object?> onRefresh(String target, Map<String?, Object?>? arguments) =>
-      dispatch('onRefresh', target, arguments);
-
-  @override
   Future<Object?> onRelationshipValidationResult(
     String target,
     Map<String?, Object?>? arguments,
@@ -541,12 +508,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
     String target,
     Map<String?, Object?>? arguments,
   ) => dispatch('onVerticalScrollEvent', target, arguments);
-
-  @override
-  Future<Object?> onWebViewCreated(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onWebViewCreated', target, arguments);
 
   @override
   Future<Object?> onZoomScaleChanged(

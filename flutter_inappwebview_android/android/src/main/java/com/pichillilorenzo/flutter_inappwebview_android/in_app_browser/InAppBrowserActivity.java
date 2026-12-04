@@ -34,7 +34,7 @@ import com.pichillilorenzo.flutter_inappwebview_android.R;
 import com.pichillilorenzo.flutter_inappwebview_android.Util;
 import com.pichillilorenzo.flutter_inappwebview_android.find_interaction.FindInteractionController;
 import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
-import com.pichillilorenzo.flutter_inappwebview_android.pull_to_refresh.PullToRefreshChannelDelegate;
+import com.pichillilorenzo.flutter_inappwebview_android.pull_to_refresh.PullToRefreshController;
 import com.pichillilorenzo.flutter_inappwebview_android.pull_to_refresh.PullToRefreshLayout;
 import com.pichillilorenzo.flutter_inappwebview_android.pull_to_refresh.PullToRefreshSettings;
 import com.pichillilorenzo.flutter_inappwebview_android.types.AndroidResource;
@@ -130,11 +130,10 @@ public class InAppBrowserActivity extends AppCompatActivity implements InAppBrow
     });
 
     Map<String, Object> pullToRefreshInitialSettings = (Map<String, Object>) b.getSerializable("pullToRefreshInitialSettings");
-    MethodChannel pullToRefreshLayoutChannel = new AndroidPigeonChannel(manager.plugin.messenger, PullToRefreshLayout.METHOD_CHANNEL_NAME_PREFIX + id);
     PullToRefreshSettings pullToRefreshSettings = new PullToRefreshSettings();
     pullToRefreshSettings.parse(pullToRefreshInitialSettings);
     pullToRefreshLayout = findViewById(R.id.pullToRefresh);
-    pullToRefreshLayout.channelDelegate = new PullToRefreshChannelDelegate(pullToRefreshLayout, pullToRefreshLayoutChannel);
+    pullToRefreshLayout.controller = new PullToRefreshController(pullToRefreshLayout, manager.plugin, id);
     pullToRefreshLayout.settings = pullToRefreshSettings;
     pullToRefreshLayout.prepare();
 
@@ -656,6 +655,10 @@ public class InAppBrowserActivity extends AppCompatActivity implements InAppBrow
     if (channelDelegate != null) {
       channelDelegate.dispose();
       channelDelegate = null;
+    }
+    if (pullToRefreshLayout != null && pullToRefreshLayout.controller != null) {
+      pullToRefreshLayout.controller.dispose();
+      pullToRefreshLayout.controller = null;
     }
     activityResultListeners.clear();
     if (webView != null) {

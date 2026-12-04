@@ -46,9 +46,6 @@ abstract class AndroidCommands {
   Object? canScrollVertically(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? cancel(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? clearAllCache(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -70,9 +67,6 @@ abstract class AndroidCommands {
   Object? clearHistory(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? clearMatches(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? clearSslPreferences(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -88,9 +82,6 @@ abstract class AndroidCommands {
   Object? disableWebView(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? dispose(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? disposeKeepAlive(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -101,15 +92,6 @@ abstract class AndroidCommands {
 
   @asyncCallback
   Object? evaluateJavascript(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? findAll(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? findNext(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getActiveFindSession(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getCertificate(String target, Map<String?, Object?>? arguments);
@@ -133,19 +115,10 @@ abstract class AndroidCommands {
   );
 
   @asyncCallback
-  Object? getDefaultSlingshotDistance(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
   Object? getDefaultUserAgent(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getHitTestResult(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getInfo(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getJavaScriptBridgeName(
@@ -181,16 +154,10 @@ abstract class AndroidCommands {
   Object? getScrollY(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? getSearchText(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? getSelectedText(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getSettings(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getSize(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getTitle(String target, Map<String?, Object?>? arguments);
@@ -235,9 +202,6 @@ abstract class AndroidCommands {
   Object? isAvailable(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? isEnabled(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? isEngagementSignalsApiAvailable(
     String target,
     Map<String?, Object?>? arguments,
@@ -257,9 +221,6 @@ abstract class AndroidCommands {
     String target,
     Map<String?, Object?>? arguments,
   );
-
-  @asyncCallback
-  Object? isRefreshing(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? isSecureContext(String target, Map<String?, Object?>? arguments);
@@ -343,9 +304,6 @@ abstract class AndroidCommands {
   );
 
   @asyncCallback
-  Object? restart(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? restoreState(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -353,9 +311,6 @@ abstract class AndroidCommands {
 
   @asyncCallback
   Object? resumeTimers(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? run(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? saveState(String target, Map<String?, Object?>? arguments);
@@ -370,22 +325,7 @@ abstract class AndroidCommands {
   Object? scrollTo(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? setBackgroundColor(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? setColor(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? setContextMenu(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? setDistanceToTriggerSync(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? setEnabled(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? setJavaScriptBridgeName(
@@ -394,25 +334,13 @@ abstract class AndroidCommands {
   );
 
   @asyncCallback
-  Object? setRefreshing(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? setSafeBrowsingAllowlist(
     String target,
     Map<String?, Object?>? arguments,
   );
 
   @asyncCallback
-  Object? setSearchText(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? setSettings(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? setSize(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? setSlingshotDistance(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? setWebContentsDebuggingEnabled(
@@ -476,9 +404,6 @@ abstract class AndroidEvents {
 
   @asyncCallback
   Object? onClosed(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? onComplete(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? onCompletedInitialLoad(
@@ -655,9 +580,6 @@ abstract class AndroidEvents {
   );
 
   @asyncCallback
-  Object? onRefresh(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? onRelationshipValidationResult(
     String target,
     Map<String?, Object?>? arguments,
@@ -716,9 +638,6 @@ abstract class AndroidEvents {
     String target,
     Map<String?, Object?>? arguments,
   );
-
-  @asyncCallback
-  Object? onWebViewCreated(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? onZoomScaleChanged(String target, Map<String?, Object?>? arguments);
