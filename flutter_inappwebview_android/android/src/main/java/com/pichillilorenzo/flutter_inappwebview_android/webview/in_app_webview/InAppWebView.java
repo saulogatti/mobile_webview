@@ -76,7 +76,6 @@ import com.pichillilorenzo.flutter_inappwebview_android.content_blocker.ContentB
 import com.pichillilorenzo.flutter_inappwebview_android.content_blocker.ContentBlockerTrigger;
 import com.pichillilorenzo.flutter_inappwebview_android.find_interaction.FindInteractionController;
 import com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.InAppBrowserDelegate;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
 import com.pichillilorenzo.flutter_inappwebview_android.plugin_scripts_js.InterceptAjaxRequestJS;
 import com.pichillilorenzo.flutter_inappwebview_android.plugin_scripts_js.InterceptFetchRequestJS;
 import com.pichillilorenzo.flutter_inappwebview_android.plugin_scripts_js.JavaScriptBridgeJS;
@@ -117,11 +116,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import io.flutter.plugin.common.MethodChannel;
 
 final public class InAppWebView extends InputAwareWebView implements InAppWebViewInterface {
   private static final String LOG_TAG = "InAppWebView";
-  public static final String METHOD_CHANNEL_NAME_PREFIX = "com.pichillilorenzo/flutter_inappwebview_";
+  /** The Pigeon message channel suffix of a WebView is this prefix plus its id. */
+  public static final String MESSAGE_CHANNEL_SUFFIX_PREFIX = "flutter_inappwebview_";
 
   @Nullable
   public InAppWebViewFlutterPlugin plugin;
@@ -210,10 +209,7 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
     super(context, containerView, customSettings.useHybridComposition);
     this.plugin = plugin;
     this.id = id;
-    final String channelName = METHOD_CHANNEL_NAME_PREFIX + id;
-    final MethodChannel channel = new AndroidPigeonChannel(plugin.messenger, channelName);
-    this.channelDelegate = new WebViewChannelDelegate(this, channel, plugin.messenger,
-            WebViewChannelDelegate.messageChannelSuffix(channelName));
+    this.channelDelegate = new WebViewChannelDelegate(this, plugin.messenger, MESSAGE_CHANNEL_SUFFIX_PREFIX + id);
     this.windowId = windowId;
     this.customSettings = customSettings;
     this.contextMenu = contextMenu;

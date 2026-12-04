@@ -10,8 +10,6 @@ import android.graphics.drawable.Drawable;
 import android.net.http.SslCertificate;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -24,7 +22,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import com.pichillilorenzo.flutter_inappwebview_android.types.Size2D;
-import com.pichillilorenzo.flutter_inappwebview_android.types.SyncBaseCallbackResultImpl;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -56,7 +53,6 @@ import java.util.regex.Pattern;
 
 import javax.net.ssl.SSLHandshakeException;
 
-import io.flutter.plugin.common.MethodChannel;
 
 public class Util {
 
@@ -94,20 +90,6 @@ public class Util {
     String key = plugin.flutterAssets.getAssetFilePathByName(assetFilePath);
     AssetManager mg = plugin.applicationContext.getResources().getAssets();
     return mg.open(key);
-  }
-
-  public static <T> T invokeMethodAndWaitResult(final @NonNull MethodChannel channel,
-                                                final @NonNull String method, final @Nullable Object arguments,
-                                                final @NonNull SyncBaseCallbackResultImpl<T> callback) throws InterruptedException {
-    Handler handler = new Handler(Looper.getMainLooper());
-    handler.post(new Runnable() {
-      @Override
-      public void run() {
-        channel.invokeMethod(method, arguments, callback);
-      }
-    });
-    callback.latch.await();
-    return callback.result;
   }
 
   @Nullable

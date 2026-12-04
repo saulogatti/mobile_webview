@@ -33,7 +33,6 @@ import androidx.core.view.WindowInsetsCompat;
 import com.pichillilorenzo.flutter_inappwebview_android.R;
 import com.pichillilorenzo.flutter_inappwebview_android.Util;
 import com.pichillilorenzo.flutter_inappwebview_android.find_interaction.FindInteractionController;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
 import com.pichillilorenzo.flutter_inappwebview_android.pull_to_refresh.PullToRefreshController;
 import com.pichillilorenzo.flutter_inappwebview_android.pull_to_refresh.PullToRefreshLayout;
 import com.pichillilorenzo.flutter_inappwebview_android.pull_to_refresh.PullToRefreshSettings;
@@ -52,11 +51,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import io.flutter.plugin.common.MethodChannel;
 
 public class InAppBrowserActivity extends AppCompatActivity implements InAppBrowserDelegate, Disposable {
   protected static final String LOG_TAG = "InAppBrowserActivity";
-  public static final String METHOD_CHANNEL_NAME_PREFIX = "com.pichillilorenzo/flutter_inappbrowser_";
+  /** The Pigeon message channel suffix of the WebView of a browser is this prefix plus the browser id. */
+  public static final String MESSAGE_CHANNEL_SUFFIX_PREFIX = "flutter_inappbrowser_";
 
   @Nullable
   public Integer windowId;
@@ -149,11 +148,9 @@ public class InAppBrowserActivity extends AppCompatActivity implements InAppBrow
     webView.findInteractionController = findInteractionController;
     findInteractionController.prepare();
 
-    final String channelName = METHOD_CHANNEL_NAME_PREFIX + id;
-    final MethodChannel channel = new AndroidPigeonChannel(manager.plugin.messenger, channelName);
     channelDelegate = new InAppBrowserChannelDelegate(this, manager.plugin.messenger, id);
-    webView.channelDelegate = new WebViewChannelDelegate(webView, channel, manager.plugin.messenger,
-            WebViewChannelDelegate.messageChannelSuffix(channelName));
+    webView.channelDelegate = new WebViewChannelDelegate(webView, manager.plugin.messenger,
+            MESSAGE_CHANNEL_SUFFIX_PREFIX + id);
 
     fromActivity = b.getString("fromActivity");
 

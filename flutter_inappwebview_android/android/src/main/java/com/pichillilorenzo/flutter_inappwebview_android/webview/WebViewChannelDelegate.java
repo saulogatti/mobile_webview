@@ -2,6 +2,8 @@ package com.pichillilorenzo.flutter_inappwebview_android.webview;
 
 import android.net.Uri;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.webkit.ValueCallback;
 import android.webkit.WebView;
@@ -13,7 +15,6 @@ import androidx.webkit.WebMessagePortCompat;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
-import com.pichillilorenzo.flutter_inappwebview_android.Util;
 import com.pichillilorenzo.flutter_inappwebview_android.find_interaction.FindInteractionController;
 import com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.InAppBrowserActivity;
 import com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.InAppBrowserSettings;
@@ -21,11 +22,11 @@ import com.pichillilorenzo.flutter_inappwebview_android.pigeon.InAppWebViewApi;
 import com.pichillilorenzo.flutter_inappwebview_android.pigeon.PigeonValues;
 import com.pichillilorenzo.flutter_inappwebview_android.print_job.PrintJobSettings;
 import com.pichillilorenzo.flutter_inappwebview_android.types.BaseCallbackResultImpl;
-import com.pichillilorenzo.flutter_inappwebview_android.types.ChannelDelegateImpl;
 import com.pichillilorenzo.flutter_inappwebview_android.types.ClientCertChallenge;
 import com.pichillilorenzo.flutter_inappwebview_android.types.ClientCertResponse;
 import com.pichillilorenzo.flutter_inappwebview_android.types.ContentWorld;
 import com.pichillilorenzo.flutter_inappwebview_android.types.CreateWindowAction;
+import com.pichillilorenzo.flutter_inappwebview_android.types.Disposable;
 import com.pichillilorenzo.flutter_inappwebview_android.types.CustomSchemeResponse;
 import com.pichillilorenzo.flutter_inappwebview_android.types.DownloadStartRequest;
 import com.pichillilorenzo.flutter_inappwebview_android.types.GeolocationPermissionShowPromptResponse;
@@ -67,19 +68,16 @@ import java.util.List;
 import java.util.Map;
 
 import io.flutter.plugin.common.BinaryMessenger;
-import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel;
 
 /**
  * Channel delegate of one WebView. All the commands are handled through
- * {@link InAppWebViewApi.InAppWebViewHostApi}, registered with the same suffix that Dart uses
- * (the old channel name without the {@code com.pichillilorenzo/} prefix, for example
- * {@code flutter_inappwebview_<id>} or {@code flutter_inappbrowser_<id>}). Only the events still
- * use the legacy channel (until slice 4e2), so this class no longer handles method calls.
+ * {@link InAppWebViewApi.InAppWebViewHostApi}, registered with the suffix that Dart uses
+ * ({@code flutter_inappwebview_<id>} or {@code flutter_inappbrowser_<id>}). All the events go
+ * through {@link InAppWebViewApi.InAppWebViewFlutterApi} with the same suffix; the request
+ * interception events block the calling thread until Dart answers.
  */
-public class WebViewChannelDelegate extends ChannelDelegateImpl implements InAppWebViewApi.InAppWebViewHostApi {
+public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostApi, Disposable {
   static final String LOG_TAG = "WebViewChannelDelegate";
-  private static final String CHANNEL_NAME_PREFIX = "com.pichillilorenzo/";
 
   @Nullable
   private InAppWebView webView;
@@ -87,26 +85,81 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl implements InApp
   private BinaryMessenger messenger;
   @NonNull
   private final String messageChannelSuffix;
+  @Nullable
+  private InAppWebViewApi.InAppWebViewFlutterApi flutterApi;
 
-  /** The Pigeon suffix of a WebView channel name: the name without the {@code com.pichillilorenzo/} prefix. */
-  @NonNull
-  public static String messageChannelSuffix(@NonNull String channelName) {
-    return channelName.startsWith(CHANNEL_NAME_PREFIX) ? channelName.substring(CHANNEL_NAME_PREFIX.length()) : channelName;
+  /** Logs a failed notification event; none of them waits for a reply. */
+  private static final class EventResult implements InAppWebViewApi.VoidResult {
+    @NonNull
+    private final String event;
+
+    EventResult(@NonNull String event) {
+      this.event = event;
+    }
+
+    @Override
+    public void success() {
+    }
+
+    @Override
+    public void error(@NonNull Throwable error) {
+      // No Dart handler yet (e.g. a popup WebView loading before its controller
+      // exists) or already gone: the old channel dropped these silently.
+      if (error instanceof InAppWebViewApi.FlutterError
+          && "channel-error".equals(((InAppWebViewApi.FlutterError) error).code)) {
+        Log.d(LOG_TAG, event + " dropped: no Dart handler");
+        return;
+      }
+      Log.e(LOG_TAG, event + " failed", error);
+    }
   }
 
-  public WebViewChannelDelegate(@NonNull InAppWebView webView, @NonNull MethodChannel channel,
-                                @NonNull BinaryMessenger messenger, @NonNull String messageChannelSuffix) {
-    super(channel);
+  /**
+   * Hands the typed reply of a Dart event to a legacy callback, whose {@code decodeResult} converts
+   * it, and keeps the old channel semantics: a Dart side without a handler ({@code channel-error},
+   * what a removed channel handler used to report as {@code notImplemented}) runs the default
+   * behaviour, and any other failure goes to {@code error}, like a MethodChannel error reply.
+   */
+  private static final class ReplyResult<T> implements InAppWebViewApi.NullableResult<T> {
+    @NonNull
+    private final BaseCallbackResultImpl<?> callback;
+
+    ReplyResult(@NonNull BaseCallbackResultImpl<?> callback) {
+      this.callback = callback;
+    }
+
+    @Override
+    public void success(@Nullable T result) {
+      callback.success(result);
+    }
+
+    @Override
+    public void error(@NonNull Throwable error) {
+      if (error instanceof InAppWebViewApi.FlutterError) {
+        InAppWebViewApi.FlutterError flutterError = (InAppWebViewApi.FlutterError) error;
+        if ("channel-error".equals(flutterError.code)) {
+          callback.notImplemented();
+        } else {
+          callback.error(flutterError.code, flutterError.getMessage(), flutterError.details);
+        }
+      } else {
+        callback.error("error", error.getMessage(), null);
+      }
+    }
+  }
+
+  @Nullable
+  private static Integer toInteger(@Nullable Long value) {
+    return value == null ? null : Integer.valueOf(value.intValue());
+  }
+
+  public WebViewChannelDelegate(@NonNull InAppWebView webView, @NonNull BinaryMessenger messenger,
+                                @NonNull String messageChannelSuffix) {
     this.webView = webView;
     this.messenger = messenger;
     this.messageChannelSuffix = messageChannelSuffix;
     InAppWebViewApi.InAppWebViewHostApi.setUp(messenger, messageChannelSuffix, this);
-  }
-
-  /** Commands go through InAppWebViewHostApi; the old channel only sends events. */
-  @Override
-  public void onMethodCall(@NonNull MethodCall call, @NonNull MethodChannel.Result result) {
-    result.notImplemented();
+    this.flutterApi = new InAppWebViewApi.InAppWebViewFlutterApi(messenger, messageChannelSuffix);
   }
 
   @Override
@@ -1042,167 +1095,147 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl implements InApp
    */
   @Deprecated
   public void onFindResultReceived(int activeMatchOrdinal, int numberOfMatches, boolean isDoneCounting) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("activeMatchOrdinal", activeMatchOrdinal);
-    obj.put("numberOfMatches", numberOfMatches);
-    obj.put("isDoneCounting", isDoneCounting);
-    channel.invokeMethod("onFindResultReceived", obj);
+    if (flutterApi == null) return;
+    flutterApi.onFindResultReceived(Long.valueOf(activeMatchOrdinal), Long.valueOf(numberOfMatches),
+            isDoneCounting, new EventResult("onFindResultReceived"));
   }
 
   public void onLongPressHitTestResult(HitTestResult hitTestResult) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    channel.invokeMethod("onLongPressHitTestResult", hitTestResult.toMap());
+    if (flutterApi == null) return;
+    flutterApi.onLongPressHitTestResult(new InAppWebViewApi.AndroidHitTestResult.Builder()
+            .setType(Long.valueOf(hitTestResult.getType()))
+            .setExtra(hitTestResult.getExtra())
+            .build(), new EventResult("onLongPressHitTestResult"));
   }
 
   public void onScrollChanged(int x, int y) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("x", x);
-    obj.put("y", y);
-    channel.invokeMethod("onScrollChanged", obj);
+    if (flutterApi == null) return;
+    flutterApi.onScrollChanged(Long.valueOf(x), Long.valueOf(y), new EventResult("onScrollChanged"));
   }
 
   public void onDownloadStarting(DownloadStartRequest downloadStartRequest) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    channel.invokeMethod("onDownloadStarting", downloadStartRequest.toMap());
+    if (flutterApi == null) return;
+    flutterApi.onDownloadStarting(downloadStartRequest.toMap(), new EventResult("onDownloadStarting"));
   }
 
   public void onCreateContextMenu(HitTestResult hitTestResult) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    channel.invokeMethod("onCreateContextMenu", hitTestResult.toMap());
+    if (flutterApi == null) return;
+    flutterApi.onCreateContextMenu(new InAppWebViewApi.AndroidHitTestResult.Builder()
+            .setType(Long.valueOf(hitTestResult.getType()))
+            .setExtra(hitTestResult.getExtra())
+            .build(), new EventResult("onCreateContextMenu"));
   }
 
   public void onOverScrolled(int scrollX, int scrollY, boolean clampedX, boolean clampedY) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("x", scrollX);
-    obj.put("y", scrollY);
-    obj.put("clampedX", clampedX);
-    obj.put("clampedY", clampedY);
-    channel.invokeMethod("onOverScrolled", obj);
+    if (flutterApi == null) return;
+    flutterApi.onOverScrolled(Long.valueOf(scrollX), Long.valueOf(scrollY), clampedX, clampedY,
+            new EventResult("onOverScrolled"));
   }
 
   public void onContextMenuActionItemClicked(int itemId, String itemTitle) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("id", itemId);
-    obj.put("androidId", itemId);
-    obj.put("iosId", null);
-    obj.put("title", itemTitle);
-    channel.invokeMethod("onContextMenuActionItemClicked", obj);
+    if (flutterApi == null) return;
+    flutterApi.onContextMenuActionItemClicked(Long.valueOf(itemId), Long.valueOf(itemId), itemTitle,
+            new EventResult("onContextMenuActionItemClicked"));
   }
 
   public void onHideContextMenu() {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    channel.invokeMethod("onHideContextMenu", obj);
+    if (flutterApi == null) return;
+    flutterApi.onHideContextMenu(new EventResult("onHideContextMenu"));
   }
 
   public void onEnterFullscreen() {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    channel.invokeMethod("onEnterFullscreen", obj);
+    if (flutterApi == null) return;
+    flutterApi.onEnterFullscreen(new EventResult("onEnterFullscreen"));
   }
 
   public void onExitFullscreen() {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    channel.invokeMethod("onExitFullscreen", obj);
+    if (flutterApi == null) return;
+    flutterApi.onExitFullscreen(new EventResult("onExitFullscreen"));
   }
 
   public static class JsAlertCallback extends BaseCallbackResultImpl<JsAlertResponse> {
     @Nullable
     @Override
     public JsAlertResponse decodeResult(@Nullable Object obj) {
-      return JsAlertResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidJsAlertResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidJsAlertResponse response = (InAppWebViewApi.AndroidJsAlertResponse) obj;
+      return new JsAlertResponse(response.getMessage(), response.getConfirmButtonTitle(),
+              response.getHandledByClient(), toInteger(response.getAction()));
     }
   }
 
   public void onJsAlert(String url, String message, Boolean isMainFrame, @NonNull JsAlertCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    obj.put("message", message);
-    obj.put("isMainFrame", isMainFrame);
-    channel.invokeMethod("onJsAlert", obj, callback);
+    flutterApi.onJsAlert(url, message, isMainFrame, new ReplyResult<InAppWebViewApi.AndroidJsAlertResponse>(callback));
   }
 
   public static class JsConfirmCallback extends BaseCallbackResultImpl<JsConfirmResponse> {
     @Nullable
     @Override
     public JsConfirmResponse decodeResult(@Nullable Object obj) {
-      return JsConfirmResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidJsConfirmResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidJsConfirmResponse response = (InAppWebViewApi.AndroidJsConfirmResponse) obj;
+      return new JsConfirmResponse(response.getMessage(), response.getConfirmButtonTitle(),
+              response.getCancelButtonTitle(), response.getHandledByClient(), toInteger(response.getAction()));
     }
   }
 
   public void onJsConfirm(String url, String message, Boolean isMainFrame, @NonNull JsConfirmCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    obj.put("message", message);
-    obj.put("isMainFrame", isMainFrame);
-    channel.invokeMethod("onJsConfirm", obj, callback);
+    flutterApi.onJsConfirm(url, message, isMainFrame, new ReplyResult<InAppWebViewApi.AndroidJsConfirmResponse>(callback));
   }
 
   public static class JsPromptCallback extends BaseCallbackResultImpl<JsPromptResponse> {
     @Nullable
     @Override
     public JsPromptResponse decodeResult(@Nullable Object obj) {
-      return JsPromptResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidJsPromptResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidJsPromptResponse response = (InAppWebViewApi.AndroidJsPromptResponse) obj;
+      return new JsPromptResponse(response.getMessage(), response.getDefaultValue(),
+              response.getConfirmButtonTitle(), response.getCancelButtonTitle(), response.getHandledByClient(),
+              response.getValue(), toInteger(response.getAction()));
     }
   }
 
   public void onJsPrompt(String url, String message, String defaultValue, Boolean isMainFrame, @NonNull JsPromptCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    obj.put("message", message);
-    obj.put("defaultValue", defaultValue);
-    obj.put("isMainFrame", isMainFrame);
-    channel.invokeMethod("onJsPrompt", obj, callback);
+    flutterApi.onJsPrompt(url, message, defaultValue, isMainFrame, new ReplyResult<InAppWebViewApi.AndroidJsPromptResponse>(callback));
   }
 
   public static class JsBeforeUnloadCallback extends BaseCallbackResultImpl<JsBeforeUnloadResponse> {
     @Nullable
     @Override
     public JsBeforeUnloadResponse decodeResult(@Nullable Object obj) {
-      return JsBeforeUnloadResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidJsBeforeUnloadResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidJsBeforeUnloadResponse response = (InAppWebViewApi.AndroidJsBeforeUnloadResponse) obj;
+      return new JsBeforeUnloadResponse(response.getMessage(), response.getConfirmButtonTitle(),
+              response.getCancelButtonTitle(), response.getHandledByClient(), toInteger(response.getAction()));
     }
   }
 
   public void onJsBeforeUnload(String url, String message, @NonNull JsBeforeUnloadCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    obj.put("message", message);
-    channel.invokeMethod("onJsBeforeUnload", obj, callback);
+    flutterApi.onJsBeforeUnload(url, message, new ReplyResult<InAppWebViewApi.AndroidJsBeforeUnloadResponse>(callback));
   }
 
   public static class CreateWindowCallback extends BaseCallbackResultImpl<Boolean> {
@@ -1214,323 +1247,285 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl implements InApp
   }
 
   public void onCreateWindow(CreateWindowAction createWindowAction, @NonNull CreateWindowCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    channel.invokeMethod("onCreateWindow", createWindowAction.toMap(), callback);
+    flutterApi.onCreateWindow(createWindowAction.toMap(), new ReplyResult<Boolean>(callback));
   }
 
   public void onCloseWindow() {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    channel.invokeMethod("onCloseWindow", obj);
+    if (flutterApi == null) return;
+    flutterApi.onCloseWindow(new EventResult("onCloseWindow"));
   }
 
   public static class GeolocationPermissionsShowPromptCallback extends BaseCallbackResultImpl<GeolocationPermissionShowPromptResponse> {
     @Nullable
     @Override
     public GeolocationPermissionShowPromptResponse decodeResult(@Nullable Object obj) {
-      return GeolocationPermissionShowPromptResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidGeolocationPermissionShowPromptResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidGeolocationPermissionShowPromptResponse response =
+              (InAppWebViewApi.AndroidGeolocationPermissionShowPromptResponse) obj;
+      return new GeolocationPermissionShowPromptResponse(response.getOrigin(), response.getAllow(),
+              response.getRetain());
     }
   }
 
   public void onGeolocationPermissionsShowPrompt(String origin, @NonNull GeolocationPermissionsShowPromptCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("origin", origin);
-    channel.invokeMethod("onGeolocationPermissionsShowPrompt", obj, callback);
+    flutterApi.onGeolocationPermissionsShowPrompt(origin,
+            new ReplyResult<InAppWebViewApi.AndroidGeolocationPermissionShowPromptResponse>(callback));
   }
 
   public void onGeolocationPermissionsHidePrompt() {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    channel.invokeMethod("onGeolocationPermissionsHidePrompt", obj);
+    if (flutterApi == null) return;
+    flutterApi.onGeolocationPermissionsHidePrompt(new EventResult("onGeolocationPermissionsHidePrompt"));
   }
 
   public void onConsoleMessage(String message, int messageLevel) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("message", message);
-    obj.put("messageLevel", messageLevel);
-    channel.invokeMethod("onConsoleMessage", obj);
+    if (flutterApi == null) return;
+    flutterApi.onConsoleMessage(message, Long.valueOf(messageLevel), new EventResult("onConsoleMessage"));
   }
 
   public void onProgressChanged(int progress) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("progress", progress);
-    channel.invokeMethod("onProgressChanged", obj);
+    if (flutterApi == null) return;
+    flutterApi.onProgressChanged(Long.valueOf(progress), new EventResult("onProgressChanged"));
   }
 
   public void onTitleChanged(String title) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("title", title);
-    channel.invokeMethod("onTitleChanged", obj);
+    if (flutterApi == null) return;
+    flutterApi.onTitleChanged(title, new EventResult("onTitleChanged"));
   }
 
   public void onReceivedIcon(byte[] icon) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("icon", icon);
-    channel.invokeMethod("onReceivedIcon", obj);
+    if (flutterApi == null) return;
+    flutterApi.onReceivedIcon(icon, new EventResult("onReceivedIcon"));
   }
 
   public void onReceivedTouchIconUrl(String url, boolean precomposed) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    obj.put("precomposed", precomposed);
-    channel.invokeMethod("onReceivedTouchIconUrl", obj);
+    if (flutterApi == null) return;
+    flutterApi.onReceivedTouchIconUrl(url, precomposed, new EventResult("onReceivedTouchIconUrl"));
   }
 
   public static class PermissionRequestCallback extends BaseCallbackResultImpl<PermissionResponse> {
     @Nullable
     @Override
     public PermissionResponse decodeResult(@Nullable Object obj) {
-      return PermissionResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidPermissionResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidPermissionResponse response = (InAppWebViewApi.AndroidPermissionResponse) obj;
+      return new PermissionResponse(response.getResources(), toInteger(response.getAction()));
     }
   }
 
-  public void onPermissionRequest(String origin, List<String> resources, Object frame, @NonNull PermissionRequestCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+  /** Android never sent a frame with this event (the old {@code frame} argument was always null). */
+  public void onPermissionRequest(String origin, List<String> resources, @NonNull PermissionRequestCallback callback) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("origin", origin);
-    obj.put("resources", resources);
-    obj.put("frame", frame);
-    channel.invokeMethod("onPermissionRequest", obj, callback);
+    flutterApi.onPermissionRequest(origin, resources,
+            new ReplyResult<InAppWebViewApi.AndroidPermissionResponse>(callback));
   }
 
   public void onPermissionRequestCanceled(String origin, List<String> resources) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("origin", origin);
-    obj.put("resources", resources);
-    channel.invokeMethod("onPermissionRequestCanceled", obj);
+    if (flutterApi == null) return;
+    flutterApi.onPermissionRequestCanceled(origin, resources, new EventResult("onPermissionRequestCanceled"));
   }
 
   public static class ShouldOverrideUrlLoadingCallback extends BaseCallbackResultImpl<NavigationActionPolicy> {
     @Nullable
     @Override
     public NavigationActionPolicy decodeResult(@Nullable Object obj) {
-      Integer action = obj instanceof Integer ? (Integer) obj : NavigationActionPolicy.CANCEL.rawValue();
+      Integer action = obj instanceof Long ? Integer.valueOf(((Long) obj).intValue()) : NavigationActionPolicy.CANCEL.rawValue();
       return NavigationActionPolicy.fromValue(action);
     }
   }
 
   public void shouldOverrideUrlLoading(NavigationAction navigationAction, @NonNull ShouldOverrideUrlLoadingCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    channel.invokeMethod("shouldOverrideUrlLoading", navigationAction.toMap(), callback);
+    flutterApi.shouldOverrideUrlLoading(navigationAction.toMap(), new ReplyResult<Long>(callback));
   }
 
   public void onLoadStart(String url) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    channel.invokeMethod("onLoadStart", obj);
+    if (flutterApi == null) return;
+    flutterApi.onLoadStart(url, new EventResult("onLoadStart"));
   }
 
   public void onLoadStop(String url) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    channel.invokeMethod("onLoadStop", obj);
+    if (flutterApi == null) return;
+    flutterApi.onLoadStop(url, new EventResult("onLoadStop"));
   }
 
   public void onUpdateVisitedHistory(String url, boolean isReload) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    obj.put("isReload", isReload);
-    channel.invokeMethod("onUpdateVisitedHistory", obj);
+    if (flutterApi == null) return;
+    flutterApi.onUpdateVisitedHistory(url, isReload, new EventResult("onUpdateVisitedHistory"));
   }
 
   public void onReceivedError(WebResourceRequestExt request, WebResourceErrorExt error) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("request", request.toMap());
-    obj.put("error", error.toMap());
-    channel.invokeMethod("onReceivedError", obj);
+    if (flutterApi == null) return;
+    flutterApi.onReceivedError(request.toMap(), new InAppWebViewApi.AndroidWebResourceError.Builder()
+            .setType(Long.valueOf(error.getType()))
+            .setDescription(error.getDescription())
+            .build(), new EventResult("onReceivedError"));
   }
 
   public void onReceivedHttpError(WebResourceRequestExt request, WebResourceResponseExt errorResponse) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("request", request.toMap());
-    obj.put("errorResponse", errorResponse.toMap());
-    channel.invokeMethod("onReceivedHttpError", obj);
+    if (flutterApi == null) return;
+    flutterApi.onReceivedHttpError(request.toMap(), errorResponse.toMap(), new EventResult("onReceivedHttpError"));
   }
 
   public static class ReceivedHttpAuthRequestCallback extends BaseCallbackResultImpl<HttpAuthResponse> {
     @Nullable
     @Override
     public HttpAuthResponse decodeResult(@Nullable Object obj) {
-      return HttpAuthResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidHttpAuthResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidHttpAuthResponse response = (InAppWebViewApi.AndroidHttpAuthResponse) obj;
+      return new HttpAuthResponse(response.getUsername(), response.getPassword(),
+              response.getPermanentPersistence(), toInteger(response.getAction()));
     }
   }
 
   public void onReceivedHttpAuthRequest(HttpAuthenticationChallenge challenge, @NonNull ReceivedHttpAuthRequestCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    channel.invokeMethod("onReceivedHttpAuthRequest", challenge.toMap(), callback);
+    flutterApi.onReceivedHttpAuthRequest(challenge.toMap(),
+            new ReplyResult<InAppWebViewApi.AndroidHttpAuthResponse>(callback));
   }
 
   public static class ReceivedServerTrustAuthRequestCallback extends BaseCallbackResultImpl<ServerTrustAuthResponse> {
     @Nullable
     @Override
     public ServerTrustAuthResponse decodeResult(@Nullable Object obj) {
-      return ServerTrustAuthResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidServerTrustAuthResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidServerTrustAuthResponse response = (InAppWebViewApi.AndroidServerTrustAuthResponse) obj;
+      return new ServerTrustAuthResponse(toInteger(response.getAction()));
     }
   }
 
   public void onReceivedServerTrustAuthRequest(ServerTrustChallenge challenge, @NonNull ReceivedServerTrustAuthRequestCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    channel.invokeMethod("onReceivedServerTrustAuthRequest", challenge.toMap(), callback);
+    flutterApi.onReceivedServerTrustAuthRequest(challenge.toMap(),
+            new ReplyResult<InAppWebViewApi.AndroidServerTrustAuthResponse>(callback));
   }
 
   public static class ReceivedClientCertRequestCallback extends BaseCallbackResultImpl<ClientCertResponse> {
     @Nullable
     @Override
     public ClientCertResponse decodeResult(@Nullable Object obj) {
-      return ClientCertResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidClientCertResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidClientCertResponse response = (InAppWebViewApi.AndroidClientCertResponse) obj;
+      return new ClientCertResponse(response.getCertificatePath(), response.getCertificatePassword(),
+              response.getKeyStoreType(), toInteger(response.getAction()));
     }
   }
 
   public void onReceivedClientCertRequest(ClientCertChallenge challenge, @NonNull ReceivedClientCertRequestCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    channel.invokeMethod("onReceivedClientCertRequest", challenge.toMap(), callback);
+    flutterApi.onReceivedClientCertRequest(challenge.toMap(),
+            new ReplyResult<InAppWebViewApi.AndroidClientCertResponse>(callback));
   }
 
   public void onZoomScaleChanged(float oldScale, float newScale) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("oldScale", oldScale);
-    obj.put("newScale", newScale);
-    channel.invokeMethod("onZoomScaleChanged", obj);
+    if (flutterApi == null) return;
+    flutterApi.onZoomScaleChanged((double) oldScale, (double) newScale, new EventResult("onZoomScaleChanged"));
   }
 
   public static class SafeBrowsingHitCallback extends BaseCallbackResultImpl<SafeBrowsingResponse> {
     @Nullable
     @Override
     public SafeBrowsingResponse decodeResult(@Nullable Object obj) {
-      return SafeBrowsingResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidSafeBrowsingResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidSafeBrowsingResponse response = (InAppWebViewApi.AndroidSafeBrowsingResponse) obj;
+      return new SafeBrowsingResponse(response.getReport(), toInteger(response.getAction()));
     }
   }
 
   public void onSafeBrowsingHit(String url, int threatType, @NonNull SafeBrowsingHitCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    obj.put("threatType", threatType);
-    channel.invokeMethod("onSafeBrowsingHit", obj, callback);
+    flutterApi.onSafeBrowsingHit(url, Long.valueOf(threatType),
+            new ReplyResult<InAppWebViewApi.AndroidSafeBrowsingResponse>(callback));
   }
 
   public static class FormResubmissionCallback extends BaseCallbackResultImpl<Integer> {
     @Nullable
     @Override
     public Integer decodeResult(@Nullable Object obj) {
-      return obj instanceof Integer ? (Integer) obj : null;
+      return obj instanceof Long ? toInteger((Long) obj) : null;
     }
   }
 
   public void onFormResubmission(String url, @NonNull FormResubmissionCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    channel.invokeMethod("onFormResubmission", obj, callback);
+    flutterApi.onFormResubmission(url, new ReplyResult<Long>(callback));
   }
 
   public void onPageCommitVisible(String url) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    channel.invokeMethod("onPageCommitVisible", obj);
+    if (flutterApi == null) return;
+    flutterApi.onPageCommitVisible(url, new EventResult("onPageCommitVisible"));
   }
 
   public void onRenderProcessGone(boolean didCrash, int rendererPriorityAtExit) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("didCrash", didCrash);
-    obj.put("rendererPriorityAtExit", rendererPriorityAtExit);
-    channel.invokeMethod("onRenderProcessGone", obj);
+    if (flutterApi == null) return;
+    flutterApi.onRenderProcessGone(didCrash, Long.valueOf(rendererPriorityAtExit),
+            new EventResult("onRenderProcessGone"));
   }
 
   public void onReceivedLoginRequest(String realm, String account, String args) {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("realm", realm);
-    obj.put("account", account);
-    obj.put("args", args);
-    channel.invokeMethod("onReceivedLoginRequest", obj);
+    if (flutterApi == null) return;
+    flutterApi.onReceivedLoginRequest(realm, account, args, new EventResult("onReceivedLoginRequest"));
   }
 
   public static class LoadResourceWithCustomSchemeCallback extends BaseCallbackResultImpl<CustomSchemeResponse> {
     @Nullable
     @Override
     public CustomSchemeResponse decodeResult(@Nullable Object obj) {
-      return CustomSchemeResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidCustomSchemeResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidCustomSchemeResponse response = (InAppWebViewApi.AndroidCustomSchemeResponse) obj;
+      return new CustomSchemeResponse(response.getData(), response.getContentType(), response.getContentEncoding());
     }
   }
 
   public void onLoadResourceWithCustomScheme(WebResourceRequestExt request, @NonNull LoadResourceWithCustomSchemeCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("request", request.toMap());
-    channel.invokeMethod("onLoadResourceWithCustomScheme", obj, callback);
+    flutterApi.onLoadResourceWithCustomScheme(request.toMap(),
+            new ReplyResult<InAppWebViewApi.AndroidCustomSchemeResponse>(callback));
   }
 
   public static class SyncLoadResourceWithCustomSchemeCallback extends SyncBaseCallbackResultImpl<CustomSchemeResponse> {
@@ -1541,31 +1536,61 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl implements InApp
     }
   }
 
+  /** Sends one event to Dart; used by {@link #invokeAndWaitResult}. */
+  private interface EventSender<P> {
+    void send(@NonNull InAppWebViewApi.InAppWebViewFlutterApi api, @NonNull InAppWebViewApi.NullableResult<P> result);
+  }
+
+  /**
+   * Sends the event on the main thread and blocks the calling thread (the WebView IO thread) until
+   * the reply arrives. A Dart error, a missing Dart handler or a null reply leaves the result of the
+   * callback null, like the old channel did; an interrupted wait throws.
+   */
   @Nullable
-  public CustomSchemeResponse onLoadResourceWithCustomScheme(WebResourceRequestExt request) throws InterruptedException {
-    MethodChannel channel = getChannel();
-    if (channel == null) return null;
-    final Map<String, Object> obj = new HashMap<>();
-    obj.put("request", request.toMap());
+  private <T, P> T invokeAndWaitResult(@NonNull final SyncBaseCallbackResultImpl<T> callback,
+                                       @NonNull final EventSender<P> sender) throws InterruptedException {
+    final InAppWebViewApi.InAppWebViewFlutterApi api = flutterApi;
+    if (api == null) return null;
+    new Handler(Looper.getMainLooper()).post(new Runnable() {
+      @Override
+      public void run() {
+        sender.send(api, new ReplyResult<P>(callback));
+      }
+    });
+    callback.latch.await();
+    return callback.result;
+  }
+
+  @Nullable
+  public CustomSchemeResponse onLoadResourceWithCustomScheme(final WebResourceRequestExt request) throws InterruptedException {
     final SyncLoadResourceWithCustomSchemeCallback callback = new SyncLoadResourceWithCustomSchemeCallback();
-    return Util.invokeMethodAndWaitResult(channel, "onLoadResourceWithCustomScheme", obj, callback);
+    return invokeAndWaitResult(callback, new EventSender<InAppWebViewApi.AndroidCustomSchemeResponse>() {
+      @Override
+      public void send(@NonNull InAppWebViewApi.InAppWebViewFlutterApi api,
+                       @NonNull InAppWebViewApi.NullableResult<InAppWebViewApi.AndroidCustomSchemeResponse> result) {
+        api.onLoadResourceWithCustomScheme(request.toMap(), result);
+      }
+    });
   }
 
   public static class ShouldInterceptRequestCallback extends BaseCallbackResultImpl<WebResourceResponseExt> {
     @Nullable
     @Override
     public WebResourceResponseExt decodeResult(@Nullable Object obj) {
-      return WebResourceResponseExt.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof Map)) {
+        return null;
+      }
+      // Pigeon sends every Dart int as a Long; fromMap reads the status code as an Integer.
+      return WebResourceResponseExt.fromMap(PigeonValues.restoreMap((Map<String, Object>) obj));
     }
   }
 
   public void shouldInterceptRequest(WebResourceRequestExt request, @NonNull ShouldInterceptRequestCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    channel.invokeMethod("shouldInterceptRequest", request.toMap(), callback);
+    flutterApi.shouldInterceptRequest(request.toMap(), new ReplyResult<Map<String, Object>>(callback));
   }
 
   public static class SyncShouldInterceptRequestCallback extends SyncBaseCallbackResultImpl<WebResourceResponseExt> {
@@ -1577,49 +1602,47 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl implements InApp
   }
 
   @Nullable
-  public WebResourceResponseExt shouldInterceptRequest(WebResourceRequestExt request) throws InterruptedException {
-    MethodChannel channel = getChannel();
-    if (channel == null) return null;
+  public WebResourceResponseExt shouldInterceptRequest(final WebResourceRequestExt request) throws InterruptedException {
     final SyncShouldInterceptRequestCallback callback = new SyncShouldInterceptRequestCallback();
-    return Util.invokeMethodAndWaitResult(channel, "shouldInterceptRequest", request.toMap(), callback);
+    return invokeAndWaitResult(callback, new EventSender<Map<String, Object>>() {
+      @Override
+      public void send(@NonNull InAppWebViewApi.InAppWebViewFlutterApi api,
+                       @NonNull InAppWebViewApi.NullableResult<Map<String, Object>> result) {
+        api.shouldInterceptRequest(request.toMap(), result);
+      }
+    });
   }
 
   public static class RenderProcessUnresponsiveCallback extends BaseCallbackResultImpl<Integer> {
     @Nullable
     @Override
     public Integer decodeResult(@Nullable Object obj) {
-      return obj instanceof Integer ? (Integer) obj : null;
+      return obj instanceof Long ? toInteger((Long) obj) : null;
     }
   }
 
   public void onRenderProcessUnresponsive(String url, @NonNull RenderProcessUnresponsiveCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    channel.invokeMethod("onRenderProcessUnresponsive", obj, callback);
+    flutterApi.onRenderProcessUnresponsive(url, new ReplyResult<Long>(callback));
   }
 
   public static class RenderProcessResponsiveCallback extends BaseCallbackResultImpl<Integer> {
     @Nullable
     @Override
     public Integer decodeResult(@Nullable Object obj) {
-      return obj instanceof Integer ? (Integer) obj : null;
+      return obj instanceof Long ? toInteger((Long) obj) : null;
     }
   }
 
   public void onRenderProcessResponsive(String url, @NonNull RenderProcessResponsiveCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    channel.invokeMethod("onRenderProcessResponsive", obj, callback);
+    flutterApi.onRenderProcessResponsive(url, new ReplyResult<Long>(callback));
   }
 
   public static class CallJsHandlerCallback extends BaseCallbackResultImpl<Object> {
@@ -1631,15 +1654,16 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl implements InApp
   }
 
   public void onCallJsHandler(String handlerName, JavaScriptHandlerFunctionData data, @NonNull CallJsHandlerCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("handlerName", handlerName);
-    obj.put("data", data.toMap());
-    channel.invokeMethod("onCallJsHandler", obj, callback);
+    flutterApi.onCallJsHandler(handlerName, new InAppWebViewApi.AndroidJavaScriptHandlerFunctionData.Builder()
+            .setOrigin(data.getOrigin())
+            .setRequestUrl(data.getRequestUrl())
+            .setIsMainFrame(data.isMainFrame())
+            .setArgs(data.getArgs())
+            .build(), new ReplyResult<String>(callback));
   }
 
   public static class PrintRequestCallback extends BaseCallbackResultImpl<Boolean> {
@@ -1651,39 +1675,37 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl implements InApp
   }
 
   public void onPrintRequest(String url, String printJobId, @NonNull PrintRequestCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    Map<String, Object> obj = new HashMap<>();
-    obj.put("url", url);
-    obj.put("printJobId", printJobId);
-    channel.invokeMethod("onPrintRequest", obj, callback);
+    flutterApi.onPrintRequest(url, printJobId, new ReplyResult<Boolean>(callback));
   }
 
   public void onRequestFocus() {
-    MethodChannel channel = getChannel();
-    if (channel == null) return;
-    Map<String, Object> obj = new HashMap<>();
-    channel.invokeMethod("onRequestFocus", obj);
+    if (flutterApi == null) return;
+    flutterApi.onRequestFocus(new EventResult("onRequestFocus"));
   }
 
   public static class ShowFileChooserCallback extends BaseCallbackResultImpl<ShowFileChooserResponse> {
     @Nullable
     @Override
     public ShowFileChooserResponse decodeResult(@Nullable Object obj) {
-      return ShowFileChooserResponse.fromMap((Map<String, Object>) obj);
+      if (!(obj instanceof InAppWebViewApi.AndroidShowFileChooserResponse)) {
+        return null;
+      }
+      InAppWebViewApi.AndroidShowFileChooserResponse response = (InAppWebViewApi.AndroidShowFileChooserResponse) obj;
+      return new ShowFileChooserResponse(response.getHandledByClient(), response.getFilePaths());
     }
   }
 
   public void onShowFileChooser(ShowFileChooserRequest request, @NonNull ShowFileChooserCallback callback) {
-    MethodChannel channel = getChannel();
-    if (channel == null) {
+    if (flutterApi == null) {
       callback.defaultBehaviour(null);
       return;
     }
-    channel.invokeMethod("onShowFileChooser", request.toMap(), callback);
+    flutterApi.onShowFileChooser(request.toMap(),
+            new ReplyResult<InAppWebViewApi.AndroidShowFileChooserResponse>(callback));
   }
 
   @Override
@@ -1692,7 +1714,7 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl implements InApp
       InAppWebViewApi.InAppWebViewHostApi.setUp(messenger, messageChannelSuffix, null);
       messenger = null;
     }
-    super.dispose();
+    flutterApi = null;
     webView = null;
   }
 }
