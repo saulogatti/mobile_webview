@@ -6,20 +6,15 @@ import android.webkit.WebStorage;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
-import com.pichillilorenzo.flutter_inappwebview_android.types.ChannelDelegateImpl;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.WebStorageManagerApi;
+import com.pichillilorenzo.flutter_inappwebview_android.types.Disposable;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel;
-
-public class MyWebStorage extends ChannelDelegateImpl {
+public class MyWebStorage implements Disposable, WebStorageManagerApi.WebStorageManagerHostApi {
   protected static final String LOG_TAG = "MyWebStorage";
-  public static final String METHOD_CHANNEL_NAME = "com.pichillilorenzo/flutter_inappwebview_webstoragemanager";
 
   @Nullable
   public static WebStorage webStorageManager;
@@ -27,8 +22,8 @@ public class MyWebStorage extends ChannelDelegateImpl {
   public InAppWebViewFlutterPlugin plugin;
 
   public MyWebStorage(@NonNull final InAppWebViewFlutterPlugin plugin) {
-    super(new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME));
     this.plugin = plugin;
+    WebStorageManagerApi.WebStorageManagerHostApi.setUp(plugin.messenger, this);
   }
 
   public static void init() {
@@ -38,102 +33,107 @@ public class MyWebStorage extends ChannelDelegateImpl {
   }
 
   @Override
-  public void onMethodCall(@NonNull MethodCall call, @NonNull MethodChannel.Result result) {
-    init();
+  public void getOrigins(@NonNull final WebStorageManagerApi.Result<List<WebStorageManagerApi.WebStorageOriginData>> result) {
+    try {
+      init();
+      if (webStorageManager == null) {
+        result.success(new ArrayList<>());
+        return;
+      }
+      webStorageManager.getOrigins(new ValueCallback<Map>() {
+        @Override
+        public void onReceiveValue(Map value) {
+          try {
+            List<WebStorageManagerApi.WebStorageOriginData> origins = new ArrayList<>();
+            for (Object key : value.keySet()) {
+              WebStorage.Origin originObj = (WebStorage.Origin) value.get(key);
 
-    switch (call.method) {
-      case "getOrigins":
-        getOrigins(result);
-        break;
-      case "deleteAllData":
-        if (webStorageManager != null) {
-          webStorageManager.deleteAllData();
-          result.success(true);
-        } else {
-          result.success(false);
-        }
-        break;
-      case "deleteOrigin":
-        {
-          if (webStorageManager != null) {
-            String origin = (String) call.argument("origin");
-            webStorageManager.deleteOrigin(origin);
-            result.success(true);
-          } else {
-            result.success(false);
+              origins.add(new WebStorageManagerApi.WebStorageOriginData.Builder()
+                      .setOrigin(originObj.getOrigin())
+                      .setQuota(originObj.getQuota())
+                      .setUsage(originObj.getUsage())
+                      .build());
+            }
+            result.success(origins);
+          } catch (RuntimeException e) {
+            result.error(new WebStorageManagerApi.FlutterError("error", e.getMessage(), null));
           }
         }
-        break;
-      case "getQuotaForOrigin":
-        {
-          String origin = (String) call.argument("origin");
-          getQuotaForOrigin(origin, result);
+      });
+    } catch (RuntimeException e) {
+      result.error(new WebStorageManagerApi.FlutterError("error", e.getMessage(), null));
+    }
+  }
+
+  @Override
+  public void deleteAllData() {
+    try {
+      init();
+      if (webStorageManager != null) {
+        webStorageManager.deleteAllData();
+      }
+    } catch (RuntimeException e) {
+      throw new WebStorageManagerApi.FlutterError("error", e.getMessage(), null);
+    }
+  }
+
+  @Override
+  public void deleteOrigin(@NonNull String origin) {
+    try {
+      init();
+      if (webStorageManager != null) {
+        webStorageManager.deleteOrigin(origin);
+      }
+    } catch (RuntimeException e) {
+      throw new WebStorageManagerApi.FlutterError("error", e.getMessage(), null);
+    }
+  }
+
+  @Override
+  public void getQuotaForOrigin(@NonNull String origin,
+                                @NonNull final WebStorageManagerApi.NullableResult<Long> result) {
+    try {
+      init();
+      if (webStorageManager == null) {
+        result.success(0L);
+        return;
+      }
+      webStorageManager.getQuotaForOrigin(origin, new ValueCallback<Long>() {
+        @Override
+        public void onReceiveValue(Long value) {
+          result.success(value);
         }
-        break;
-      case "getUsageForOrigin":
-       {
-          String origin = (String) call.argument("origin");
-          getUsageForOrigin(origin, result);
-       }
-       break;
-      default:
-        result.notImplemented();
+      });
+    } catch (RuntimeException e) {
+      result.error(new WebStorageManagerApi.FlutterError("error", e.getMessage(), null));
     }
   }
 
-  public void getOrigins(final MethodChannel.Result result) {
-    if (webStorageManager == null) {
-      result.success(new ArrayList<>());
-      return;
-    }
-    webStorageManager.getOrigins(new ValueCallback<Map>() {
-      @Override
-      public void onReceiveValue(Map value) {
-        List<Map<String, Object>> origins = new ArrayList<>();
-        for(Object key : value.keySet()) {
-          WebStorage.Origin originObj = (WebStorage.Origin) value.get(key);
-
-          Map<String, Object> originInfo = new HashMap<>();
-          originInfo.put("origin", originObj.getOrigin());
-          originInfo.put("quota", originObj.getQuota());
-          originInfo.put("usage", originObj.getUsage());
-
-          origins.add(originInfo);
+  @Override
+  public void getUsageForOrigin(@NonNull String origin,
+                                @NonNull final WebStorageManagerApi.NullableResult<Long> result) {
+    try {
+      init();
+      if (webStorageManager == null) {
+        result.success(0L);
+        return;
+      }
+      webStorageManager.getUsageForOrigin(origin, new ValueCallback<Long>() {
+        @Override
+        public void onReceiveValue(Long value) {
+          result.success(value);
         }
-        result.success(origins);
-      }
-    });
-  }
-
-  public void getQuotaForOrigin(String origin, final MethodChannel.Result result) {
-    if (webStorageManager == null) {
-      result.success(0);
-      return;
+      });
+    } catch (RuntimeException e) {
+      result.error(new WebStorageManagerApi.FlutterError("error", e.getMessage(), null));
     }
-    webStorageManager.getQuotaForOrigin(origin, new ValueCallback<Long>() {
-      @Override
-      public void onReceiveValue(Long value) {
-        result.success(value);
-      }
-    });
-  }
-
-  public void getUsageForOrigin(String origin, final MethodChannel.Result result) {
-    if (webStorageManager == null) {
-      result.success(0);
-      return;
-    }
-    webStorageManager.getUsageForOrigin(origin, new ValueCallback<Long>() {
-      @Override
-      public void onReceiveValue(Long value) {
-        result.success(value);
-      }
-    });
   }
 
   @Override
   public void dispose() {
-    super.dispose();
+    if (plugin != null) {
+      WebStorageManagerApi.WebStorageManagerHostApi.setUp(plugin.messenger, null);
+    }
     plugin = null;
   }
 }

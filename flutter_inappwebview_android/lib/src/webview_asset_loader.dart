@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import 'pigeon/android_pigeon_channel.dart';
+import 'pigeon/webview_asset_loader_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidPathHandler].
 ///
@@ -40,21 +39,10 @@ abstract mixin class AndroidPathHandler
 
   void _init(PlatformPathHandlerCreationParams params) {
     path = params.path;
-    channel = AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_custompathhandler_$_id',
+    pigeon.CustomPathHandlerFlutterApi.setUp(
+      _CustomPathHandlerEvents(this),
+      messageChannelSuffix: _id,
     );
-    handler = _handleMethod;
-    initMethodCallHandler();
-  }
-
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    switch (call.method) {
-      case "handle":
-        String path = call.arguments["path"];
-        return (await eventHandler?.handle(path))?.toMap();
-      default:
-        throw UnimplementedError("Unimplemented ${call.method} method");
-    }
   }
 
   @override
@@ -74,8 +62,32 @@ abstract mixin class AndroidPathHandler
 
   @override
   void dispose() {
-    disposeChannel();
+    pigeon.CustomPathHandlerFlutterApi.setUp(null, messageChannelSuffix: _id);
     eventHandler = null;
+  }
+}
+
+class _CustomPathHandlerEvents implements pigeon.CustomPathHandlerFlutterApi {
+  _CustomPathHandlerEvents(this._handler);
+
+  final AndroidPathHandler _handler;
+
+  @override
+  Future<pigeon.CustomPathHandlerResponse?> handle(String path) async {
+    final response = await _handler.eventHandler?.handle(path);
+    if (response == null) {
+      return null;
+    }
+    return pigeon.CustomPathHandlerResponse(
+      contentType: response.contentType,
+      contentEncoding: response.contentEncoding,
+      data: response.data,
+      headers: response.headers == null
+          ? null
+          : Map<String?, String?>.from(response.headers!),
+      statusCode: response.statusCode,
+      reasonPhrase: response.reasonPhrase,
+    );
   }
 }
 

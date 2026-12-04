@@ -21,7 +21,9 @@ Future<void> main() async {
   }
   File(_dartRoutesPath).writeAsStringSync(_dartRoutes(commands, events));
   File(_javaRoutesPath).writeAsStringSync(_javaRoutes(commands, events));
-  await _dart(['format', _dartRoutesPath]);
+  // Pigeon writes unformatted Dart; format every generated file so a rerun
+  // does not churn modules that did not change.
+  await _dart(['format', 'lib/src/pigeon']);
 }
 
 /// The legacy schema first, then the typed module schemas in name order.

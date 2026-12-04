@@ -1,10 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import '../pigeon/android_pigeon_channel.dart';
+import '../pigeon/web_storage_manager_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidWebStorageManager].
 ///
@@ -30,8 +29,7 @@ class AndroidWebStorageManagerCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformWebStorageManager}
-class AndroidWebStorageManager extends PlatformWebStorageManager
-    with ChannelController {
+class AndroidWebStorageManager extends PlatformWebStorageManager {
   /// Creates a new [AndroidWebStorageManager].
   AndroidWebStorageManager(PlatformWebStorageManagerCreationParams params)
     : super.implementation(
@@ -40,13 +38,10 @@ class AndroidWebStorageManager extends PlatformWebStorageManager
             : AndroidWebStorageManagerCreationParams.fromPlatformWebStorageManagerCreationParams(
                 params,
               ),
-      ) {
-    channel = const AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_webstoragemanager',
-    );
-    handler = _handleMethod;
-    initMethodCallHandler();
-  }
+      );
+
+  static final pigeon.WebStorageManagerHostApi _hostApi =
+      pigeon.WebStorageManagerHostApi();
 
   static AndroidWebStorageManager? _instance;
 
@@ -76,61 +71,40 @@ class AndroidWebStorageManager extends PlatformWebStorageManager
     return _static!;
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {}
-
   @override
   Future<List<WebStorageOrigin>> getOrigins() async {
-    List<WebStorageOrigin> originsList = [];
-
-    Map<String, dynamic> args = <String, dynamic>{};
-    List<Map<dynamic, dynamic>> origins =
-        (await channel?.invokeMethod<List>(
-          'getOrigins',
-          args,
-        ))?.cast<Map<dynamic, dynamic>>() ??
-        [];
-
-    for (var origin in origins) {
-      originsList.add(
-        WebStorageOrigin(
-          origin: origin["origin"],
-          quota: origin["quota"],
-          usage: origin["usage"],
-        ),
-      );
-    }
-
-    return originsList;
+    final origins = await _hostApi.getOrigins();
+    return origins
+        .map(
+          (origin) => WebStorageOrigin(
+            origin: origin.origin,
+            quota: origin.quota,
+            usage: origin.usage,
+          ),
+        )
+        .toList();
   }
 
   @override
   Future<void> deleteAllData() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('deleteAllData', args);
+    await _hostApi.deleteAllData();
   }
 
   @override
   Future<void> deleteOrigin({required String origin}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("origin", () => origin);
-    await channel?.invokeMethod('deleteOrigin', args);
+    await _hostApi.deleteOrigin(origin);
   }
 
   @override
   Future<int> getQuotaForOrigin({required String origin}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("origin", () => origin);
-    return await channel?.invokeMethod<int>('getQuotaForOrigin', args) ?? 0;
+    return await _hostApi.getQuotaForOrigin(origin) ?? 0;
   }
 
   @override
   Future<int> getUsageForOrigin({required String origin}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("origin", () => origin);
-    return await channel?.invokeMethod<int>('getUsageForOrigin', args) ?? 0;
+    return await _hostApi.getUsageForOrigin(origin) ?? 0;
   }
 
-  @override
   void dispose() {
     // empty
   }

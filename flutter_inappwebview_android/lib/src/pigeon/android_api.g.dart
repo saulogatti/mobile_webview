@@ -10,9 +10,9 @@ import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
 Object? _extractReplyValueOrThrow(
-    List<Object?>? replyList,
-    String channelName, {
-    required bool isNullValid,
+  List<Object?>? replyList,
+  String channelName, {
+  required bool isNullValid,
 }) {
   if (replyList == null) {
     throw PlatformException(
@@ -34,8 +34,11 @@ Object? _extractReplyValueOrThrow(
   return replyList.firstOrNull;
 }
 
-
-List<Object?> wrapResponse({Object? result, PlatformException? error, bool empty = false}) {
+List<Object?> wrapResponse({
+  Object? result,
+  PlatformException? error,
+  bool empty = false,
+}) {
   if (empty) {
     return <Object?>[];
   }
@@ -44,7 +47,6 @@ List<Object?> wrapResponse({Object? result, PlatformException? error, bool empty
   }
   return <Object?>[error.code, error.message, error.details];
 }
-
 
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
@@ -72,2715 +74,2918 @@ class AndroidCommands {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   AndroidCommands({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-
-  Future<Object?> addUserScript(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.addUserScript$pigeonVar_messageChannelSuffix';
+  Future<Object?> addUserScript(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.addUserScript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> addWebMessageListener(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.addWebMessageListener$pigeonVar_messageChannelSuffix';
+  Future<Object?> addWebMessageListener(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.addWebMessageListener$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> apply(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.apply$pigeonVar_messageChannelSuffix';
+  Future<Object?> callAsyncJavaScript(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.callAsyncJavaScript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> callAsyncJavaScript(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.callAsyncJavaScript$pigeonVar_messageChannelSuffix';
+  Future<Object?> canGoBack(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.canGoBack$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> canGoBack(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.canGoBack$pigeonVar_messageChannelSuffix';
+  Future<Object?> canGoBackOrForward(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.canGoBackOrForward$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> canGoBackOrForward(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.canGoBackOrForward$pigeonVar_messageChannelSuffix';
+  Future<Object?> canGoForward(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.canGoForward$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> canGoForward(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.canGoForward$pigeonVar_messageChannelSuffix';
+  Future<Object?> canScrollHorizontally(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.canScrollHorizontally$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> canScrollHorizontally(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.canScrollHorizontally$pigeonVar_messageChannelSuffix';
+  Future<Object?> canScrollVertically(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.canScrollVertically$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> canScrollVertically(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.canScrollVertically$pigeonVar_messageChannelSuffix';
+  Future<Object?> cancel(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.cancel$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> cancel(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.cancel$pigeonVar_messageChannelSuffix';
+  Future<Object?> clearAllCache(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearAllCache$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> clearAllCache(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearAllCache$pigeonVar_messageChannelSuffix';
+  Future<Object?> clearCache(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearCache$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> clearCache(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearCache$pigeonVar_messageChannelSuffix';
+  Future<Object?> clearClientCertPreferences(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearClientCertPreferences$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> clearClientCertPreferences(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearClientCertPreferences$pigeonVar_messageChannelSuffix';
+  Future<Object?> clearFocus(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearFocus$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> clearFocus(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearFocus$pigeonVar_messageChannelSuffix';
+  Future<Object?> clearFormData(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearFormData$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> clearFormData(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearFormData$pigeonVar_messageChannelSuffix';
+  Future<Object?> clearHistory(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearHistory$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> clearHistory(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearHistory$pigeonVar_messageChannelSuffix';
+  Future<Object?> clearMatches(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearMatches$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> clearMatches(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearMatches$pigeonVar_messageChannelSuffix';
+  Future<Object?> clearSslPreferences(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearSslPreferences$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> clearSslPreferences(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearSslPreferences$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
   Future<Object?> close(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.close$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.close$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> createWebMessageChannel(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.createWebMessageChannel$pigeonVar_messageChannelSuffix';
+  Future<Object?> createWebMessageChannel(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.createWebMessageChannel$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> deleteAllData(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteAllData$pigeonVar_messageChannelSuffix';
+  Future<Object?> disableWebView(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.disableWebView$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> deleteOrigin(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteOrigin$pigeonVar_messageChannelSuffix';
+  Future<Object?> dispose(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.dispose$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> disableWebView(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.disableWebView$pigeonVar_messageChannelSuffix';
+  Future<Object?> disposeKeepAlive(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.disposeKeepAlive$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> dispose(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.dispose$pigeonVar_messageChannelSuffix';
+  Future<Object?> enableSlowWholeDocumentDraw(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.enableSlowWholeDocumentDraw$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> disposeKeepAlive(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.disposeKeepAlive$pigeonVar_messageChannelSuffix';
+  Future<Object?> evaluateJavascript(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.evaluateJavascript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> enableSlowWholeDocumentDraw(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.enableSlowWholeDocumentDraw$pigeonVar_messageChannelSuffix';
+  Future<Object?> findAll(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.findAll$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> evaluateJavascript(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.evaluateJavascript$pigeonVar_messageChannelSuffix';
+  Future<Object?> findNext(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.findNext$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> findAll(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.findAll$pigeonVar_messageChannelSuffix';
+  Future<Object?> getActiveFindSession(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getActiveFindSession$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> findNext(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.findNext$pigeonVar_messageChannelSuffix';
+  Future<Object?> getCertificate(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCertificate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> formatDate(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.formatDate$pigeonVar_messageChannelSuffix';
+  Future<Object?> getContentHeight(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getContentHeight$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getActiveFindSession(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getActiveFindSession$pigeonVar_messageChannelSuffix';
+  Future<Object?> getContentWidth(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getContentWidth$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getAllowContentAccess(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getAllowContentAccess$pigeonVar_messageChannelSuffix';
+  Future<Object?> getCopyBackForwardList(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCopyBackForwardList$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getAllowFileAccess(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getAllowFileAccess$pigeonVar_messageChannelSuffix';
+  Future<Object?> getCurrentWebViewPackage(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCurrentWebViewPackage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getBlockNetworkLoads(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getBlockNetworkLoads$pigeonVar_messageChannelSuffix';
+  Future<Object?> getDefaultSlingshotDistance(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getDefaultSlingshotDistance$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getCacheMode(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCacheMode$pigeonVar_messageChannelSuffix';
+  Future<Object?> getDefaultUserAgent(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getDefaultUserAgent$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getCertificate(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCertificate$pigeonVar_messageChannelSuffix';
+  Future<Object?> getHitTestResult(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getHitTestResult$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getContentHeight(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getContentHeight$pigeonVar_messageChannelSuffix';
+  Future<Object?> getInfo(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getInfo$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getContentWidth(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getContentWidth$pigeonVar_messageChannelSuffix';
+  Future<Object?> getJavaScriptBridgeName(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getCopyBackForwardList(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCopyBackForwardList$pigeonVar_messageChannelSuffix';
+  Future<Object?> getMaxToolbarItems(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getMaxToolbarItems$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getCurrentWebViewPackage(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCurrentWebViewPackage$pigeonVar_messageChannelSuffix';
+  Future<Object?> getMetaThemeColor(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getMetaThemeColor$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getDefaultSlingshotDistance(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getDefaultSlingshotDistance$pigeonVar_messageChannelSuffix';
+  Future<Object?> getOriginalUrl(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getOriginalUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getDefaultUserAgent(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getDefaultUserAgent$pigeonVar_messageChannelSuffix';
+  Future<Object?> getPackageName(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getPackageName$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getHitTestResult(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getHitTestResult$pigeonVar_messageChannelSuffix';
+  Future<Object?> getProgress(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getProgress$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getInfo(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getInfo$pigeonVar_messageChannelSuffix';
+  Future<Object?> getSafeBrowsingPrivacyPolicyUrl(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSafeBrowsingPrivacyPolicyUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getJavaScriptBridgeName(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
+  Future<Object?> getScrollX(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getScrollX$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getMaxToolbarItems(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getMaxToolbarItems$pigeonVar_messageChannelSuffix';
+  Future<Object?> getScrollY(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getScrollY$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getMetaThemeColor(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getMetaThemeColor$pigeonVar_messageChannelSuffix';
+  Future<Object?> getSearchText(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSearchText$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getOriginalUrl(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getOriginalUrl$pigeonVar_messageChannelSuffix';
+  Future<Object?> getSelectedText(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSelectedText$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getOrigins(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getOrigins$pigeonVar_messageChannelSuffix';
+  Future<Object?> getSettings(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getPackageName(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getPackageName$pigeonVar_messageChannelSuffix';
+  Future<Object?> getSize(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSize$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getProgress(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getProgress$pigeonVar_messageChannelSuffix';
+  Future<Object?> getTitle(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getTitle$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getQuotaForOrigin(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getQuotaForOrigin$pigeonVar_messageChannelSuffix';
+  Future<Object?> getUrl(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getSafeBrowsingPrivacyPolicyUrl(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSafeBrowsingPrivacyPolicyUrl$pigeonVar_messageChannelSuffix';
+  Future<Object?> getVariationsHeader(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getVariationsHeader$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getScrollX(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getScrollX$pigeonVar_messageChannelSuffix';
+  Future<Object?> getZoomScale(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getZoomScale$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getScrollY(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getScrollY$pigeonVar_messageChannelSuffix';
+  Future<Object?> goBack(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.goBack$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getSearchText(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSearchText$pigeonVar_messageChannelSuffix';
+  Future<Object?> goBackOrForward(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.goBackOrForward$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getSelectedText(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSelectedText$pigeonVar_messageChannelSuffix';
+  Future<Object?> goForward(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.goForward$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getSettings(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSettings$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getSize(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSize$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_replyList,
       pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+      isNullValid: true,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getSystemVersion(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getSystemVersion$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getTitle(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getTitle$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getUrl(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getUrl$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getUsageForOrigin(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getUsageForOrigin$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getVariationsHeader(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getVariationsHeader$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getWebCookieExpirationDate(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getWebCookieExpirationDate$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getZoomScale(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getZoomScale$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> goBack(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.goBack$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> goBackOrForward(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.goBackOrForward$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> goForward(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.goForward$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
     return pigeonVar_replyValue;
   }
 
   Future<Object?> hide(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.hide$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.hide$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> hideInputMethod(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.hideInputMethod$pigeonVar_messageChannelSuffix';
+  Future<Object?> hideInputMethod(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.hideInputMethod$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> injectCSSCode(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.injectCSSCode$pigeonVar_messageChannelSuffix';
+  Future<Object?> injectCSSCode(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.injectCSSCode$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> injectCSSFileFromUrl(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.injectCSSFileFromUrl$pigeonVar_messageChannelSuffix';
+  Future<Object?> injectCSSFileFromUrl(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.injectCSSFileFromUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> injectJavascriptFileFromUrl(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.injectJavascriptFileFromUrl$pigeonVar_messageChannelSuffix';
+  Future<Object?> injectJavascriptFileFromUrl(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.injectJavascriptFileFromUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isAvailable(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isAvailable$pigeonVar_messageChannelSuffix';
+  Future<Object?> isAvailable(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isAvailable$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isEnabled(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isEnabled$pigeonVar_messageChannelSuffix';
+  Future<Object?> isEnabled(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isEnabled$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isEngagementSignalsApiAvailable(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isEngagementSignalsApiAvailable$pigeonVar_messageChannelSuffix';
+  Future<Object?> isEngagementSignalsApiAvailable(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isEngagementSignalsApiAvailable$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isFeatureSupported(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isFeatureSupported$pigeonVar_messageChannelSuffix';
+  Future<Object?> isHidden(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isHidden$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isHidden(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isHidden$pigeonVar_messageChannelSuffix';
+  Future<Object?> isInFullscreen(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isInFullscreen$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isInFullscreen(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isInFullscreen$pigeonVar_messageChannelSuffix';
+  Future<Object?> isLoading(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isLoading$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isLoading(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isLoading$pigeonVar_messageChannelSuffix';
+  Future<Object?> isMultiProcessEnabled(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isMultiProcessEnabled$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isMultiProcessEnabled(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isMultiProcessEnabled$pigeonVar_messageChannelSuffix';
+  Future<Object?> isRefreshing(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isRefreshing$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isRefreshing(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isRefreshing$pigeonVar_messageChannelSuffix';
+  Future<Object?> isSecureContext(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isSecureContext$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isSecureContext(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isSecureContext$pigeonVar_messageChannelSuffix';
+  Future<Object?> launchUrl(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.launchUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isStartupFeatureSupported(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isStartupFeatureSupported$pigeonVar_messageChannelSuffix';
+  Future<Object?> loadData(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.loadData$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> isTracing(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.isTracing$pigeonVar_messageChannelSuffix';
+  Future<Object?> loadFile(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.loadFile$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> launchUrl(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.launchUrl$pigeonVar_messageChannelSuffix';
+  Future<Object?> loadUrl(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.loadUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> loadData(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.loadData$pigeonVar_messageChannelSuffix';
+  Future<Object?> mayLaunchUrl(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.mayLaunchUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> loadFile(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.loadFile$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> loadUrl(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.loadUrl$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_replyList,
       pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+      isNullValid: true,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> mayLaunchUrl(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.mayLaunchUrl$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
     return pigeonVar_replyValue;
   }
 
   Future<Object?> open(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.open$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.open$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> openWithSystemBrowser(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.openWithSystemBrowser$pigeonVar_messageChannelSuffix';
+  Future<Object?> openWithSystemBrowser(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.openWithSystemBrowser$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> pageDown(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.pageDown$pigeonVar_messageChannelSuffix';
+  Future<Object?> pageDown(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.pageDown$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> pageUp(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.pageUp$pigeonVar_messageChannelSuffix';
+  Future<Object?> pageUp(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.pageUp$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
   Future<Object?> pause(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.pause$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.pause$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> pauseTimers(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.pauseTimers$pigeonVar_messageChannelSuffix';
+  Future<Object?> pauseTimers(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.pauseTimers$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> postMessage(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.postMessage$pigeonVar_messageChannelSuffix';
+  Future<Object?> postMessage(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.postMessage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> postUrl(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.postUrl$pigeonVar_messageChannelSuffix';
+  Future<Object?> postUrl(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.postUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> postWebMessage(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.postWebMessage$pigeonVar_messageChannelSuffix';
+  Future<Object?> postWebMessage(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.postWebMessage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> printCurrentPage(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.printCurrentPage$pigeonVar_messageChannelSuffix';
+  Future<Object?> printCurrentPage(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.printCurrentPage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> reload(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.reload$pigeonVar_messageChannelSuffix';
+  Future<Object?> reload(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.reload$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> removeAllUserScripts(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeAllUserScripts$pigeonVar_messageChannelSuffix';
+  Future<Object?> removeAllUserScripts(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeAllUserScripts$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> removeUserScript(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeUserScript$pigeonVar_messageChannelSuffix';
+  Future<Object?> removeUserScript(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeUserScript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> removeUserScriptsByGroupName(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeUserScriptsByGroupName$pigeonVar_messageChannelSuffix';
+  Future<Object?> removeUserScriptsByGroupName(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeUserScriptsByGroupName$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> requestFocus(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.requestFocus$pigeonVar_messageChannelSuffix';
+  Future<Object?> requestFocus(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.requestFocus$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> requestFocusNodeHref(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.requestFocusNodeHref$pigeonVar_messageChannelSuffix';
+  Future<Object?> requestFocusNodeHref(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.requestFocusNodeHref$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> requestImageRef(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.requestImageRef$pigeonVar_messageChannelSuffix';
+  Future<Object?> requestImageRef(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.requestImageRef$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> requestPostMessageChannel(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.requestPostMessageChannel$pigeonVar_messageChannelSuffix';
+  Future<Object?> requestPostMessageChannel(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.requestPostMessageChannel$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> restart(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.restart$pigeonVar_messageChannelSuffix';
+  Future<Object?> restart(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.restart$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> restoreState(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.restoreState$pigeonVar_messageChannelSuffix';
+  Future<Object?> restoreState(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.restoreState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> resume(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.resume$pigeonVar_messageChannelSuffix';
+  Future<Object?> resume(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.resume$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> resumeTimers(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.resumeTimers$pigeonVar_messageChannelSuffix';
+  Future<Object?> resumeTimers(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.resumeTimers$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
   Future<Object?> run(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.run$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.run$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> saveState(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.saveState$pigeonVar_messageChannelSuffix';
+  Future<Object?> saveState(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.saveState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> saveWebArchive(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.saveWebArchive$pigeonVar_messageChannelSuffix';
+  Future<Object?> saveWebArchive(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.saveWebArchive$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> scrollBy(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.scrollBy$pigeonVar_messageChannelSuffix';
+  Future<Object?> scrollBy(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.scrollBy$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> scrollTo(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.scrollTo$pigeonVar_messageChannelSuffix';
+  Future<Object?> scrollTo(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.scrollTo$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setAllowContentAccess(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setAllowContentAccess$pigeonVar_messageChannelSuffix';
+  Future<Object?> setBackgroundColor(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setBackgroundColor$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setAllowFileAccess(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setAllowFileAccess$pigeonVar_messageChannelSuffix';
+  Future<Object?> setColor(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setColor$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setBackgroundColor(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setBackgroundColor$pigeonVar_messageChannelSuffix';
+  Future<Object?> setContextMenu(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setContextMenu$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setBlockNetworkLoads(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setBlockNetworkLoads$pigeonVar_messageChannelSuffix';
+  Future<Object?> setDistanceToTriggerSync(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setDistanceToTriggerSync$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setCacheMode(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setCacheMode$pigeonVar_messageChannelSuffix';
+  Future<Object?> setEnabled(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setEnabled$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setColor(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setColor$pigeonVar_messageChannelSuffix';
+  Future<Object?> setJavaScriptBridgeName(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setContextMenu(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setContextMenu$pigeonVar_messageChannelSuffix';
+  Future<Object?> setRefreshing(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setRefreshing$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setDistanceToTriggerSync(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setDistanceToTriggerSync$pigeonVar_messageChannelSuffix';
+  Future<Object?> setSafeBrowsingAllowlist(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSafeBrowsingAllowlist$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setEnabled(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setEnabled$pigeonVar_messageChannelSuffix';
+  Future<Object?> setSearchText(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSearchText$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setJavaScriptBridgeName(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
+  Future<Object?> setSettings(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setRefreshing(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setRefreshing$pigeonVar_messageChannelSuffix';
+  Future<Object?> setSize(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSize$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setSafeBrowsingAllowlist(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSafeBrowsingAllowlist$pigeonVar_messageChannelSuffix';
+  Future<Object?> setSlingshotDistance(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSlingshotDistance$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setSearchText(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSearchText$pigeonVar_messageChannelSuffix';
+  Future<Object?> setWebContentsDebuggingEnabled(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setWebContentsDebuggingEnabled$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setServiceWorkerClient(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setServiceWorkerClient$pigeonVar_messageChannelSuffix';
+  Future<Object?> setWebMessageCallback(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setWebMessageCallback$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> setSettings(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSettings$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> setSize(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSize$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_replyList,
       pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+      isNullValid: true,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> setSlingshotDistance(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setSlingshotDistance$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> setWebContentsDebuggingEnabled(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setWebContentsDebuggingEnabled$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> setWebMessageCallback(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setWebMessageCallback$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
     return pigeonVar_replyValue;
   }
 
   Future<Object?> show(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.show$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.show$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> showInputMethod(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.showInputMethod$pigeonVar_messageChannelSuffix';
+  Future<Object?> showInputMethod(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.showInputMethod$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> start(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.start$pigeonVar_messageChannelSuffix';
+  Future<Object?> startSafeBrowsing(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.startSafeBrowsing$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> startSafeBrowsing(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.startSafeBrowsing$pigeonVar_messageChannelSuffix';
+  Future<Object?> stopLoading(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.stopLoading$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> stop(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.stop$pigeonVar_messageChannelSuffix';
+  Future<Object?> takeScreenshot(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.takeScreenshot$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> stopLoading(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.stopLoading$pigeonVar_messageChannelSuffix';
+  Future<Object?> updateActionButton(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.updateActionButton$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> takeScreenshot(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.takeScreenshot$pigeonVar_messageChannelSuffix';
+  Future<Object?> updateSecondaryToolbar(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.updateSecondaryToolbar$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> updateActionButton(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.updateActionButton$pigeonVar_messageChannelSuffix';
+  Future<Object?> validateRelationship(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.validateRelationship$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> updateSecondaryToolbar(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.updateSecondaryToolbar$pigeonVar_messageChannelSuffix';
+  Future<Object?> zoomBy(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.zoomBy$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> validateRelationship(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.validateRelationship$pigeonVar_messageChannelSuffix';
+  Future<Object?> zoomIn(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.zoomIn$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> zoomBy(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.zoomBy$pigeonVar_messageChannelSuffix';
+  Future<Object?> zoomOut(
+    String target,
+    Map<String?, Object?>? arguments,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.zoomOut$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> zoomIn(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.zoomIn$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target, arguments],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> zoomOut(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.zoomOut$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_replyList,
       pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+      isNullValid: true,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
     return pigeonVar_replyValue;
   }
 }
@@ -2788,1664 +2993,2352 @@ class AndroidCommands {
 abstract class AndroidEvents {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
-  Future<Object?> handle(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onBrowserCreated(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onBrowserCreated(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onCallJsHandler(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onCallJsHandler(String target, Map<String?, Object?>? arguments);
-
-  Future<Object?> onCloseWindow(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onCloseWindow(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
   Future<Object?> onClosed(String target, Map<String?, Object?>? arguments);
 
   Future<Object?> onComplete(String target, Map<String?, Object?>? arguments);
 
-  Future<Object?> onCompletedInitialLoad(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onCompletedInitialLoad(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onConsoleMessage(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onConsoleMessage(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onContextMenuActionItemClicked(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onContextMenuActionItemClicked(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onCreateContextMenu(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onCreateContextMenu(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onCreateWindow(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onCreateWindow(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onDownloadStarting(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onDownloadStarting(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onEnterFullscreen(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onEnterFullscreen(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
   Future<Object?> onExit(String target, Map<String?, Object?>? arguments);
 
-  Future<Object?> onExitFullscreen(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onExitFullscreen(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onFindResultReceived(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onFindResultReceived(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onFormResubmission(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onFormResubmission(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onGeolocationPermissionsHidePrompt(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onGeolocationPermissionsHidePrompt(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onGeolocationPermissionsShowPrompt(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onGeolocationPermissionsShowPrompt(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onGreatestScrollPercentageIncreased(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onGreatestScrollPercentageIncreased(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onHideContextMenu(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onHideContextMenu(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onItemActionPerform(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onItemActionPerform(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
   Future<Object?> onJsAlert(String target, Map<String?, Object?>? arguments);
 
-  Future<Object?> onJsBeforeUnload(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onJsBeforeUnload(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
   Future<Object?> onJsConfirm(String target, Map<String?, Object?>? arguments);
 
   Future<Object?> onJsPrompt(String target, Map<String?, Object?>? arguments);
 
-  Future<Object?> onLoadResourceWithCustomScheme(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onLoadResourceWithCustomScheme(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
   Future<Object?> onLoadStart(String target, Map<String?, Object?>? arguments);
 
   Future<Object?> onLoadStop(String target, Map<String?, Object?>? arguments);
 
-  Future<Object?> onLongPressHitTestResult(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onLongPressHitTestResult(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onMenuItemClicked(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onMenuItemClicked(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
   Future<Object?> onMessage(String target, Map<String?, Object?>? arguments);
 
-  Future<Object?> onMessageChannelReady(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onMessageChannelReady(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onNavigationEvent(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onNavigationEvent(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
   Future<Object?> onOpened(String target, Map<String?, Object?>? arguments);
 
-  Future<Object?> onOverScrolled(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onOverScrolled(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onPageCommitVisible(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onPageCommitVisible(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onPermissionRequest(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onPermissionRequest(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onPermissionRequestCanceled(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onPermissionRequestCanceled(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onPostMessage(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onPostMessage(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onPrintRequest(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onPrintRequest(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onProgressChanged(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onProgressChanged(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onReceivedClientCertRequest(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onReceivedClientCertRequest(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onReceivedError(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onReceivedError(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onReceivedHttpAuthRequest(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onReceivedHttpAuthRequest(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onReceivedHttpError(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onReceivedHttpError(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onReceivedIcon(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onReceivedIcon(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onReceivedLoginRequest(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onReceivedLoginRequest(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onReceivedServerTrustAuthRequest(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onReceivedServerTrustAuthRequest(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onReceivedTouchIconUrl(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onReceivedTouchIconUrl(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
   Future<Object?> onRefresh(String target, Map<String?, Object?>? arguments);
 
-  Future<Object?> onRelationshipValidationResult(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onRelationshipValidationResult(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onRenderProcessGone(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onRenderProcessGone(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onRenderProcessResponsive(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onRenderProcessResponsive(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onRenderProcessUnresponsive(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onRenderProcessUnresponsive(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onRequestFocus(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onRequestFocus(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onSafeBrowsingHit(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onSafeBrowsingHit(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onScrollChanged(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onScrollChanged(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onSecondaryItemActionPerform(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onSecondaryItemActionPerform(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onServiceConnected(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onServiceConnected(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onSessionEnded(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onSessionEnded(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onShowFileChooser(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onShowFileChooser(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onTitleChanged(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onTitleChanged(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onUpdateVisitedHistory(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onUpdateVisitedHistory(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onVerticalScrollEvent(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onVerticalScrollEvent(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onWebViewCreated(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onWebViewCreated(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> onZoomScaleChanged(String target, Map<String?, Object?>? arguments);
+  Future<Object?> onZoomScaleChanged(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> shouldInterceptRequest(String target, Map<String?, Object?>? arguments);
+  Future<Object?> shouldInterceptRequest(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  Future<Object?> shouldOverrideUrlLoading(String target, Map<String?, Object?>? arguments);
+  Future<Object?> shouldOverrideUrlLoading(
+    String target,
+    Map<String?, Object?>? arguments,
+  );
 
-  static void setUp(AndroidEvents? api, {
+  static void setUp(
+    AndroidEvents? api, {
     BinaryMessenger? binaryMessenger,
     String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  }) {
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty
+        ? '.$messageChannelSuffix'
+        : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.handle$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onBrowserCreated$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.handle(arg_target, arg_arguments);
+            final Object? output = await api.onBrowserCreated(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onBrowserCreated$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onCallJsHandler$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onBrowserCreated(arg_target, arg_arguments);
+            final Object? output = await api.onCallJsHandler(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onCallJsHandler$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onCloseWindow$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onCallJsHandler(arg_target, arg_arguments);
+            final Object? output = await api.onCloseWindow(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onCloseWindow$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onClosed$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onCloseWindow(arg_target, arg_arguments);
+            final Object? output = await api.onClosed(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onClosed$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onComplete$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onClosed(arg_target, arg_arguments);
+            final Object? output = await api.onComplete(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onComplete$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onCompletedInitialLoad$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onComplete(arg_target, arg_arguments);
+            final Object? output = await api.onCompletedInitialLoad(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onCompletedInitialLoad$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onConsoleMessage$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onCompletedInitialLoad(arg_target, arg_arguments);
+            final Object? output = await api.onConsoleMessage(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onConsoleMessage$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onContextMenuActionItemClicked$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onConsoleMessage(arg_target, arg_arguments);
+            final Object? output = await api.onContextMenuActionItemClicked(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onContextMenuActionItemClicked$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onCreateContextMenu$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onContextMenuActionItemClicked(arg_target, arg_arguments);
+            final Object? output = await api.onCreateContextMenu(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onCreateContextMenu$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onCreateWindow$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onCreateContextMenu(arg_target, arg_arguments);
+            final Object? output = await api.onCreateWindow(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onCreateWindow$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onDownloadStarting$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onCreateWindow(arg_target, arg_arguments);
+            final Object? output = await api.onDownloadStarting(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onDownloadStarting$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onEnterFullscreen$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onDownloadStarting(arg_target, arg_arguments);
+            final Object? output = await api.onEnterFullscreen(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onEnterFullscreen$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onExit$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
-          try {
-            final Object? output = await api.onEnterFullscreen(arg_target, arg_arguments);
-            return wrapResponse(result: output);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onExit$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
             final Object? output = await api.onExit(arg_target, arg_arguments);
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onExitFullscreen$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onExitFullscreen$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onExitFullscreen(arg_target, arg_arguments);
+            final Object? output = await api.onExitFullscreen(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onFindResultReceived$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onFindResultReceived$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onFindResultReceived(arg_target, arg_arguments);
+            final Object? output = await api.onFindResultReceived(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onFormResubmission$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onFormResubmission$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onFormResubmission(arg_target, arg_arguments);
+            final Object? output = await api.onFormResubmission(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onGeolocationPermissionsHidePrompt$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onGeolocationPermissionsHidePrompt$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onGeolocationPermissionsHidePrompt(arg_target, arg_arguments);
+            final Object? output = await api.onGeolocationPermissionsHidePrompt(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onGeolocationPermissionsShowPrompt$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onGeolocationPermissionsShowPrompt$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onGeolocationPermissionsShowPrompt(arg_target, arg_arguments);
+            final Object? output = await api.onGeolocationPermissionsShowPrompt(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onGreatestScrollPercentageIncreased$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onGreatestScrollPercentageIncreased$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onGreatestScrollPercentageIncreased(arg_target, arg_arguments);
+            final Object? output = await api
+                .onGreatestScrollPercentageIncreased(arg_target, arg_arguments);
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onHideContextMenu$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onHideContextMenu$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onHideContextMenu(arg_target, arg_arguments);
+            final Object? output = await api.onHideContextMenu(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onItemActionPerform$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onItemActionPerform$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onItemActionPerform(arg_target, arg_arguments);
+            final Object? output = await api.onItemActionPerform(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onJsAlert$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onJsAlert$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onJsAlert(arg_target, arg_arguments);
+            final Object? output = await api.onJsAlert(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onJsBeforeUnload$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onJsBeforeUnload$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onJsBeforeUnload(arg_target, arg_arguments);
+            final Object? output = await api.onJsBeforeUnload(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onJsConfirm$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onJsConfirm$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onJsConfirm(arg_target, arg_arguments);
+            final Object? output = await api.onJsConfirm(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onJsPrompt$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onJsPrompt$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onJsPrompt(arg_target, arg_arguments);
+            final Object? output = await api.onJsPrompt(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onLoadResourceWithCustomScheme$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onLoadResourceWithCustomScheme$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onLoadResourceWithCustomScheme(arg_target, arg_arguments);
+            final Object? output = await api.onLoadResourceWithCustomScheme(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onLoadStart$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onLoadStart$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onLoadStart(arg_target, arg_arguments);
+            final Object? output = await api.onLoadStart(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onLoadStop$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onLoadStop$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onLoadStop(arg_target, arg_arguments);
+            final Object? output = await api.onLoadStop(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onLongPressHitTestResult$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onLongPressHitTestResult$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onLongPressHitTestResult(arg_target, arg_arguments);
+            final Object? output = await api.onLongPressHitTestResult(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onMenuItemClicked$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onMenuItemClicked$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onMenuItemClicked(arg_target, arg_arguments);
+            final Object? output = await api.onMenuItemClicked(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onMessage$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onMessage$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onMessage(arg_target, arg_arguments);
+            final Object? output = await api.onMessage(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onMessageChannelReady$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onMessageChannelReady$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onMessageChannelReady(arg_target, arg_arguments);
+            final Object? output = await api.onMessageChannelReady(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onNavigationEvent$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onNavigationEvent$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onNavigationEvent(arg_target, arg_arguments);
+            final Object? output = await api.onNavigationEvent(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onOpened$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onOpened$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onOpened(arg_target, arg_arguments);
+            final Object? output = await api.onOpened(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onOverScrolled$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onOverScrolled$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onOverScrolled(arg_target, arg_arguments);
+            final Object? output = await api.onOverScrolled(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onPageCommitVisible$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onPageCommitVisible$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onPageCommitVisible(arg_target, arg_arguments);
+            final Object? output = await api.onPageCommitVisible(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onPermissionRequest$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onPermissionRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onPermissionRequest(arg_target, arg_arguments);
+            final Object? output = await api.onPermissionRequest(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onPermissionRequestCanceled$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onPermissionRequestCanceled$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onPermissionRequestCanceled(arg_target, arg_arguments);
+            final Object? output = await api.onPermissionRequestCanceled(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onPostMessage$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onPostMessage$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onPostMessage(arg_target, arg_arguments);
+            final Object? output = await api.onPostMessage(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onPrintRequest$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onPrintRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onPrintRequest(arg_target, arg_arguments);
+            final Object? output = await api.onPrintRequest(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onProgressChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onProgressChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onProgressChanged(arg_target, arg_arguments);
+            final Object? output = await api.onProgressChanged(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedClientCertRequest$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedClientCertRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onReceivedClientCertRequest(arg_target, arg_arguments);
+            final Object? output = await api.onReceivedClientCertRequest(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedError$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedError$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onReceivedError(arg_target, arg_arguments);
+            final Object? output = await api.onReceivedError(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedHttpAuthRequest$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedHttpAuthRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onReceivedHttpAuthRequest(arg_target, arg_arguments);
+            final Object? output = await api.onReceivedHttpAuthRequest(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedHttpError$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedHttpError$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onReceivedHttpError(arg_target, arg_arguments);
+            final Object? output = await api.onReceivedHttpError(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedIcon$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedIcon$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onReceivedIcon(arg_target, arg_arguments);
+            final Object? output = await api.onReceivedIcon(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedLoginRequest$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedLoginRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onReceivedLoginRequest(arg_target, arg_arguments);
+            final Object? output = await api.onReceivedLoginRequest(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedServerTrustAuthRequest$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedServerTrustAuthRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onReceivedServerTrustAuthRequest(arg_target, arg_arguments);
+            final Object? output = await api.onReceivedServerTrustAuthRequest(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedTouchIconUrl$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onReceivedTouchIconUrl$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onReceivedTouchIconUrl(arg_target, arg_arguments);
+            final Object? output = await api.onReceivedTouchIconUrl(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRefresh$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRefresh$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onRefresh(arg_target, arg_arguments);
+            final Object? output = await api.onRefresh(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRelationshipValidationResult$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRelationshipValidationResult$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onRelationshipValidationResult(arg_target, arg_arguments);
+            final Object? output = await api.onRelationshipValidationResult(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRenderProcessGone$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRenderProcessGone$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onRenderProcessGone(arg_target, arg_arguments);
+            final Object? output = await api.onRenderProcessGone(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRenderProcessResponsive$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRenderProcessResponsive$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onRenderProcessResponsive(arg_target, arg_arguments);
+            final Object? output = await api.onRenderProcessResponsive(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRenderProcessUnresponsive$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRenderProcessUnresponsive$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onRenderProcessUnresponsive(arg_target, arg_arguments);
+            final Object? output = await api.onRenderProcessUnresponsive(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRequestFocus$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onRequestFocus$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onRequestFocus(arg_target, arg_arguments);
+            final Object? output = await api.onRequestFocus(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onSafeBrowsingHit$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onSafeBrowsingHit$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onSafeBrowsingHit(arg_target, arg_arguments);
+            final Object? output = await api.onSafeBrowsingHit(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onScrollChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onScrollChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onScrollChanged(arg_target, arg_arguments);
+            final Object? output = await api.onScrollChanged(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onSecondaryItemActionPerform$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onSecondaryItemActionPerform$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onSecondaryItemActionPerform(arg_target, arg_arguments);
+            final Object? output = await api.onSecondaryItemActionPerform(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onServiceConnected$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onServiceConnected$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onServiceConnected(arg_target, arg_arguments);
+            final Object? output = await api.onServiceConnected(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onSessionEnded$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onSessionEnded$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onSessionEnded(arg_target, arg_arguments);
+            final Object? output = await api.onSessionEnded(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onShowFileChooser$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onShowFileChooser$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onShowFileChooser(arg_target, arg_arguments);
+            final Object? output = await api.onShowFileChooser(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onTitleChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onTitleChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onTitleChanged(arg_target, arg_arguments);
+            final Object? output = await api.onTitleChanged(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onUpdateVisitedHistory$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onUpdateVisitedHistory$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onUpdateVisitedHistory(arg_target, arg_arguments);
+            final Object? output = await api.onUpdateVisitedHistory(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onVerticalScrollEvent$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onVerticalScrollEvent$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onVerticalScrollEvent(arg_target, arg_arguments);
+            final Object? output = await api.onVerticalScrollEvent(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onWebViewCreated$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onWebViewCreated$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onWebViewCreated(arg_target, arg_arguments);
+            final Object? output = await api.onWebViewCreated(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onZoomScaleChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.onZoomScaleChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.onZoomScaleChanged(arg_target, arg_arguments);
+            final Object? output = await api.onZoomScaleChanged(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.shouldInterceptRequest$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.shouldInterceptRequest$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.shouldInterceptRequest(arg_target, arg_arguments);
+            final Object? output = await api.shouldInterceptRequest(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.shouldOverrideUrlLoading$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.flutter_inappwebview_android.AndroidEvents.shouldOverrideUrlLoading$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
           final String arg_target = args[0]! as String;
-          final Map<String?, Object?>? arg_arguments = (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
+          final Map<String?, Object?>? arg_arguments =
+              (args[1] as Map<Object?, Object?>?)?.cast<String?, Object?>();
           try {
-            final Object? output = await api.shouldOverrideUrlLoading(arg_target, arg_arguments);
+            final Object? output = await api.shouldOverrideUrlLoading(
+              arg_target,
+              arg_arguments,
+            );
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }

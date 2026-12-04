@@ -1,57 +1,50 @@
 package com.pichillilorenzo.flutter_inappwebview_android.process_global_config;
 
-import android.util.Log;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.webkit.ProcessGlobalConfig;
 
 import com.pichillilorenzo.flutter_inappwebview_android.InAppWebViewFlutterPlugin;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
-import com.pichillilorenzo.flutter_inappwebview_android.types.ChannelDelegateImpl;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.ProcessGlobalConfigApi;
 
 import java.util.Map;
 
-import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel;
-
-public class ProcessGlobalConfigManager extends ChannelDelegateImpl {
+public class ProcessGlobalConfigManager implements ProcessGlobalConfigApi.ProcessGlobalConfigHostApi {
   protected static final String LOG_TAG = "ProcessGlobalConfigM";
-  public static final String METHOD_CHANNEL_NAME = "com.pichillilorenzo/flutter_inappwebview_processglobalconfig";
 
   @Nullable
   public InAppWebViewFlutterPlugin plugin;
 
   public ProcessGlobalConfigManager(@NonNull final InAppWebViewFlutterPlugin plugin) {
-    super(new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME));
     this.plugin = plugin;
+    ProcessGlobalConfigApi.ProcessGlobalConfigHostApi.setUp(plugin.messenger, this);
   }
 
   @Override
-  public void onMethodCall(@NonNull MethodCall call, @NonNull MethodChannel.Result result) {
-    switch (call.method) {
-      case "apply":
-        if (plugin != null && plugin.activity != null) {
-          ProcessGlobalConfigSettings settings = (new ProcessGlobalConfigSettings())
-                  .parse((Map<String, Object>) call.argument("settings"));
-          try {
-            ProcessGlobalConfig.apply(settings.toProcessGlobalConfig(plugin.activity));
-            result.success(true);
-          } catch (Exception e) {
-            result.error(LOG_TAG, "", e);
-          }
-        } else {
-          result.success(false);
+  public void apply(@NonNull Map<String, Object> settings,
+                    @NonNull ProcessGlobalConfigApi.Result<Boolean> result) {
+    try {
+      if (plugin != null && plugin.activity != null) {
+        ProcessGlobalConfigSettings processGlobalConfigSettings = (new ProcessGlobalConfigSettings())
+                .parse(settings);
+        try {
+          ProcessGlobalConfig.apply(processGlobalConfigSettings.toProcessGlobalConfig(plugin.activity));
+          result.success(true);
+        } catch (Exception e) {
+          result.error(new ProcessGlobalConfigApi.FlutterError(LOG_TAG, "", e.toString()));
         }
-        break;
-      default:
-        result.notImplemented();
+      } else {
+        result.success(false);
+      }
+    } catch (RuntimeException e) {
+      result.error(new ProcessGlobalConfigApi.FlutterError("error", e.getMessage(), null));
     }
   }
 
-  @Override
   public void dispose() {
-    super.dispose();
+    if (plugin != null) {
+      ProcessGlobalConfigApi.ProcessGlobalConfigHostApi.setUp(plugin.messenger, null);
+    }
     plugin = null;
   }
 }

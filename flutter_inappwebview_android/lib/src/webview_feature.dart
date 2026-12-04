@@ -1,9 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import 'pigeon/android_pigeon_channel.dart';
+import 'pigeon/webview_feature_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidWebViewFeature].
 ///
@@ -29,8 +29,7 @@ class AndroidWebViewFeatureCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformWebViewFeature}
-class AndroidWebViewFeature extends PlatformWebViewFeature
-    with ChannelController {
+class AndroidWebViewFeature extends PlatformWebViewFeature {
   /// Creates a new [AndroidWebViewFeature].
   AndroidWebViewFeature(PlatformWebViewFeatureCreationParams params)
     : super.implementation(
@@ -39,13 +38,10 @@ class AndroidWebViewFeature extends PlatformWebViewFeature
             : AndroidWebViewFeatureCreationParams.fromPlatformWebViewFeatureCreationParams(
                 params,
               ),
-      ) {
-    channel = const AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_webviewfeature',
-    );
-    handler = handleMethod;
-    initMethodCallHandler();
-  }
+      );
+
+  static final pigeon.WebViewFeatureHostApi _hostApi =
+      pigeon.WebViewFeatureHostApi();
 
   factory AndroidWebViewFeature.static() {
     return instance();
@@ -67,33 +63,19 @@ class AndroidWebViewFeature extends PlatformWebViewFeature
     return _instance!;
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {}
-
   @override
   Future<bool> isFeatureSupported(WebViewFeature feature) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("feature", () => feature.toNativeValue());
-    return await channel?.invokeMethod<bool>('isFeatureSupported', args) ??
-        false;
+    return await _hostApi.isFeatureSupported(feature.toNativeValue());
   }
 
   @override
   Future<bool> isStartupFeatureSupported(WebViewFeature startupFeature) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("startupFeature", () => startupFeature.toNativeValue());
-    return await channel?.invokeMethod<bool>(
-          'isStartupFeatureSupported',
-          args,
-        ) ??
-        false;
+    return await _hostApi.isStartupFeatureSupported(
+      startupFeature.toNativeValue(),
+    );
   }
 
-  @override
   void dispose() {
     // empty
   }
-}
-
-extension InternalWebViewFeature on AndroidWebViewFeature {
-  Future<dynamic> Function(MethodCall call) get handleMethod => _handleMethod;
 }

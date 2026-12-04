@@ -1,9 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import 'pigeon/android_pigeon_channel.dart';
+import 'pigeon/tracing_controller_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidTracingController].
 ///
@@ -29,8 +29,7 @@ class AndroidTracingControllerCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformTracingController}
-class AndroidTracingController extends PlatformTracingController
-    with ChannelController {
+class AndroidTracingController extends PlatformTracingController {
   /// Creates a new [AndroidTracingController].
   AndroidTracingController(PlatformTracingControllerCreationParams params)
     : super.implementation(
@@ -39,13 +38,10 @@ class AndroidTracingController extends PlatformTracingController
             : AndroidTracingControllerCreationParams.fromPlatformTracingControllerCreationParams(
                 params,
               ),
-      ) {
-    channel = const AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_tracingcontroller',
-    );
-    handler = handleMethod;
-    initMethodCallHandler();
-  }
+      );
+
+  static final pigeon.TracingControllerHostApi _hostApi =
+      pigeon.TracingControllerHostApi();
 
   static AndroidTracingController? _instance;
 
@@ -74,34 +70,22 @@ class AndroidTracingController extends PlatformTracingController
     return _staticValue;
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {}
-
   @override
   Future<void> start({required TracingSettings settings}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("settings", () => settings.toMap());
-    await channel?.invokeMethod('start', args);
+    await _hostApi.start(Map<String?, Object?>.from(settings.toMap()));
   }
 
   @override
   Future<bool> stop({String? filePath}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("filePath", () => filePath);
-    return await channel?.invokeMethod<bool>('stop', args) ?? false;
+    return await _hostApi.stop(filePath);
   }
 
   @override
   Future<bool> isTracing() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('isTracing', args) ?? false;
+    return await _hostApi.isTracing();
   }
 
-  @override
   void dispose() {
     // empty
   }
-}
-
-extension InternalTracingController on AndroidTracingController {
-  Future<dynamic> Function(MethodCall call) get handleMethod => _handleMethod;
 }

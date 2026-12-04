@@ -1,9 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import 'pigeon/android_pigeon_channel.dart';
+import 'pigeon/service_worker_controller_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidServiceWorkerController].
 ///
@@ -29,8 +29,7 @@ class AndroidServiceWorkerControllerCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformServiceWorkerController}
-class AndroidServiceWorkerController extends PlatformServiceWorkerController
-    with ChannelController {
+class AndroidServiceWorkerController extends PlatformServiceWorkerController {
   /// Creates a new [AndroidServiceWorkerController].
   AndroidServiceWorkerController(
     PlatformServiceWorkerControllerCreationParams params,
@@ -41,12 +40,11 @@ class AndroidServiceWorkerController extends PlatformServiceWorkerController
                 params,
               ),
       ) {
-    channel = const AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_serviceworkercontroller',
-    );
-    handler = handleMethod;
-    initMethodCallHandler();
+    pigeon.ServiceWorkerControllerFlutterApi.setUp(_ServiceWorkerEvents(this));
   }
+
+  static final pigeon.ServiceWorkerControllerHostApi _hostApi =
+      pigeon.ServiceWorkerControllerHostApi();
 
   factory AndroidServiceWorkerController.static() {
     return instance();
@@ -75,96 +73,85 @@ class AndroidServiceWorkerController extends PlatformServiceWorkerController
 
   @override
   Future<void> setServiceWorkerClient(ServiceWorkerClient? value) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('isNull', () => value == null);
-    await channel?.invokeMethod("setServiceWorkerClient", args);
+    await _hostApi.setServiceWorkerClient(value == null);
     _serviceWorkerClient = value;
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    switch (call.method) {
-      case "shouldInterceptRequest":
-        if (serviceWorkerClient != null &&
-            serviceWorkerClient!.shouldInterceptRequest != null) {
-          Map<String, dynamic> arguments = call.arguments
-              .cast<String, dynamic>();
-          WebResourceRequest request = WebResourceRequest.fromMap(arguments)!;
-
-          return (await serviceWorkerClient!.shouldInterceptRequest!(
-            request,
-          ))?.toMap();
-        }
-        break;
-      default:
-        throw UnimplementedError("Unimplemented ${call.method} method");
-    }
-
-    return null;
-  }
+  @override
+  Future<bool> getAllowContentAccess() => _hostApi.getAllowContentAccess();
 
   @override
-  Future<bool> getAllowContentAccess() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('getAllowContentAccess', args) ??
-        false;
-  }
+  Future<bool> getAllowFileAccess() => _hostApi.getAllowFileAccess();
 
   @override
-  Future<bool> getAllowFileAccess() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('getAllowFileAccess', args) ??
-        false;
-  }
-
-  @override
-  Future<bool> getBlockNetworkLoads() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('getBlockNetworkLoads', args) ??
-        false;
-  }
+  Future<bool> getBlockNetworkLoads() => _hostApi.getBlockNetworkLoads();
 
   @override
   Future<CacheMode?> getCacheMode() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return CacheMode.fromNativeValue(
-      await channel?.invokeMethod<int?>('getCacheMode', args),
-    );
+    return CacheMode.fromNativeValue(await _hostApi.getCacheMode());
   }
 
   @override
-  Future<void> setAllowContentAccess(bool allow) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("allow", () => allow);
-    await channel?.invokeMethod('setAllowContentAccess', args);
-  }
+  Future<void> setAllowContentAccess(bool allow) =>
+      _hostApi.setAllowContentAccess(allow);
 
   @override
-  Future<void> setAllowFileAccess(bool allow) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("allow", () => allow);
-    await channel?.invokeMethod('setAllowFileAccess', args);
-  }
+  Future<void> setAllowFileAccess(bool allow) =>
+      _hostApi.setAllowFileAccess(allow);
 
   @override
-  Future<void> setBlockNetworkLoads(bool flag) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("flag", () => flag);
-    await channel?.invokeMethod('setBlockNetworkLoads', args);
-  }
+  Future<void> setBlockNetworkLoads(bool flag) =>
+      _hostApi.setBlockNetworkLoads(flag);
 
   @override
-  Future<void> setCacheMode(CacheMode mode) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("mode", () => mode.toNativeValue());
-    await channel?.invokeMethod('setCacheMode', args);
-  }
+  Future<void> setCacheMode(CacheMode mode) =>
+      _hostApi.setCacheMode(mode.toNativeValue()!);
 
-  @override
   void dispose() {
-    // empty
+    pigeon.ServiceWorkerControllerFlutterApi.setUp(null);
+    if (identical(_instance, this)) {
+      _instance = null;
+    }
   }
 }
 
-extension InternalServiceWorkerController on AndroidServiceWorkerController {
-  Future<dynamic> Function(MethodCall call) get handleMethod => _handleMethod;
+class _ServiceWorkerEvents implements pigeon.ServiceWorkerControllerFlutterApi {
+  _ServiceWorkerEvents(this._controller);
+
+  final AndroidServiceWorkerController _controller;
+
+  @override
+  Future<pigeon.ServiceWorkerResponse?> shouldInterceptRequest(
+    pigeon.ServiceWorkerRequest request,
+  ) async {
+    final shouldInterceptRequest =
+        _controller.serviceWorkerClient?.shouldInterceptRequest;
+    if (shouldInterceptRequest == null) {
+      return null;
+    }
+
+    final response = await shouldInterceptRequest(
+      WebResourceRequest(
+        url: WebUri(request.url),
+        headers: request.headers?.cast<String, String>(),
+        method: request.method,
+        hasGesture: request.hasGesture,
+        isForMainFrame: request.isForMainFrame,
+        isRedirect: request.isRedirect,
+      ),
+    );
+    if (response == null) {
+      return null;
+    }
+    return pigeon.ServiceWorkerResponse(
+      contentType: response.contentType,
+      contentEncoding: response.contentEncoding,
+      data: response.data,
+      headers: response.headers == null
+          ? null
+          : Map<String?, String?>.from(response.headers!),
+      statusCode: response.statusCode,
+      reasonPhrase: response.reasonPhrase,
+    );
+  }
 }

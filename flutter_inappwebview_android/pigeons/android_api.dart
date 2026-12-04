@@ -25,9 +25,6 @@ abstract class AndroidCommands {
   );
 
   @asyncCallback
-  Object? apply(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? callAsyncJavaScript(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -88,12 +85,6 @@ abstract class AndroidCommands {
   );
 
   @asyncCallback
-  Object? deleteAllData(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? deleteOrigin(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? disableWebView(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -118,25 +109,7 @@ abstract class AndroidCommands {
   Object? findNext(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? formatDate(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? getActiveFindSession(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getAllowContentAccess(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? getAllowFileAccess(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getBlockNetworkLoads(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getCacheMode(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getCertificate(String target, Map<String?, Object?>? arguments);
@@ -190,16 +163,10 @@ abstract class AndroidCommands {
   Object? getOriginalUrl(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? getOrigins(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? getPackageName(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getProgress(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getQuotaForOrigin(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getSafeBrowsingPrivacyPolicyUrl(
@@ -226,25 +193,13 @@ abstract class AndroidCommands {
   Object? getSize(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? getSystemVersion(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? getTitle(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getUrl(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? getUsageForOrigin(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? getVariationsHeader(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getWebCookieExpirationDate(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
 
   @asyncCallback
   Object? getZoomScale(String target, Map<String?, Object?>? arguments);
@@ -289,9 +244,6 @@ abstract class AndroidCommands {
   );
 
   @asyncCallback
-  Object? isFeatureSupported(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? isHidden(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -311,15 +263,6 @@ abstract class AndroidCommands {
 
   @asyncCallback
   Object? isSecureContext(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? isStartupFeatureSupported(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? isTracing(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? launchUrl(String target, Map<String?, Object?>? arguments);
@@ -427,22 +370,7 @@ abstract class AndroidCommands {
   Object? scrollTo(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? setAllowContentAccess(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? setAllowFileAccess(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? setBackgroundColor(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? setBlockNetworkLoads(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? setCacheMode(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? setColor(String target, Map<String?, Object?>? arguments);
@@ -478,12 +406,6 @@ abstract class AndroidCommands {
   Object? setSearchText(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? setServiceWorkerClient(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
   Object? setSettings(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -511,13 +433,7 @@ abstract class AndroidCommands {
   Object? showInputMethod(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? start(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? startSafeBrowsing(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? stop(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? stopLoading(String target, Map<String?, Object?>? arguments);
@@ -549,9 +465,6 @@ abstract class AndroidCommands {
 
 @FlutterApi()
 abstract class AndroidEvents {
-  @asyncCallback
-  Object? handle(String target, Map<String?, Object?>? arguments);
-
   @asyncCallback
   Object? onBrowserCreated(String target, Map<String?, Object?>? arguments);
 

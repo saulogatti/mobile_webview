@@ -5,47 +5,42 @@ import android.os.Build;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
-import com.pichillilorenzo.flutter_inappwebview_android.types.ChannelDelegateImpl;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.PlatformUtilApi;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
-import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel;
-
-public class PlatformUtil extends ChannelDelegateImpl {
+public class PlatformUtil implements PlatformUtilApi.PlatformUtilHostApi {
   protected static final String LOG_TAG = "PlatformUtil";
-  public static final String METHOD_CHANNEL_NAME = "com.pichillilorenzo/flutter_inappwebview_platformutil";
-  
+
   @Nullable
   public InAppWebViewFlutterPlugin plugin;
 
   public PlatformUtil(final InAppWebViewFlutterPlugin plugin) {
-    super(new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME));
     this.plugin = plugin;
+    PlatformUtilApi.PlatformUtilHostApi.setUp(plugin.messenger, this);
   }
 
+  @NonNull
   @Override
-  public void onMethodCall(@NonNull MethodCall call, @NonNull final MethodChannel.Result result) {
-    switch (call.method) {
-      case "getSystemVersion":
-        result.success(String.valueOf(Build.VERSION.SDK_INT));
-        break;
-      case "formatDate":
-        long date = (long) call.argument("date");
-        String format = (String) call.argument("format");
-        Locale locale = PlatformUtil.getLocaleFromString((String) call.argument("locale"));
-        String timezone = (String) call.argument("timezone");
-        if (timezone == null) {
-          timezone = "UTC";
-        }
-        result.success(PlatformUtil.formatDate(date, format, locale, TimeZone.getTimeZone(timezone)));
-        break;
-      default:
-        result.notImplemented();
+  public String getSystemVersion() {
+    return String.valueOf(Build.VERSION.SDK_INT);
+  }
+
+  @NonNull
+  @Override
+  public String formatDate(@NonNull Long date, @NonNull String format, @Nullable String locale,
+                           @Nullable String timezone) {
+    try {
+      if (timezone == null) {
+        timezone = "UTC";
+      }
+      return PlatformUtil.formatDate(date, format, PlatformUtil.getLocaleFromString(locale),
+              TimeZone.getTimeZone(timezone));
+    } catch (RuntimeException e) {
+      throw new PlatformUtilApi.FlutterError("error", e.getMessage(), null);
     }
   }
 
@@ -66,9 +61,10 @@ public class PlatformUtil extends ChannelDelegateImpl {
     return sdf.format(new Date(date));
   }
 
-  @Override
   public void dispose() {
-    super.dispose();
+    if (plugin != null) {
+      PlatformUtilApi.PlatformUtilHostApi.setUp(plugin.messenger, null);
+    }
     plugin = null;
   }
 }
