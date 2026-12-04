@@ -15,6 +15,7 @@ import '../print_job/main.dart';
 import '../web_message/main.dart';
 import '../web_storage/web_storage.dart';
 import 'headless_in_app_webview.dart';
+import 'in_app_webview_command_data.dart';
 
 ///Controls a WebView, such as an [InAppWebView] widget instance, a [AndroidHeadlessInAppWebView] instance or [AndroidInAppBrowser] WebView instance.
 ///
@@ -212,7 +213,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
     if (!(_userScripts[userScript.injectionTime]?.contains(userScript) ??
         false)) {
       _userScripts[userScript.injectionTime]?.add(userScript);
-      await _api?.addUserScript(userScript.toMap().cast<String?, Object?>());
+      await _api?.addUserScript(userScriptToApi(userScript));
     }
   }
 
@@ -240,8 +241,14 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
     _webMessageListeners.add(webMessageListener as AndroidWebMessageListener);
     _webMessageListenerObjNames.add(webMessageListener.params.jsObjectName);
 
+    final listenerMap = webMessageListener.toMap();
     await _api?.addWebMessageListener(
-      webMessageListener.toMap().cast<String?, Object?>(),
+      pigeon.AndroidWebMessageListenerParams(
+        id: listenerMap['id'] as String,
+        jsObjectName: listenerMap['jsObjectName'] as String,
+        allowedOriginRules: (listenerMap['allowedOriginRules'] as List)
+            .cast<String>(),
+      ),
     );
   }
 
@@ -254,7 +261,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
     final result = await _api?.callAsyncJavaScript(
       functionBody,
       arguments.cast<String?, Object?>(),
-      contentWorld?.toMap().cast<String?, Object?>(),
+      contentWorld != null ? contentWorldToApi(contentWorld) : null,
     );
     if (result == null) {
       return null;
@@ -323,9 +330,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
 
   @override
   Future<AndroidWebMessageChannel?> createWebMessageChannel() async {
-    Map<String, dynamic>? result = (await _api?.createWebMessageChannel())
-        ?.cast<String, dynamic>();
-    final webMessageChannel = AndroidWebMessageChannel.static().fromMap(result);
+    final result = await _api?.createWebMessageChannel();
+    final webMessageChannel = AndroidWebMessageChannel.static().fromMap(
+      result != null ? {'id': result.id} : null,
+    );
     if (webMessageChannel != null) {
       _webMessageChannels.add(webMessageChannel);
     }
@@ -380,7 +388,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   }) async {
     dynamic data = await _api?.evaluateJavascript(
       source,
-      contentWorld?.toMap().cast<String?, Object?>(),
+      contentWorld != null ? contentWorldToApi(contentWorld) : null,
     );
     if (data != null) {
       try {
@@ -394,9 +402,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
 
   @override
   Future<SslCertificate?> getCertificate() async {
-    Map<String, dynamic>? sslCertificateMap = (await _api?.getCertificate())
-        ?.cast<String, dynamic>();
-    return SslCertificate.fromMap(sslCertificateMap);
+    return sslCertificateFromApi(await _api?.getCertificate());
   }
 
   @override
@@ -431,9 +437,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
 
   @override
   Future<WebHistory?> getCopyBackForwardList() async {
-    Map<String, dynamic>? result = (await _api?.getCopyBackForwardList())
-        ?.cast<String, dynamic>();
-    return WebHistory.fromMap(result);
+    final result = await _api?.getCopyBackForwardList();
+    return result != null ? webHistoryFromApi(result) : null;
   }
 
   @override
@@ -896,7 +901,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
     assert(urlFile.toString().isNotEmpty);
     await _api?.injectCSSFileFromUrl(
       urlFile.toString(),
-      cssLinkHtmlTagAttributes?.toMap().cast<String?, Object?>(),
+      cssLinkHtmlTagAttributes != null
+          ? cssLinkHtmlTagAttributesToApi(cssLinkHtmlTagAttributes)
+          : null,
     );
   }
 
@@ -920,7 +927,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
     }
     await _api?.injectJavascriptFileFromUrl(
       urlFile.toString(),
-      scriptHtmlTagAttributes?.toMap().cast<String?, Object?>(),
+      scriptHtmlTagAttributes != null
+          ? scriptHtmlTagAttributesToApi(scriptHtmlTagAttributes)
+          : null,
     );
   }
 
@@ -1030,7 +1039,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   }) async {
     targetOrigin ??= WebUri('');
     await _api?.postWebMessage(
-      message.toMap().cast<String?, Object?>(),
+      webMessageToApi(message),
       targetOrigin.toString(),
     );
   }
@@ -1076,10 +1085,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
     }
 
     _userScripts[userScript.injectionTime]?.remove(userScript);
-    await _api?.removeUserScript(
-      userScript.toMap().cast<String?, Object?>(),
-      index,
-    );
+    await _api?.removeUserScript(userScriptToApi(userScript), index);
 
     return true;
   }
@@ -1123,7 +1129,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   }) async {
     return await _api?.requestFocus(
       direction?.toNativeValue(),
-      previouslyFocusedRect?.toMap().cast<String?, Object?>(),
+      previouslyFocusedRect != null ? rectToApi(previouslyFocusedRect) : null,
     );
   }
 
@@ -1204,7 +1210,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
 
   @override
   Future<void> setContextMenu(ContextMenu? contextMenu) async {
-    await _api?.setContextMenu(contextMenu?.toMap().cast<String?, Object?>());
+    await _api?.setContextMenu(
+      contextMenu != null ? contextMenuToApi(contextMenu) : null,
+    );
     _inAppBrowser?.setContextMenu(contextMenu);
   }
 
@@ -1258,7 +1266,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
     ScreenshotConfiguration? screenshotConfiguration,
   }) async {
     return await _api?.takeScreenshot(
-      screenshotConfiguration?.toMap().cast<String?, Object?>(),
+      screenshotConfiguration != null
+          ? screenshotConfigurationToApi(screenshotConfiguration)
+          : null,
     );
   }
 
@@ -1348,6 +1358,21 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
     }
   }
 
+  /// Like [_logEvent] for payloads that are only converted to a loggable map
+  /// when the debug logging is enabled. A failing conversion only changes
+  /// what is logged, never the event itself.
+  void _logEventLazy(String method, Object? Function() args) {
+    if (PlatformInAppWebViewController.debugLoggingSettings.enabled) {
+      Object? value;
+      try {
+        value = args();
+      } catch (e) {
+        value = 'payload not loggable: $e';
+      }
+      _debugLog(method, value);
+    }
+  }
+
   // Typed events (`InAppWebViewFlutterApi`). The callbacks of the WebView
   // params win over the ones of the InAppBrowser, as they did in the old
   // method call switch.
@@ -1380,20 +1405,23 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   }
 
   void _onReceivedError(
-    Map<String?, Object?> requestMap,
+    pigeon.AndroidWebResourceRequest requestData,
     pigeon.AndroidWebResourceError errorData,
   ) {
     final errorMap = <String, dynamic>{
       'type': errorData.type,
       'description': errorData.description,
     };
-    _logEvent('onReceivedError', {'request': requestMap, 'error': errorMap});
+    _logEventLazy('onReceivedError', () {
+      return {
+        'request': webResourceRequestFromApi(requestData).toMap(),
+        'error': errorMap,
+      };
+    });
     final callback = webviewParams?.onReceivedError;
     final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
     if (callback == null && browser == null) return;
-    final request = WebResourceRequest.fromMap(
-      requestMap.cast<String, dynamic>(),
-    )!;
+    final request = webResourceRequestFromApi(requestData);
     final error = WebResourceError.fromMap(errorMap)!;
     if (callback != null) {
       callback(_controllerFromPlatform, request, error);
@@ -1403,22 +1431,20 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   }
 
   void _onReceivedHttpError(
-    Map<String?, Object?> requestMap,
-    Map<String?, Object?> errorResponseMap,
+    pigeon.AndroidWebResourceRequest requestData,
+    pigeon.AndroidWebResourceResponse errorResponseData,
   ) {
-    _logEvent('onReceivedHttpError', {
-      'request': requestMap,
-      'errorResponse': errorResponseMap,
+    _logEventLazy('onReceivedHttpError', () {
+      return {
+        'request': webResourceRequestFromApi(requestData).toMap(),
+        'errorResponse': webResourceResponseFromApi(errorResponseData).toMap(),
+      };
     });
     final callback = webviewParams?.onReceivedHttpError;
     final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
     if (callback == null && browser == null) return;
-    final request = WebResourceRequest.fromMap(
-      requestMap.cast<String, dynamic>(),
-    )!;
-    final response = WebResourceResponse.fromMap(
-      errorResponseMap.cast<String, dynamic>(),
-    )!;
+    final request = webResourceRequestFromApi(requestData);
+    final response = webResourceResponseFromApi(errorResponseData);
     if (callback != null) {
       callback(_controllerFromPlatform, request, response);
     } else {
@@ -1470,14 +1496,17 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
     }
   }
 
-  Future<void> _onDownloadStarting(Map<String?, Object?> requestMap) async {
-    _logEvent('onDownloadStarting', requestMap);
+  Future<void> _onDownloadStarting(
+    pigeon.AndroidDownloadStartRequest requestData,
+  ) async {
+    _logEventLazy(
+      'onDownloadStarting',
+      () => downloadStartRequestFromApi(requestData).toMap(),
+    );
     final callback = webviewParams?.onDownloadStarting;
     final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
     if (callback == null && browser == null) return;
-    final request = DownloadStartRequest.fromMap(
-      requestMap.cast<String, dynamic>(),
-    )!;
+    final request = downloadStartRequestFromApi(requestData);
     if (callback != null) {
       await callback(_controllerFromPlatform, request);
     } else {
@@ -1815,15 +1844,16 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   // event, like before.
 
   Future<int?> _shouldOverrideUrlLoading(
-    Map<String?, Object?> navigationActionMap,
+    pigeon.AndroidNavigationAction navigationActionData,
   ) async {
-    _logEvent('shouldOverrideUrlLoading', navigationActionMap);
+    _logEventLazy(
+      'shouldOverrideUrlLoading',
+      () => navigationActionFromApi(navigationActionData).toMap(),
+    );
     if ((webviewParams != null &&
             webviewParams!.shouldOverrideUrlLoading != null) ||
         _inAppBrowserEventHandler != null) {
-      final navigationAction = NavigationAction.fromMap(
-        navigationActionMap.cast<String, dynamic>(),
-      )!;
+      final navigationAction = navigationActionFromApi(navigationActionData);
 
       if (webviewParams != null &&
           webviewParams!.shouldOverrideUrlLoading != null) {
@@ -1840,14 +1870,17 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   }
 
   Future<bool?> _onCreateWindow(
-    Map<String?, Object?> createWindowActionMap,
+    pigeon.AndroidCreateWindowAction createWindowActionData,
   ) async {
-    _logEvent('onCreateWindow', createWindowActionMap);
+    _logEventLazy(
+      'onCreateWindow',
+      () => createWindowActionFromApi(createWindowActionData).toMap(),
+    );
     if ((webviewParams != null && webviewParams!.onCreateWindow != null) ||
         _inAppBrowserEventHandler != null) {
-      final createWindowAction = CreateWindowAction.fromMap(
-        createWindowActionMap.cast<String, dynamic>(),
-      )!;
+      final createWindowAction = createWindowActionFromApi(
+        createWindowActionData,
+      );
 
       if (webviewParams != null && webviewParams!.onCreateWindow != null) {
         return await webviewParams!.onCreateWindow!(
@@ -2251,15 +2284,16 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   }
 
   Future<pigeon.AndroidHttpAuthResponse?> _onReceivedHttpAuthRequest(
-    Map<String?, Object?> challengeMap,
+    pigeon.AndroidHttpAuthenticationChallenge challengeData,
   ) async {
-    _logEvent('onReceivedHttpAuthRequest', challengeMap);
+    _logEventLazy(
+      'onReceivedHttpAuthRequest',
+      () => httpAuthenticationChallengeFromApi(challengeData).toMap(),
+    );
     if ((webviewParams != null &&
             webviewParams!.onReceivedHttpAuthRequest != null) ||
         _inAppBrowserEventHandler != null) {
-      final challenge = HttpAuthenticationChallenge.fromMap(
-        challengeMap.cast<String, dynamic>(),
-      )!;
+      final challenge = httpAuthenticationChallengeFromApi(challengeData);
 
       final HttpAuthResponse? response;
       if (webviewParams != null &&
@@ -2285,14 +2319,17 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   }
 
   Future<pigeon.AndroidServerTrustAuthResponse?>
-  _onReceivedServerTrustAuthRequest(Map<String?, Object?> challengeMap) async {
-    _logEvent('onReceivedServerTrustAuthRequest', challengeMap);
+  _onReceivedServerTrustAuthRequest(
+    pigeon.AndroidServerTrustChallenge challengeData,
+  ) async {
+    _logEventLazy(
+      'onReceivedServerTrustAuthRequest',
+      () => serverTrustChallengeFromApi(challengeData).toMap(),
+    );
     if ((webviewParams != null &&
             webviewParams!.onReceivedServerTrustAuthRequest != null) ||
         _inAppBrowserEventHandler != null) {
-      final challenge = ServerTrustChallenge.fromMap(
-        challengeMap.cast<String, dynamic>(),
-      )!;
+      final challenge = serverTrustChallengeFromApi(challengeData);
 
       final ServerTrustAuthResponse? response;
       if (webviewParams != null &&
@@ -2314,15 +2351,16 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   }
 
   Future<pigeon.AndroidClientCertResponse?> _onReceivedClientCertRequest(
-    Map<String?, Object?> challengeMap,
+    pigeon.AndroidClientCertChallenge challengeData,
   ) async {
-    _logEvent('onReceivedClientCertRequest', challengeMap);
+    _logEventLazy(
+      'onReceivedClientCertRequest',
+      () => clientCertChallengeFromApi(challengeData).toMap(),
+    );
     if ((webviewParams != null &&
             webviewParams!.onReceivedClientCertRequest != null) ||
         _inAppBrowserEventHandler != null) {
-      final challenge = ClientCertChallenge.fromMap(
-        challengeMap.cast<String, dynamic>(),
-      )!;
+      final challenge = clientCertChallengeFromApi(challengeData);
 
       final ClientCertResponse? response;
       if (webviewParams != null &&
@@ -2562,55 +2600,58 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   // redirect, media capture state and content size) were never sent by Java
   // and are gone with the old method call switch.
 
-  Future<Map<String?, Object?>?> _shouldInterceptRequest(
-    Map<String?, Object?> requestMap,
+  Future<pigeon.AndroidWebResourceResponse?> _shouldInterceptRequest(
+    pigeon.AndroidWebResourceRequest requestData,
   ) async {
-    _logEvent('shouldInterceptRequest', requestMap);
+    _logEventLazy(
+      'shouldInterceptRequest',
+      () => webResourceRequestFromApi(requestData).toMap(),
+    );
     if ((webviewParams != null &&
             (webviewParams!.shouldInterceptRequest != null ||
                 // ignore: deprecated_member_use_from_same_package
                 webviewParams!.androidShouldInterceptRequest != null)) ||
         _inAppBrowserEventHandler != null) {
-      final request = WebResourceRequest.fromMap(
-        requestMap.cast<String, dynamic>(),
-      )!;
+      final request = webResourceRequestFromApi(requestData);
 
+      final WebResourceResponse? response;
       if (webviewParams != null) {
         if (webviewParams!.shouldInterceptRequest != null) {
-          return (await webviewParams!.shouldInterceptRequest!(
+          response = await webviewParams!.shouldInterceptRequest!(
             _controllerFromPlatform,
             request,
-          ))?.toMap();
+          );
         } else {
           // ignore: deprecated_member_use_from_same_package
-          return (await webviewParams!.androidShouldInterceptRequest!(
+          response = await webviewParams!.androidShouldInterceptRequest!(
             _controllerFromPlatform,
             request,
-          ))?.toMap();
+          );
         }
       } else {
-        return ((await _inAppBrowserEventHandler!.shouldInterceptRequest(
-                  request,
-                )) ??
-                (await _inAppBrowserEventHandler!.androidShouldInterceptRequest(
-                  request,
-                )))
-            ?.toMap();
+        response =
+            (await _inAppBrowserEventHandler!.shouldInterceptRequest(
+              request,
+            )) ??
+            (await _inAppBrowserEventHandler!.androidShouldInterceptRequest(
+              request,
+            ));
       }
+      return response == null ? null : webResourceResponseToApi(response);
     }
     return null;
   }
 
   Future<pigeon.AndroidCustomSchemeResponse?> _onLoadResourceWithCustomScheme(
-    Map<String?, Object?> requestMap,
+    pigeon.AndroidWebResourceRequest requestData,
   ) async {
-    _logEvent('onLoadResourceWithCustomScheme', {'request': requestMap});
+    _logEventLazy('onLoadResourceWithCustomScheme', () {
+      return {'request': webResourceRequestFromApi(requestData).toMap()};
+    });
     final callback = webviewParams?.onLoadResourceWithCustomScheme;
     final browser = webviewParams == null ? _inAppBrowserEventHandler : null;
     if (callback == null && browser == null) return null;
-    final request = WebResourceRequest.fromMap(
-      requestMap.cast<String, dynamic>(),
-    )!;
+    final request = webResourceRequestFromApi(requestData);
     final response = callback != null
         ? await callback(_controllerFromPlatform, request)
         : await browser?.onLoadResourceWithCustomScheme(request);
@@ -2687,14 +2728,15 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController {
   }
 
   Future<pigeon.AndroidShowFileChooserResponse?> _onShowFileChooser(
-    Map<String?, Object?> requestMap,
+    pigeon.AndroidShowFileChooserRequest requestData,
   ) async {
-    _logEvent('onShowFileChooser', requestMap);
+    _logEventLazy(
+      'onShowFileChooser',
+      () => showFileChooserRequestFromApi(requestData).toMap(),
+    );
     if ((webviewParams != null && webviewParams!.onShowFileChooser != null) ||
         _inAppBrowserEventHandler != null) {
-      final request = ShowFileChooserRequest.fromMap(
-        requestMap.cast<String, dynamic>(),
-      )!;
+      final request = showFileChooserRequestFromApi(requestData);
 
       final ShowFileChooserResponse? response;
       if (webviewParams != null && webviewParams!.onShowFileChooser != null) {
@@ -2823,14 +2865,14 @@ class _InAppWebViewEvents implements pigeon.InAppWebViewFlutterApi {
 
   @override
   void onReceivedError(
-    Map<String?, Object?> request,
+    pigeon.AndroidWebResourceRequest request,
     pigeon.AndroidWebResourceError error,
   ) => _notify(() => _controller._onReceivedError(request, error));
 
   @override
   void onReceivedHttpError(
-    Map<String?, Object?> request,
-    Map<String?, Object?> errorResponse,
+    pigeon.AndroidWebResourceRequest request,
+    pigeon.AndroidWebResourceResponse errorResponse,
   ) => _notify(() => _controller._onReceivedHttpError(request, errorResponse));
 
   @override
@@ -2896,7 +2938,7 @@ class _InAppWebViewEvents implements pigeon.InAppWebViewFlutterApi {
 
   @override
   Future<void> onDownloadStarting(
-    Map<String?, Object?> downloadStartRequest,
+    pigeon.AndroidDownloadStartRequest downloadStartRequest,
   ) async {
     await _reply<void>(
       () => _controller._onDownloadStarting(downloadStartRequest),
@@ -2973,8 +3015,9 @@ class _InAppWebViewEvents implements pigeon.InAppWebViewFlutterApi {
   ) => _reply(() => _controller._onJsBeforeUnload(url, message));
 
   @override
-  Future<bool?> onCreateWindow(Map<String?, Object?> createWindowAction) =>
-      _reply(() => _controller._onCreateWindow(createWindowAction));
+  Future<bool?> onCreateWindow(
+    pigeon.AndroidCreateWindowAction createWindowAction,
+  ) => _reply(() => _controller._onCreateWindow(createWindowAction));
 
   @override
   Future<pigeon.AndroidGeolocationPermissionShowPromptResponse?>
@@ -2989,22 +3032,23 @@ class _InAppWebViewEvents implements pigeon.InAppWebViewFlutterApi {
 
   @override
   Future<int?> shouldOverrideUrlLoading(
-    Map<String?, Object?> navigationAction,
+    pigeon.AndroidNavigationAction navigationAction,
   ) => _reply(() => _controller._shouldOverrideUrlLoading(navigationAction));
 
   @override
   Future<pigeon.AndroidHttpAuthResponse?> onReceivedHttpAuthRequest(
-    Map<String?, Object?> challenge,
+    pigeon.AndroidHttpAuthenticationChallenge challenge,
   ) => _reply(() => _controller._onReceivedHttpAuthRequest(challenge));
 
   @override
   Future<pigeon.AndroidServerTrustAuthResponse?>
-  onReceivedServerTrustAuthRequest(Map<String?, Object?> challenge) =>
-      _reply(() => _controller._onReceivedServerTrustAuthRequest(challenge));
+  onReceivedServerTrustAuthRequest(
+    pigeon.AndroidServerTrustChallenge challenge,
+  ) => _reply(() => _controller._onReceivedServerTrustAuthRequest(challenge));
 
   @override
   Future<pigeon.AndroidClientCertResponse?> onReceivedClientCertRequest(
-    Map<String?, Object?> challenge,
+    pigeon.AndroidClientCertChallenge challenge,
   ) => _reply(() => _controller._onReceivedClientCertRequest(challenge));
 
   @override
@@ -3036,13 +3080,13 @@ class _InAppWebViewEvents implements pigeon.InAppWebViewFlutterApi {
   ) => _reply(() => _controller._onCallJsHandler(handlerName, data));
 
   @override
-  Future<Map<String?, Object?>?> shouldInterceptRequest(
-    Map<String?, Object?> request,
+  Future<pigeon.AndroidWebResourceResponse?> shouldInterceptRequest(
+    pigeon.AndroidWebResourceRequest request,
   ) => _reply(() => _controller._shouldInterceptRequest(request));
 
   @override
   Future<pigeon.AndroidCustomSchemeResponse?> onLoadResourceWithCustomScheme(
-    Map<String?, Object?> request,
+    pigeon.AndroidWebResourceRequest request,
   ) => _reply(() => _controller._onLoadResourceWithCustomScheme(request));
 
   @override
@@ -3063,6 +3107,6 @@ class _InAppWebViewEvents implements pigeon.InAppWebViewFlutterApi {
 
   @override
   Future<pigeon.AndroidShowFileChooserResponse?> onShowFileChooser(
-    Map<String?, Object?> request,
+    pigeon.AndroidShowFileChooserRequest request,
   ) => _reply(() => _controller._onShowFileChooser(request));
 }

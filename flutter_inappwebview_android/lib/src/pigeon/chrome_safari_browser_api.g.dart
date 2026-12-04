@@ -48,6 +48,283 @@ List<Object?> wrapResponse({
   return <Object?>[error.code, error.message, error.details];
 }
 
+bool _deepEquals(Object? a, Object? b) {
+  if (identical(a, b)) {
+    return true;
+  }
+  if (a is double && b is double) {
+    if (a.isNaN && b.isNaN) {
+      return true;
+    }
+    return a == b;
+  }
+  if (a is List && b is List) {
+    return a.length == b.length &&
+        a.indexed.every(
+          ((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]),
+        );
+  }
+  if (a is Map && b is Map) {
+    if (a.length != b.length) {
+      return false;
+    }
+    for (final MapEntry<Object?, Object?> entryA in a.entries) {
+      bool found = false;
+      for (final MapEntry<Object?, Object?> entryB in b.entries) {
+        if (_deepEquals(entryA.key, entryB.key)) {
+          if (_deepEquals(entryA.value, entryB.value)) {
+            found = true;
+            break;
+          } else {
+            return false;
+          }
+        }
+      }
+      if (!found) {
+        return false;
+      }
+    }
+    return true;
+  }
+  return a == b;
+}
+
+int _deepHash(Object? value) {
+  if (value is List) {
+    return Object.hashAll(value.map(_deepHash));
+  }
+  if (value is Map) {
+    int result = 0;
+    for (final MapEntry<Object?, Object?> entry in value.entries) {
+      result += (_deepHash(entry.key) * 31) ^ _deepHash(entry.value);
+    }
+    return result;
+  }
+  if (value is double && value.isNaN) {
+    // Normalize NaN to a consistent hash.
+    return 0x7FF8000000000000.hashCode;
+  }
+  if (value is double && value == 0.0) {
+    // Normalize -0.0 to 0.0 so they have the same hash code.
+    return 0.0.hashCode;
+  }
+  return value.hashCode;
+}
+
+/// The action button of the toolbar (`ChromeSafariBrowserActionButton`);
+/// `action` and `onClick` stay in Dart.
+class AndroidChromeActionButton {
+  AndroidChromeActionButton({
+    required this.id,
+    required this.icon,
+    required this.description,
+    required this.shouldTint,
+  });
+
+  int id;
+
+  Uint8List icon;
+
+  String description;
+
+  bool shouldTint;
+
+  List<Object?> _toList() {
+    return <Object?>[id, icon, description, shouldTint];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidChromeActionButton decode(Object result) {
+    result as List<Object?>;
+    return AndroidChromeActionButton(
+      id: result[0]! as int,
+      icon: result[1]! as Uint8List,
+      description: result[2]! as String,
+      shouldTint: result[3]! as bool,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidChromeActionButton ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) &&
+        _deepEquals(icon, other.icon) &&
+        _deepEquals(description, other.description) &&
+        _deepEquals(shouldTint, other.shouldTint);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidChromeActionButton(id: $id, icon: $icon, description: $description, shouldTint: $shouldTint)';
+  }
+}
+
+/// An Android resource (`AndroidResource`): [name], [defType] and
+/// [defPackage] as passed to `Resources.getIdentifier`.
+class AndroidChromeResource {
+  AndroidChromeResource({required this.name, this.defType, this.defPackage});
+
+  String name;
+
+  String? defType;
+
+  String? defPackage;
+
+  List<Object?> _toList() {
+    return <Object?>[name, defType, defPackage];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidChromeResource decode(Object result) {
+    result as List<Object?>;
+    return AndroidChromeResource(
+      name: result[0]! as String,
+      defType: result[1] as String?,
+      defPackage: result[2] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidChromeResource || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(name, other.name) &&
+        _deepEquals(defType, other.defType) &&
+        _deepEquals(defPackage, other.defPackage);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidChromeResource(name: $name, defType: $defType, defPackage: $defPackage)';
+  }
+}
+
+/// The secondary toolbar (`ChromeSafariBrowserSecondaryToolbar`): the layout
+/// resource and the resources of the clickable views (the `onClick` callbacks
+/// stay in Dart).
+class AndroidChromeSecondaryToolbar {
+  AndroidChromeSecondaryToolbar({
+    required this.layout,
+    required this.clickableIDs,
+  });
+
+  AndroidChromeResource layout;
+
+  List<AndroidChromeResource> clickableIDs;
+
+  List<Object?> _toList() {
+    return <Object?>[layout, clickableIDs];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidChromeSecondaryToolbar decode(Object result) {
+    result as List<Object?>;
+    return AndroidChromeSecondaryToolbar(
+      layout: result[0]! as AndroidChromeResource,
+      clickableIDs: (result[1]! as List<Object?>).cast<AndroidChromeResource>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidChromeSecondaryToolbar ||
+        other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(layout, other.layout) &&
+        _deepEquals(clickableIDs, other.clickableIDs);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidChromeSecondaryToolbar(layout: $layout, clickableIDs: $clickableIDs)';
+  }
+}
+
+/// A menu item (`ChromeSafariBrowserMenuItem`). The `image` is an iOS only
+/// field that Android never read, so it is not sent.
+class AndroidChromeMenuItem {
+  AndroidChromeMenuItem({required this.id, required this.label});
+
+  int id;
+
+  String label;
+
+  List<Object?> _toList() {
+    return <Object?>[id, label];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AndroidChromeMenuItem decode(Object result) {
+    result as List<Object?>;
+    return AndroidChromeMenuItem(
+      id: result[0]! as int,
+      label: result[1]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AndroidChromeMenuItem || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) && _deepEquals(label, other.label);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AndroidChromeMenuItem(id: $id, label: $label)';
+  }
+}
+
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -55,6 +332,18 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
+    } else if (value is AndroidChromeActionButton) {
+      buffer.putUint8(129);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidChromeResource) {
+      buffer.putUint8(130);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidChromeSecondaryToolbar) {
+      buffer.putUint8(131);
+      writeValue(buffer, value.encode());
+    } else if (value is AndroidChromeMenuItem) {
+      buffer.putUint8(132);
+      writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
     }
@@ -63,6 +352,14 @@ class _PigeonCodec extends StandardMessageCodec {
   @override
   Object? readValueOfType(int type, ReadBuffer buffer) {
     switch (type) {
+      case 129:
+        return AndroidChromeActionButton.decode(readValue(buffer)!);
+      case 130:
+        return AndroidChromeResource.decode(readValue(buffer)!);
+      case 131:
+        return AndroidChromeSecondaryToolbar.decode(readValue(buffer)!);
+      case 132:
+        return AndroidChromeMenuItem.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }
@@ -71,11 +368,10 @@ class _PigeonCodec extends StandardMessageCodec {
 
 /// Singleton manager of Chrome Custom Tabs (no suffix).
 ///
-/// [settings], [actionButton], [secondaryToolbar] and [menuItemList] keep the
-/// platform interface maps (they carry icon bytes, ids, descriptions and
-/// resource names) until those models become typed. The browser [id] is the
-/// suffix of [ChromeSafariBrowserHostApi] and [ChromeSafariBrowserFlutterApi],
-/// so Dart registers the FlutterApi before `open`.
+/// [settings] stays an untyped map (settings class, see `README.md`). The
+/// browser [id] is the suffix of [ChromeSafariBrowserHostApi] and
+/// [ChromeSafariBrowserFlutterApi], so Dart registers the FlutterApi before
+/// `open`.
 class ChromeSafariBrowserManagerHostApi {
   /// Constructor for [ChromeSafariBrowserManagerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -103,9 +399,9 @@ class ChromeSafariBrowserManagerHostApi {
     List<String?>? otherLikelyURLs,
     String? referrer,
     Map<String?, Object?> settings,
-    Map<String?, Object?>? actionButton,
-    Map<String?, Object?>? secondaryToolbar,
-    List<Map<String?, Object?>?> menuItemList,
+    AndroidChromeActionButton? actionButton,
+    AndroidChromeSecondaryToolbar? secondaryToolbar,
+    List<AndroidChromeMenuItem> menuItemList,
   ) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.ChromeSafariBrowserManagerHostApi.open$pigeonVar_messageChannelSuffix';
@@ -282,7 +578,7 @@ class ChromeSafariBrowserHostApi {
   }
 
   Future<bool> updateSecondaryToolbar(
-    Map<String?, Object?> secondaryToolbar,
+    AndroidChromeSecondaryToolbar secondaryToolbar,
   ) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.flutter_inappwebview_android.ChromeSafariBrowserHostApi.updateSecondaryToolbar$pigeonVar_messageChannelSuffix';

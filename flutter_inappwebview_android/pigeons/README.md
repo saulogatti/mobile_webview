@@ -36,9 +36,22 @@ The tests in `test/pigeon/` pin the adapter classes until then.
    until the adapter is gone; keep the copies identical.
 2. **Names**: `<Module>HostApi` for Dart → Java and `<Module>FlutterApi` for
    Java → Dart, like iOS (`FindInteractionHostApi`,
-   `FindInteractionFlutterApi`). Typed parameters and return values; a `Map`
-   only where the iOS contract also kept one (settings), until that decision is
-   made for both.
+   `FindInteractionFlutterApi`). Typed parameters and return values (data
+   classes in the schema, prefixed `Android*` when the platform interface type
+   has the same name; Dart converts them from and to the platform interface
+   types, see `in_app_webview_command_data.dart`; the WebView event payloads
+   such as requests, responses, navigation actions and authentication
+   challenges are typed too, with Java building them from its legacy types). A
+   `Map` stays only for the
+   settings-like and creation-params payloads: `InAppWebView`
+   `getSettings`/`setSettings`, `InAppBrowser` open params and settings,
+   `HeadlessInAppWebView` run params, `ChromeSafariBrowser` open `settings`,
+   `ProcessGlobalConfig` apply, `TracingController` start, `printCurrentPage`
+   settings and `PrintJobInfo.attributes`, plus the `arguments` of
+   `callAsyncJavaScript` (the app's own values). Reason: they mirror the
+   `PlatformView` creation params (a `StandardMessageCodec` map by Flutter
+   design) and the ~100-key settings classes, whose typed shape will be decided
+   together with iOS.
 3. **Instances**: no `String target`. A singleton manager (cookies,
    credentials, proxy, tracing) uses no suffix. Anything with an id (WebView,
    browser, print job, find, pull-to-refresh, web message channel) uses
@@ -57,9 +70,14 @@ The tests in `test/pigeon/` pin the adapter classes until then.
    `PlatformException` sees the same thing.
 6. **`int` is `Long` in Java**: Pigeon encodes every Dart `int` as int64,
    also inside an untyped `Map`/`List`. Typed fields are `Long`; convert
-   explicitly. An untyped map that reaches the legacy parsers (settings, user
-   scripts, context menu, menu items, action buttons), which cast to
-   `(Integer)`/`(int)`, must go through `PigeonValues.restoreMap(...)` first.
+   explicitly (a typed class that Java turns into a legacy map, like the
+   context menu or the screenshot configuration, gets `Integer` values there).
+   An untyped map that reaches the legacy parsers (settings, menu items and
+   action buttons of the Custom Tabs, `callAsyncJavaScript` arguments), which
+   cast to `(Integer)`/`(int)`, must go through `PigeonValues.restoreMap(...)`
+   first. The Custom Tabs action button, secondary toolbar and menu items are
+   typed classes now; Java converts their `Long` ids to `int` when it builds
+   the legacy maps.
 7. **Leaving the adapter**: remove a method from `AndroidCommands` /
    `AndroidEvents` only when no module still sends it. Shared names include
    `close`, `dispose`, `open`, `setSize`, `postMessage`, `getInfo`, `cancel`,

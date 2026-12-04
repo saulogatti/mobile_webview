@@ -2244,6 +2244,1772 @@ public class InAppWebViewApi {
   }
 
   /**
+   * A `WebResourceRequest` (`onReceivedError`, `onReceivedHttpError`,
+   * `shouldInterceptRequest` and `onLoadResourceWithCustomScheme`). [url] is
+   * never null in practice; it is nullable on the wire only so that a null from
+   * a legacy WebView callback fails in Dart (like the old map did) and not while
+   * Java builds the message.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidWebResourceRequest {
+    private @Nullable String url;
+
+    public @Nullable String getUrl() {
+      return url;
+    }
+
+    public void setUrl(@Nullable String setterArg) {
+      this.url = setterArg;
+    }
+
+    private @Nullable Map<String, String> headers;
+
+    public @Nullable Map<String, String> getHeaders() {
+      return headers;
+    }
+
+    public void setHeaders(@Nullable Map<String, String> setterArg) {
+      this.headers = setterArg;
+    }
+
+    private @NonNull Boolean isRedirect;
+
+    public @NonNull Boolean getIsRedirect() {
+      return isRedirect;
+    }
+
+    public void setIsRedirect(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"isRedirect\" is null.");
+      }
+      this.isRedirect = setterArg;
+    }
+
+    private @NonNull Boolean hasGesture;
+
+    public @NonNull Boolean getHasGesture() {
+      return hasGesture;
+    }
+
+    public void setHasGesture(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"hasGesture\" is null.");
+      }
+      this.hasGesture = setterArg;
+    }
+
+    private @NonNull Boolean isForMainFrame;
+
+    public @NonNull Boolean getIsForMainFrame() {
+      return isForMainFrame;
+    }
+
+    public void setIsForMainFrame(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"isForMainFrame\" is null.");
+      }
+      this.isForMainFrame = setterArg;
+    }
+
+    private @Nullable String method;
+
+    public @Nullable String getMethod() {
+      return method;
+    }
+
+    public void setMethod(@Nullable String setterArg) {
+      this.method = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidWebResourceRequest() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidWebResourceRequest that = (AndroidWebResourceRequest) o;
+      return pigeonDeepEquals(url, that.url) && pigeonDeepEquals(headers, that.headers) && pigeonDeepEquals(isRedirect, that.isRedirect) && pigeonDeepEquals(hasGesture, that.hasGesture) && pigeonDeepEquals(isForMainFrame, that.isForMainFrame) && pigeonDeepEquals(method, that.method);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), url, headers, isRedirect, hasGesture, isForMainFrame, method};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidWebResourceRequest{" + "url=" + url + ", " + "headers=" + headers + ", " + "isRedirect=" + isRedirect + ", " + "hasGesture=" + hasGesture + ", " + "isForMainFrame=" + isForMainFrame + ", " + "method=" + method + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String url;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setUrl(@Nullable String setterArg) {
+        this.url = setterArg;
+        return this;
+      }
+
+      private @Nullable Map<String, String> headers;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHeaders(@Nullable Map<String, String> setterArg) {
+        this.headers = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean isRedirect;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIsRedirect(@NonNull Boolean setterArg) {
+        this.isRedirect = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean hasGesture;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHasGesture(@NonNull Boolean setterArg) {
+        this.hasGesture = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean isForMainFrame;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIsForMainFrame(@NonNull Boolean setterArg) {
+        this.isForMainFrame = setterArg;
+        return this;
+      }
+
+      private @Nullable String method;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setMethod(@Nullable String setterArg) {
+        this.method = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidWebResourceRequest build() {
+        AndroidWebResourceRequest pigeonReturn = new AndroidWebResourceRequest();
+        pigeonReturn.setUrl(url);
+        pigeonReturn.setHeaders(headers);
+        pigeonReturn.setIsRedirect(isRedirect);
+        pigeonReturn.setHasGesture(hasGesture);
+        pigeonReturn.setIsForMainFrame(isForMainFrame);
+        pigeonReturn.setMethod(method);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(6);
+      toListResult.add(url);
+      toListResult.add(headers);
+      toListResult.add(isRedirect);
+      toListResult.add(hasGesture);
+      toListResult.add(isForMainFrame);
+      toListResult.add(method);
+      return toListResult;
+    }
+
+    static @NonNull AndroidWebResourceRequest fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidWebResourceRequest pigeonResult = new AndroidWebResourceRequest();
+      Object url = pigeonVar_list.get(0);
+      pigeonResult.setUrl((String) url);
+      Object headers = pigeonVar_list.get(1);
+      pigeonResult.setHeaders((Map<String, String>) headers);
+      Object isRedirect = pigeonVar_list.get(2);
+      pigeonResult.setIsRedirect((Boolean) isRedirect);
+      Object hasGesture = pigeonVar_list.get(3);
+      pigeonResult.setHasGesture((Boolean) hasGesture);
+      Object isForMainFrame = pigeonVar_list.get(4);
+      pigeonResult.setIsForMainFrame((Boolean) isForMainFrame);
+      Object method = pigeonVar_list.get(5);
+      pigeonResult.setMethod((String) method);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * A `WebResourceResponse`: the `errorResponse` of `onReceivedHttpError` and the
+   * reply of `shouldInterceptRequest`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidWebResourceResponse {
+    private @Nullable String contentType;
+
+    public @Nullable String getContentType() {
+      return contentType;
+    }
+
+    public void setContentType(@Nullable String setterArg) {
+      this.contentType = setterArg;
+    }
+
+    private @Nullable String contentEncoding;
+
+    public @Nullable String getContentEncoding() {
+      return contentEncoding;
+    }
+
+    public void setContentEncoding(@Nullable String setterArg) {
+      this.contentEncoding = setterArg;
+    }
+
+    private @Nullable Long statusCode;
+
+    public @Nullable Long getStatusCode() {
+      return statusCode;
+    }
+
+    public void setStatusCode(@Nullable Long setterArg) {
+      this.statusCode = setterArg;
+    }
+
+    private @Nullable String reasonPhrase;
+
+    public @Nullable String getReasonPhrase() {
+      return reasonPhrase;
+    }
+
+    public void setReasonPhrase(@Nullable String setterArg) {
+      this.reasonPhrase = setterArg;
+    }
+
+    private @Nullable Map<String, String> headers;
+
+    public @Nullable Map<String, String> getHeaders() {
+      return headers;
+    }
+
+    public void setHeaders(@Nullable Map<String, String> setterArg) {
+      this.headers = setterArg;
+    }
+
+    private @Nullable byte[] data;
+
+    public @Nullable byte[] getData() {
+      return data;
+    }
+
+    public void setData(@Nullable byte[] setterArg) {
+      this.data = setterArg;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidWebResourceResponse that = (AndroidWebResourceResponse) o;
+      return pigeonDeepEquals(contentType, that.contentType) && pigeonDeepEquals(contentEncoding, that.contentEncoding) && pigeonDeepEquals(statusCode, that.statusCode) && pigeonDeepEquals(reasonPhrase, that.reasonPhrase) && pigeonDeepEquals(headers, that.headers) && pigeonDeepEquals(data, that.data);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), contentType, contentEncoding, statusCode, reasonPhrase, headers, data};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidWebResourceResponse{" + "contentType=" + contentType + ", " + "contentEncoding=" + contentEncoding + ", " + "statusCode=" + statusCode + ", " + "reasonPhrase=" + reasonPhrase + ", " + "headers=" + headers + ", " + "data=" + java.util.Arrays.toString(data) + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String contentType;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setContentType(@Nullable String setterArg) {
+        this.contentType = setterArg;
+        return this;
+      }
+
+      private @Nullable String contentEncoding;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setContentEncoding(@Nullable String setterArg) {
+        this.contentEncoding = setterArg;
+        return this;
+      }
+
+      private @Nullable Long statusCode;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setStatusCode(@Nullable Long setterArg) {
+        this.statusCode = setterArg;
+        return this;
+      }
+
+      private @Nullable String reasonPhrase;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setReasonPhrase(@Nullable String setterArg) {
+        this.reasonPhrase = setterArg;
+        return this;
+      }
+
+      private @Nullable Map<String, String> headers;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHeaders(@Nullable Map<String, String> setterArg) {
+        this.headers = setterArg;
+        return this;
+      }
+
+      private @Nullable byte[] data;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setData(@Nullable byte[] setterArg) {
+        this.data = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidWebResourceResponse build() {
+        AndroidWebResourceResponse pigeonReturn = new AndroidWebResourceResponse();
+        pigeonReturn.setContentType(contentType);
+        pigeonReturn.setContentEncoding(contentEncoding);
+        pigeonReturn.setStatusCode(statusCode);
+        pigeonReturn.setReasonPhrase(reasonPhrase);
+        pigeonReturn.setHeaders(headers);
+        pigeonReturn.setData(data);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(6);
+      toListResult.add(contentType);
+      toListResult.add(contentEncoding);
+      toListResult.add(statusCode);
+      toListResult.add(reasonPhrase);
+      toListResult.add(headers);
+      toListResult.add(data);
+      return toListResult;
+    }
+
+    static @NonNull AndroidWebResourceResponse fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidWebResourceResponse pigeonResult = new AndroidWebResourceResponse();
+      Object contentType = pigeonVar_list.get(0);
+      pigeonResult.setContentType((String) contentType);
+      Object contentEncoding = pigeonVar_list.get(1);
+      pigeonResult.setContentEncoding((String) contentEncoding);
+      Object statusCode = pigeonVar_list.get(2);
+      pigeonResult.setStatusCode((Long) statusCode);
+      Object reasonPhrase = pigeonVar_list.get(3);
+      pigeonResult.setReasonPhrase((String) reasonPhrase);
+      Object headers = pigeonVar_list.get(4);
+      pigeonResult.setHeaders((Map<String, String>) headers);
+      Object data = pigeonVar_list.get(5);
+      pigeonResult.setData((byte[]) data);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The `DownloadStartRequest` of `onDownloadStarting`. The Android
+   * `DownloadListener` may pass a null user agent, content disposition or MIME
+   * type, like the old map did.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidDownloadStartRequest {
+    private @NonNull String url;
+
+    public @NonNull String getUrl() {
+      return url;
+    }
+
+    public void setUrl(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"url\" is null.");
+      }
+      this.url = setterArg;
+    }
+
+    private @Nullable String userAgent;
+
+    public @Nullable String getUserAgent() {
+      return userAgent;
+    }
+
+    public void setUserAgent(@Nullable String setterArg) {
+      this.userAgent = setterArg;
+    }
+
+    private @Nullable String contentDisposition;
+
+    public @Nullable String getContentDisposition() {
+      return contentDisposition;
+    }
+
+    public void setContentDisposition(@Nullable String setterArg) {
+      this.contentDisposition = setterArg;
+    }
+
+    private @Nullable String mimeType;
+
+    public @Nullable String getMimeType() {
+      return mimeType;
+    }
+
+    public void setMimeType(@Nullable String setterArg) {
+      this.mimeType = setterArg;
+    }
+
+    private @NonNull Long contentLength;
+
+    public @NonNull Long getContentLength() {
+      return contentLength;
+    }
+
+    public void setContentLength(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"contentLength\" is null.");
+      }
+      this.contentLength = setterArg;
+    }
+
+    private @Nullable String suggestedFilename;
+
+    public @Nullable String getSuggestedFilename() {
+      return suggestedFilename;
+    }
+
+    public void setSuggestedFilename(@Nullable String setterArg) {
+      this.suggestedFilename = setterArg;
+    }
+
+    private @Nullable String textEncodingName;
+
+    public @Nullable String getTextEncodingName() {
+      return textEncodingName;
+    }
+
+    public void setTextEncodingName(@Nullable String setterArg) {
+      this.textEncodingName = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidDownloadStartRequest() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidDownloadStartRequest that = (AndroidDownloadStartRequest) o;
+      return pigeonDeepEquals(url, that.url) && pigeonDeepEquals(userAgent, that.userAgent) && pigeonDeepEquals(contentDisposition, that.contentDisposition) && pigeonDeepEquals(mimeType, that.mimeType) && pigeonDeepEquals(contentLength, that.contentLength) && pigeonDeepEquals(suggestedFilename, that.suggestedFilename) && pigeonDeepEquals(textEncodingName, that.textEncodingName);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), url, userAgent, contentDisposition, mimeType, contentLength, suggestedFilename, textEncodingName};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidDownloadStartRequest{" + "url=" + url + ", " + "userAgent=" + userAgent + ", " + "contentDisposition=" + contentDisposition + ", " + "mimeType=" + mimeType + ", " + "contentLength=" + contentLength + ", " + "suggestedFilename=" + suggestedFilename + ", " + "textEncodingName=" + textEncodingName + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String url;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setUrl(@NonNull String setterArg) {
+        this.url = setterArg;
+        return this;
+      }
+
+      private @Nullable String userAgent;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setUserAgent(@Nullable String setterArg) {
+        this.userAgent = setterArg;
+        return this;
+      }
+
+      private @Nullable String contentDisposition;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setContentDisposition(@Nullable String setterArg) {
+        this.contentDisposition = setterArg;
+        return this;
+      }
+
+      private @Nullable String mimeType;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setMimeType(@Nullable String setterArg) {
+        this.mimeType = setterArg;
+        return this;
+      }
+
+      private @Nullable Long contentLength;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setContentLength(@NonNull Long setterArg) {
+        this.contentLength = setterArg;
+        return this;
+      }
+
+      private @Nullable String suggestedFilename;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setSuggestedFilename(@Nullable String setterArg) {
+        this.suggestedFilename = setterArg;
+        return this;
+      }
+
+      private @Nullable String textEncodingName;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setTextEncodingName(@Nullable String setterArg) {
+        this.textEncodingName = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidDownloadStartRequest build() {
+        AndroidDownloadStartRequest pigeonReturn = new AndroidDownloadStartRequest();
+        pigeonReturn.setUrl(url);
+        pigeonReturn.setUserAgent(userAgent);
+        pigeonReturn.setContentDisposition(contentDisposition);
+        pigeonReturn.setMimeType(mimeType);
+        pigeonReturn.setContentLength(contentLength);
+        pigeonReturn.setSuggestedFilename(suggestedFilename);
+        pigeonReturn.setTextEncodingName(textEncodingName);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(7);
+      toListResult.add(url);
+      toListResult.add(userAgent);
+      toListResult.add(contentDisposition);
+      toListResult.add(mimeType);
+      toListResult.add(contentLength);
+      toListResult.add(suggestedFilename);
+      toListResult.add(textEncodingName);
+      return toListResult;
+    }
+
+    static @NonNull AndroidDownloadStartRequest fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidDownloadStartRequest pigeonResult = new AndroidDownloadStartRequest();
+      Object url = pigeonVar_list.get(0);
+      pigeonResult.setUrl((String) url);
+      Object userAgent = pigeonVar_list.get(1);
+      pigeonResult.setUserAgent((String) userAgent);
+      Object contentDisposition = pigeonVar_list.get(2);
+      pigeonResult.setContentDisposition((String) contentDisposition);
+      Object mimeType = pigeonVar_list.get(3);
+      pigeonResult.setMimeType((String) mimeType);
+      Object contentLength = pigeonVar_list.get(4);
+      pigeonResult.setContentLength((Long) contentLength);
+      Object suggestedFilename = pigeonVar_list.get(5);
+      pigeonResult.setSuggestedFilename((String) suggestedFilename);
+      Object textEncodingName = pigeonVar_list.get(6);
+      pigeonResult.setTextEncodingName((String) textEncodingName);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The `NavigationAction` of `shouldOverrideUrlLoading`. The iOS only fields
+   * (`navigationType`, frames, `shouldPerformDownload`) were always null on
+   * Android and are not sent.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidNavigationAction {
+    private @NonNull AndroidURLRequest request;
+
+    public @NonNull AndroidURLRequest getRequest() {
+      return request;
+    }
+
+    public void setRequest(@NonNull AndroidURLRequest setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"request\" is null.");
+      }
+      this.request = setterArg;
+    }
+
+    private @NonNull Boolean isForMainFrame;
+
+    public @NonNull Boolean getIsForMainFrame() {
+      return isForMainFrame;
+    }
+
+    public void setIsForMainFrame(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"isForMainFrame\" is null.");
+      }
+      this.isForMainFrame = setterArg;
+    }
+
+    private @NonNull Boolean hasGesture;
+
+    public @NonNull Boolean getHasGesture() {
+      return hasGesture;
+    }
+
+    public void setHasGesture(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"hasGesture\" is null.");
+      }
+      this.hasGesture = setterArg;
+    }
+
+    private @NonNull Boolean isRedirect;
+
+    public @NonNull Boolean getIsRedirect() {
+      return isRedirect;
+    }
+
+    public void setIsRedirect(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"isRedirect\" is null.");
+      }
+      this.isRedirect = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidNavigationAction() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidNavigationAction that = (AndroidNavigationAction) o;
+      return pigeonDeepEquals(request, that.request) && pigeonDeepEquals(isForMainFrame, that.isForMainFrame) && pigeonDeepEquals(hasGesture, that.hasGesture) && pigeonDeepEquals(isRedirect, that.isRedirect);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), request, isForMainFrame, hasGesture, isRedirect};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidNavigationAction{" + "request=" + request + ", " + "isForMainFrame=" + isForMainFrame + ", " + "hasGesture=" + hasGesture + ", " + "isRedirect=" + isRedirect + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable AndroidURLRequest request;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setRequest(@NonNull AndroidURLRequest setterArg) {
+        this.request = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean isForMainFrame;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIsForMainFrame(@NonNull Boolean setterArg) {
+        this.isForMainFrame = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean hasGesture;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHasGesture(@NonNull Boolean setterArg) {
+        this.hasGesture = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean isRedirect;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIsRedirect(@NonNull Boolean setterArg) {
+        this.isRedirect = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidNavigationAction build() {
+        AndroidNavigationAction pigeonReturn = new AndroidNavigationAction();
+        pigeonReturn.setRequest(request);
+        pigeonReturn.setIsForMainFrame(isForMainFrame);
+        pigeonReturn.setHasGesture(hasGesture);
+        pigeonReturn.setIsRedirect(isRedirect);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(4);
+      toListResult.add(request);
+      toListResult.add(isForMainFrame);
+      toListResult.add(hasGesture);
+      toListResult.add(isRedirect);
+      return toListResult;
+    }
+
+    static @NonNull AndroidNavigationAction fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidNavigationAction pigeonResult = new AndroidNavigationAction();
+      Object request = pigeonVar_list.get(0);
+      pigeonResult.setRequest((AndroidURLRequest) request);
+      Object isForMainFrame = pigeonVar_list.get(1);
+      pigeonResult.setIsForMainFrame((Boolean) isForMainFrame);
+      Object hasGesture = pigeonVar_list.get(2);
+      pigeonResult.setHasGesture((Boolean) hasGesture);
+      Object isRedirect = pigeonVar_list.get(3);
+      pigeonResult.setIsRedirect((Boolean) isRedirect);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The `CreateWindowAction` of `onCreateWindow` (a [AndroidNavigationAction]
+   * with the new window). `windowFeatures` was always null on Android.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidCreateWindowAction {
+    private @NonNull AndroidURLRequest request;
+
+    public @NonNull AndroidURLRequest getRequest() {
+      return request;
+    }
+
+    public void setRequest(@NonNull AndroidURLRequest setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"request\" is null.");
+      }
+      this.request = setterArg;
+    }
+
+    private @NonNull Boolean isForMainFrame;
+
+    public @NonNull Boolean getIsForMainFrame() {
+      return isForMainFrame;
+    }
+
+    public void setIsForMainFrame(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"isForMainFrame\" is null.");
+      }
+      this.isForMainFrame = setterArg;
+    }
+
+    private @NonNull Boolean hasGesture;
+
+    public @NonNull Boolean getHasGesture() {
+      return hasGesture;
+    }
+
+    public void setHasGesture(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"hasGesture\" is null.");
+      }
+      this.hasGesture = setterArg;
+    }
+
+    private @NonNull Boolean isRedirect;
+
+    public @NonNull Boolean getIsRedirect() {
+      return isRedirect;
+    }
+
+    public void setIsRedirect(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"isRedirect\" is null.");
+      }
+      this.isRedirect = setterArg;
+    }
+
+    private @NonNull Long windowId;
+
+    public @NonNull Long getWindowId() {
+      return windowId;
+    }
+
+    public void setWindowId(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"windowId\" is null.");
+      }
+      this.windowId = setterArg;
+    }
+
+    private @NonNull Boolean isDialog;
+
+    public @NonNull Boolean getIsDialog() {
+      return isDialog;
+    }
+
+    public void setIsDialog(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"isDialog\" is null.");
+      }
+      this.isDialog = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidCreateWindowAction() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidCreateWindowAction that = (AndroidCreateWindowAction) o;
+      return pigeonDeepEquals(request, that.request) && pigeonDeepEquals(isForMainFrame, that.isForMainFrame) && pigeonDeepEquals(hasGesture, that.hasGesture) && pigeonDeepEquals(isRedirect, that.isRedirect) && pigeonDeepEquals(windowId, that.windowId) && pigeonDeepEquals(isDialog, that.isDialog);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), request, isForMainFrame, hasGesture, isRedirect, windowId, isDialog};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidCreateWindowAction{" + "request=" + request + ", " + "isForMainFrame=" + isForMainFrame + ", " + "hasGesture=" + hasGesture + ", " + "isRedirect=" + isRedirect + ", " + "windowId=" + windowId + ", " + "isDialog=" + isDialog + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable AndroidURLRequest request;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setRequest(@NonNull AndroidURLRequest setterArg) {
+        this.request = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean isForMainFrame;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIsForMainFrame(@NonNull Boolean setterArg) {
+        this.isForMainFrame = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean hasGesture;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHasGesture(@NonNull Boolean setterArg) {
+        this.hasGesture = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean isRedirect;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIsRedirect(@NonNull Boolean setterArg) {
+        this.isRedirect = setterArg;
+        return this;
+      }
+
+      private @Nullable Long windowId;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setWindowId(@NonNull Long setterArg) {
+        this.windowId = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean isDialog;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIsDialog(@NonNull Boolean setterArg) {
+        this.isDialog = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidCreateWindowAction build() {
+        AndroidCreateWindowAction pigeonReturn = new AndroidCreateWindowAction();
+        pigeonReturn.setRequest(request);
+        pigeonReturn.setIsForMainFrame(isForMainFrame);
+        pigeonReturn.setHasGesture(hasGesture);
+        pigeonReturn.setIsRedirect(isRedirect);
+        pigeonReturn.setWindowId(windowId);
+        pigeonReturn.setIsDialog(isDialog);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(6);
+      toListResult.add(request);
+      toListResult.add(isForMainFrame);
+      toListResult.add(hasGesture);
+      toListResult.add(isRedirect);
+      toListResult.add(windowId);
+      toListResult.add(isDialog);
+      return toListResult;
+    }
+
+    static @NonNull AndroidCreateWindowAction fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidCreateWindowAction pigeonResult = new AndroidCreateWindowAction();
+      Object request = pigeonVar_list.get(0);
+      pigeonResult.setRequest((AndroidURLRequest) request);
+      Object isForMainFrame = pigeonVar_list.get(1);
+      pigeonResult.setIsForMainFrame((Boolean) isForMainFrame);
+      Object hasGesture = pigeonVar_list.get(2);
+      pigeonResult.setHasGesture((Boolean) hasGesture);
+      Object isRedirect = pigeonVar_list.get(3);
+      pigeonResult.setIsRedirect((Boolean) isRedirect);
+      Object windowId = pigeonVar_list.get(4);
+      pigeonResult.setWindowId((Long) windowId);
+      Object isDialog = pigeonVar_list.get(5);
+      pigeonResult.setIsDialog((Boolean) isDialog);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The `SslError` of a protection space: the native error code (null when
+   * negative) and its message.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidSslError {
+    private @Nullable Long code;
+
+    public @Nullable Long getCode() {
+      return code;
+    }
+
+    public void setCode(@Nullable Long setterArg) {
+      this.code = setterArg;
+    }
+
+    private @Nullable String message;
+
+    public @Nullable String getMessage() {
+      return message;
+    }
+
+    public void setMessage(@Nullable String setterArg) {
+      this.message = setterArg;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidSslError that = (AndroidSslError) o;
+      return pigeonDeepEquals(code, that.code) && pigeonDeepEquals(message, that.message);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), code, message};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidSslError{" + "code=" + code + ", " + "message=" + message + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Long code;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCode(@Nullable Long setterArg) {
+        this.code = setterArg;
+        return this;
+      }
+
+      private @Nullable String message;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setMessage(@Nullable String setterArg) {
+        this.message = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidSslError build() {
+        AndroidSslError pigeonReturn = new AndroidSslError();
+        pigeonReturn.setCode(code);
+        pigeonReturn.setMessage(message);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(code);
+      toListResult.add(message);
+      return toListResult;
+    }
+
+    static @NonNull AndroidSslError fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidSslError pigeonResult = new AndroidSslError();
+      Object code = pigeonVar_list.get(0);
+      pigeonResult.setCode((Long) code);
+      Object message = pigeonVar_list.get(1);
+      pigeonResult.setMessage((String) message);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The `URLProtectionSpace` of an authentication challenge. The iOS only fields
+   * were always null on Android and are not sent.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidURLProtectionSpace {
+    private @Nullable String host;
+
+    public @Nullable String getHost() {
+      return host;
+    }
+
+    public void setHost(@Nullable String setterArg) {
+      this.host = setterArg;
+    }
+
+    private @Nullable String protocol;
+
+    public @Nullable String getProtocol() {
+      return protocol;
+    }
+
+    public void setProtocol(@Nullable String setterArg) {
+      this.protocol = setterArg;
+    }
+
+    private @Nullable String realm;
+
+    public @Nullable String getRealm() {
+      return realm;
+    }
+
+    public void setRealm(@Nullable String setterArg) {
+      this.realm = setterArg;
+    }
+
+    private @Nullable Long port;
+
+    public @Nullable Long getPort() {
+      return port;
+    }
+
+    public void setPort(@Nullable Long setterArg) {
+      this.port = setterArg;
+    }
+
+    private @Nullable AndroidSslCertificate sslCertificate;
+
+    public @Nullable AndroidSslCertificate getSslCertificate() {
+      return sslCertificate;
+    }
+
+    public void setSslCertificate(@Nullable AndroidSslCertificate setterArg) {
+      this.sslCertificate = setterArg;
+    }
+
+    private @Nullable AndroidSslError sslError;
+
+    public @Nullable AndroidSslError getSslError() {
+      return sslError;
+    }
+
+    public void setSslError(@Nullable AndroidSslError setterArg) {
+      this.sslError = setterArg;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidURLProtectionSpace that = (AndroidURLProtectionSpace) o;
+      return pigeonDeepEquals(host, that.host) && pigeonDeepEquals(protocol, that.protocol) && pigeonDeepEquals(realm, that.realm) && pigeonDeepEquals(port, that.port) && pigeonDeepEquals(sslCertificate, that.sslCertificate) && pigeonDeepEquals(sslError, that.sslError);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), host, protocol, realm, port, sslCertificate, sslError};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidURLProtectionSpace{" + "host=" + host + ", " + "protocol=" + protocol + ", " + "realm=" + realm + ", " + "port=" + port + ", " + "sslCertificate=" + sslCertificate + ", " + "sslError=" + sslError + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String host;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHost(@Nullable String setterArg) {
+        this.host = setterArg;
+        return this;
+      }
+
+      private @Nullable String protocol;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setProtocol(@Nullable String setterArg) {
+        this.protocol = setterArg;
+        return this;
+      }
+
+      private @Nullable String realm;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setRealm(@Nullable String setterArg) {
+        this.realm = setterArg;
+        return this;
+      }
+
+      private @Nullable Long port;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setPort(@Nullable Long setterArg) {
+        this.port = setterArg;
+        return this;
+      }
+
+      private @Nullable AndroidSslCertificate sslCertificate;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setSslCertificate(@Nullable AndroidSslCertificate setterArg) {
+        this.sslCertificate = setterArg;
+        return this;
+      }
+
+      private @Nullable AndroidSslError sslError;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setSslError(@Nullable AndroidSslError setterArg) {
+        this.sslError = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidURLProtectionSpace build() {
+        AndroidURLProtectionSpace pigeonReturn = new AndroidURLProtectionSpace();
+        pigeonReturn.setHost(host);
+        pigeonReturn.setProtocol(protocol);
+        pigeonReturn.setRealm(realm);
+        pigeonReturn.setPort(port);
+        pigeonReturn.setSslCertificate(sslCertificate);
+        pigeonReturn.setSslError(sslError);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(6);
+      toListResult.add(host);
+      toListResult.add(protocol);
+      toListResult.add(realm);
+      toListResult.add(port);
+      toListResult.add(sslCertificate);
+      toListResult.add(sslError);
+      return toListResult;
+    }
+
+    static @NonNull AndroidURLProtectionSpace fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidURLProtectionSpace pigeonResult = new AndroidURLProtectionSpace();
+      Object host = pigeonVar_list.get(0);
+      pigeonResult.setHost((String) host);
+      Object protocol = pigeonVar_list.get(1);
+      pigeonResult.setProtocol((String) protocol);
+      Object realm = pigeonVar_list.get(2);
+      pigeonResult.setRealm((String) realm);
+      Object port = pigeonVar_list.get(3);
+      pigeonResult.setPort((Long) port);
+      Object sslCertificate = pigeonVar_list.get(4);
+      pigeonResult.setSslCertificate((AndroidSslCertificate) sslCertificate);
+      Object sslError = pigeonVar_list.get(5);
+      pigeonResult.setSslError((AndroidSslError) sslError);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The proposed `URLCredential` of an HTTP authentication challenge.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidURLCredential {
+    private @Nullable String username;
+
+    public @Nullable String getUsername() {
+      return username;
+    }
+
+    public void setUsername(@Nullable String setterArg) {
+      this.username = setterArg;
+    }
+
+    private @Nullable String password;
+
+    public @Nullable String getPassword() {
+      return password;
+    }
+
+    public void setPassword(@Nullable String setterArg) {
+      this.password = setterArg;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidURLCredential that = (AndroidURLCredential) o;
+      return pigeonDeepEquals(username, that.username) && pigeonDeepEquals(password, that.password);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), username, password};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidURLCredential{" + "username=" + username + ", " + "password=" + password + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String username;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setUsername(@Nullable String setterArg) {
+        this.username = setterArg;
+        return this;
+      }
+
+      private @Nullable String password;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setPassword(@Nullable String setterArg) {
+        this.password = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidURLCredential build() {
+        AndroidURLCredential pigeonReturn = new AndroidURLCredential();
+        pigeonReturn.setUsername(username);
+        pigeonReturn.setPassword(password);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(username);
+      toListResult.add(password);
+      return toListResult;
+    }
+
+    static @NonNull AndroidURLCredential fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidURLCredential pigeonResult = new AndroidURLCredential();
+      Object username = pigeonVar_list.get(0);
+      pigeonResult.setUsername((String) username);
+      Object password = pigeonVar_list.get(1);
+      pigeonResult.setPassword((String) password);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The challenge of `onReceivedHttpAuthRequest`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidHttpAuthenticationChallenge {
+    private @NonNull AndroidURLProtectionSpace protectionSpace;
+
+    public @NonNull AndroidURLProtectionSpace getProtectionSpace() {
+      return protectionSpace;
+    }
+
+    public void setProtectionSpace(@NonNull AndroidURLProtectionSpace setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"protectionSpace\" is null.");
+      }
+      this.protectionSpace = setterArg;
+    }
+
+    private @NonNull Long previousFailureCount;
+
+    public @NonNull Long getPreviousFailureCount() {
+      return previousFailureCount;
+    }
+
+    public void setPreviousFailureCount(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"previousFailureCount\" is null.");
+      }
+      this.previousFailureCount = setterArg;
+    }
+
+    private @Nullable AndroidURLCredential proposedCredential;
+
+    public @Nullable AndroidURLCredential getProposedCredential() {
+      return proposedCredential;
+    }
+
+    public void setProposedCredential(@Nullable AndroidURLCredential setterArg) {
+      this.proposedCredential = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidHttpAuthenticationChallenge() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidHttpAuthenticationChallenge that = (AndroidHttpAuthenticationChallenge) o;
+      return pigeonDeepEquals(protectionSpace, that.protectionSpace) && pigeonDeepEquals(previousFailureCount, that.previousFailureCount) && pigeonDeepEquals(proposedCredential, that.proposedCredential);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), protectionSpace, previousFailureCount, proposedCredential};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidHttpAuthenticationChallenge{" + "protectionSpace=" + protectionSpace + ", " + "previousFailureCount=" + previousFailureCount + ", " + "proposedCredential=" + proposedCredential + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable AndroidURLProtectionSpace protectionSpace;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setProtectionSpace(@NonNull AndroidURLProtectionSpace setterArg) {
+        this.protectionSpace = setterArg;
+        return this;
+      }
+
+      private @Nullable Long previousFailureCount;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setPreviousFailureCount(@NonNull Long setterArg) {
+        this.previousFailureCount = setterArg;
+        return this;
+      }
+
+      private @Nullable AndroidURLCredential proposedCredential;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setProposedCredential(@Nullable AndroidURLCredential setterArg) {
+        this.proposedCredential = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidHttpAuthenticationChallenge build() {
+        AndroidHttpAuthenticationChallenge pigeonReturn = new AndroidHttpAuthenticationChallenge();
+        pigeonReturn.setProtectionSpace(protectionSpace);
+        pigeonReturn.setPreviousFailureCount(previousFailureCount);
+        pigeonReturn.setProposedCredential(proposedCredential);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(3);
+      toListResult.add(protectionSpace);
+      toListResult.add(previousFailureCount);
+      toListResult.add(proposedCredential);
+      return toListResult;
+    }
+
+    static @NonNull AndroidHttpAuthenticationChallenge fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidHttpAuthenticationChallenge pigeonResult = new AndroidHttpAuthenticationChallenge();
+      Object protectionSpace = pigeonVar_list.get(0);
+      pigeonResult.setProtectionSpace((AndroidURLProtectionSpace) protectionSpace);
+      Object previousFailureCount = pigeonVar_list.get(1);
+      pigeonResult.setPreviousFailureCount((Long) previousFailureCount);
+      Object proposedCredential = pigeonVar_list.get(2);
+      pigeonResult.setProposedCredential((AndroidURLCredential) proposedCredential);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The challenge of `onReceivedServerTrustAuthRequest`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidServerTrustChallenge {
+    private @NonNull AndroidURLProtectionSpace protectionSpace;
+
+    public @NonNull AndroidURLProtectionSpace getProtectionSpace() {
+      return protectionSpace;
+    }
+
+    public void setProtectionSpace(@NonNull AndroidURLProtectionSpace setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"protectionSpace\" is null.");
+      }
+      this.protectionSpace = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidServerTrustChallenge() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidServerTrustChallenge that = (AndroidServerTrustChallenge) o;
+      return pigeonDeepEquals(protectionSpace, that.protectionSpace);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), protectionSpace};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidServerTrustChallenge{" + "protectionSpace=" + protectionSpace + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable AndroidURLProtectionSpace protectionSpace;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setProtectionSpace(@NonNull AndroidURLProtectionSpace setterArg) {
+        this.protectionSpace = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidServerTrustChallenge build() {
+        AndroidServerTrustChallenge pigeonReturn = new AndroidServerTrustChallenge();
+        pigeonReturn.setProtectionSpace(protectionSpace);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(1);
+      toListResult.add(protectionSpace);
+      return toListResult;
+    }
+
+    static @NonNull AndroidServerTrustChallenge fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidServerTrustChallenge pigeonResult = new AndroidServerTrustChallenge();
+      Object protectionSpace = pigeonVar_list.get(0);
+      pigeonResult.setProtectionSpace((AndroidURLProtectionSpace) protectionSpace);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The challenge of `onReceivedClientCertRequest`: [principals] are the names
+   * of the acceptable certificate issuers.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidClientCertChallenge {
+    private @NonNull AndroidURLProtectionSpace protectionSpace;
+
+    public @NonNull AndroidURLProtectionSpace getProtectionSpace() {
+      return protectionSpace;
+    }
+
+    public void setProtectionSpace(@NonNull AndroidURLProtectionSpace setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"protectionSpace\" is null.");
+      }
+      this.protectionSpace = setterArg;
+    }
+
+    private @Nullable List<String> principals;
+
+    public @Nullable List<String> getPrincipals() {
+      return principals;
+    }
+
+    public void setPrincipals(@Nullable List<String> setterArg) {
+      this.principals = setterArg;
+    }
+
+    private @Nullable List<String> keyTypes;
+
+    public @Nullable List<String> getKeyTypes() {
+      return keyTypes;
+    }
+
+    public void setKeyTypes(@Nullable List<String> setterArg) {
+      this.keyTypes = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidClientCertChallenge() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidClientCertChallenge that = (AndroidClientCertChallenge) o;
+      return pigeonDeepEquals(protectionSpace, that.protectionSpace) && pigeonDeepEquals(principals, that.principals) && pigeonDeepEquals(keyTypes, that.keyTypes);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), protectionSpace, principals, keyTypes};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidClientCertChallenge{" + "protectionSpace=" + protectionSpace + ", " + "principals=" + principals + ", " + "keyTypes=" + keyTypes + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable AndroidURLProtectionSpace protectionSpace;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setProtectionSpace(@NonNull AndroidURLProtectionSpace setterArg) {
+        this.protectionSpace = setterArg;
+        return this;
+      }
+
+      private @Nullable List<String> principals;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setPrincipals(@Nullable List<String> setterArg) {
+        this.principals = setterArg;
+        return this;
+      }
+
+      private @Nullable List<String> keyTypes;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setKeyTypes(@Nullable List<String> setterArg) {
+        this.keyTypes = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidClientCertChallenge build() {
+        AndroidClientCertChallenge pigeonReturn = new AndroidClientCertChallenge();
+        pigeonReturn.setProtectionSpace(protectionSpace);
+        pigeonReturn.setPrincipals(principals);
+        pigeonReturn.setKeyTypes(keyTypes);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(3);
+      toListResult.add(protectionSpace);
+      toListResult.add(principals);
+      toListResult.add(keyTypes);
+      return toListResult;
+    }
+
+    static @NonNull AndroidClientCertChallenge fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidClientCertChallenge pigeonResult = new AndroidClientCertChallenge();
+      Object protectionSpace = pigeonVar_list.get(0);
+      pigeonResult.setProtectionSpace((AndroidURLProtectionSpace) protectionSpace);
+      Object principals = pigeonVar_list.get(1);
+      pigeonResult.setPrincipals((List<String>) principals);
+      Object keyTypes = pigeonVar_list.get(2);
+      pigeonResult.setKeyTypes((List<String>) keyTypes);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The `ShowFileChooserRequest` of `onShowFileChooser`. [mode] is the native
+   * value of `ShowFileChooserRequestMode`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidShowFileChooserRequest {
+    private @NonNull Long mode;
+
+    public @NonNull Long getMode() {
+      return mode;
+    }
+
+    public void setMode(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"mode\" is null.");
+      }
+      this.mode = setterArg;
+    }
+
+    private @NonNull List<String> acceptTypes;
+
+    public @NonNull List<String> getAcceptTypes() {
+      return acceptTypes;
+    }
+
+    public void setAcceptTypes(@NonNull List<String> setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"acceptTypes\" is null.");
+      }
+      this.acceptTypes = setterArg;
+    }
+
+    private @NonNull Boolean isCaptureEnabled;
+
+    public @NonNull Boolean getIsCaptureEnabled() {
+      return isCaptureEnabled;
+    }
+
+    public void setIsCaptureEnabled(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"isCaptureEnabled\" is null.");
+      }
+      this.isCaptureEnabled = setterArg;
+    }
+
+    private @Nullable String title;
+
+    public @Nullable String getTitle() {
+      return title;
+    }
+
+    public void setTitle(@Nullable String setterArg) {
+      this.title = setterArg;
+    }
+
+    private @Nullable String filenameHint;
+
+    public @Nullable String getFilenameHint() {
+      return filenameHint;
+    }
+
+    public void setFilenameHint(@Nullable String setterArg) {
+      this.filenameHint = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidShowFileChooserRequest() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidShowFileChooserRequest that = (AndroidShowFileChooserRequest) o;
+      return pigeonDeepEquals(mode, that.mode) && pigeonDeepEquals(acceptTypes, that.acceptTypes) && pigeonDeepEquals(isCaptureEnabled, that.isCaptureEnabled) && pigeonDeepEquals(title, that.title) && pigeonDeepEquals(filenameHint, that.filenameHint);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), mode, acceptTypes, isCaptureEnabled, title, filenameHint};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidShowFileChooserRequest{" + "mode=" + mode + ", " + "acceptTypes=" + acceptTypes + ", " + "isCaptureEnabled=" + isCaptureEnabled + ", " + "title=" + title + ", " + "filenameHint=" + filenameHint + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Long mode;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setMode(@NonNull Long setterArg) {
+        this.mode = setterArg;
+        return this;
+      }
+
+      private @Nullable List<String> acceptTypes;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAcceptTypes(@NonNull List<String> setterArg) {
+        this.acceptTypes = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean isCaptureEnabled;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIsCaptureEnabled(@NonNull Boolean setterArg) {
+        this.isCaptureEnabled = setterArg;
+        return this;
+      }
+
+      private @Nullable String title;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setTitle(@Nullable String setterArg) {
+        this.title = setterArg;
+        return this;
+      }
+
+      private @Nullable String filenameHint;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setFilenameHint(@Nullable String setterArg) {
+        this.filenameHint = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidShowFileChooserRequest build() {
+        AndroidShowFileChooserRequest pigeonReturn = new AndroidShowFileChooserRequest();
+        pigeonReturn.setMode(mode);
+        pigeonReturn.setAcceptTypes(acceptTypes);
+        pigeonReturn.setIsCaptureEnabled(isCaptureEnabled);
+        pigeonReturn.setTitle(title);
+        pigeonReturn.setFilenameHint(filenameHint);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(5);
+      toListResult.add(mode);
+      toListResult.add(acceptTypes);
+      toListResult.add(isCaptureEnabled);
+      toListResult.add(title);
+      toListResult.add(filenameHint);
+      return toListResult;
+    }
+
+    static @NonNull AndroidShowFileChooserRequest fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidShowFileChooserRequest pigeonResult = new AndroidShowFileChooserRequest();
+      Object mode = pigeonVar_list.get(0);
+      pigeonResult.setMode((Long) mode);
+      Object acceptTypes = pigeonVar_list.get(1);
+      pigeonResult.setAcceptTypes((List<String>) acceptTypes);
+      Object isCaptureEnabled = pigeonVar_list.get(2);
+      pigeonResult.setIsCaptureEnabled((Boolean) isCaptureEnabled);
+      Object title = pigeonVar_list.get(3);
+      pigeonResult.setTitle((String) title);
+      Object filenameHint = pigeonVar_list.get(4);
+      pigeonResult.setFilenameHint((String) filenameHint);
+      return pigeonResult;
+    }
+  }
+
+  /**
    * The reply of `onLoadResourceWithCustomScheme`.
    *
    * Generated class from Pigeon that represents data sent in messages.
@@ -2463,6 +4229,2352 @@ public class InAppWebViewApi {
     }
   }
 
+  /**
+   * The `name` of a `ContentWorld`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidContentWorld {
+    private @NonNull String name;
+
+    public @NonNull String getName() {
+      return name;
+    }
+
+    public void setName(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"name\" is null.");
+      }
+      this.name = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidContentWorld() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidContentWorld that = (AndroidContentWorld) o;
+      return pigeonDeepEquals(name, that.name);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), name};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidContentWorld{" + "name=" + name + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String name;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setName(@NonNull String setterArg) {
+        this.name = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidContentWorld build() {
+        AndroidContentWorld pigeonReturn = new AndroidContentWorld();
+        pigeonReturn.setName(name);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(1);
+      toListResult.add(name);
+      return toListResult;
+    }
+
+    static @NonNull AndroidContentWorld fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidContentWorld pigeonResult = new AndroidContentWorld();
+      Object name = pigeonVar_list.get(0);
+      pigeonResult.setName((String) name);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * A `UserScript`. [injectionTime] is the native value of
+   * `UserScriptInjectionTime`. `iosForMainFrameOnly` is not sent: only
+   * [forMainFrameOnly] is read.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidUserScript {
+    private @Nullable String groupName;
+
+    public @Nullable String getGroupName() {
+      return groupName;
+    }
+
+    public void setGroupName(@Nullable String setterArg) {
+      this.groupName = setterArg;
+    }
+
+    private @NonNull String source;
+
+    public @NonNull String getSource() {
+      return source;
+    }
+
+    public void setSource(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"source\" is null.");
+      }
+      this.source = setterArg;
+    }
+
+    private @NonNull Long injectionTime;
+
+    public @NonNull Long getInjectionTime() {
+      return injectionTime;
+    }
+
+    public void setInjectionTime(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"injectionTime\" is null.");
+      }
+      this.injectionTime = setterArg;
+    }
+
+    private @NonNull AndroidContentWorld contentWorld;
+
+    public @NonNull AndroidContentWorld getContentWorld() {
+      return contentWorld;
+    }
+
+    public void setContentWorld(@NonNull AndroidContentWorld setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"contentWorld\" is null.");
+      }
+      this.contentWorld = setterArg;
+    }
+
+    private @NonNull List<String> allowedOriginRules;
+
+    public @NonNull List<String> getAllowedOriginRules() {
+      return allowedOriginRules;
+    }
+
+    public void setAllowedOriginRules(@NonNull List<String> setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"allowedOriginRules\" is null.");
+      }
+      this.allowedOriginRules = setterArg;
+    }
+
+    private @NonNull Boolean forMainFrameOnly;
+
+    public @NonNull Boolean getForMainFrameOnly() {
+      return forMainFrameOnly;
+    }
+
+    public void setForMainFrameOnly(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"forMainFrameOnly\" is null.");
+      }
+      this.forMainFrameOnly = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidUserScript() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidUserScript that = (AndroidUserScript) o;
+      return pigeonDeepEquals(groupName, that.groupName) && pigeonDeepEquals(source, that.source) && pigeonDeepEquals(injectionTime, that.injectionTime) && pigeonDeepEquals(contentWorld, that.contentWorld) && pigeonDeepEquals(allowedOriginRules, that.allowedOriginRules) && pigeonDeepEquals(forMainFrameOnly, that.forMainFrameOnly);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), groupName, source, injectionTime, contentWorld, allowedOriginRules, forMainFrameOnly};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidUserScript{" + "groupName=" + groupName + ", " + "source=" + source + ", " + "injectionTime=" + injectionTime + ", " + "contentWorld=" + contentWorld + ", " + "allowedOriginRules=" + allowedOriginRules + ", " + "forMainFrameOnly=" + forMainFrameOnly + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String groupName;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setGroupName(@Nullable String setterArg) {
+        this.groupName = setterArg;
+        return this;
+      }
+
+      private @Nullable String source;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setSource(@NonNull String setterArg) {
+        this.source = setterArg;
+        return this;
+      }
+
+      private @Nullable Long injectionTime;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setInjectionTime(@NonNull Long setterArg) {
+        this.injectionTime = setterArg;
+        return this;
+      }
+
+      private @Nullable AndroidContentWorld contentWorld;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setContentWorld(@NonNull AndroidContentWorld setterArg) {
+        this.contentWorld = setterArg;
+        return this;
+      }
+
+      private @Nullable List<String> allowedOriginRules;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAllowedOriginRules(@NonNull List<String> setterArg) {
+        this.allowedOriginRules = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean forMainFrameOnly;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setForMainFrameOnly(@NonNull Boolean setterArg) {
+        this.forMainFrameOnly = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidUserScript build() {
+        AndroidUserScript pigeonReturn = new AndroidUserScript();
+        pigeonReturn.setGroupName(groupName);
+        pigeonReturn.setSource(source);
+        pigeonReturn.setInjectionTime(injectionTime);
+        pigeonReturn.setContentWorld(contentWorld);
+        pigeonReturn.setAllowedOriginRules(allowedOriginRules);
+        pigeonReturn.setForMainFrameOnly(forMainFrameOnly);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(6);
+      toListResult.add(groupName);
+      toListResult.add(source);
+      toListResult.add(injectionTime);
+      toListResult.add(contentWorld);
+      toListResult.add(allowedOriginRules);
+      toListResult.add(forMainFrameOnly);
+      return toListResult;
+    }
+
+    static @NonNull AndroidUserScript fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidUserScript pigeonResult = new AndroidUserScript();
+      Object groupName = pigeonVar_list.get(0);
+      pigeonResult.setGroupName((String) groupName);
+      Object source = pigeonVar_list.get(1);
+      pigeonResult.setSource((String) source);
+      Object injectionTime = pigeonVar_list.get(2);
+      pigeonResult.setInjectionTime((Long) injectionTime);
+      Object contentWorld = pigeonVar_list.get(3);
+      pigeonResult.setContentWorld((AndroidContentWorld) contentWorld);
+      Object allowedOriginRules = pigeonVar_list.get(4);
+      pigeonResult.setAllowedOriginRules((List<String>) allowedOriginRules);
+      Object forMainFrameOnly = pigeonVar_list.get(5);
+      pigeonResult.setForMainFrameOnly((Boolean) forMainFrameOnly);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The attributes of the `<script>` tag created by
+   * `injectJavascriptFileFromUrl`. [crossOrigin] and [referrerPolicy] are the
+   * native (string) values of `CrossOrigin` and `ReferrerPolicy`. `onLoad` and
+   * `onError` stay in Dart.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidScriptHtmlTagAttributes {
+    private @Nullable Boolean async;
+
+    public @Nullable Boolean getAsync() {
+      return async;
+    }
+
+    public void setAsync(@Nullable Boolean setterArg) {
+      this.async = setterArg;
+    }
+
+    private @Nullable String crossOrigin;
+
+    public @Nullable String getCrossOrigin() {
+      return crossOrigin;
+    }
+
+    public void setCrossOrigin(@Nullable String setterArg) {
+      this.crossOrigin = setterArg;
+    }
+
+    private @Nullable Boolean defer;
+
+    public @Nullable Boolean getDefer() {
+      return defer;
+    }
+
+    public void setDefer(@Nullable Boolean setterArg) {
+      this.defer = setterArg;
+    }
+
+    private @Nullable String id;
+
+    public @Nullable String getId() {
+      return id;
+    }
+
+    public void setId(@Nullable String setterArg) {
+      this.id = setterArg;
+    }
+
+    private @Nullable String integrity;
+
+    public @Nullable String getIntegrity() {
+      return integrity;
+    }
+
+    public void setIntegrity(@Nullable String setterArg) {
+      this.integrity = setterArg;
+    }
+
+    private @Nullable Boolean noModule;
+
+    public @Nullable Boolean getNoModule() {
+      return noModule;
+    }
+
+    public void setNoModule(@Nullable Boolean setterArg) {
+      this.noModule = setterArg;
+    }
+
+    private @Nullable String nonce;
+
+    public @Nullable String getNonce() {
+      return nonce;
+    }
+
+    public void setNonce(@Nullable String setterArg) {
+      this.nonce = setterArg;
+    }
+
+    private @Nullable String referrerPolicy;
+
+    public @Nullable String getReferrerPolicy() {
+      return referrerPolicy;
+    }
+
+    public void setReferrerPolicy(@Nullable String setterArg) {
+      this.referrerPolicy = setterArg;
+    }
+
+    private @NonNull String type;
+
+    public @NonNull String getType() {
+      return type;
+    }
+
+    public void setType(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"type\" is null.");
+      }
+      this.type = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidScriptHtmlTagAttributes() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidScriptHtmlTagAttributes that = (AndroidScriptHtmlTagAttributes) o;
+      return pigeonDeepEquals(async, that.async) && pigeonDeepEquals(crossOrigin, that.crossOrigin) && pigeonDeepEquals(defer, that.defer) && pigeonDeepEquals(id, that.id) && pigeonDeepEquals(integrity, that.integrity) && pigeonDeepEquals(noModule, that.noModule) && pigeonDeepEquals(nonce, that.nonce) && pigeonDeepEquals(referrerPolicy, that.referrerPolicy) && pigeonDeepEquals(type, that.type);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), async, crossOrigin, defer, id, integrity, noModule, nonce, referrerPolicy, type};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidScriptHtmlTagAttributes{" + "async=" + async + ", " + "crossOrigin=" + crossOrigin + ", " + "defer=" + defer + ", " + "id=" + id + ", " + "integrity=" + integrity + ", " + "noModule=" + noModule + ", " + "nonce=" + nonce + ", " + "referrerPolicy=" + referrerPolicy + ", " + "type=" + type + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Boolean async;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAsync(@Nullable Boolean setterArg) {
+        this.async = setterArg;
+        return this;
+      }
+
+      private @Nullable String crossOrigin;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCrossOrigin(@Nullable String setterArg) {
+        this.crossOrigin = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean defer;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setDefer(@Nullable Boolean setterArg) {
+        this.defer = setterArg;
+        return this;
+      }
+
+      private @Nullable String id;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setId(@Nullable String setterArg) {
+        this.id = setterArg;
+        return this;
+      }
+
+      private @Nullable String integrity;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIntegrity(@Nullable String setterArg) {
+        this.integrity = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean noModule;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setNoModule(@Nullable Boolean setterArg) {
+        this.noModule = setterArg;
+        return this;
+      }
+
+      private @Nullable String nonce;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setNonce(@Nullable String setterArg) {
+        this.nonce = setterArg;
+        return this;
+      }
+
+      private @Nullable String referrerPolicy;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setReferrerPolicy(@Nullable String setterArg) {
+        this.referrerPolicy = setterArg;
+        return this;
+      }
+
+      private @Nullable String type;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setType(@NonNull String setterArg) {
+        this.type = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidScriptHtmlTagAttributes build() {
+        AndroidScriptHtmlTagAttributes pigeonReturn = new AndroidScriptHtmlTagAttributes();
+        pigeonReturn.setAsync(async);
+        pigeonReturn.setCrossOrigin(crossOrigin);
+        pigeonReturn.setDefer(defer);
+        pigeonReturn.setId(id);
+        pigeonReturn.setIntegrity(integrity);
+        pigeonReturn.setNoModule(noModule);
+        pigeonReturn.setNonce(nonce);
+        pigeonReturn.setReferrerPolicy(referrerPolicy);
+        pigeonReturn.setType(type);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(9);
+      toListResult.add(async);
+      toListResult.add(crossOrigin);
+      toListResult.add(defer);
+      toListResult.add(id);
+      toListResult.add(integrity);
+      toListResult.add(noModule);
+      toListResult.add(nonce);
+      toListResult.add(referrerPolicy);
+      toListResult.add(type);
+      return toListResult;
+    }
+
+    static @NonNull AndroidScriptHtmlTagAttributes fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidScriptHtmlTagAttributes pigeonResult = new AndroidScriptHtmlTagAttributes();
+      Object async = pigeonVar_list.get(0);
+      pigeonResult.setAsync((Boolean) async);
+      Object crossOrigin = pigeonVar_list.get(1);
+      pigeonResult.setCrossOrigin((String) crossOrigin);
+      Object defer = pigeonVar_list.get(2);
+      pigeonResult.setDefer((Boolean) defer);
+      Object id = pigeonVar_list.get(3);
+      pigeonResult.setId((String) id);
+      Object integrity = pigeonVar_list.get(4);
+      pigeonResult.setIntegrity((String) integrity);
+      Object noModule = pigeonVar_list.get(5);
+      pigeonResult.setNoModule((Boolean) noModule);
+      Object nonce = pigeonVar_list.get(6);
+      pigeonResult.setNonce((String) nonce);
+      Object referrerPolicy = pigeonVar_list.get(7);
+      pigeonResult.setReferrerPolicy((String) referrerPolicy);
+      Object type = pigeonVar_list.get(8);
+      pigeonResult.setType((String) type);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The attributes of the `<link>` tag created by `injectCSSFileFromUrl`.
+   * [crossOrigin] and [referrerPolicy] are the native (string) values of
+   * `CrossOrigin` and `ReferrerPolicy`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidCSSLinkHtmlTagAttributes {
+    private @Nullable Boolean alternate;
+
+    public @Nullable Boolean getAlternate() {
+      return alternate;
+    }
+
+    public void setAlternate(@Nullable Boolean setterArg) {
+      this.alternate = setterArg;
+    }
+
+    private @Nullable String crossOrigin;
+
+    public @Nullable String getCrossOrigin() {
+      return crossOrigin;
+    }
+
+    public void setCrossOrigin(@Nullable String setterArg) {
+      this.crossOrigin = setterArg;
+    }
+
+    private @Nullable Boolean disabled;
+
+    public @Nullable Boolean getDisabled() {
+      return disabled;
+    }
+
+    public void setDisabled(@Nullable Boolean setterArg) {
+      this.disabled = setterArg;
+    }
+
+    private @Nullable String id;
+
+    public @Nullable String getId() {
+      return id;
+    }
+
+    public void setId(@Nullable String setterArg) {
+      this.id = setterArg;
+    }
+
+    private @Nullable String integrity;
+
+    public @Nullable String getIntegrity() {
+      return integrity;
+    }
+
+    public void setIntegrity(@Nullable String setterArg) {
+      this.integrity = setterArg;
+    }
+
+    private @Nullable String media;
+
+    public @Nullable String getMedia() {
+      return media;
+    }
+
+    public void setMedia(@Nullable String setterArg) {
+      this.media = setterArg;
+    }
+
+    private @Nullable String referrerPolicy;
+
+    public @Nullable String getReferrerPolicy() {
+      return referrerPolicy;
+    }
+
+    public void setReferrerPolicy(@Nullable String setterArg) {
+      this.referrerPolicy = setterArg;
+    }
+
+    private @Nullable String title;
+
+    public @Nullable String getTitle() {
+      return title;
+    }
+
+    public void setTitle(@Nullable String setterArg) {
+      this.title = setterArg;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidCSSLinkHtmlTagAttributes that = (AndroidCSSLinkHtmlTagAttributes) o;
+      return pigeonDeepEquals(alternate, that.alternate) && pigeonDeepEquals(crossOrigin, that.crossOrigin) && pigeonDeepEquals(disabled, that.disabled) && pigeonDeepEquals(id, that.id) && pigeonDeepEquals(integrity, that.integrity) && pigeonDeepEquals(media, that.media) && pigeonDeepEquals(referrerPolicy, that.referrerPolicy) && pigeonDeepEquals(title, that.title);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), alternate, crossOrigin, disabled, id, integrity, media, referrerPolicy, title};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidCSSLinkHtmlTagAttributes{" + "alternate=" + alternate + ", " + "crossOrigin=" + crossOrigin + ", " + "disabled=" + disabled + ", " + "id=" + id + ", " + "integrity=" + integrity + ", " + "media=" + media + ", " + "referrerPolicy=" + referrerPolicy + ", " + "title=" + title + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Boolean alternate;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAlternate(@Nullable Boolean setterArg) {
+        this.alternate = setterArg;
+        return this;
+      }
+
+      private @Nullable String crossOrigin;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCrossOrigin(@Nullable String setterArg) {
+        this.crossOrigin = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean disabled;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setDisabled(@Nullable Boolean setterArg) {
+        this.disabled = setterArg;
+        return this;
+      }
+
+      private @Nullable String id;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setId(@Nullable String setterArg) {
+        this.id = setterArg;
+        return this;
+      }
+
+      private @Nullable String integrity;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIntegrity(@Nullable String setterArg) {
+        this.integrity = setterArg;
+        return this;
+      }
+
+      private @Nullable String media;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setMedia(@Nullable String setterArg) {
+        this.media = setterArg;
+        return this;
+      }
+
+      private @Nullable String referrerPolicy;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setReferrerPolicy(@Nullable String setterArg) {
+        this.referrerPolicy = setterArg;
+        return this;
+      }
+
+      private @Nullable String title;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setTitle(@Nullable String setterArg) {
+        this.title = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidCSSLinkHtmlTagAttributes build() {
+        AndroidCSSLinkHtmlTagAttributes pigeonReturn = new AndroidCSSLinkHtmlTagAttributes();
+        pigeonReturn.setAlternate(alternate);
+        pigeonReturn.setCrossOrigin(crossOrigin);
+        pigeonReturn.setDisabled(disabled);
+        pigeonReturn.setId(id);
+        pigeonReturn.setIntegrity(integrity);
+        pigeonReturn.setMedia(media);
+        pigeonReturn.setReferrerPolicy(referrerPolicy);
+        pigeonReturn.setTitle(title);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(8);
+      toListResult.add(alternate);
+      toListResult.add(crossOrigin);
+      toListResult.add(disabled);
+      toListResult.add(id);
+      toListResult.add(integrity);
+      toListResult.add(media);
+      toListResult.add(referrerPolicy);
+      toListResult.add(title);
+      return toListResult;
+    }
+
+    static @NonNull AndroidCSSLinkHtmlTagAttributes fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidCSSLinkHtmlTagAttributes pigeonResult = new AndroidCSSLinkHtmlTagAttributes();
+      Object alternate = pigeonVar_list.get(0);
+      pigeonResult.setAlternate((Boolean) alternate);
+      Object crossOrigin = pigeonVar_list.get(1);
+      pigeonResult.setCrossOrigin((String) crossOrigin);
+      Object disabled = pigeonVar_list.get(2);
+      pigeonResult.setDisabled((Boolean) disabled);
+      Object id = pigeonVar_list.get(3);
+      pigeonResult.setId((String) id);
+      Object integrity = pigeonVar_list.get(4);
+      pigeonResult.setIntegrity((String) integrity);
+      Object media = pigeonVar_list.get(5);
+      pigeonResult.setMedia((String) media);
+      Object referrerPolicy = pigeonVar_list.get(6);
+      pigeonResult.setReferrerPolicy((String) referrerPolicy);
+      Object title = pigeonVar_list.get(7);
+      pigeonResult.setTitle((String) title);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * An item of the back/forward list (`WebHistoryItem`).
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidWebHistoryItem {
+    private @Nullable Long index;
+
+    public @Nullable Long getIndex() {
+      return index;
+    }
+
+    public void setIndex(@Nullable Long setterArg) {
+      this.index = setterArg;
+    }
+
+    private @Nullable Long offset;
+
+    public @Nullable Long getOffset() {
+      return offset;
+    }
+
+    public void setOffset(@Nullable Long setterArg) {
+      this.offset = setterArg;
+    }
+
+    private @Nullable String originalUrl;
+
+    public @Nullable String getOriginalUrl() {
+      return originalUrl;
+    }
+
+    public void setOriginalUrl(@Nullable String setterArg) {
+      this.originalUrl = setterArg;
+    }
+
+    private @Nullable String title;
+
+    public @Nullable String getTitle() {
+      return title;
+    }
+
+    public void setTitle(@Nullable String setterArg) {
+      this.title = setterArg;
+    }
+
+    private @Nullable String url;
+
+    public @Nullable String getUrl() {
+      return url;
+    }
+
+    public void setUrl(@Nullable String setterArg) {
+      this.url = setterArg;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidWebHistoryItem that = (AndroidWebHistoryItem) o;
+      return pigeonDeepEquals(index, that.index) && pigeonDeepEquals(offset, that.offset) && pigeonDeepEquals(originalUrl, that.originalUrl) && pigeonDeepEquals(title, that.title) && pigeonDeepEquals(url, that.url);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), index, offset, originalUrl, title, url};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidWebHistoryItem{" + "index=" + index + ", " + "offset=" + offset + ", " + "originalUrl=" + originalUrl + ", " + "title=" + title + ", " + "url=" + url + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Long index;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIndex(@Nullable Long setterArg) {
+        this.index = setterArg;
+        return this;
+      }
+
+      private @Nullable Long offset;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setOffset(@Nullable Long setterArg) {
+        this.offset = setterArg;
+        return this;
+      }
+
+      private @Nullable String originalUrl;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setOriginalUrl(@Nullable String setterArg) {
+        this.originalUrl = setterArg;
+        return this;
+      }
+
+      private @Nullable String title;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setTitle(@Nullable String setterArg) {
+        this.title = setterArg;
+        return this;
+      }
+
+      private @Nullable String url;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setUrl(@Nullable String setterArg) {
+        this.url = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidWebHistoryItem build() {
+        AndroidWebHistoryItem pigeonReturn = new AndroidWebHistoryItem();
+        pigeonReturn.setIndex(index);
+        pigeonReturn.setOffset(offset);
+        pigeonReturn.setOriginalUrl(originalUrl);
+        pigeonReturn.setTitle(title);
+        pigeonReturn.setUrl(url);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(5);
+      toListResult.add(index);
+      toListResult.add(offset);
+      toListResult.add(originalUrl);
+      toListResult.add(title);
+      toListResult.add(url);
+      return toListResult;
+    }
+
+    static @NonNull AndroidWebHistoryItem fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidWebHistoryItem pigeonResult = new AndroidWebHistoryItem();
+      Object index = pigeonVar_list.get(0);
+      pigeonResult.setIndex((Long) index);
+      Object offset = pigeonVar_list.get(1);
+      pigeonResult.setOffset((Long) offset);
+      Object originalUrl = pigeonVar_list.get(2);
+      pigeonResult.setOriginalUrl((String) originalUrl);
+      Object title = pigeonVar_list.get(3);
+      pigeonResult.setTitle((String) title);
+      Object url = pigeonVar_list.get(4);
+      pigeonResult.setUrl((String) url);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The result of `getCopyBackForwardList` (`WebHistory`).
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidWebHistory {
+    private @Nullable List<AndroidWebHistoryItem> list;
+
+    public @Nullable List<AndroidWebHistoryItem> getList() {
+      return list;
+    }
+
+    public void setList(@Nullable List<AndroidWebHistoryItem> setterArg) {
+      this.list = setterArg;
+    }
+
+    private @Nullable Long currentIndex;
+
+    public @Nullable Long getCurrentIndex() {
+      return currentIndex;
+    }
+
+    public void setCurrentIndex(@Nullable Long setterArg) {
+      this.currentIndex = setterArg;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidWebHistory that = (AndroidWebHistory) o;
+      return pigeonDeepEquals(list, that.list) && pigeonDeepEquals(currentIndex, that.currentIndex);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), list, currentIndex};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidWebHistory{" + "list=" + list + ", " + "currentIndex=" + currentIndex + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable List<AndroidWebHistoryItem> list;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setList(@Nullable List<AndroidWebHistoryItem> setterArg) {
+        this.list = setterArg;
+        return this;
+      }
+
+      private @Nullable Long currentIndex;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCurrentIndex(@Nullable Long setterArg) {
+        this.currentIndex = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidWebHistory build() {
+        AndroidWebHistory pigeonReturn = new AndroidWebHistory();
+        pigeonReturn.setList(list);
+        pigeonReturn.setCurrentIndex(currentIndex);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(list);
+      toListResult.add(currentIndex);
+      return toListResult;
+    }
+
+    static @NonNull AndroidWebHistory fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidWebHistory pigeonResult = new AndroidWebHistory();
+      Object list = pigeonVar_list.get(0);
+      pigeonResult.setList((List<AndroidWebHistoryItem>) list);
+      Object currentIndex = pigeonVar_list.get(1);
+      pigeonResult.setCurrentIndex((Long) currentIndex);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The distinguished name of an `SslCertificate` (`SslCertificateDName`).
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidSslCertificateDName {
+    private @Nullable String cName;
+
+    public @Nullable String getCName() {
+      return cName;
+    }
+
+    public void setCName(@Nullable String setterArg) {
+      this.cName = setterArg;
+    }
+
+    private @Nullable String dName;
+
+    public @Nullable String getDName() {
+      return dName;
+    }
+
+    public void setDName(@Nullable String setterArg) {
+      this.dName = setterArg;
+    }
+
+    private @Nullable String oName;
+
+    public @Nullable String getOName() {
+      return oName;
+    }
+
+    public void setOName(@Nullable String setterArg) {
+      this.oName = setterArg;
+    }
+
+    private @Nullable String uName;
+
+    public @Nullable String getUName() {
+      return uName;
+    }
+
+    public void setUName(@Nullable String setterArg) {
+      this.uName = setterArg;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidSslCertificateDName that = (AndroidSslCertificateDName) o;
+      return pigeonDeepEquals(cName, that.cName) && pigeonDeepEquals(dName, that.dName) && pigeonDeepEquals(oName, that.oName) && pigeonDeepEquals(uName, that.uName);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), cName, dName, oName, uName};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidSslCertificateDName{" + "cName=" + cName + ", " + "dName=" + dName + ", " + "oName=" + oName + ", " + "uName=" + uName + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String cName;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCName(@Nullable String setterArg) {
+        this.cName = setterArg;
+        return this;
+      }
+
+      private @Nullable String dName;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setDName(@Nullable String setterArg) {
+        this.dName = setterArg;
+        return this;
+      }
+
+      private @Nullable String oName;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setOName(@Nullable String setterArg) {
+        this.oName = setterArg;
+        return this;
+      }
+
+      private @Nullable String uName;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setUName(@Nullable String setterArg) {
+        this.uName = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidSslCertificateDName build() {
+        AndroidSslCertificateDName pigeonReturn = new AndroidSslCertificateDName();
+        pigeonReturn.setCName(cName);
+        pigeonReturn.setDName(dName);
+        pigeonReturn.setOName(oName);
+        pigeonReturn.setUName(uName);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(4);
+      toListResult.add(cName);
+      toListResult.add(dName);
+      toListResult.add(oName);
+      toListResult.add(uName);
+      return toListResult;
+    }
+
+    static @NonNull AndroidSslCertificateDName fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidSslCertificateDName pigeonResult = new AndroidSslCertificateDName();
+      Object cName = pigeonVar_list.get(0);
+      pigeonResult.setCName((String) cName);
+      Object dName = pigeonVar_list.get(1);
+      pigeonResult.setDName((String) dName);
+      Object oName = pigeonVar_list.get(2);
+      pigeonResult.setOName((String) oName);
+      Object uName = pigeonVar_list.get(3);
+      pigeonResult.setUName((String) uName);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The result of `getCertificate`. The dates are milliseconds since the epoch
+   * and [x509Certificate] is the DER encoding of the certificate.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidSslCertificate {
+    private @Nullable AndroidSslCertificateDName issuedBy;
+
+    public @Nullable AndroidSslCertificateDName getIssuedBy() {
+      return issuedBy;
+    }
+
+    public void setIssuedBy(@Nullable AndroidSslCertificateDName setterArg) {
+      this.issuedBy = setterArg;
+    }
+
+    private @Nullable AndroidSslCertificateDName issuedTo;
+
+    public @Nullable AndroidSslCertificateDName getIssuedTo() {
+      return issuedTo;
+    }
+
+    public void setIssuedTo(@Nullable AndroidSslCertificateDName setterArg) {
+      this.issuedTo = setterArg;
+    }
+
+    private @Nullable Long validNotAfterDate;
+
+    public @Nullable Long getValidNotAfterDate() {
+      return validNotAfterDate;
+    }
+
+    public void setValidNotAfterDate(@Nullable Long setterArg) {
+      this.validNotAfterDate = setterArg;
+    }
+
+    private @Nullable Long validNotBeforeDate;
+
+    public @Nullable Long getValidNotBeforeDate() {
+      return validNotBeforeDate;
+    }
+
+    public void setValidNotBeforeDate(@Nullable Long setterArg) {
+      this.validNotBeforeDate = setterArg;
+    }
+
+    private @Nullable byte[] x509Certificate;
+
+    public @Nullable byte[] getX509Certificate() {
+      return x509Certificate;
+    }
+
+    public void setX509Certificate(@Nullable byte[] setterArg) {
+      this.x509Certificate = setterArg;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidSslCertificate that = (AndroidSslCertificate) o;
+      return pigeonDeepEquals(issuedBy, that.issuedBy) && pigeonDeepEquals(issuedTo, that.issuedTo) && pigeonDeepEquals(validNotAfterDate, that.validNotAfterDate) && pigeonDeepEquals(validNotBeforeDate, that.validNotBeforeDate) && pigeonDeepEquals(x509Certificate, that.x509Certificate);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), issuedBy, issuedTo, validNotAfterDate, validNotBeforeDate, x509Certificate};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidSslCertificate{" + "issuedBy=" + issuedBy + ", " + "issuedTo=" + issuedTo + ", " + "validNotAfterDate=" + validNotAfterDate + ", " + "validNotBeforeDate=" + validNotBeforeDate + ", " + "x509Certificate=" + java.util.Arrays.toString(x509Certificate) + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable AndroidSslCertificateDName issuedBy;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIssuedBy(@Nullable AndroidSslCertificateDName setterArg) {
+        this.issuedBy = setterArg;
+        return this;
+      }
+
+      private @Nullable AndroidSslCertificateDName issuedTo;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIssuedTo(@Nullable AndroidSslCertificateDName setterArg) {
+        this.issuedTo = setterArg;
+        return this;
+      }
+
+      private @Nullable Long validNotAfterDate;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setValidNotAfterDate(@Nullable Long setterArg) {
+        this.validNotAfterDate = setterArg;
+        return this;
+      }
+
+      private @Nullable Long validNotBeforeDate;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setValidNotBeforeDate(@Nullable Long setterArg) {
+        this.validNotBeforeDate = setterArg;
+        return this;
+      }
+
+      private @Nullable byte[] x509Certificate;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setX509Certificate(@Nullable byte[] setterArg) {
+        this.x509Certificate = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidSslCertificate build() {
+        AndroidSslCertificate pigeonReturn = new AndroidSslCertificate();
+        pigeonReturn.setIssuedBy(issuedBy);
+        pigeonReturn.setIssuedTo(issuedTo);
+        pigeonReturn.setValidNotAfterDate(validNotAfterDate);
+        pigeonReturn.setValidNotBeforeDate(validNotBeforeDate);
+        pigeonReturn.setX509Certificate(x509Certificate);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(5);
+      toListResult.add(issuedBy);
+      toListResult.add(issuedTo);
+      toListResult.add(validNotAfterDate);
+      toListResult.add(validNotBeforeDate);
+      toListResult.add(x509Certificate);
+      return toListResult;
+    }
+
+    static @NonNull AndroidSslCertificate fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidSslCertificate pigeonResult = new AndroidSslCertificate();
+      Object issuedBy = pigeonVar_list.get(0);
+      pigeonResult.setIssuedBy((AndroidSslCertificateDName) issuedBy);
+      Object issuedTo = pigeonVar_list.get(1);
+      pigeonResult.setIssuedTo((AndroidSslCertificateDName) issuedTo);
+      Object validNotAfterDate = pigeonVar_list.get(2);
+      pigeonResult.setValidNotAfterDate((Long) validNotAfterDate);
+      Object validNotBeforeDate = pigeonVar_list.get(3);
+      pigeonResult.setValidNotBeforeDate((Long) validNotBeforeDate);
+      Object x509Certificate = pigeonVar_list.get(4);
+      pigeonResult.setX509Certificate((byte[]) x509Certificate);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The result of `createWebMessageChannel`: the [id] of the new channel, also
+   * the `messageChannelSuffix` of `WebMessageChannelHostApi`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidWebMessageChannelInfo {
+    private @NonNull String id;
+
+    public @NonNull String getId() {
+      return id;
+    }
+
+    public void setId(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"id\" is null.");
+      }
+      this.id = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidWebMessageChannelInfo() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidWebMessageChannelInfo that = (AndroidWebMessageChannelInfo) o;
+      return pigeonDeepEquals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), id};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidWebMessageChannelInfo{" + "id=" + id + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String id;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setId(@NonNull String setterArg) {
+        this.id = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidWebMessageChannelInfo build() {
+        AndroidWebMessageChannelInfo pigeonReturn = new AndroidWebMessageChannelInfo();
+        pigeonReturn.setId(id);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(1);
+      toListResult.add(id);
+      return toListResult;
+    }
+
+    static @NonNull AndroidWebMessageChannelInfo fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidWebMessageChannelInfo pigeonResult = new AndroidWebMessageChannelInfo();
+      Object id = pigeonVar_list.get(0);
+      pigeonResult.setId((String) id);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * A `WebMessageListener` to add: [id] is the `messageChannelSuffix` of
+   * `WebMessageListenerHostApi`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidWebMessageListenerParams {
+    private @NonNull String id;
+
+    public @NonNull String getId() {
+      return id;
+    }
+
+    public void setId(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"id\" is null.");
+      }
+      this.id = setterArg;
+    }
+
+    private @NonNull String jsObjectName;
+
+    public @NonNull String getJsObjectName() {
+      return jsObjectName;
+    }
+
+    public void setJsObjectName(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"jsObjectName\" is null.");
+      }
+      this.jsObjectName = setterArg;
+    }
+
+    private @NonNull List<String> allowedOriginRules;
+
+    public @NonNull List<String> getAllowedOriginRules() {
+      return allowedOriginRules;
+    }
+
+    public void setAllowedOriginRules(@NonNull List<String> setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"allowedOriginRules\" is null.");
+      }
+      this.allowedOriginRules = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidWebMessageListenerParams() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidWebMessageListenerParams that = (AndroidWebMessageListenerParams) o;
+      return pigeonDeepEquals(id, that.id) && pigeonDeepEquals(jsObjectName, that.jsObjectName) && pigeonDeepEquals(allowedOriginRules, that.allowedOriginRules);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), id, jsObjectName, allowedOriginRules};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidWebMessageListenerParams{" + "id=" + id + ", " + "jsObjectName=" + jsObjectName + ", " + "allowedOriginRules=" + allowedOriginRules + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String id;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setId(@NonNull String setterArg) {
+        this.id = setterArg;
+        return this;
+      }
+
+      private @Nullable String jsObjectName;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setJsObjectName(@NonNull String setterArg) {
+        this.jsObjectName = setterArg;
+        return this;
+      }
+
+      private @Nullable List<String> allowedOriginRules;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAllowedOriginRules(@NonNull List<String> setterArg) {
+        this.allowedOriginRules = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidWebMessageListenerParams build() {
+        AndroidWebMessageListenerParams pigeonReturn = new AndroidWebMessageListenerParams();
+        pigeonReturn.setId(id);
+        pigeonReturn.setJsObjectName(jsObjectName);
+        pigeonReturn.setAllowedOriginRules(allowedOriginRules);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(3);
+      toListResult.add(id);
+      toListResult.add(jsObjectName);
+      toListResult.add(allowedOriginRules);
+      return toListResult;
+    }
+
+    static @NonNull AndroidWebMessageListenerParams fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidWebMessageListenerParams pigeonResult = new AndroidWebMessageListenerParams();
+      Object id = pigeonVar_list.get(0);
+      pigeonResult.setId((String) id);
+      Object jsObjectName = pigeonVar_list.get(1);
+      pigeonResult.setJsObjectName((String) jsObjectName);
+      Object allowedOriginRules = pigeonVar_list.get(2);
+      pigeonResult.setAllowedOriginRules((List<String>) allowedOriginRules);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * A port transferred with a message: [index] of the port inside the channel
+   * [webMessageChannelId].
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidWebMessagePortRef {
+    private @NonNull Long index;
+
+    public @NonNull Long getIndex() {
+      return index;
+    }
+
+    public void setIndex(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"index\" is null.");
+      }
+      this.index = setterArg;
+    }
+
+    private @NonNull String webMessageChannelId;
+
+    public @NonNull String getWebMessageChannelId() {
+      return webMessageChannelId;
+    }
+
+    public void setWebMessageChannelId(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"webMessageChannelId\" is null.");
+      }
+      this.webMessageChannelId = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidWebMessagePortRef() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidWebMessagePortRef that = (AndroidWebMessagePortRef) o;
+      return pigeonDeepEquals(index, that.index) && pigeonDeepEquals(webMessageChannelId, that.webMessageChannelId);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), index, webMessageChannelId};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidWebMessagePortRef{" + "index=" + index + ", " + "webMessageChannelId=" + webMessageChannelId + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Long index;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIndex(@NonNull Long setterArg) {
+        this.index = setterArg;
+        return this;
+      }
+
+      private @Nullable String webMessageChannelId;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setWebMessageChannelId(@NonNull String setterArg) {
+        this.webMessageChannelId = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidWebMessagePortRef build() {
+        AndroidWebMessagePortRef pigeonReturn = new AndroidWebMessagePortRef();
+        pigeonReturn.setIndex(index);
+        pigeonReturn.setWebMessageChannelId(webMessageChannelId);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(index);
+      toListResult.add(webMessageChannelId);
+      return toListResult;
+    }
+
+    static @NonNull AndroidWebMessagePortRef fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidWebMessagePortRef pigeonResult = new AndroidWebMessagePortRef();
+      Object index = pigeonVar_list.get(0);
+      pigeonResult.setIndex((Long) index);
+      Object webMessageChannelId = pigeonVar_list.get(1);
+      pigeonResult.setWebMessageChannelId((String) webMessageChannelId);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The `WebMessage` of `postWebMessage`. [type] is the native value of
+   * `WebMessageType` (0 string, 1 array buffer). A string message carries
+   * [data]; an array buffer message carries [arrayBuffer].
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidWebMessage {
+    private @Nullable String data;
+
+    public @Nullable String getData() {
+      return data;
+    }
+
+    public void setData(@Nullable String setterArg) {
+      this.data = setterArg;
+    }
+
+    private @Nullable byte[] arrayBuffer;
+
+    public @Nullable byte[] getArrayBuffer() {
+      return arrayBuffer;
+    }
+
+    public void setArrayBuffer(@Nullable byte[] setterArg) {
+      this.arrayBuffer = setterArg;
+    }
+
+    private @NonNull Long type;
+
+    public @NonNull Long getType() {
+      return type;
+    }
+
+    public void setType(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"type\" is null.");
+      }
+      this.type = setterArg;
+    }
+
+    private @NonNull List<AndroidWebMessagePortRef> ports;
+
+    public @NonNull List<AndroidWebMessagePortRef> getPorts() {
+      return ports;
+    }
+
+    public void setPorts(@NonNull List<AndroidWebMessagePortRef> setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"ports\" is null.");
+      }
+      this.ports = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidWebMessage() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidWebMessage that = (AndroidWebMessage) o;
+      return pigeonDeepEquals(data, that.data) && pigeonDeepEquals(arrayBuffer, that.arrayBuffer) && pigeonDeepEquals(type, that.type) && pigeonDeepEquals(ports, that.ports);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), data, arrayBuffer, type, ports};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidWebMessage{" + "data=" + data + ", " + "arrayBuffer=" + java.util.Arrays.toString(arrayBuffer) + ", " + "type=" + type + ", " + "ports=" + ports + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable String data;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setData(@Nullable String setterArg) {
+        this.data = setterArg;
+        return this;
+      }
+
+      private @Nullable byte[] arrayBuffer;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setArrayBuffer(@Nullable byte[] setterArg) {
+        this.arrayBuffer = setterArg;
+        return this;
+      }
+
+      private @Nullable Long type;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setType(@NonNull Long setterArg) {
+        this.type = setterArg;
+        return this;
+      }
+
+      private @Nullable List<AndroidWebMessagePortRef> ports;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setPorts(@NonNull List<AndroidWebMessagePortRef> setterArg) {
+        this.ports = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidWebMessage build() {
+        AndroidWebMessage pigeonReturn = new AndroidWebMessage();
+        pigeonReturn.setData(data);
+        pigeonReturn.setArrayBuffer(arrayBuffer);
+        pigeonReturn.setType(type);
+        pigeonReturn.setPorts(ports);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(4);
+      toListResult.add(data);
+      toListResult.add(arrayBuffer);
+      toListResult.add(type);
+      toListResult.add(ports);
+      return toListResult;
+    }
+
+    static @NonNull AndroidWebMessage fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidWebMessage pigeonResult = new AndroidWebMessage();
+      Object data = pigeonVar_list.get(0);
+      pigeonResult.setData((String) data);
+      Object arrayBuffer = pigeonVar_list.get(1);
+      pigeonResult.setArrayBuffer((byte[]) arrayBuffer);
+      Object type = pigeonVar_list.get(2);
+      pigeonResult.setType((Long) type);
+      Object ports = pigeonVar_list.get(3);
+      pigeonResult.setPorts((List<AndroidWebMessagePortRef>) ports);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * An item of the `ContextMenu`. [id] is the native menu item id; [androidId]
+   * and [iosId] are the deprecated aliases that the old map also carried.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidContextMenuItem {
+    private @NonNull Long id;
+
+    public @NonNull Long getId() {
+      return id;
+    }
+
+    public void setId(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"id\" is null.");
+      }
+      this.id = setterArg;
+    }
+
+    private @NonNull String title;
+
+    public @NonNull String getTitle() {
+      return title;
+    }
+
+    public void setTitle(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"title\" is null.");
+      }
+      this.title = setterArg;
+    }
+
+    private @Nullable Long androidId;
+
+    public @Nullable Long getAndroidId() {
+      return androidId;
+    }
+
+    public void setAndroidId(@Nullable Long setterArg) {
+      this.androidId = setterArg;
+    }
+
+    private @Nullable String iosId;
+
+    public @Nullable String getIosId() {
+      return iosId;
+    }
+
+    public void setIosId(@Nullable String setterArg) {
+      this.iosId = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidContextMenuItem() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidContextMenuItem that = (AndroidContextMenuItem) o;
+      return pigeonDeepEquals(id, that.id) && pigeonDeepEquals(title, that.title) && pigeonDeepEquals(androidId, that.androidId) && pigeonDeepEquals(iosId, that.iosId);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), id, title, androidId, iosId};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidContextMenuItem{" + "id=" + id + ", " + "title=" + title + ", " + "androidId=" + androidId + ", " + "iosId=" + iosId + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Long id;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setId(@NonNull Long setterArg) {
+        this.id = setterArg;
+        return this;
+      }
+
+      private @Nullable String title;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setTitle(@NonNull String setterArg) {
+        this.title = setterArg;
+        return this;
+      }
+
+      private @Nullable Long androidId;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAndroidId(@Nullable Long setterArg) {
+        this.androidId = setterArg;
+        return this;
+      }
+
+      private @Nullable String iosId;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setIosId(@Nullable String setterArg) {
+        this.iosId = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidContextMenuItem build() {
+        AndroidContextMenuItem pigeonReturn = new AndroidContextMenuItem();
+        pigeonReturn.setId(id);
+        pigeonReturn.setTitle(title);
+        pigeonReturn.setAndroidId(androidId);
+        pigeonReturn.setIosId(iosId);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(4);
+      toListResult.add(id);
+      toListResult.add(title);
+      toListResult.add(androidId);
+      toListResult.add(iosId);
+      return toListResult;
+    }
+
+    static @NonNull AndroidContextMenuItem fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidContextMenuItem pigeonResult = new AndroidContextMenuItem();
+      Object id = pigeonVar_list.get(0);
+      pigeonResult.setId((Long) id);
+      Object title = pigeonVar_list.get(1);
+      pigeonResult.setTitle((String) title);
+      Object androidId = pigeonVar_list.get(2);
+      pigeonResult.setAndroidId((Long) androidId);
+      Object iosId = pigeonVar_list.get(3);
+      pigeonResult.setIosId((String) iosId);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The `ContextMenuSettings`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidContextMenuSettings {
+    private @NonNull Boolean hideDefaultSystemContextMenuItems;
+
+    public @NonNull Boolean getHideDefaultSystemContextMenuItems() {
+      return hideDefaultSystemContextMenuItems;
+    }
+
+    public void setHideDefaultSystemContextMenuItems(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"hideDefaultSystemContextMenuItems\" is null.");
+      }
+      this.hideDefaultSystemContextMenuItems = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidContextMenuSettings() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidContextMenuSettings that = (AndroidContextMenuSettings) o;
+      return pigeonDeepEquals(hideDefaultSystemContextMenuItems, that.hideDefaultSystemContextMenuItems);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), hideDefaultSystemContextMenuItems};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidContextMenuSettings{" + "hideDefaultSystemContextMenuItems=" + hideDefaultSystemContextMenuItems + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Boolean hideDefaultSystemContextMenuItems;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHideDefaultSystemContextMenuItems(@NonNull Boolean setterArg) {
+        this.hideDefaultSystemContextMenuItems = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidContextMenuSettings build() {
+        AndroidContextMenuSettings pigeonReturn = new AndroidContextMenuSettings();
+        pigeonReturn.setHideDefaultSystemContextMenuItems(hideDefaultSystemContextMenuItems);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(1);
+      toListResult.add(hideDefaultSystemContextMenuItems);
+      return toListResult;
+    }
+
+    static @NonNull AndroidContextMenuSettings fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidContextMenuSettings pigeonResult = new AndroidContextMenuSettings();
+      Object hideDefaultSystemContextMenuItems = pigeonVar_list.get(0);
+      pigeonResult.setHideDefaultSystemContextMenuItems((Boolean) hideDefaultSystemContextMenuItems);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * The `ContextMenu` data that Java reads (the Dart callbacks stay in Dart).
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidContextMenu {
+    private @NonNull List<AndroidContextMenuItem> menuItems;
+
+    public @NonNull List<AndroidContextMenuItem> getMenuItems() {
+      return menuItems;
+    }
+
+    public void setMenuItems(@NonNull List<AndroidContextMenuItem> setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"menuItems\" is null.");
+      }
+      this.menuItems = setterArg;
+    }
+
+    private @Nullable AndroidContextMenuSettings settings;
+
+    public @Nullable AndroidContextMenuSettings getSettings() {
+      return settings;
+    }
+
+    public void setSettings(@Nullable AndroidContextMenuSettings setterArg) {
+      this.settings = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidContextMenu() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidContextMenu that = (AndroidContextMenu) o;
+      return pigeonDeepEquals(menuItems, that.menuItems) && pigeonDeepEquals(settings, that.settings);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), menuItems, settings};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidContextMenu{" + "menuItems=" + menuItems + ", " + "settings=" + settings + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable List<AndroidContextMenuItem> menuItems;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setMenuItems(@NonNull List<AndroidContextMenuItem> setterArg) {
+        this.menuItems = setterArg;
+        return this;
+      }
+
+      private @Nullable AndroidContextMenuSettings settings;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setSettings(@Nullable AndroidContextMenuSettings setterArg) {
+        this.settings = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidContextMenu build() {
+        AndroidContextMenu pigeonReturn = new AndroidContextMenu();
+        pigeonReturn.setMenuItems(menuItems);
+        pigeonReturn.setSettings(settings);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(2);
+      toListResult.add(menuItems);
+      toListResult.add(settings);
+      return toListResult;
+    }
+
+    static @NonNull AndroidContextMenu fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidContextMenu pigeonResult = new AndroidContextMenu();
+      Object menuItems = pigeonVar_list.get(0);
+      pigeonResult.setMenuItems((List<AndroidContextMenuItem>) menuItems);
+      Object settings = pigeonVar_list.get(1);
+      pigeonResult.setSettings((AndroidContextMenuSettings) settings);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * An `InAppWebViewRect`.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidRect {
+    private @NonNull Double x;
+
+    public @NonNull Double getX() {
+      return x;
+    }
+
+    public void setX(@NonNull Double setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"x\" is null.");
+      }
+      this.x = setterArg;
+    }
+
+    private @NonNull Double y;
+
+    public @NonNull Double getY() {
+      return y;
+    }
+
+    public void setY(@NonNull Double setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"y\" is null.");
+      }
+      this.y = setterArg;
+    }
+
+    private @NonNull Double width;
+
+    public @NonNull Double getWidth() {
+      return width;
+    }
+
+    public void setWidth(@NonNull Double setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"width\" is null.");
+      }
+      this.width = setterArg;
+    }
+
+    private @NonNull Double height;
+
+    public @NonNull Double getHeight() {
+      return height;
+    }
+
+    public void setHeight(@NonNull Double setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"height\" is null.");
+      }
+      this.height = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidRect() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidRect that = (AndroidRect) o;
+      return pigeonDeepEquals(x, that.x) && pigeonDeepEquals(y, that.y) && pigeonDeepEquals(width, that.width) && pigeonDeepEquals(height, that.height);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), x, y, width, height};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidRect{" + "x=" + x + ", " + "y=" + y + ", " + "width=" + width + ", " + "height=" + height + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable Double x;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setX(@NonNull Double setterArg) {
+        this.x = setterArg;
+        return this;
+      }
+
+      private @Nullable Double y;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setY(@NonNull Double setterArg) {
+        this.y = setterArg;
+        return this;
+      }
+
+      private @Nullable Double width;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setWidth(@NonNull Double setterArg) {
+        this.width = setterArg;
+        return this;
+      }
+
+      private @Nullable Double height;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setHeight(@NonNull Double setterArg) {
+        this.height = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidRect build() {
+        AndroidRect pigeonReturn = new AndroidRect();
+        pigeonReturn.setX(x);
+        pigeonReturn.setY(y);
+        pigeonReturn.setWidth(width);
+        pigeonReturn.setHeight(height);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(4);
+      toListResult.add(x);
+      toListResult.add(y);
+      toListResult.add(width);
+      toListResult.add(height);
+      return toListResult;
+    }
+
+    static @NonNull AndroidRect fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidRect pigeonResult = new AndroidRect();
+      Object x = pigeonVar_list.get(0);
+      pigeonResult.setX((Double) x);
+      Object y = pigeonVar_list.get(1);
+      pigeonResult.setY((Double) y);
+      Object width = pigeonVar_list.get(2);
+      pigeonResult.setWidth((Double) width);
+      Object height = pigeonVar_list.get(3);
+      pigeonResult.setHeight((Double) height);
+      return pigeonResult;
+    }
+  }
+
+  /**
+   * A `ScreenshotConfiguration`. [compressFormat] is the native (string) value
+   * of `CompressFormat`. [afterScreenUpdates] is iOS only and ignored by Java.
+   *
+   * Generated class from Pigeon that represents data sent in messages.
+   */
+  public static final class AndroidScreenshotConfiguration {
+    private @Nullable AndroidRect rect;
+
+    public @Nullable AndroidRect getRect() {
+      return rect;
+    }
+
+    public void setRect(@Nullable AndroidRect setterArg) {
+      this.rect = setterArg;
+    }
+
+    private @Nullable Double snapshotWidth;
+
+    public @Nullable Double getSnapshotWidth() {
+      return snapshotWidth;
+    }
+
+    public void setSnapshotWidth(@Nullable Double setterArg) {
+      this.snapshotWidth = setterArg;
+    }
+
+    private @NonNull String compressFormat;
+
+    public @NonNull String getCompressFormat() {
+      return compressFormat;
+    }
+
+    public void setCompressFormat(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"compressFormat\" is null.");
+      }
+      this.compressFormat = setterArg;
+    }
+
+    private @NonNull Long quality;
+
+    public @NonNull Long getQuality() {
+      return quality;
+    }
+
+    public void setQuality(@NonNull Long setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"quality\" is null.");
+      }
+      this.quality = setterArg;
+    }
+
+    private @NonNull Boolean afterScreenUpdates;
+
+    public @NonNull Boolean getAfterScreenUpdates() {
+      return afterScreenUpdates;
+    }
+
+    public void setAfterScreenUpdates(@NonNull Boolean setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"afterScreenUpdates\" is null.");
+      }
+      this.afterScreenUpdates = setterArg;
+    }
+
+    /** Constructor is non-public to enforce null safety; use Builder. */
+    AndroidScreenshotConfiguration() {}
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) { return true; }
+      if (o == null || getClass() != o.getClass()) { return false; }
+      AndroidScreenshotConfiguration that = (AndroidScreenshotConfiguration) o;
+      return pigeonDeepEquals(rect, that.rect) && pigeonDeepEquals(snapshotWidth, that.snapshotWidth) && pigeonDeepEquals(compressFormat, that.compressFormat) && pigeonDeepEquals(quality, that.quality) && pigeonDeepEquals(afterScreenUpdates, that.afterScreenUpdates);
+    }
+
+    @Override
+    public int hashCode() {
+      Object[] fields = new Object[] {getClass(), rect, snapshotWidth, compressFormat, quality, afterScreenUpdates};
+      return pigeonDeepHashCode(fields);
+    }
+
+    @Override
+    public String toString() {
+      return "AndroidScreenshotConfiguration{" + "rect=" + rect + ", " + "snapshotWidth=" + snapshotWidth + ", " + "compressFormat=" + compressFormat + ", " + "quality=" + quality + ", " + "afterScreenUpdates=" + afterScreenUpdates + "}";
+    }
+
+    public static final class Builder {
+
+      private @Nullable AndroidRect rect;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setRect(@Nullable AndroidRect setterArg) {
+        this.rect = setterArg;
+        return this;
+      }
+
+      private @Nullable Double snapshotWidth;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setSnapshotWidth(@Nullable Double setterArg) {
+        this.snapshotWidth = setterArg;
+        return this;
+      }
+
+      private @Nullable String compressFormat;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setCompressFormat(@NonNull String setterArg) {
+        this.compressFormat = setterArg;
+        return this;
+      }
+
+      private @Nullable Long quality;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setQuality(@NonNull Long setterArg) {
+        this.quality = setterArg;
+        return this;
+      }
+
+      private @Nullable Boolean afterScreenUpdates;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setAfterScreenUpdates(@NonNull Boolean setterArg) {
+        this.afterScreenUpdates = setterArg;
+        return this;
+      }
+
+      public @NonNull AndroidScreenshotConfiguration build() {
+        AndroidScreenshotConfiguration pigeonReturn = new AndroidScreenshotConfiguration();
+        pigeonReturn.setRect(rect);
+        pigeonReturn.setSnapshotWidth(snapshotWidth);
+        pigeonReturn.setCompressFormat(compressFormat);
+        pigeonReturn.setQuality(quality);
+        pigeonReturn.setAfterScreenUpdates(afterScreenUpdates);
+        return pigeonReturn;
+      }
+    }
+
+    @NonNull
+    ArrayList<Object> toList() {
+      ArrayList<Object> toListResult = new ArrayList<>(5);
+      toListResult.add(rect);
+      toListResult.add(snapshotWidth);
+      toListResult.add(compressFormat);
+      toListResult.add(quality);
+      toListResult.add(afterScreenUpdates);
+      return toListResult;
+    }
+
+    static @NonNull AndroidScreenshotConfiguration fromList(@NonNull ArrayList<Object> pigeonVar_list) {
+      AndroidScreenshotConfiguration pigeonResult = new AndroidScreenshotConfiguration();
+      Object rect = pigeonVar_list.get(0);
+      pigeonResult.setRect((AndroidRect) rect);
+      Object snapshotWidth = pigeonVar_list.get(1);
+      pigeonResult.setSnapshotWidth((Double) snapshotWidth);
+      Object compressFormat = pigeonVar_list.get(2);
+      pigeonResult.setCompressFormat((String) compressFormat);
+      Object quality = pigeonVar_list.get(3);
+      pigeonResult.setQuality((Long) quality);
+      Object afterScreenUpdates = pigeonVar_list.get(4);
+      pigeonResult.setAfterScreenUpdates((Boolean) afterScreenUpdates);
+      return pigeonResult;
+    }
+  }
+
   private static class PigeonCodec extends StandardMessageCodec {
     public static final PigeonCodec INSTANCE = new PigeonCodec();
 
@@ -2504,9 +6616,67 @@ public class InAppWebViewApi {
         case (byte) 144:
           return AndroidJavaScriptHandlerFunctionData.fromList((ArrayList<Object>) readValue(buffer));
         case (byte) 145:
-          return AndroidCustomSchemeResponse.fromList((ArrayList<Object>) readValue(buffer));
+          return AndroidWebResourceRequest.fromList((ArrayList<Object>) readValue(buffer));
         case (byte) 146:
+          return AndroidWebResourceResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 147:
+          return AndroidDownloadStartRequest.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 148:
+          return AndroidNavigationAction.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 149:
+          return AndroidCreateWindowAction.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 150:
+          return AndroidSslError.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 151:
+          return AndroidURLProtectionSpace.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 152:
+          return AndroidURLCredential.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 153:
+          return AndroidHttpAuthenticationChallenge.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 154:
+          return AndroidServerTrustChallenge.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 155:
+          return AndroidClientCertChallenge.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 156:
+          return AndroidShowFileChooserRequest.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 157:
+          return AndroidCustomSchemeResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 158:
           return AndroidShowFileChooserResponse.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 159:
+          return AndroidContentWorld.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 160:
+          return AndroidUserScript.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 161:
+          return AndroidScriptHtmlTagAttributes.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 162:
+          return AndroidCSSLinkHtmlTagAttributes.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 163:
+          return AndroidWebHistoryItem.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 164:
+          return AndroidWebHistory.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 165:
+          return AndroidSslCertificateDName.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 166:
+          return AndroidSslCertificate.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 167:
+          return AndroidWebMessageChannelInfo.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 168:
+          return AndroidWebMessageListenerParams.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 169:
+          return AndroidWebMessagePortRef.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 170:
+          return AndroidWebMessage.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 171:
+          return AndroidContextMenuItem.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 172:
+          return AndroidContextMenuSettings.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 173:
+          return AndroidContextMenu.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 174:
+          return AndroidRect.fromList((ArrayList<Object>) readValue(buffer));
+        case (byte) 175:
+          return AndroidScreenshotConfiguration.fromList((ArrayList<Object>) readValue(buffer));
         default:
           return super.readValueOfType(type, buffer);
       }
@@ -2562,12 +6732,99 @@ public class InAppWebViewApi {
       } else if (value instanceof AndroidJavaScriptHandlerFunctionData) {
         stream.write(144);
         writeValue(stream, ((AndroidJavaScriptHandlerFunctionData) value).toList());
-      } else if (value instanceof AndroidCustomSchemeResponse) {
+      } else if (value instanceof AndroidWebResourceRequest) {
         stream.write(145);
+        writeValue(stream, ((AndroidWebResourceRequest) value).toList());
+      } else if (value instanceof AndroidWebResourceResponse) {
+        stream.write(146);
+        writeValue(stream, ((AndroidWebResourceResponse) value).toList());
+      } else if (value instanceof AndroidDownloadStartRequest) {
+        stream.write(147);
+        writeValue(stream, ((AndroidDownloadStartRequest) value).toList());
+      } else if (value instanceof AndroidNavigationAction) {
+        stream.write(148);
+        writeValue(stream, ((AndroidNavigationAction) value).toList());
+      } else if (value instanceof AndroidCreateWindowAction) {
+        stream.write(149);
+        writeValue(stream, ((AndroidCreateWindowAction) value).toList());
+      } else if (value instanceof AndroidSslError) {
+        stream.write(150);
+        writeValue(stream, ((AndroidSslError) value).toList());
+      } else if (value instanceof AndroidURLProtectionSpace) {
+        stream.write(151);
+        writeValue(stream, ((AndroidURLProtectionSpace) value).toList());
+      } else if (value instanceof AndroidURLCredential) {
+        stream.write(152);
+        writeValue(stream, ((AndroidURLCredential) value).toList());
+      } else if (value instanceof AndroidHttpAuthenticationChallenge) {
+        stream.write(153);
+        writeValue(stream, ((AndroidHttpAuthenticationChallenge) value).toList());
+      } else if (value instanceof AndroidServerTrustChallenge) {
+        stream.write(154);
+        writeValue(stream, ((AndroidServerTrustChallenge) value).toList());
+      } else if (value instanceof AndroidClientCertChallenge) {
+        stream.write(155);
+        writeValue(stream, ((AndroidClientCertChallenge) value).toList());
+      } else if (value instanceof AndroidShowFileChooserRequest) {
+        stream.write(156);
+        writeValue(stream, ((AndroidShowFileChooserRequest) value).toList());
+      } else if (value instanceof AndroidCustomSchemeResponse) {
+        stream.write(157);
         writeValue(stream, ((AndroidCustomSchemeResponse) value).toList());
       } else if (value instanceof AndroidShowFileChooserResponse) {
-        stream.write(146);
+        stream.write(158);
         writeValue(stream, ((AndroidShowFileChooserResponse) value).toList());
+      } else if (value instanceof AndroidContentWorld) {
+        stream.write(159);
+        writeValue(stream, ((AndroidContentWorld) value).toList());
+      } else if (value instanceof AndroidUserScript) {
+        stream.write(160);
+        writeValue(stream, ((AndroidUserScript) value).toList());
+      } else if (value instanceof AndroidScriptHtmlTagAttributes) {
+        stream.write(161);
+        writeValue(stream, ((AndroidScriptHtmlTagAttributes) value).toList());
+      } else if (value instanceof AndroidCSSLinkHtmlTagAttributes) {
+        stream.write(162);
+        writeValue(stream, ((AndroidCSSLinkHtmlTagAttributes) value).toList());
+      } else if (value instanceof AndroidWebHistoryItem) {
+        stream.write(163);
+        writeValue(stream, ((AndroidWebHistoryItem) value).toList());
+      } else if (value instanceof AndroidWebHistory) {
+        stream.write(164);
+        writeValue(stream, ((AndroidWebHistory) value).toList());
+      } else if (value instanceof AndroidSslCertificateDName) {
+        stream.write(165);
+        writeValue(stream, ((AndroidSslCertificateDName) value).toList());
+      } else if (value instanceof AndroidSslCertificate) {
+        stream.write(166);
+        writeValue(stream, ((AndroidSslCertificate) value).toList());
+      } else if (value instanceof AndroidWebMessageChannelInfo) {
+        stream.write(167);
+        writeValue(stream, ((AndroidWebMessageChannelInfo) value).toList());
+      } else if (value instanceof AndroidWebMessageListenerParams) {
+        stream.write(168);
+        writeValue(stream, ((AndroidWebMessageListenerParams) value).toList());
+      } else if (value instanceof AndroidWebMessagePortRef) {
+        stream.write(169);
+        writeValue(stream, ((AndroidWebMessagePortRef) value).toList());
+      } else if (value instanceof AndroidWebMessage) {
+        stream.write(170);
+        writeValue(stream, ((AndroidWebMessage) value).toList());
+      } else if (value instanceof AndroidContextMenuItem) {
+        stream.write(171);
+        writeValue(stream, ((AndroidContextMenuItem) value).toList());
+      } else if (value instanceof AndroidContextMenuSettings) {
+        stream.write(172);
+        writeValue(stream, ((AndroidContextMenuSettings) value).toList());
+      } else if (value instanceof AndroidContextMenu) {
+        stream.write(173);
+        writeValue(stream, ((AndroidContextMenu) value).toList());
+      } else if (value instanceof AndroidRect) {
+        stream.write(174);
+        writeValue(stream, ((AndroidRect) value).toList());
+      } else if (value instanceof AndroidScreenshotConfiguration) {
+        stream.write(175);
+        writeValue(stream, ((AndroidScreenshotConfiguration) value).toList());
       } else {
         super.writeValue(stream, value);
       }
@@ -2608,20 +6865,20 @@ public class InAppWebViewApi {
    * WebView of an `InAppBrowser`, so a browser and a WebView with the same id
    * never collide. The events of the WebView are in [InAppWebViewFlutterApi].
    *
-   * [getCopyBackForwardList] and [getCertificate] keep the old maps (`list`,
-   * `currentIndex`; `issuedBy`, `issuedTo`, ...) that the platform interface
-   * parses with `fromMap`.
+   * The command payloads are typed (`AndroidUserScript`, `AndroidContentWorld`,
+   * `AndroidWebMessage`, ...); Dart converts them from and to the platform
+   * interface types. Three maps stay untyped: the WebView settings and the print
+   * settings (see below), and the `arguments` of [callAsyncJavaScript], whose
+   * values are whatever the app passes to the function. Java restores their ints
+   * with `PigeonValues`.
    *
-   * Part B (scripts and messaging): the user script, content world, web message
-   * and tag attribute maps stay untyped until slice 4f; Java restores their
-   * ints with `PigeonValues` before the legacy parsers read them.
    * [evaluateJavascript] and [callAsyncJavaScript] return the raw string that
    * the WebView produced (a JSON text); Dart decodes it as it always did.
    *
-   * Part C (view, scroll, zoom, input, print, screenshot, settings): the
-   * screenshot configuration, print settings, focus rect and WebView settings
-   * maps stay untyped until slice 4f; Java restores their ints with
-   * `PigeonValues`.
+   * The WebView settings (`getSettings`/`setSettings`) and the print settings
+   * stay untyped maps by design: they mirror the `PlatformView` creation params
+   * (a `StandardMessageCodec` map by Flutter design) and the ~100-key settings
+   * classes, whose typed shape will be decided together with iOS.
    *
    * Generated interface from Pigeon that represents a handler of messages from Flutter.
    */
@@ -2670,7 +6927,7 @@ public class InAppWebViewApi {
     String getOriginalUrl();
 
     @Nullable 
-    Map<String, Object> getCopyBackForwardList();
+    AndroidWebHistory getCopyBackForwardList();
 
     void clearHistory();
 
@@ -2681,7 +6938,7 @@ public class InAppWebViewApi {
     Boolean restoreState(@Nullable byte[] state);
 
     @Nullable 
-    Map<String, Object> getCertificate();
+    AndroidSslCertificate getCertificate();
 
     void isSecureContext(@NonNull Result<Boolean> result);
 
@@ -2689,32 +6946,35 @@ public class InAppWebViewApi {
 
     void clearFormData();
 
-    void evaluateJavascript(@NonNull String source, @Nullable Map<String, Object> contentWorld, @NonNull NullableResult<String> result);
+    void evaluateJavascript(@NonNull String source, @Nullable AndroidContentWorld contentWorld, @NonNull NullableResult<String> result);
+    /**
+     * [arguments] stays an untyped map: its values are whatever the app passes
+     * to the function.
+     */
+    void callAsyncJavaScript(@NonNull String functionBody, @NonNull Map<String, Object> arguments, @Nullable AndroidContentWorld contentWorld, @NonNull NullableResult<String> result);
 
-    void callAsyncJavaScript(@NonNull String functionBody, @NonNull Map<String, Object> arguments, @Nullable Map<String, Object> contentWorld, @NonNull NullableResult<String> result);
-
-    void injectJavascriptFileFromUrl(@NonNull String urlFile, @Nullable Map<String, Object> scriptHtmlTagAttributes);
+    void injectJavascriptFileFromUrl(@NonNull String urlFile, @Nullable AndroidScriptHtmlTagAttributes scriptHtmlTagAttributes);
 
     void injectCSSCode(@NonNull String source);
 
-    void injectCSSFileFromUrl(@NonNull String urlFile, @Nullable Map<String, Object> cssLinkHtmlTagAttributes);
+    void injectCSSFileFromUrl(@NonNull String urlFile, @Nullable AndroidCSSLinkHtmlTagAttributes cssLinkHtmlTagAttributes);
 
-    void addUserScript(@NonNull Map<String, Object> userScript);
+    void addUserScript(@NonNull AndroidUserScript userScript);
 
-    void removeUserScript(@NonNull Map<String, Object> userScript, @NonNull Long index);
+    void removeUserScript(@NonNull AndroidUserScript userScript, @NonNull Long index);
 
     void removeUserScriptsByGroupName(@NonNull String groupName);
 
     void removeAllUserScripts();
 
     @Nullable 
-    Map<String, Object> createWebMessageChannel();
+    AndroidWebMessageChannelInfo createWebMessageChannel();
 
-    void addWebMessageListener(@NonNull Map<String, Object> webMessageListener);
+    void addWebMessageListener(@NonNull AndroidWebMessageListenerParams webMessageListener);
 
-    void postWebMessage(@NonNull Map<String, Object> message, @NonNull String targetOrigin);
+    void postWebMessage(@NonNull AndroidWebMessage message, @NonNull String targetOrigin);
 
-    void setContextMenu(@Nullable Map<String, Object> contextMenu);
+    void setContextMenu(@Nullable AndroidContextMenu contextMenu);
 
     @Nullable 
     AndroidRequestFocusNodeHrefResult requestFocusNodeHref();
@@ -2773,7 +7033,7 @@ public class InAppWebViewApi {
 
     void resumeTimers();
 
-    void takeScreenshot(@Nullable Map<String, Object> screenshotConfiguration, @NonNull NullableResult<byte[]> result);
+    void takeScreenshot(@Nullable AndroidScreenshotConfiguration screenshotConfiguration, @NonNull NullableResult<byte[]> result);
 
     @Nullable 
     String printCurrentPage(@Nullable Map<String, Object> settings);
@@ -2783,7 +7043,7 @@ public class InAppWebViewApi {
     void clearFocus();
 
     @NonNull 
-    Boolean requestFocus(@Nullable Long direction, @Nullable Map<String, Object> previouslyFocusedRect);
+    Boolean requestFocus(@Nullable Long direction, @Nullable AndroidRect previouslyFocusedRect);
 
     void showInputMethod();
 
@@ -3192,7 +7452,7 @@ public class InAppWebViewApi {
               (message, reply) -> {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 try {
-                  Map<String, Object> output = api.getCopyBackForwardList();
+                  AndroidWebHistory output = api.getCopyBackForwardList();
                   wrapped.add(0, output);
                 }
  catch (Throwable exception) {
@@ -3278,7 +7538,7 @@ public class InAppWebViewApi {
               (message, reply) -> {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 try {
-                  Map<String, Object> output = api.getCertificate();
+                  AndroidSslCertificate output = api.getCertificate();
                   wrapped.add(0, output);
                 }
  catch (Throwable exception) {
@@ -3369,7 +7629,7 @@ public class InAppWebViewApi {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
                 String sourceArg = (String) args.get(0);
-                Map<String, Object> contentWorldArg = (Map<String, Object>) args.get(1);
+                AndroidContentWorld contentWorldArg = (AndroidContentWorld) args.get(1);
                 NullableResult<String> resultCallback =
                     new NullableResult<String>() {
                       public void success(String result) {
@@ -3400,7 +7660,7 @@ public class InAppWebViewApi {
                 ArrayList<Object> args = (ArrayList<Object>) message;
                 String functionBodyArg = (String) args.get(0);
                 Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                Map<String, Object> contentWorldArg = (Map<String, Object>) args.get(2);
+                AndroidContentWorld contentWorldArg = (AndroidContentWorld) args.get(2);
                 NullableResult<String> resultCallback =
                     new NullableResult<String>() {
                       public void success(String result) {
@@ -3430,7 +7690,7 @@ public class InAppWebViewApi {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
                 String urlFileArg = (String) args.get(0);
-                Map<String, Object> scriptHtmlTagAttributesArg = (Map<String, Object>) args.get(1);
+                AndroidScriptHtmlTagAttributes scriptHtmlTagAttributesArg = (AndroidScriptHtmlTagAttributes) args.get(1);
                 try {
                   api.injectJavascriptFileFromUrl(urlFileArg, scriptHtmlTagAttributesArg);
                   wrapped.add(0, null);
@@ -3477,7 +7737,7 @@ public class InAppWebViewApi {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
                 String urlFileArg = (String) args.get(0);
-                Map<String, Object> cssLinkHtmlTagAttributesArg = (Map<String, Object>) args.get(1);
+                AndroidCSSLinkHtmlTagAttributes cssLinkHtmlTagAttributesArg = (AndroidCSSLinkHtmlTagAttributes) args.get(1);
                 try {
                   api.injectCSSFileFromUrl(urlFileArg, cssLinkHtmlTagAttributesArg);
                   wrapped.add(0, null);
@@ -3500,7 +7760,7 @@ public class InAppWebViewApi {
               (message, reply) -> {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
-                Map<String, Object> userScriptArg = (Map<String, Object>) args.get(0);
+                AndroidUserScript userScriptArg = (AndroidUserScript) args.get(0);
                 try {
                   api.addUserScript(userScriptArg);
                   wrapped.add(0, null);
@@ -3523,7 +7783,7 @@ public class InAppWebViewApi {
               (message, reply) -> {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
-                Map<String, Object> userScriptArg = (Map<String, Object>) args.get(0);
+                AndroidUserScript userScriptArg = (AndroidUserScript) args.get(0);
                 Long indexArg = (Long) args.get(1);
                 try {
                   api.removeUserScript(userScriptArg, indexArg);
@@ -3591,7 +7851,7 @@ public class InAppWebViewApi {
               (message, reply) -> {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 try {
-                  Map<String, Object> output = api.createWebMessageChannel();
+                  AndroidWebMessageChannelInfo output = api.createWebMessageChannel();
                   wrapped.add(0, output);
                 }
  catch (Throwable exception) {
@@ -3612,7 +7872,7 @@ public class InAppWebViewApi {
               (message, reply) -> {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
-                Map<String, Object> webMessageListenerArg = (Map<String, Object>) args.get(0);
+                AndroidWebMessageListenerParams webMessageListenerArg = (AndroidWebMessageListenerParams) args.get(0);
                 try {
                   api.addWebMessageListener(webMessageListenerArg);
                   wrapped.add(0, null);
@@ -3635,7 +7895,7 @@ public class InAppWebViewApi {
               (message, reply) -> {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
-                Map<String, Object> messageArg = (Map<String, Object>) args.get(0);
+                AndroidWebMessage messageArg = (AndroidWebMessage) args.get(0);
                 String targetOriginArg = (String) args.get(1);
                 try {
                   api.postWebMessage(messageArg, targetOriginArg);
@@ -3659,7 +7919,7 @@ public class InAppWebViewApi {
               (message, reply) -> {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
-                Map<String, Object> contextMenuArg = (Map<String, Object>) args.get(0);
+                AndroidContextMenu contextMenuArg = (AndroidContextMenu) args.get(0);
                 try {
                   api.setContextMenu(contextMenuArg);
                   wrapped.add(0, null);
@@ -4170,7 +8430,7 @@ public class InAppWebViewApi {
               (message, reply) -> {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
-                Map<String, Object> screenshotConfigurationArg = (Map<String, Object>) args.get(0);
+                AndroidScreenshotConfiguration screenshotConfigurationArg = (AndroidScreenshotConfiguration) args.get(0);
                 NullableResult<byte[]> resultCallback =
                     new NullableResult<byte[]>() {
                       public void success(byte[] result) {
@@ -4274,7 +8534,7 @@ public class InAppWebViewApi {
                 ArrayList<Object> wrapped = new ArrayList<>();
                 ArrayList<Object> args = (ArrayList<Object>) message;
                 Long directionArg = (Long) args.get(0);
-                Map<String, Object> previouslyFocusedRectArg = (Map<String, Object>) args.get(1);
+                AndroidRect previouslyFocusedRectArg = (AndroidRect) args.get(1);
                 try {
                   Boolean output = api.requestFocus(directionArg, previouslyFocusedRectArg);
                   wrapped.add(0, output);
@@ -4429,9 +8689,10 @@ public class InAppWebViewApi {
    * `messageChannelSuffix` as [InAppWebViewHostApi].
    *
    * Part A (notifications): none of these waits for a reply, except that Dart
-   * awaits the `onDownloadStarting` callback. The request, response and download
-   * maps keep the old keys that the platform interface parses with `fromMap`
-   * until slice 4f types them.
+   * awaits the `onDownloadStarting` callback. The request, response, download,
+   * navigation and challenge payloads are typed (`AndroidWebResourceRequest`,
+   * `AndroidNavigationAction`, ...); Dart converts them to the platform
+   * interface types.
    *
    * Generated class from Pigeon that represents Flutter messages that can be called from Java.
    */
@@ -4574,7 +8835,7 @@ public class InAppWebViewApi {
             } 
           });
     }
-    public void onReceivedError(@NonNull Map<String, Object> requestArg, @NonNull AndroidWebResourceError errorArg, @NonNull VoidResult result) {
+    public void onReceivedError(@NonNull AndroidWebResourceRequest requestArg, @NonNull AndroidWebResourceError errorArg, @NonNull VoidResult result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedError" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(
@@ -4594,7 +8855,7 @@ public class InAppWebViewApi {
             } 
           });
     }
-    public void onReceivedHttpError(@NonNull Map<String, Object> requestArg, @NonNull Map<String, Object> errorResponseArg, @NonNull VoidResult result) {
+    public void onReceivedHttpError(@NonNull AndroidWebResourceRequest requestArg, @NonNull AndroidWebResourceResponse errorResponseArg, @NonNull VoidResult result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedHttpError" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(
@@ -4914,7 +9175,7 @@ public class InAppWebViewApi {
             } 
           });
     }
-    public void onDownloadStarting(@NonNull Map<String, Object> downloadStartRequestArg, @NonNull VoidResult result) {
+    public void onDownloadStarting(@NonNull AndroidDownloadStartRequest downloadStartRequestArg, @NonNull VoidResult result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onDownloadStarting" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(
@@ -5046,7 +9307,7 @@ public class InAppWebViewApi {
             } 
           });
     }
-    public void onCreateWindow(@NonNull Map<String, Object> createWindowActionArg, @NonNull NullableResult<Boolean> result) {
+    public void onCreateWindow(@NonNull AndroidCreateWindowAction createWindowActionArg, @NonNull NullableResult<Boolean> result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onCreateWindow" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(
@@ -5113,7 +9374,7 @@ public class InAppWebViewApi {
           });
     }
     /** The reply is the native value of `NavigationActionPolicy`. */
-    public void shouldOverrideUrlLoading(@NonNull Map<String, Object> navigationActionArg, @NonNull NullableResult<Long> result) {
+    public void shouldOverrideUrlLoading(@NonNull AndroidNavigationAction navigationActionArg, @NonNull NullableResult<Long> result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.shouldOverrideUrlLoading" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(
@@ -5135,7 +9396,7 @@ public class InAppWebViewApi {
             } 
           });
     }
-    public void onReceivedHttpAuthRequest(@NonNull Map<String, Object> challengeArg, @NonNull NullableResult<AndroidHttpAuthResponse> result) {
+    public void onReceivedHttpAuthRequest(@NonNull AndroidHttpAuthenticationChallenge challengeArg, @NonNull NullableResult<AndroidHttpAuthResponse> result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedHttpAuthRequest" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(
@@ -5157,7 +9418,7 @@ public class InAppWebViewApi {
             } 
           });
     }
-    public void onReceivedServerTrustAuthRequest(@NonNull Map<String, Object> challengeArg, @NonNull NullableResult<AndroidServerTrustAuthResponse> result) {
+    public void onReceivedServerTrustAuthRequest(@NonNull AndroidServerTrustChallenge challengeArg, @NonNull NullableResult<AndroidServerTrustAuthResponse> result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedServerTrustAuthRequest" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(
@@ -5179,7 +9440,7 @@ public class InAppWebViewApi {
             } 
           });
     }
-    public void onReceivedClientCertRequest(@NonNull Map<String, Object> challengeArg, @NonNull NullableResult<AndroidClientCertResponse> result) {
+    public void onReceivedClientCertRequest(@NonNull AndroidClientCertChallenge challengeArg, @NonNull NullableResult<AndroidClientCertResponse> result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onReceivedClientCertRequest" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(
@@ -5345,11 +9606,11 @@ public class InAppWebViewApi {
           });
     }
     /**
-     * The reply is the `WebResourceResponse` map. Java calls this from the
+     * The reply is the `WebResourceResponse`. Java calls this from the
      * WebView IO thread and blocks it until the reply (or an error) arrives; a
      * null reply or an error lets the request continue.
      */
-    public void shouldInterceptRequest(@NonNull Map<String, Object> requestArg, @NonNull NullableResult<Map<String, Object>> result) {
+    public void shouldInterceptRequest(@NonNull AndroidWebResourceRequest requestArg, @NonNull NullableResult<AndroidWebResourceResponse> result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.shouldInterceptRequest" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(
@@ -5363,7 +9624,7 @@ public class InAppWebViewApi {
                 result.error(new FlutterError((String) listReply.get(0), (String) listReply.get(1), listReply.get(2)));
               } else {
                 @SuppressWarnings("ConstantConditions")
-                Map<String, Object> output = (Map<String, Object>) listReply.get(0);
+                AndroidWebResourceResponse output = (AndroidWebResourceResponse) listReply.get(0);
                 result.success(output);
               }
             }  else {
@@ -5372,7 +9633,7 @@ public class InAppWebViewApi {
           });
     }
     /** Like [shouldInterceptRequest] for the schemes of `resourceCustomSchemes`. */
-    public void onLoadResourceWithCustomScheme(@NonNull Map<String, Object> requestArg, @NonNull NullableResult<AndroidCustomSchemeResponse> result) {
+    public void onLoadResourceWithCustomScheme(@NonNull AndroidWebResourceRequest requestArg, @NonNull NullableResult<AndroidCustomSchemeResponse> result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onLoadResourceWithCustomScheme" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(
@@ -5455,11 +9716,8 @@ public class InAppWebViewApi {
             } 
           });
     }
-    /**
-     * [request] has `mode`, `acceptTypes`, `isCaptureEnabled`, `title` and
-     * `filenameHint`. A null reply opens the default file chooser.
-     */
-    public void onShowFileChooser(@NonNull Map<String, Object> requestArg, @NonNull NullableResult<AndroidShowFileChooserResponse> result) {
+    /** A null reply opens the default file chooser. */
+    public void onShowFileChooser(@NonNull AndroidShowFileChooserRequest requestArg, @NonNull NullableResult<AndroidShowFileChooserResponse> result) {
       final String channelName = "dev.flutter.pigeon.flutter_inappwebview_android.InAppWebViewFlutterApi.onShowFileChooser" + messageChannelSuffix;
       BasicMessageChannel<Object> channel =
           new BasicMessageChannel<>(

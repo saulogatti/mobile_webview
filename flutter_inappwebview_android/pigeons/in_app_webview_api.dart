@@ -217,6 +217,198 @@ class AndroidJavaScriptHandlerFunctionData {
   String args;
 }
 
+/// A `WebResourceRequest` (`onReceivedError`, `onReceivedHttpError`,
+/// `shouldInterceptRequest` and `onLoadResourceWithCustomScheme`). [url] is
+/// never null in practice; it is nullable on the wire only so that a null from
+/// a legacy WebView callback fails in Dart (like the old map did) and not while
+/// Java builds the message.
+class AndroidWebResourceRequest {
+  AndroidWebResourceRequest({
+    this.url,
+    this.headers,
+    required this.isRedirect,
+    required this.hasGesture,
+    required this.isForMainFrame,
+    this.method,
+  });
+
+  String? url;
+  Map<String?, String?>? headers;
+  bool isRedirect;
+  bool hasGesture;
+  bool isForMainFrame;
+  String? method;
+}
+
+/// A `WebResourceResponse`: the `errorResponse` of `onReceivedHttpError` and the
+/// reply of `shouldInterceptRequest`.
+class AndroidWebResourceResponse {
+  AndroidWebResourceResponse({
+    this.contentType,
+    this.contentEncoding,
+    this.statusCode,
+    this.reasonPhrase,
+    this.headers,
+    this.data,
+  });
+
+  String? contentType;
+  String? contentEncoding;
+  int? statusCode;
+  String? reasonPhrase;
+  Map<String?, String?>? headers;
+  Uint8List? data;
+}
+
+/// The `DownloadStartRequest` of `onDownloadStarting`. The Android
+/// `DownloadListener` may pass a null user agent, content disposition or MIME
+/// type, like the old map did.
+class AndroidDownloadStartRequest {
+  AndroidDownloadStartRequest({
+    required this.url,
+    this.userAgent,
+    this.contentDisposition,
+    this.mimeType,
+    required this.contentLength,
+    this.suggestedFilename,
+    this.textEncodingName,
+  });
+
+  String url;
+  String? userAgent;
+  String? contentDisposition;
+  String? mimeType;
+  int contentLength;
+  String? suggestedFilename;
+  String? textEncodingName;
+}
+
+/// The `NavigationAction` of `shouldOverrideUrlLoading`. The iOS only fields
+/// (`navigationType`, frames, `shouldPerformDownload`) were always null on
+/// Android and are not sent.
+class AndroidNavigationAction {
+  AndroidNavigationAction({
+    required this.request,
+    required this.isForMainFrame,
+    required this.hasGesture,
+    required this.isRedirect,
+  });
+
+  AndroidURLRequest request;
+  bool isForMainFrame;
+  bool hasGesture;
+  bool isRedirect;
+}
+
+/// The `CreateWindowAction` of `onCreateWindow` (a [AndroidNavigationAction]
+/// with the new window). `windowFeatures` was always null on Android.
+class AndroidCreateWindowAction {
+  AndroidCreateWindowAction({
+    required this.request,
+    required this.isForMainFrame,
+    required this.hasGesture,
+    required this.isRedirect,
+    required this.windowId,
+    required this.isDialog,
+  });
+
+  AndroidURLRequest request;
+  bool isForMainFrame;
+  bool hasGesture;
+  bool isRedirect;
+  int windowId;
+  bool isDialog;
+}
+
+/// The `SslError` of a protection space: the native error code (null when
+/// negative) and its message.
+class AndroidSslError {
+  AndroidSslError({this.code, this.message});
+
+  int? code;
+  String? message;
+}
+
+/// The `URLProtectionSpace` of an authentication challenge. The iOS only fields
+/// were always null on Android and are not sent.
+class AndroidURLProtectionSpace {
+  AndroidURLProtectionSpace({
+    this.host,
+    this.protocol,
+    this.realm,
+    this.port,
+    this.sslCertificate,
+    this.sslError,
+  });
+
+  String? host;
+  String? protocol;
+  String? realm;
+  int? port;
+  AndroidSslCertificate? sslCertificate;
+  AndroidSslError? sslError;
+}
+
+/// The proposed `URLCredential` of an HTTP authentication challenge.
+class AndroidURLCredential {
+  AndroidURLCredential({this.username, this.password});
+
+  String? username;
+  String? password;
+}
+
+/// The challenge of `onReceivedHttpAuthRequest`.
+class AndroidHttpAuthenticationChallenge {
+  AndroidHttpAuthenticationChallenge({
+    required this.protectionSpace,
+    required this.previousFailureCount,
+    this.proposedCredential,
+  });
+
+  AndroidURLProtectionSpace protectionSpace;
+  int previousFailureCount;
+  AndroidURLCredential? proposedCredential;
+}
+
+/// The challenge of `onReceivedServerTrustAuthRequest`.
+class AndroidServerTrustChallenge {
+  AndroidServerTrustChallenge({required this.protectionSpace});
+
+  AndroidURLProtectionSpace protectionSpace;
+}
+
+/// The challenge of `onReceivedClientCertRequest`: [principals] are the names
+/// of the acceptable certificate issuers.
+class AndroidClientCertChallenge {
+  AndroidClientCertChallenge({
+    required this.protectionSpace,
+    this.principals,
+    this.keyTypes,
+  });
+
+  AndroidURLProtectionSpace protectionSpace;
+  List<String?>? principals;
+  List<String?>? keyTypes;
+}
+
+/// The `ShowFileChooserRequest` of `onShowFileChooser`. [mode] is the native
+/// value of `ShowFileChooserRequestMode`.
+class AndroidShowFileChooserRequest {
+  AndroidShowFileChooserRequest({
+    required this.mode,
+    required this.acceptTypes,
+    required this.isCaptureEnabled,
+    this.title,
+    this.filenameHint,
+  });
+
+  int mode;
+  List<String?> acceptTypes;
+  bool isCaptureEnabled;
+  String? title;
+  String? filenameHint;
+}
+
 /// The reply of `onLoadResourceWithCustomScheme`.
 class AndroidCustomSchemeResponse {
   AndroidCustomSchemeResponse({
@@ -243,6 +435,255 @@ class AndroidShowFileChooserResponse {
   List<String?>? filePaths;
 }
 
+/// The `name` of a `ContentWorld`.
+class AndroidContentWorld {
+  AndroidContentWorld({required this.name});
+
+  String name;
+}
+
+/// A `UserScript`. [injectionTime] is the native value of
+/// `UserScriptInjectionTime`. `iosForMainFrameOnly` is not sent: only
+/// [forMainFrameOnly] is read.
+class AndroidUserScript {
+  AndroidUserScript({
+    this.groupName,
+    required this.source,
+    required this.injectionTime,
+    required this.contentWorld,
+    required this.allowedOriginRules,
+    required this.forMainFrameOnly,
+  });
+
+  String? groupName;
+  String source;
+  int injectionTime;
+  AndroidContentWorld contentWorld;
+  List<String> allowedOriginRules;
+  bool forMainFrameOnly;
+}
+
+/// The attributes of the `<script>` tag created by
+/// `injectJavascriptFileFromUrl`. [crossOrigin] and [referrerPolicy] are the
+/// native (string) values of `CrossOrigin` and `ReferrerPolicy`. `onLoad` and
+/// `onError` stay in Dart.
+class AndroidScriptHtmlTagAttributes {
+  AndroidScriptHtmlTagAttributes({
+    this.async,
+    this.crossOrigin,
+    this.defer,
+    this.id,
+    this.integrity,
+    this.noModule,
+    this.nonce,
+    this.referrerPolicy,
+    required this.type,
+  });
+
+  bool? async;
+  String? crossOrigin;
+  bool? defer;
+  String? id;
+  String? integrity;
+  bool? noModule;
+  String? nonce;
+  String? referrerPolicy;
+  String type;
+}
+
+/// The attributes of the `<link>` tag created by `injectCSSFileFromUrl`.
+/// [crossOrigin] and [referrerPolicy] are the native (string) values of
+/// `CrossOrigin` and `ReferrerPolicy`.
+class AndroidCSSLinkHtmlTagAttributes {
+  AndroidCSSLinkHtmlTagAttributes({
+    this.alternate,
+    this.crossOrigin,
+    this.disabled,
+    this.id,
+    this.integrity,
+    this.media,
+    this.referrerPolicy,
+    this.title,
+  });
+
+  bool? alternate;
+  String? crossOrigin;
+  bool? disabled;
+  String? id;
+  String? integrity;
+  String? media;
+  String? referrerPolicy;
+  String? title;
+}
+
+/// An item of the back/forward list (`WebHistoryItem`).
+class AndroidWebHistoryItem {
+  AndroidWebHistoryItem({
+    this.index,
+    this.offset,
+    this.originalUrl,
+    this.title,
+    this.url,
+  });
+
+  int? index;
+  int? offset;
+  String? originalUrl;
+  String? title;
+  String? url;
+}
+
+/// The result of `getCopyBackForwardList` (`WebHistory`).
+class AndroidWebHistory {
+  AndroidWebHistory({this.list, this.currentIndex});
+
+  List<AndroidWebHistoryItem>? list;
+  int? currentIndex;
+}
+
+/// The distinguished name of an `SslCertificate` (`SslCertificateDName`).
+class AndroidSslCertificateDName {
+  AndroidSslCertificateDName({this.cName, this.dName, this.oName, this.uName});
+
+  String? cName;
+  String? dName;
+  String? oName;
+  String? uName;
+}
+
+/// The result of `getCertificate`. The dates are milliseconds since the epoch
+/// and [x509Certificate] is the DER encoding of the certificate.
+class AndroidSslCertificate {
+  AndroidSslCertificate({
+    this.issuedBy,
+    this.issuedTo,
+    this.validNotAfterDate,
+    this.validNotBeforeDate,
+    this.x509Certificate,
+  });
+
+  AndroidSslCertificateDName? issuedBy;
+  AndroidSslCertificateDName? issuedTo;
+  int? validNotAfterDate;
+  int? validNotBeforeDate;
+  Uint8List? x509Certificate;
+}
+
+/// The result of `createWebMessageChannel`: the [id] of the new channel, also
+/// the `messageChannelSuffix` of `WebMessageChannelHostApi`.
+class AndroidWebMessageChannelInfo {
+  AndroidWebMessageChannelInfo({required this.id});
+
+  String id;
+}
+
+/// A `WebMessageListener` to add: [id] is the `messageChannelSuffix` of
+/// `WebMessageListenerHostApi`.
+class AndroidWebMessageListenerParams {
+  AndroidWebMessageListenerParams({
+    required this.id,
+    required this.jsObjectName,
+    required this.allowedOriginRules,
+  });
+
+  String id;
+  String jsObjectName;
+  List<String> allowedOriginRules;
+}
+
+/// A port transferred with a message: [index] of the port inside the channel
+/// [webMessageChannelId].
+class AndroidWebMessagePortRef {
+  AndroidWebMessagePortRef({
+    required this.index,
+    required this.webMessageChannelId,
+  });
+
+  int index;
+  String webMessageChannelId;
+}
+
+/// The `WebMessage` of `postWebMessage`. [type] is the native value of
+/// `WebMessageType` (0 string, 1 array buffer). A string message carries
+/// [data]; an array buffer message carries [arrayBuffer].
+class AndroidWebMessage {
+  AndroidWebMessage({
+    this.data,
+    this.arrayBuffer,
+    required this.type,
+    required this.ports,
+  });
+
+  String? data;
+  Uint8List? arrayBuffer;
+  int type;
+  List<AndroidWebMessagePortRef> ports;
+}
+
+/// An item of the `ContextMenu`. [id] is the native menu item id; [androidId]
+/// and [iosId] are the deprecated aliases that the old map also carried.
+class AndroidContextMenuItem {
+  AndroidContextMenuItem({
+    required this.id,
+    required this.title,
+    this.androidId,
+    this.iosId,
+  });
+
+  int id;
+  String title;
+  int? androidId;
+  String? iosId;
+}
+
+/// The `ContextMenuSettings`.
+class AndroidContextMenuSettings {
+  AndroidContextMenuSettings({required this.hideDefaultSystemContextMenuItems});
+
+  bool hideDefaultSystemContextMenuItems;
+}
+
+/// The `ContextMenu` data that Java reads (the Dart callbacks stay in Dart).
+class AndroidContextMenu {
+  AndroidContextMenu({required this.menuItems, this.settings});
+
+  List<AndroidContextMenuItem> menuItems;
+  AndroidContextMenuSettings? settings;
+}
+
+/// An `InAppWebViewRect`.
+class AndroidRect {
+  AndroidRect({
+    required this.x,
+    required this.y,
+    required this.width,
+    required this.height,
+  });
+
+  double x;
+  double y;
+  double width;
+  double height;
+}
+
+/// A `ScreenshotConfiguration`. [compressFormat] is the native (string) value
+/// of `CompressFormat`. [afterScreenUpdates] is iOS only and ignored by Java.
+class AndroidScreenshotConfiguration {
+  AndroidScreenshotConfiguration({
+    this.rect,
+    this.snapshotWidth,
+    required this.compressFormat,
+    required this.quality,
+    required this.afterScreenUpdates,
+  });
+
+  AndroidRect? rect;
+  double? snapshotWidth;
+  String compressFormat;
+  int quality;
+  bool afterScreenUpdates;
+}
+
 /// Commands of one WebView (Dart to Java).
 ///
 /// `messageChannelSuffix` is the old channel name without the
@@ -251,20 +692,20 @@ class AndroidShowFileChooserResponse {
 /// WebView of an `InAppBrowser`, so a browser and a WebView with the same id
 /// never collide. The events of the WebView are in [InAppWebViewFlutterApi].
 ///
-/// [getCopyBackForwardList] and [getCertificate] keep the old maps (`list`,
-/// `currentIndex`; `issuedBy`, `issuedTo`, ...) that the platform interface
-/// parses with `fromMap`.
+/// The command payloads are typed (`AndroidUserScript`, `AndroidContentWorld`,
+/// `AndroidWebMessage`, ...); Dart converts them from and to the platform
+/// interface types. Three maps stay untyped: the WebView settings and the print
+/// settings (see below), and the `arguments` of [callAsyncJavaScript], whose
+/// values are whatever the app passes to the function. Java restores their ints
+/// with `PigeonValues`.
 ///
-/// Part B (scripts and messaging): the user script, content world, web message
-/// and tag attribute maps stay untyped until slice 4f; Java restores their
-/// ints with `PigeonValues` before the legacy parsers read them.
 /// [evaluateJavascript] and [callAsyncJavaScript] return the raw string that
 /// the WebView produced (a JSON text); Dart decodes it as it always did.
 ///
-/// Part C (view, scroll, zoom, input, print, screenshot, settings): the
-/// screenshot configuration, print settings, focus rect and WebView settings
-/// maps stay untyped until slice 4f; Java restores their ints with
-/// `PigeonValues`.
+/// The WebView settings (`getSettings`/`setSettings`) and the print settings
+/// stay untyped maps by design: they mirror the `PlatformView` creation params
+/// (a `StandardMessageCodec` map by Flutter design) and the ~100-key settings
+/// classes, whose typed shape will be decided together with iOS.
 @HostApi()
 abstract class InAppWebViewHostApi {
   void loadUrl(AndroidURLRequest urlRequest);
@@ -307,7 +748,7 @@ abstract class InAppWebViewHostApi {
 
   String? getOriginalUrl();
 
-  Map<String?, Object?>? getCopyBackForwardList();
+  AndroidWebHistory? getCopyBackForwardList();
 
   void clearHistory();
 
@@ -315,7 +756,7 @@ abstract class InAppWebViewHostApi {
 
   bool restoreState(Uint8List? state);
 
-  Map<String?, Object?>? getCertificate();
+  AndroidSslCertificate? getCertificate();
 
   @async
   bool isSecureContext();
@@ -325,45 +766,46 @@ abstract class InAppWebViewHostApi {
   void clearFormData();
 
   @async
-  String? evaluateJavascript(
-    String source,
-    Map<String?, Object?>? contentWorld,
-  );
+  String? evaluateJavascript(String source, AndroidContentWorld? contentWorld);
 
+  /// [arguments] stays an untyped map: its values are whatever the app passes
+  /// to the function.
   @async
   String? callAsyncJavaScript(
     String functionBody,
     Map<String?, Object?> arguments,
-    Map<String?, Object?>? contentWorld,
+    AndroidContentWorld? contentWorld,
   );
 
   void injectJavascriptFileFromUrl(
     String urlFile,
-    Map<String?, Object?>? scriptHtmlTagAttributes,
+    AndroidScriptHtmlTagAttributes? scriptHtmlTagAttributes,
   );
 
   void injectCSSCode(String source);
 
   void injectCSSFileFromUrl(
     String urlFile,
-    Map<String?, Object?>? cssLinkHtmlTagAttributes,
+    AndroidCSSLinkHtmlTagAttributes? cssLinkHtmlTagAttributes,
   );
 
-  void addUserScript(Map<String?, Object?> userScript);
+  void addUserScript(AndroidUserScript userScript);
 
-  void removeUserScript(Map<String?, Object?> userScript, int index);
+  void removeUserScript(AndroidUserScript userScript, int index);
 
   void removeUserScriptsByGroupName(String groupName);
 
   void removeAllUserScripts();
 
-  Map<String?, Object?>? createWebMessageChannel();
+  AndroidWebMessageChannelInfo? createWebMessageChannel();
 
-  void addWebMessageListener(Map<String?, Object?> webMessageListener);
+  void addWebMessageListener(
+    AndroidWebMessageListenerParams webMessageListener,
+  );
 
-  void postWebMessage(Map<String?, Object?> message, String targetOrigin);
+  void postWebMessage(AndroidWebMessage message, String targetOrigin);
 
-  void setContextMenu(Map<String?, Object?>? contextMenu);
+  void setContextMenu(AndroidContextMenu? contextMenu);
 
   AndroidRequestFocusNodeHrefResult? requestFocusNodeHref();
 
@@ -412,7 +854,9 @@ abstract class InAppWebViewHostApi {
   void resumeTimers();
 
   @async
-  Uint8List? takeScreenshot(Map<String?, Object?>? screenshotConfiguration);
+  Uint8List? takeScreenshot(
+    AndroidScreenshotConfiguration? screenshotConfiguration,
+  );
 
   String? printCurrentPage(Map<String?, Object?>? settings);
 
@@ -421,10 +865,7 @@ abstract class InAppWebViewHostApi {
 
   void clearFocus();
 
-  bool requestFocus(
-    int? direction,
-    Map<String?, Object?>? previouslyFocusedRect,
-  );
+  bool requestFocus(int? direction, AndroidRect? previouslyFocusedRect);
 
   void showInputMethod();
 
@@ -444,9 +885,10 @@ abstract class InAppWebViewHostApi {
 /// `messageChannelSuffix` as [InAppWebViewHostApi].
 ///
 /// Part A (notifications): none of these waits for a reply, except that Dart
-/// awaits the `onDownloadStarting` callback. The request, response and download
-/// maps keep the old keys that the platform interface parses with `fromMap`
-/// until slice 4f types them.
+/// awaits the `onDownloadStarting` callback. The request, response, download,
+/// navigation and challenge payloads are typed (`AndroidWebResourceRequest`,
+/// `AndroidNavigationAction`, ...); Dart converts them to the platform
+/// interface types.
 @FlutterApi()
 abstract class InAppWebViewFlutterApi {
   void onLoadStart(String? url);
@@ -462,13 +904,13 @@ abstract class InAppWebViewFlutterApi {
   void onPageCommitVisible(String? url);
 
   void onReceivedError(
-    Map<String?, Object?> request,
+    AndroidWebResourceRequest request,
     AndroidWebResourceError error,
   );
 
   void onReceivedHttpError(
-    Map<String?, Object?> request,
-    Map<String?, Object?> errorResponse,
+    AndroidWebResourceRequest request,
+    AndroidWebResourceResponse errorResponse,
   );
 
   void onConsoleMessage(String? message, int messageLevel);
@@ -502,7 +944,7 @@ abstract class InAppWebViewFlutterApi {
   void onRenderProcessGone(bool didCrash, int rendererPriorityAtExit);
 
   @async
-  void onDownloadStarting(Map<String?, Object?> downloadStartRequest);
+  void onDownloadStarting(AndroidDownloadStartRequest downloadStartRequest);
 
   /// Deprecated WebView-level find event; Dart ignores it (the
   /// `FindInteractionController` has its own event).
@@ -515,9 +957,7 @@ abstract class InAppWebViewFlutterApi {
   // Part B (events with a reply, delivered without blocking the WebView). Java
   // handles a missing Dart registration (`channel-error`) and a null reply
   // with the default behaviour of each event, like the old
-  // `notImplemented`/null path. The navigation action, create window action
-  // and challenge maps keep the old keys that the platform interface parses
-  // with `fromMap` until slice 4f types them.
+  // `notImplemented`/null path.
 
   @async
   AndroidJsAlertResponse? onJsAlert(
@@ -545,7 +985,7 @@ abstract class InAppWebViewFlutterApi {
   AndroidJsBeforeUnloadResponse? onJsBeforeUnload(String? url, String? message);
 
   @async
-  bool? onCreateWindow(Map<String?, Object?> createWindowAction);
+  bool? onCreateWindow(AndroidCreateWindowAction createWindowAction);
 
   @async
   AndroidGeolocationPermissionShowPromptResponse?
@@ -559,21 +999,21 @@ abstract class InAppWebViewFlutterApi {
 
   /// The reply is the native value of `NavigationActionPolicy`.
   @async
-  int? shouldOverrideUrlLoading(Map<String?, Object?> navigationAction);
+  int? shouldOverrideUrlLoading(AndroidNavigationAction navigationAction);
 
   @async
   AndroidHttpAuthResponse? onReceivedHttpAuthRequest(
-    Map<String?, Object?> challenge,
+    AndroidHttpAuthenticationChallenge challenge,
   );
 
   @async
   AndroidServerTrustAuthResponse? onReceivedServerTrustAuthRequest(
-    Map<String?, Object?> challenge,
+    AndroidServerTrustChallenge challenge,
   );
 
   @async
   AndroidClientCertResponse? onReceivedClientCertRequest(
-    Map<String?, Object?> challenge,
+    AndroidClientCertChallenge challenge,
   );
 
   @async
@@ -604,22 +1044,20 @@ abstract class InAppWebViewFlutterApi {
     AndroidJavaScriptHandlerFunctionData data,
   );
 
-  // Part C (request interception, context menu and file chooser). The request
-  // and response maps keep the old keys that the platform interface parses with
-  // `fromMap` until slice 4f types them.
+  // Part C (request interception, context menu and file chooser).
 
-  /// The reply is the `WebResourceResponse` map. Java calls this from the
+  /// The reply is the `WebResourceResponse`. Java calls this from the
   /// WebView IO thread and blocks it until the reply (or an error) arrives; a
   /// null reply or an error lets the request continue.
   @async
-  Map<String?, Object?>? shouldInterceptRequest(
-    Map<String?, Object?> request,
+  AndroidWebResourceResponse? shouldInterceptRequest(
+    AndroidWebResourceRequest request,
   );
 
   /// Like [shouldInterceptRequest] for the schemes of `resourceCustomSchemes`.
   @async
   AndroidCustomSchemeResponse? onLoadResourceWithCustomScheme(
-    Map<String?, Object?> request,
+    AndroidWebResourceRequest request,
   );
 
   void onCreateContextMenu(AndroidHitTestResult hitTestResult);
@@ -629,10 +1067,9 @@ abstract class InAppWebViewFlutterApi {
   /// [id] and [androidId] are the native menu item id.
   void onContextMenuActionItemClicked(int id, int androidId, String? title);
 
-  /// [request] has `mode`, `acceptTypes`, `isCaptureEnabled`, `title` and
-  /// `filenameHint`. A null reply opens the default file chooser.
+  /// A null reply opens the default file chooser.
   @async
   AndroidShowFileChooserResponse? onShowFileChooser(
-    Map<String?, Object?> request,
+    AndroidShowFileChooserRequest request,
   );
 }

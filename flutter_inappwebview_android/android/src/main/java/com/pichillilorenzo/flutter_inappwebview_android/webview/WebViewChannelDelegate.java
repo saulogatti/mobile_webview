@@ -48,9 +48,12 @@ import com.pichillilorenzo.flutter_inappwebview_android.types.ServerTrustChallen
 import com.pichillilorenzo.flutter_inappwebview_android.types.ShowFileChooserRequest;
 import com.pichillilorenzo.flutter_inappwebview_android.types.ShowFileChooserResponse;
 import com.pichillilorenzo.flutter_inappwebview_android.types.SslCertificateExt;
+import com.pichillilorenzo.flutter_inappwebview_android.types.SslErrorExt;
+import com.pichillilorenzo.flutter_inappwebview_android.types.URLProtectionSpace;
 import com.pichillilorenzo.flutter_inappwebview_android.types.SyncBaseCallbackResultImpl;
 import com.pichillilorenzo.flutter_inappwebview_android.types.URLRequest;
 import com.pichillilorenzo.flutter_inappwebview_android.types.UserScript;
+import com.pichillilorenzo.flutter_inappwebview_android.types.UserScriptInjectionTime;
 import com.pichillilorenzo.flutter_inappwebview_android.types.WebMessageCompatExt;
 import com.pichillilorenzo.flutter_inappwebview_android.types.WebMessagePortCompatExt;
 import com.pichillilorenzo.flutter_inappwebview_android.types.WebResourceErrorExt;
@@ -62,8 +65,11 @@ import com.pichillilorenzo.flutter_inappwebview_android.webview.web_message.WebM
 import com.pichillilorenzo.flutter_inappwebview_android.webview.web_message.WebMessageListener;
 
 import java.io.IOException;
+import java.security.Principal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -151,6 +157,285 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
   @Nullable
   private static Integer toInteger(@Nullable Long value) {
     return value == null ? null : Integer.valueOf(value.intValue());
+  }
+
+  @Nullable
+  private static Long toLong(@Nullable Object value) {
+    return value == null ? null : Long.valueOf(((Number) value).longValue());
+  }
+
+  @Nullable
+  private static ContentWorld toContentWorld(@Nullable InAppWebViewApi.AndroidContentWorld contentWorld) {
+    return contentWorld == null ? null : ContentWorld.world(contentWorld.getName());
+  }
+
+  @NonNull
+  private static UserScript toUserScript(@NonNull InAppWebViewApi.AndroidUserScript userScript) {
+    return new UserScript(
+            userScript.getGroupName(),
+            userScript.getSource(),
+            UserScriptInjectionTime.fromValue(userScript.getInjectionTime().intValue()),
+            toContentWorld(userScript.getContentWorld()),
+            new HashSet<>(userScript.getAllowedOriginRules()),
+            userScript.getForMainFrameOnly());
+  }
+
+  /** The legacy map that {@code InAppWebView.injectJavascriptFileFromUrl} reads. */
+  @Nullable
+  private static Map<String, Object> toMap(@Nullable InAppWebViewApi.AndroidScriptHtmlTagAttributes attributes) {
+    if (attributes == null) {
+      return null;
+    }
+    Map<String, Object> map = new HashMap<>();
+    map.put("async", attributes.getAsync());
+    map.put("crossOrigin", attributes.getCrossOrigin());
+    map.put("defer", attributes.getDefer());
+    map.put("id", attributes.getId());
+    map.put("integrity", attributes.getIntegrity());
+    map.put("noModule", attributes.getNoModule());
+    map.put("nonce", attributes.getNonce());
+    map.put("referrerPolicy", attributes.getReferrerPolicy());
+    map.put("type", attributes.getType());
+    return map;
+  }
+
+  /** The legacy map that {@code InAppWebView.injectCSSFileFromUrl} reads. */
+  @Nullable
+  private static Map<String, Object> toMap(@Nullable InAppWebViewApi.AndroidCSSLinkHtmlTagAttributes attributes) {
+    if (attributes == null) {
+      return null;
+    }
+    Map<String, Object> map = new HashMap<>();
+    map.put("alternate", attributes.getAlternate());
+    map.put("crossOrigin", attributes.getCrossOrigin());
+    map.put("disabled", attributes.getDisabled());
+    map.put("id", attributes.getId());
+    map.put("integrity", attributes.getIntegrity());
+    map.put("media", attributes.getMedia());
+    map.put("referrerPolicy", attributes.getReferrerPolicy());
+    map.put("title", attributes.getTitle());
+    return map;
+  }
+
+  /**
+   * The legacy map that {@code InAppWebView.contextMenu} holds (the platform view creation params
+   * use the same shape): int ids, the settings map that {@code ContextMenuSettings.parse} reads.
+   */
+  @Nullable
+  private static Map<String, Object> toMap(@Nullable InAppWebViewApi.AndroidContextMenu contextMenu) {
+    if (contextMenu == null) {
+      return null;
+    }
+    List<Map<String, Object>> menuItems = new ArrayList<>();
+    for (InAppWebViewApi.AndroidContextMenuItem item : contextMenu.getMenuItems()) {
+      Map<String, Object> itemMap = new HashMap<>();
+      itemMap.put("id", Integer.valueOf(item.getId().intValue()));
+      itemMap.put("title", item.getTitle());
+      itemMap.put("androidId", toInteger(item.getAndroidId()));
+      itemMap.put("iosId", item.getIosId());
+      menuItems.add(itemMap);
+    }
+    Map<String, Object> settings = null;
+    if (contextMenu.getSettings() != null) {
+      settings = new HashMap<>();
+      settings.put("hideDefaultSystemContextMenuItems",
+              contextMenu.getSettings().getHideDefaultSystemContextMenuItems());
+    }
+    Map<String, Object> map = new HashMap<>();
+    map.put("menuItems", menuItems);
+    map.put("settings", settings);
+    return map;
+  }
+
+  /** The legacy map that {@code InAppWebView.takeScreenshot} reads (int quality, double rect). */
+  @Nullable
+  private static Map<String, Object> toMap(@Nullable InAppWebViewApi.AndroidScreenshotConfiguration configuration) {
+    if (configuration == null) {
+      return null;
+    }
+    Map<String, Object> rect = null;
+    if (configuration.getRect() != null) {
+      rect = new HashMap<>();
+      rect.put("x", configuration.getRect().getX());
+      rect.put("y", configuration.getRect().getY());
+      rect.put("width", configuration.getRect().getWidth());
+      rect.put("height", configuration.getRect().getHeight());
+    }
+    Map<String, Object> map = new HashMap<>();
+    map.put("rect", rect);
+    map.put("snapshotWidth", configuration.getSnapshotWidth());
+    map.put("compressFormat", configuration.getCompressFormat());
+    map.put("quality", Integer.valueOf(configuration.getQuality().intValue()));
+    map.put("afterScreenUpdates", configuration.getAfterScreenUpdates());
+    return map;
+  }
+
+  @Nullable
+  private static InAppWebViewApi.AndroidSslCertificateDName toDName(@Nullable Map<String, Object> map) {
+    if (map == null) {
+      return null;
+    }
+    return new InAppWebViewApi.AndroidSslCertificateDName.Builder()
+            .setCName((String) map.get("CName"))
+            .setDName((String) map.get("DName"))
+            .setOName((String) map.get("OName"))
+            .setUName((String) map.get("UName"))
+            .build();
+  }
+
+  /** The typed {@code SslCertificate} built from the map of {@code SslCertificateExt.toMap}. */
+  @Nullable
+  @SuppressWarnings("unchecked")
+  private static InAppWebViewApi.AndroidSslCertificate toSslCertificate(@Nullable Map<String, Object> map) {
+    if (map == null) {
+      return null;
+    }
+    return new InAppWebViewApi.AndroidSslCertificate.Builder()
+            .setIssuedBy(toDName((Map<String, Object>) map.get("issuedBy")))
+            .setIssuedTo(toDName((Map<String, Object>) map.get("issuedTo")))
+            .setValidNotAfterDate(toLong(map.get("validNotAfterDate")))
+            .setValidNotBeforeDate(toLong(map.get("validNotBeforeDate")))
+            .setX509Certificate((byte[]) map.get("x509Certificate"))
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidWebResourceRequest toApi(@NonNull WebResourceRequestExt request) {
+    return new InAppWebViewApi.AndroidWebResourceRequest.Builder()
+            .setUrl(request.getUrl())
+            .setHeaders(request.getHeaders())
+            .setIsRedirect(request.isRedirect())
+            .setHasGesture(request.isHasGesture())
+            .setIsForMainFrame(request.isForMainFrame())
+            .setMethod(request.getMethod())
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidWebResourceResponse toApi(@NonNull WebResourceResponseExt response) {
+    return new InAppWebViewApi.AndroidWebResourceResponse.Builder()
+            .setContentType(response.getContentType())
+            .setContentEncoding(response.getContentEncoding())
+            .setStatusCode(toLong(response.getStatusCode()))
+            .setReasonPhrase(response.getReasonPhrase())
+            .setHeaders(response.getHeaders())
+            .setData(response.getData())
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidURLRequest toApi(@NonNull URLRequest request) {
+    return new InAppWebViewApi.AndroidURLRequest.Builder()
+            .setUrl(request.getUrl())
+            .setMethod(request.getMethod())
+            .setBody(request.getBody())
+            .setHeaders(request.getHeaders())
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidDownloadStartRequest toApi(@NonNull DownloadStartRequest request) {
+    return new InAppWebViewApi.AndroidDownloadStartRequest.Builder()
+            .setUrl(request.getUrl())
+            .setUserAgent(request.getUserAgent())
+            .setContentDisposition(request.getContentDisposition())
+            .setMimeType(request.getMimeType())
+            .setContentLength(Long.valueOf(request.getContentLength()))
+            .setSuggestedFilename(request.getSuggestedFilename())
+            .setTextEncodingName(request.getTextEncodingName())
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidNavigationAction toApi(@NonNull NavigationAction action) {
+    return new InAppWebViewApi.AndroidNavigationAction.Builder()
+            .setRequest(toApi(action.getRequest()))
+            .setIsForMainFrame(action.isForMainFrame())
+            .setHasGesture(action.isHasGesture())
+            .setIsRedirect(action.isRedirect())
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidCreateWindowAction toApi(@NonNull CreateWindowAction action) {
+    return new InAppWebViewApi.AndroidCreateWindowAction.Builder()
+            .setRequest(toApi(action.getRequest()))
+            .setIsForMainFrame(action.isForMainFrame())
+            .setHasGesture(action.isHasGesture())
+            .setIsRedirect(action.isRedirect())
+            .setWindowId(Long.valueOf(action.getWindowId()))
+            .setIsDialog(action.isDialog())
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidURLProtectionSpace toApi(@NonNull URLProtectionSpace protectionSpace) {
+    InAppWebViewApi.AndroidSslError sslError = null;
+    Map<String, Object> sslErrorMap = SslErrorExt.toMap(protectionSpace.getSslError());
+    if (sslErrorMap != null) {
+      sslError = new InAppWebViewApi.AndroidSslError.Builder()
+              .setCode(toLong(sslErrorMap.get("code")))
+              .setMessage((String) sslErrorMap.get("message"))
+              .build();
+    }
+    return new InAppWebViewApi.AndroidURLProtectionSpace.Builder()
+            .setHost(protectionSpace.getHost())
+            .setProtocol(protectionSpace.getProtocol())
+            .setRealm(protectionSpace.getRealm())
+            .setPort(toLong(protectionSpace.getPortOrNull()))
+            .setSslCertificate(toSslCertificate(SslCertificateExt.toMap(protectionSpace.getSslCertificate())))
+            .setSslError(sslError)
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidHttpAuthenticationChallenge toApi(@NonNull HttpAuthenticationChallenge challenge) {
+    InAppWebViewApi.AndroidURLCredential proposedCredential = null;
+    if (challenge.getProposedCredential() != null) {
+      proposedCredential = new InAppWebViewApi.AndroidURLCredential.Builder()
+              .setUsername(challenge.getProposedCredential().getUsername())
+              .setPassword(challenge.getProposedCredential().getPassword())
+              .build();
+    }
+    return new InAppWebViewApi.AndroidHttpAuthenticationChallenge.Builder()
+            .setProtectionSpace(toApi(challenge.getProtectionSpace()))
+            .setPreviousFailureCount(Long.valueOf(challenge.getPreviousFailureCount()))
+            .setProposedCredential(proposedCredential)
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidServerTrustChallenge toApi(@NonNull ServerTrustChallenge challenge) {
+    return new InAppWebViewApi.AndroidServerTrustChallenge.Builder()
+            .setProtectionSpace(toApi(challenge.getProtectionSpace()))
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidClientCertChallenge toApi(@NonNull ClientCertChallenge challenge) {
+    List<String> principals = null;
+    if (challenge.getPrincipals() != null) {
+      principals = new ArrayList<>();
+      for (Principal principal : challenge.getPrincipals()) {
+        principals.add(principal.getName());
+      }
+    }
+    return new InAppWebViewApi.AndroidClientCertChallenge.Builder()
+            .setProtectionSpace(toApi(challenge.getProtectionSpace()))
+            .setPrincipals(principals)
+            .setKeyTypes(challenge.getKeyTypes() != null ? Arrays.asList(challenge.getKeyTypes()) : null)
+            .build();
+  }
+
+  @NonNull
+  private static InAppWebViewApi.AndroidShowFileChooserRequest toApi(@NonNull ShowFileChooserRequest request) {
+    return new InAppWebViewApi.AndroidShowFileChooserRequest.Builder()
+            .setMode(Long.valueOf(request.getMode()))
+            .setAcceptTypes(request.getAcceptTypes())
+            .setIsCaptureEnabled(request.isCaptureEnabled())
+            .setTitle(request.getTitle())
+            .setFilenameHint(request.getFilenameHint())
+            .build();
   }
 
   public WebViewChannelDelegate(@NonNull InAppWebView webView, @NonNull BinaryMessenger messenger,
@@ -353,9 +638,30 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
 
   @Nullable
   @Override
-  public Map<String, Object> getCopyBackForwardList() {
+  @SuppressWarnings("unchecked")
+  public InAppWebViewApi.AndroidWebHistory getCopyBackForwardList() {
     try {
-      return (webView != null) ? webView.getCopyBackForwardList() : null;
+      if (webView == null) {
+        return null;
+      }
+      Map<String, Object> map = webView.getCopyBackForwardList();
+      List<InAppWebViewApi.AndroidWebHistoryItem> items = new ArrayList<>();
+      List<Map<String, Object>> itemMaps = (List<Map<String, Object>>) map.get("list");
+      if (itemMaps != null) {
+        for (Map<String, Object> itemMap : itemMaps) {
+          items.add(new InAppWebViewApi.AndroidWebHistoryItem.Builder()
+                  .setIndex(toLong(itemMap.get("index")))
+                  .setOffset(toLong(itemMap.get("offset")))
+                  .setOriginalUrl((String) itemMap.get("originalUrl"))
+                  .setTitle((String) itemMap.get("title"))
+                  .setUrl((String) itemMap.get("url"))
+                  .build());
+        }
+      }
+      return new InAppWebViewApi.AndroidWebHistory.Builder()
+              .setList(items)
+              .setCurrentIndex(toLong(map.get("currentIndex")))
+              .build();
     } catch (RuntimeException e) {
       throw asFlutterError(e);
     }
@@ -394,9 +700,12 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
 
   @Nullable
   @Override
-  public Map<String, Object> getCertificate() {
+  public InAppWebViewApi.AndroidSslCertificate getCertificate() {
     try {
-      return (webView != null) ? SslCertificateExt.toMap(webView.getCertificate()) : null;
+      if (webView == null) {
+        return null;
+      }
+      return toSslCertificate(SslCertificateExt.toMap(webView.getCertificate()));
     } catch (RuntimeException e) {
       throw asFlutterError(e);
     }
@@ -443,11 +752,11 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
   }
 
   @Override
-  public void evaluateJavascript(@NonNull String source, @Nullable Map<String, Object> contentWorld,
+  public void evaluateJavascript(@NonNull String source, @Nullable InAppWebViewApi.AndroidContentWorld contentWorld,
                                  @NonNull final InAppWebViewApi.NullableResult<String> result) {
     try {
       if (webView != null) {
-        webView.evaluateJavascript(source, ContentWorld.fromMap(contentWorld), new ValueCallback<String>() {
+        webView.evaluateJavascript(source, toContentWorld(contentWorld), new ValueCallback<String>() {
           @Override
           public void onReceiveValue(String value) {
             result.success(value);
@@ -463,12 +772,13 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
 
   @Override
   public void callAsyncJavaScript(@NonNull String functionBody, @NonNull Map<String, Object> arguments,
-                                  @Nullable Map<String, Object> contentWorld,
+                                  @Nullable InAppWebViewApi.AndroidContentWorld contentWorld,
                                   @NonNull final InAppWebViewApi.NullableResult<String> result) {
     try {
       if (webView != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        // The arguments stay an untyped map (the app's own values): restore the ints.
         webView.callAsyncJavaScript(functionBody, PigeonValues.restoreMap(arguments),
-                ContentWorld.fromMap(contentWorld), new ValueCallback<String>() {
+                toContentWorld(contentWorld), new ValueCallback<String>() {
                   @Override
                   public void onReceiveValue(String value) {
                     result.success(value);
@@ -484,10 +794,10 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
 
   @Override
   public void injectJavascriptFileFromUrl(@NonNull String urlFile,
-                                          @Nullable Map<String, Object> scriptHtmlTagAttributes) {
+                                          @Nullable InAppWebViewApi.AndroidScriptHtmlTagAttributes scriptHtmlTagAttributes) {
     try {
       if (webView != null) {
-        webView.injectJavascriptFileFromUrl(urlFile, PigeonValues.restoreNullableMap(scriptHtmlTagAttributes));
+        webView.injectJavascriptFileFromUrl(urlFile, toMap(scriptHtmlTagAttributes));
       }
     } catch (RuntimeException e) {
       throw asFlutterError(e);
@@ -507,10 +817,10 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
 
   @Override
   public void injectCSSFileFromUrl(@NonNull String urlFile,
-                                   @Nullable Map<String, Object> cssLinkHtmlTagAttributes) {
+                                   @Nullable InAppWebViewApi.AndroidCSSLinkHtmlTagAttributes cssLinkHtmlTagAttributes) {
     try {
       if (webView != null) {
-        webView.injectCSSFileFromUrl(urlFile, PigeonValues.restoreNullableMap(cssLinkHtmlTagAttributes));
+        webView.injectCSSFileFromUrl(urlFile, toMap(cssLinkHtmlTagAttributes));
       }
     } catch (RuntimeException e) {
       throw asFlutterError(e);
@@ -518,10 +828,10 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
   }
 
   @Override
-  public void addUserScript(@NonNull Map<String, Object> userScript) {
+  public void addUserScript(@NonNull InAppWebViewApi.AndroidUserScript userScript) {
     try {
       if (webView != null && webView.getUserContentController() != null) {
-        webView.getUserContentController().addUserOnlyScript(UserScript.fromMap(PigeonValues.restoreMap(userScript)));
+        webView.getUserContentController().addUserOnlyScript(toUserScript(userScript));
       }
     } catch (RuntimeException e) {
       throw asFlutterError(e);
@@ -529,10 +839,10 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
   }
 
   @Override
-  public void removeUserScript(@NonNull Map<String, Object> userScript, @NonNull Long index) {
+  public void removeUserScript(@NonNull InAppWebViewApi.AndroidUserScript userScript, @NonNull Long index) {
     try {
       if (webView != null && webView.getUserContentController() != null) {
-        UserScript script = UserScript.fromMap(PigeonValues.restoreMap(userScript));
+        UserScript script = toUserScript(userScript);
         webView.getUserContentController().removeUserOnlyScriptAt(index.intValue(), script.getInjectionTime());
       }
     } catch (RuntimeException e) {
@@ -564,11 +874,13 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
 
   @Nullable
   @Override
-  public Map<String, Object> createWebMessageChannel() {
+  public InAppWebViewApi.AndroidWebMessageChannelInfo createWebMessageChannel() {
     try {
       if (webView != null && webView instanceof InAppWebView
               && WebViewFeature.isFeatureSupported(WebViewFeature.CREATE_WEB_MESSAGE_CHANNEL)) {
-        return webView.createCompatWebMessageChannel().toMap();
+        return new InAppWebViewApi.AndroidWebMessageChannelInfo.Builder()
+                .setId(webView.createCompatWebMessageChannel().id)
+                .build();
       }
       return null;
     } catch (RuntimeException e) {
@@ -577,11 +889,12 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
   }
 
   @Override
-  public void addWebMessageListener(@NonNull Map<String, Object> webMessageListenerMap) {
+  public void addWebMessageListener(@NonNull InAppWebViewApi.AndroidWebMessageListenerParams params) {
     try {
       if (webView != null) {
-        WebMessageListener webMessageListener = WebMessageListener.fromMap(webView, webView.getPlugin().messenger,
-                PigeonValues.restoreMap(webMessageListenerMap));
+        WebMessageListener webMessageListener = new WebMessageListener(params.getId(), webView,
+                webView.getPlugin().messenger, params.getJsObjectName(),
+                new HashSet<>(params.getAllowedOriginRules()));
         if (webView instanceof InAppWebView && WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
           try {
             webView.addWebMessageListener(webMessageListener);
@@ -596,10 +909,19 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
   }
 
   @Override
-  public void postWebMessage(@NonNull Map<String, Object> messageMap, @NonNull String targetOrigin) {
+  public void postWebMessage(@NonNull InAppWebViewApi.AndroidWebMessage apiMessage, @NonNull String targetOrigin) {
     try {
       if (webView != null && WebViewFeature.isFeatureSupported(WebViewFeature.POST_WEB_MESSAGE)) {
-        WebMessageCompatExt message = WebMessageCompatExt.fromMap(PigeonValues.restoreMap(messageMap));
+        // The bytes for an array buffer, else the string, like the old map's "data".
+        Object messageData = apiMessage.getArrayBuffer() != null ? apiMessage.getArrayBuffer() : apiMessage.getData();
+        List<WebMessagePortCompatExt> messagePorts = null;
+        if (!apiMessage.getPorts().isEmpty()) {
+          messagePorts = new ArrayList<>();
+          for (InAppWebViewApi.AndroidWebMessagePortRef portRef : apiMessage.getPorts()) {
+            messagePorts.add(new WebMessagePortCompatExt(portRef.getIndex().intValue(), portRef.getWebMessageChannelId()));
+          }
+        }
+        WebMessageCompatExt message = new WebMessageCompatExt(messageData, apiMessage.getType().intValue(), messagePorts);
         List<WebMessagePortCompat> compatPorts = new ArrayList<>();
         List<WebMessagePortCompatExt> portsExt = message.getPorts();
         if (portsExt != null) {
@@ -636,10 +958,10 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
   }
 
   @Override
-  public void setContextMenu(@Nullable Map<String, Object> contextMenu) {
+  public void setContextMenu(@Nullable InAppWebViewApi.AndroidContextMenu contextMenu) {
     try {
       if (webView != null) {
-        webView.setContextMenu(PigeonValues.restoreNullableMap(contextMenu));
+        webView.setContextMenu(toMap(contextMenu));
       }
     } catch (RuntimeException e) {
       throw asFlutterError(e);
@@ -922,11 +1244,11 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
   }
 
   @Override
-  public void takeScreenshot(@Nullable Map<String, Object> screenshotConfiguration,
+  public void takeScreenshot(@Nullable InAppWebViewApi.AndroidScreenshotConfiguration screenshotConfiguration,
                              @NonNull final InAppWebViewApi.NullableResult<byte[]> result) {
     try {
       if (webView != null) {
-        webView.takeScreenshot(PigeonValues.restoreNullableMap(screenshotConfiguration), new ValueCallback<byte[]>() {
+        webView.takeScreenshot(toMap(screenshotConfiguration), new ValueCallback<byte[]>() {
           @Override
           public void onReceiveValue(byte[] value) {
             result.success(value);
@@ -989,12 +1311,14 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
 
   @NonNull
   @Override
-  public Boolean requestFocus(@Nullable Long direction, @Nullable Map<String, Object> previouslyFocusedRectMap) {
+  public Boolean requestFocus(@Nullable Long direction, @Nullable InAppWebViewApi.AndroidRect previouslyFocusedRectData) {
     try {
       if (webView == null) {
         return false;
       }
-      InAppWebViewRect previouslyFocusedRect = InAppWebViewRect.fromMap(previouslyFocusedRectMap);
+      InAppWebViewRect previouslyFocusedRect = previouslyFocusedRectData == null ? null
+              : new InAppWebViewRect(previouslyFocusedRectData.getHeight(), previouslyFocusedRectData.getWidth(),
+              previouslyFocusedRectData.getX(), previouslyFocusedRectData.getY());
       if (direction != null && previouslyFocusedRect != null) {
         return webView.requestFocus(direction.intValue(), previouslyFocusedRect.toRect());
       } else if (direction != null) {
@@ -1115,7 +1439,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
 
   public void onDownloadStarting(DownloadStartRequest downloadStartRequest) {
     if (flutterApi == null) return;
-    flutterApi.onDownloadStarting(downloadStartRequest.toMap(), new EventResult("onDownloadStarting"));
+    flutterApi.onDownloadStarting(toApi(downloadStartRequest), new EventResult("onDownloadStarting"));
   }
 
   public void onCreateContextMenu(HitTestResult hitTestResult) {
@@ -1251,7 +1575,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
       callback.defaultBehaviour(null);
       return;
     }
-    flutterApi.onCreateWindow(createWindowAction.toMap(), new ReplyResult<Boolean>(callback));
+    flutterApi.onCreateWindow(toApi(createWindowAction), new ReplyResult<Boolean>(callback));
   }
 
   public void onCloseWindow() {
@@ -1353,7 +1677,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
       callback.defaultBehaviour(null);
       return;
     }
-    flutterApi.shouldOverrideUrlLoading(navigationAction.toMap(), new ReplyResult<Long>(callback));
+    flutterApi.shouldOverrideUrlLoading(toApi(navigationAction), new ReplyResult<Long>(callback));
   }
 
   public void onLoadStart(String url) {
@@ -1373,7 +1697,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
 
   public void onReceivedError(WebResourceRequestExt request, WebResourceErrorExt error) {
     if (flutterApi == null) return;
-    flutterApi.onReceivedError(request.toMap(), new InAppWebViewApi.AndroidWebResourceError.Builder()
+    flutterApi.onReceivedError(toApi(request), new InAppWebViewApi.AndroidWebResourceError.Builder()
             .setType(Long.valueOf(error.getType()))
             .setDescription(error.getDescription())
             .build(), new EventResult("onReceivedError"));
@@ -1381,7 +1705,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
 
   public void onReceivedHttpError(WebResourceRequestExt request, WebResourceResponseExt errorResponse) {
     if (flutterApi == null) return;
-    flutterApi.onReceivedHttpError(request.toMap(), errorResponse.toMap(), new EventResult("onReceivedHttpError"));
+    flutterApi.onReceivedHttpError(toApi(request), toApi(errorResponse), new EventResult("onReceivedHttpError"));
   }
 
   public static class ReceivedHttpAuthRequestCallback extends BaseCallbackResultImpl<HttpAuthResponse> {
@@ -1402,7 +1726,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
       callback.defaultBehaviour(null);
       return;
     }
-    flutterApi.onReceivedHttpAuthRequest(challenge.toMap(),
+    flutterApi.onReceivedHttpAuthRequest(toApi(challenge),
             new ReplyResult<InAppWebViewApi.AndroidHttpAuthResponse>(callback));
   }
 
@@ -1423,7 +1747,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
       callback.defaultBehaviour(null);
       return;
     }
-    flutterApi.onReceivedServerTrustAuthRequest(challenge.toMap(),
+    flutterApi.onReceivedServerTrustAuthRequest(toApi(challenge),
             new ReplyResult<InAppWebViewApi.AndroidServerTrustAuthResponse>(callback));
   }
 
@@ -1445,7 +1769,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
       callback.defaultBehaviour(null);
       return;
     }
-    flutterApi.onReceivedClientCertRequest(challenge.toMap(),
+    flutterApi.onReceivedClientCertRequest(toApi(challenge),
             new ReplyResult<InAppWebViewApi.AndroidClientCertResponse>(callback));
   }
 
@@ -1524,7 +1848,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
       callback.defaultBehaviour(null);
       return;
     }
-    flutterApi.onLoadResourceWithCustomScheme(request.toMap(),
+    flutterApi.onLoadResourceWithCustomScheme(toApi(request),
             new ReplyResult<InAppWebViewApi.AndroidCustomSchemeResponse>(callback));
   }
 
@@ -1568,7 +1892,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
       @Override
       public void send(@NonNull InAppWebViewApi.InAppWebViewFlutterApi api,
                        @NonNull InAppWebViewApi.NullableResult<InAppWebViewApi.AndroidCustomSchemeResponse> result) {
-        api.onLoadResourceWithCustomScheme(request.toMap(), result);
+        api.onLoadResourceWithCustomScheme(toApi(request), result);
       }
     });
   }
@@ -1577,11 +1901,14 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
     @Nullable
     @Override
     public WebResourceResponseExt decodeResult(@Nullable Object obj) {
-      if (!(obj instanceof Map)) {
+      if (!(obj instanceof InAppWebViewApi.AndroidWebResourceResponse)) {
         return null;
       }
-      // Pigeon sends every Dart int as a Long; fromMap reads the status code as an Integer.
-      return WebResourceResponseExt.fromMap(PigeonValues.restoreMap((Map<String, Object>) obj));
+      InAppWebViewApi.AndroidWebResourceResponse response = (InAppWebViewApi.AndroidWebResourceResponse) obj;
+      // Pigeon sends every Dart int as a Long; the legacy response holds the status code as an Integer.
+      return new WebResourceResponseExt(response.getContentType(), response.getContentEncoding(),
+              toInteger(response.getStatusCode()), response.getReasonPhrase(), response.getHeaders(),
+              response.getData());
     }
   }
 
@@ -1590,7 +1917,8 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
       callback.defaultBehaviour(null);
       return;
     }
-    flutterApi.shouldInterceptRequest(request.toMap(), new ReplyResult<Map<String, Object>>(callback));
+    flutterApi.shouldInterceptRequest(toApi(request),
+            new ReplyResult<InAppWebViewApi.AndroidWebResourceResponse>(callback));
   }
 
   public static class SyncShouldInterceptRequestCallback extends SyncBaseCallbackResultImpl<WebResourceResponseExt> {
@@ -1604,11 +1932,11 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
   @Nullable
   public WebResourceResponseExt shouldInterceptRequest(final WebResourceRequestExt request) throws InterruptedException {
     final SyncShouldInterceptRequestCallback callback = new SyncShouldInterceptRequestCallback();
-    return invokeAndWaitResult(callback, new EventSender<Map<String, Object>>() {
+    return invokeAndWaitResult(callback, new EventSender<InAppWebViewApi.AndroidWebResourceResponse>() {
       @Override
       public void send(@NonNull InAppWebViewApi.InAppWebViewFlutterApi api,
-                       @NonNull InAppWebViewApi.NullableResult<Map<String, Object>> result) {
-        api.shouldInterceptRequest(request.toMap(), result);
+                       @NonNull InAppWebViewApi.NullableResult<InAppWebViewApi.AndroidWebResourceResponse> result) {
+        api.shouldInterceptRequest(toApi(request), result);
       }
     });
   }
@@ -1704,7 +2032,7 @@ public class WebViewChannelDelegate implements InAppWebViewApi.InAppWebViewHostA
       callback.defaultBehaviour(null);
       return;
     }
-    flutterApi.onShowFileChooser(request.toMap(),
+    flutterApi.onShowFileChooser(toApi(request),
             new ReplyResult<InAppWebViewApi.AndroidShowFileChooserResponse>(callback));
   }
 

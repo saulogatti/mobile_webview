@@ -41,30 +41,29 @@ Future<List<Object?>?> _send(
   return reply == null ? null : codec.decodeMessage(reply) as List<Object?>?;
 }
 
-final _request = <String?, Object?>{
-  'url': 'https://a.test/x',
-  'method': 'GET',
-  'headers': <String?, Object?>{'accept': '*/*'},
-  'hasGesture': false,
-  'isForMainFrame': true,
-  'isRedirect': false,
-};
+final _request = pigeon.AndroidWebResourceRequest(
+  url: 'https://a.test/x',
+  method: 'GET',
+  headers: <String?, String?>{'accept': '*/*'},
+  hasGesture: false,
+  isForMainFrame: true,
+  isRedirect: false,
+);
 
-final _response = <String?, Object?>{
-  'statusCode': 404,
-  'reasonPhrase': 'Not Found',
-  'headers': <String?, Object?>{'content-type': 'text/html'},
-};
+final _response = pigeon.AndroidWebResourceResponse(
+  statusCode: 404,
+  reasonPhrase: 'Not Found',
+  headers: <String?, String?>{'content-type': 'text/html'},
+);
 
-final _download = <String?, Object?>{
-  'url': 'https://a.test/file.zip',
-  'userAgent': 'UA',
-  'contentDisposition': 'attachment',
-  'mimeType': 'application/zip',
-  'contentLength': 1234,
-  'suggestedFilename': 'file.zip',
-  'textEncodingName': null,
-};
+final _download = pigeon.AndroidDownloadStartRequest(
+  url: 'https://a.test/file.zip',
+  userAgent: 'UA',
+  contentDisposition: 'attachment',
+  mimeType: 'application/zip',
+  contentLength: 1234,
+  suggestedFilename: 'file.zip',
+);
 
 final int _badUrl = WebResourceErrorType.BAD_URL.toNativeValue()!;
 final int _warning = ConsoleMessageLevel.WARNING.toNativeValue()!;
@@ -390,51 +389,49 @@ class _BrowserEvents extends PlatformInAppBrowserEvents {
   }
 }
 
-// Part B: the events that Dart answers. The maps keep the old keys that the
-// platform interface parses with `fromMap`.
+// Part B: the events that Dart answers.
 
-final _navigationAction = <String?, Object?>{
-  'request': <String?, Object?>{
-    'url': 'https://a.test/x',
-    'method': 'GET',
-    'headers': <String?, Object?>{'accept': '*/*'},
-  },
-  'isForMainFrame': true,
-  'hasGesture': false,
-  'isRedirect': false,
-};
+final _navigationAction = pigeon.AndroidNavigationAction(
+  request: pigeon.AndroidURLRequest(
+    url: 'https://a.test/x',
+    method: 'GET',
+    headers: <String?, String?>{'accept': '*/*'},
+  ),
+  isForMainFrame: true,
+  hasGesture: false,
+  isRedirect: false,
+);
 
-final _createWindowAction = <String?, Object?>{
-  'request': <String?, Object?>{'url': 'https://a.test/popup', 'method': 'GET'},
-  'isForMainFrame': true,
-  'hasGesture': true,
-  'isRedirect': false,
-  'windowId': 7,
-  'isDialog': false,
-  'windowFeatures': null,
-};
+final _createWindowAction = pigeon.AndroidCreateWindowAction(
+  request: pigeon.AndroidURLRequest(url: 'https://a.test/popup', method: 'GET'),
+  isForMainFrame: true,
+  hasGesture: true,
+  isRedirect: false,
+  windowId: 7,
+  isDialog: false,
+);
 
-final _protectionSpace = <String?, Object?>{
-  'host': 'a.test',
-  'protocol': 'https',
-  'realm': 'Secure',
-  'port': 443,
-};
+final _protectionSpace = pigeon.AndroidURLProtectionSpace(
+  host: 'a.test',
+  protocol: 'https',
+  realm: 'Secure',
+  port: 443,
+);
 
-final _httpAuthChallenge = <String?, Object?>{
-  'protectionSpace': _protectionSpace,
-  'previousFailureCount': 0,
-};
+final _httpAuthChallenge = pigeon.AndroidHttpAuthenticationChallenge(
+  protectionSpace: _protectionSpace,
+  previousFailureCount: 0,
+);
 
-final _serverTrustChallenge = <String?, Object?>{
-  'protectionSpace': _protectionSpace,
-};
+final _serverTrustChallenge = pigeon.AndroidServerTrustChallenge(
+  protectionSpace: _protectionSpace,
+);
 
-final _clientCertChallenge = <String?, Object?>{
-  'protectionSpace': _protectionSpace,
-  'keyTypes': <String?>['RSA'],
-  'principals': <String?>['CN=a.test'],
-};
+final _clientCertChallenge = pigeon.AndroidClientCertChallenge(
+  protectionSpace: _protectionSpace,
+  keyTypes: <String?>['RSA'],
+  principals: <String?>['CN=a.test'],
+);
 
 const _audio = 'android.webkit.resource.AUDIO_CAPTURE';
 const _video = 'android.webkit.resource.VIDEO_CAPTURE';
@@ -886,13 +883,13 @@ final _interceptResponse = WebResourceResponse(
   data: Uint8List.fromList([1, 2, 3]),
 );
 
-final _fileChooserRequest = <String?, Object?>{
-  'mode': 1,
-  'acceptTypes': <String?>['image/*', '.pdf'],
-  'isCaptureEnabled': true,
-  'title': 'Pick',
-  'filenameHint': 'photo.png',
-};
+final _fileChooserRequest = pigeon.AndroidShowFileChooserRequest(
+  mode: 1,
+  acceptTypes: <String?>['image/*', '.pdf'],
+  isCaptureEnabled: true,
+  title: 'Pick',
+  filenameHint: 'photo.png',
+);
 
 String _requestLine(String event, WebResourceRequest request) =>
     '$event ${request.url} ${request.method} ${request.isForMainFrame}';
@@ -1000,14 +997,14 @@ final _interceptReplies =
         method: 'shouldInterceptRequest',
         arguments: [_request],
         log: 'shouldInterceptRequest https://a.test/x GET true',
-        reply: <Object?, Object?>{
-          'contentType': 'text/plain',
-          'contentEncoding': 'utf-8',
-          'data': Uint8List.fromList([1, 2, 3]),
-          'headers': <Object?, Object?>{'x-test': 'yes'},
-          'statusCode': 200,
-          'reasonPhrase': 'OK',
-        },
+        reply: pigeon.AndroidWebResourceResponse(
+          contentType: 'text/plain',
+          contentEncoding: 'utf-8',
+          data: Uint8List.fromList([1, 2, 3]),
+          headers: <String?, String?>{'x-test': 'yes'},
+          statusCode: 200,
+          reasonPhrase: 'OK',
+        ),
       ),
       (
         method: 'onLoadResourceWithCustomScheme',
@@ -1755,6 +1752,195 @@ void main() {
       }
     });
 
+    test('the typed payloads reach the callbacks field by field', () async {
+      final id = nextId++;
+      final seen = <String, Object?>{};
+      newController(
+        id: id,
+        params: PlatformInAppWebViewWidgetCreationParams(
+          onReceivedHttpAuthRequest: (controller, challenge) {
+            seen['http'] = challenge;
+            return null;
+          },
+          onReceivedServerTrustAuthRequest: (controller, challenge) {
+            seen['trust'] = challenge;
+            return null;
+          },
+          onReceivedClientCertRequest: (controller, challenge) {
+            seen['cert'] = challenge;
+            return null;
+          },
+          onDownloadStarting: (controller, request) {
+            seen['download'] = request;
+          },
+          onCreateWindow: (controller, action) {
+            seen['window'] = action;
+            return null;
+          },
+          shouldOverrideUrlLoading: (controller, action) {
+            seen['navigation'] = action;
+            return null;
+          },
+          onReceivedHttpError: (controller, request, response) {
+            seen['httpErrorRequest'] = request;
+            seen['httpErrorResponse'] = response;
+          },
+          onShowFileChooser: (controller, request) {
+            seen['chooser'] = request;
+            return null;
+          },
+        ),
+      );
+      final suffix = 'flutter_inappwebview_$id';
+
+      final trustSpace = pigeon.AndroidURLProtectionSpace(
+        host: 'secure.test',
+        protocol: 'https',
+        port: 8443,
+        sslCertificate: pigeon.AndroidSslCertificate(
+          issuedBy: pigeon.AndroidSslCertificateDName(
+            cName: 'issuer-c',
+            dName: 'issuer-d',
+            oName: 'issuer-o',
+            uName: 'issuer-u',
+          ),
+          issuedTo: pigeon.AndroidSslCertificateDName(
+            cName: 'subject-c',
+            dName: 'subject-d',
+            oName: 'subject-o',
+            uName: 'subject-u',
+          ),
+          validNotAfterDate: 2000000,
+          validNotBeforeDate: 1000000,
+        ),
+        sslError: pigeon.AndroidSslError(
+          code: SslErrorType.EXPIRED.toNativeValue(),
+          message: 'The certificate has expired',
+        ),
+      );
+
+      await _send(suffix, 'onReceivedServerTrustAuthRequest', [
+        pigeon.AndroidServerTrustChallenge(protectionSpace: trustSpace),
+      ]);
+      final trust = seen['trust']! as ServerTrustChallenge;
+      expect(trust.protectionSpace.host, 'secure.test');
+      expect(trust.protectionSpace.protocol, 'https');
+      expect(trust.protectionSpace.realm, isNull);
+      expect(trust.protectionSpace.port, 8443);
+      expect(trust.protectionSpace.sslError?.code, SslErrorType.EXPIRED);
+      expect(
+        trust.protectionSpace.sslError?.message,
+        'The certificate has expired',
+      );
+      final certificate = trust.protectionSpace.sslCertificate!;
+      expect(certificate.issuedBy?.CName, 'issuer-c');
+      expect(certificate.issuedBy?.UName, 'issuer-u');
+      expect(certificate.issuedTo?.DName, 'subject-d');
+      expect(
+        certificate.validNotAfterDate,
+        DateTime.fromMillisecondsSinceEpoch(2000000),
+      );
+      expect(
+        certificate.validNotBeforeDate,
+        DateTime.fromMillisecondsSinceEpoch(1000000),
+      );
+
+      await _send(suffix, 'onReceivedHttpAuthRequest', [
+        pigeon.AndroidHttpAuthenticationChallenge(
+          protectionSpace: _protectionSpace,
+          previousFailureCount: 2,
+          proposedCredential: pigeon.AndroidURLCredential(
+            username: 'proposed',
+            password: 'pw',
+          ),
+        ),
+      ]);
+      final http = seen['http']! as HttpAuthenticationChallenge;
+      expect(http.previousFailureCount, 2);
+      expect(http.proposedCredential?.username, 'proposed');
+      expect(http.proposedCredential?.password, 'pw');
+      expect(http.protectionSpace.realm, 'Secure');
+      expect(http.protectionSpace.sslCertificate, isNull);
+      expect(http.protectionSpace.sslError, isNull);
+
+      await _send(suffix, 'onReceivedClientCertRequest', [
+        pigeon.AndroidClientCertChallenge(protectionSpace: _protectionSpace),
+      ]);
+      final cert = seen['cert']! as ClientCertChallenge;
+      expect(cert.principals, isNull);
+      expect(cert.keyTypes, isNull);
+
+      await _send(suffix, 'onDownloadStarting', [
+        pigeon.AndroidDownloadStartRequest(
+          url: 'https://a.test/f',
+          contentLength: 5000000000,
+        ),
+      ]);
+      final download = seen['download']! as DownloadStartRequest;
+      expect(download.url.toString(), 'https://a.test/f');
+      expect(download.userAgent, isNull);
+      expect(download.contentDisposition, isNull);
+      expect(download.mimeType, isNull);
+      expect(download.contentLength, 5000000000);
+      expect(download.suggestedFilename, isNull);
+
+      await _send(suffix, 'onCreateWindow', [_createWindowAction]);
+      final window = seen['window']! as CreateWindowAction;
+      expect(window.request.url.toString(), 'https://a.test/popup');
+      expect(window.windowId, 7);
+      expect(window.isDialog, false);
+      expect(window.hasGesture, true);
+      expect(window.isForMainFrame, true);
+      expect(window.isRedirect, false);
+      expect(window.windowFeatures, isNull);
+
+      await _send(suffix, 'shouldOverrideUrlLoading', [_navigationAction]);
+      final navigation = seen['navigation']! as NavigationAction;
+      expect(navigation.request.url.toString(), 'https://a.test/x');
+      expect(navigation.request.method, 'GET');
+      expect(navigation.request.headers, {'accept': '*/*'});
+      expect(navigation.isForMainFrame, true);
+      expect(navigation.hasGesture, false);
+      expect(navigation.isRedirect, false);
+      expect(navigation.navigationType, isNull);
+
+      await _send(suffix, 'onReceivedHttpError', [
+        pigeon.AndroidWebResourceRequest(
+          url: 'https://a.test/gone',
+          isRedirect: true,
+          hasGesture: true,
+          isForMainFrame: false,
+        ),
+        pigeon.AndroidWebResourceResponse(
+          statusCode: 500,
+          data: Uint8List.fromList([7, 8]),
+          contentType: 'text/plain',
+          contentEncoding: 'utf-8',
+        ),
+      ]);
+      final errorRequest = seen['httpErrorRequest']! as WebResourceRequest;
+      expect(errorRequest.url.toString(), 'https://a.test/gone');
+      expect(errorRequest.method, isNull);
+      expect(errorRequest.headers, isNull);
+      expect(errorRequest.isRedirect, true);
+      expect(errorRequest.hasGesture, true);
+      expect(errorRequest.isForMainFrame, false);
+      final errorResponse = seen['httpErrorResponse']! as WebResourceResponse;
+      expect(errorResponse.statusCode, 500);
+      expect(errorResponse.data, Uint8List.fromList([7, 8]));
+      expect(errorResponse.contentType, 'text/plain');
+      expect(errorResponse.reasonPhrase, isNull);
+      expect(errorResponse.headers, isNull);
+
+      await _send(suffix, 'onShowFileChooser', [_fileChooserRequest]);
+      final chooser = seen['chooser']! as ShowFileChooserRequest;
+      expect(chooser.mode, ShowFileChooserRequestMode.OPEN_MULTIPLE);
+      expect(chooser.acceptTypes, ['image/*', '.pdf']);
+      expect(chooser.isCaptureEnabled, true);
+      expect(chooser.title, 'Pick');
+      expect(chooser.filenameHint, 'photo.png');
+    });
+
     test(
       'the deprecated androidShouldInterceptRequest still answers',
       () async {
@@ -1778,11 +1964,11 @@ void main() {
           [_request],
         );
 
-        final map = (reply!.single! as Map<Object?, Object?>);
-        expect(map['contentType'], 'text/css');
-        expect(map['statusCode'], 201);
-        expect(map['reasonPhrase'], 'Created');
-        expect(map['data'], isNull);
+        final response = reply!.single! as pigeon.AndroidWebResourceResponse;
+        expect(response.contentType, 'text/css');
+        expect(response.statusCode, 201);
+        expect(response.reasonPhrase, 'Created');
+        expect(response.data, isNull);
       },
     );
 
