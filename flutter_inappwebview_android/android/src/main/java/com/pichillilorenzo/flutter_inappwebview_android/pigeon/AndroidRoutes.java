@@ -13,26 +13,20 @@ final class AndroidRoutes {
   static boolean invokeEvent(AndroidEvents api, String method, String target,
       Map<String, Object> arguments, NullableResult<Object> result) {
     switch (method) {
-      case "onBrowserCreated": api.onBrowserCreated(target, arguments, result); return true;
       case "onCallJsHandler": api.onCallJsHandler(target, arguments, result); return true;
       case "onCloseWindow": api.onCloseWindow(target, arguments, result); return true;
-      case "onClosed": api.onClosed(target, arguments, result); return true;
-      case "onCompletedInitialLoad": api.onCompletedInitialLoad(target, arguments, result); return true;
       case "onConsoleMessage": api.onConsoleMessage(target, arguments, result); return true;
       case "onContextMenuActionItemClicked": api.onContextMenuActionItemClicked(target, arguments, result); return true;
       case "onCreateContextMenu": api.onCreateContextMenu(target, arguments, result); return true;
       case "onCreateWindow": api.onCreateWindow(target, arguments, result); return true;
       case "onDownloadStarting": api.onDownloadStarting(target, arguments, result); return true;
       case "onEnterFullscreen": api.onEnterFullscreen(target, arguments, result); return true;
-      case "onExit": api.onExit(target, arguments, result); return true;
       case "onExitFullscreen": api.onExitFullscreen(target, arguments, result); return true;
       case "onFindResultReceived": api.onFindResultReceived(target, arguments, result); return true;
       case "onFormResubmission": api.onFormResubmission(target, arguments, result); return true;
       case "onGeolocationPermissionsHidePrompt": api.onGeolocationPermissionsHidePrompt(target, arguments, result); return true;
       case "onGeolocationPermissionsShowPrompt": api.onGeolocationPermissionsShowPrompt(target, arguments, result); return true;
-      case "onGreatestScrollPercentageIncreased": api.onGreatestScrollPercentageIncreased(target, arguments, result); return true;
       case "onHideContextMenu": api.onHideContextMenu(target, arguments, result); return true;
-      case "onItemActionPerform": api.onItemActionPerform(target, arguments, result); return true;
       case "onJsAlert": api.onJsAlert(target, arguments, result); return true;
       case "onJsBeforeUnload": api.onJsBeforeUnload(target, arguments, result); return true;
       case "onJsConfirm": api.onJsConfirm(target, arguments, result); return true;
@@ -41,16 +35,10 @@ final class AndroidRoutes {
       case "onLoadStart": api.onLoadStart(target, arguments, result); return true;
       case "onLoadStop": api.onLoadStop(target, arguments, result); return true;
       case "onLongPressHitTestResult": api.onLongPressHitTestResult(target, arguments, result); return true;
-      case "onMenuItemClicked": api.onMenuItemClicked(target, arguments, result); return true;
-      case "onMessage": api.onMessage(target, arguments, result); return true;
-      case "onMessageChannelReady": api.onMessageChannelReady(target, arguments, result); return true;
-      case "onNavigationEvent": api.onNavigationEvent(target, arguments, result); return true;
-      case "onOpened": api.onOpened(target, arguments, result); return true;
       case "onOverScrolled": api.onOverScrolled(target, arguments, result); return true;
       case "onPageCommitVisible": api.onPageCommitVisible(target, arguments, result); return true;
       case "onPermissionRequest": api.onPermissionRequest(target, arguments, result); return true;
       case "onPermissionRequestCanceled": api.onPermissionRequestCanceled(target, arguments, result); return true;
-      case "onPostMessage": api.onPostMessage(target, arguments, result); return true;
       case "onPrintRequest": api.onPrintRequest(target, arguments, result); return true;
       case "onProgressChanged": api.onProgressChanged(target, arguments, result); return true;
       case "onReceivedClientCertRequest": api.onReceivedClientCertRequest(target, arguments, result); return true;
@@ -61,20 +49,15 @@ final class AndroidRoutes {
       case "onReceivedLoginRequest": api.onReceivedLoginRequest(target, arguments, result); return true;
       case "onReceivedServerTrustAuthRequest": api.onReceivedServerTrustAuthRequest(target, arguments, result); return true;
       case "onReceivedTouchIconUrl": api.onReceivedTouchIconUrl(target, arguments, result); return true;
-      case "onRelationshipValidationResult": api.onRelationshipValidationResult(target, arguments, result); return true;
       case "onRenderProcessGone": api.onRenderProcessGone(target, arguments, result); return true;
       case "onRenderProcessResponsive": api.onRenderProcessResponsive(target, arguments, result); return true;
       case "onRenderProcessUnresponsive": api.onRenderProcessUnresponsive(target, arguments, result); return true;
       case "onRequestFocus": api.onRequestFocus(target, arguments, result); return true;
       case "onSafeBrowsingHit": api.onSafeBrowsingHit(target, arguments, result); return true;
       case "onScrollChanged": api.onScrollChanged(target, arguments, result); return true;
-      case "onSecondaryItemActionPerform": api.onSecondaryItemActionPerform(target, arguments, result); return true;
-      case "onServiceConnected": api.onServiceConnected(target, arguments, result); return true;
-      case "onSessionEnded": api.onSessionEnded(target, arguments, result); return true;
       case "onShowFileChooser": api.onShowFileChooser(target, arguments, result); return true;
       case "onTitleChanged": api.onTitleChanged(target, arguments, result); return true;
       case "onUpdateVisitedHistory": api.onUpdateVisitedHistory(target, arguments, result); return true;
-      case "onVerticalScrollEvent": api.onVerticalScrollEvent(target, arguments, result); return true;
       case "onZoomScaleChanged": api.onZoomScaleChanged(target, arguments, result); return true;
       case "shouldInterceptRequest": api.shouldInterceptRequest(target, arguments, result); return true;
       case "shouldOverrideUrlLoading": api.shouldOverrideUrlLoading(target, arguments, result); return true;
@@ -162,11 +145,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void close(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("close", target, arguments, result);
-    }
-
-    @Override
     public void createWebMessageChannel(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("createWebMessageChannel", target, arguments, result);
     }
@@ -232,11 +210,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void getMaxToolbarItems(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getMaxToolbarItems", target, arguments, result);
-    }
-
-    @Override
     public void getMetaThemeColor(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getMetaThemeColor", target, arguments, result);
     }
@@ -244,11 +217,6 @@ final class AndroidRoutes {
     @Override
     public void getOriginalUrl(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("getOriginalUrl", target, arguments, result);
-    }
-
-    @Override
-    public void getPackageName(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("getPackageName", target, arguments, result);
     }
 
     @Override
@@ -317,11 +285,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void hide(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("hide", target, arguments, result);
-    }
-
-    @Override
     public void hideInputMethod(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("hideInputMethod", target, arguments, result);
     }
@@ -339,21 +302,6 @@ final class AndroidRoutes {
     @Override
     public void injectJavascriptFileFromUrl(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("injectJavascriptFileFromUrl", target, arguments, result);
-    }
-
-    @Override
-    public void isAvailable(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("isAvailable", target, arguments, result);
-    }
-
-    @Override
-    public void isEngagementSignalsApiAvailable(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("isEngagementSignalsApiAvailable", target, arguments, result);
-    }
-
-    @Override
-    public void isHidden(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("isHidden", target, arguments, result);
     }
 
     @Override
@@ -377,11 +325,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void launchUrl(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("launchUrl", target, arguments, result);
-    }
-
-    @Override
     public void loadData(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("loadData", target, arguments, result);
     }
@@ -394,21 +337,6 @@ final class AndroidRoutes {
     @Override
     public void loadUrl(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("loadUrl", target, arguments, result);
-    }
-
-    @Override
-    public void mayLaunchUrl(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("mayLaunchUrl", target, arguments, result);
-    }
-
-    @Override
-    public void open(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("open", target, arguments, result);
-    }
-
-    @Override
-    public void openWithSystemBrowser(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("openWithSystemBrowser", target, arguments, result);
     }
 
     @Override
@@ -429,11 +357,6 @@ final class AndroidRoutes {
     @Override
     public void pauseTimers(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("pauseTimers", target, arguments, result);
-    }
-
-    @Override
-    public void postMessage(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("postMessage", target, arguments, result);
     }
 
     @Override
@@ -484,11 +407,6 @@ final class AndroidRoutes {
     @Override
     public void requestImageRef(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("requestImageRef", target, arguments, result);
-    }
-
-    @Override
-    public void requestPostMessageChannel(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("requestPostMessageChannel", target, arguments, result);
     }
 
     @Override
@@ -552,16 +470,6 @@ final class AndroidRoutes {
     }
 
     @Override
-    public void setWebMessageCallback(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("setWebMessageCallback", target, arguments, result);
-    }
-
-    @Override
-    public void show(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("show", target, arguments, result);
-    }
-
-    @Override
     public void showInputMethod(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("showInputMethod", target, arguments, result);
     }
@@ -579,21 +487,6 @@ final class AndroidRoutes {
     @Override
     public void takeScreenshot(String target, Map<String, Object> arguments, NullableResult<Object> result) {
       dispatch("takeScreenshot", target, arguments, result);
-    }
-
-    @Override
-    public void updateActionButton(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("updateActionButton", target, arguments, result);
-    }
-
-    @Override
-    public void updateSecondaryToolbar(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("updateSecondaryToolbar", target, arguments, result);
-    }
-
-    @Override
-    public void validateRelationship(String target, Map<String, Object> arguments, NullableResult<Object> result) {
-      dispatch("validateRelationship", target, arguments, result);
     }
 
     @Override

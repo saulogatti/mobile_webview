@@ -1,5 +1,6 @@
 package com.pichillilorenzo.flutter_inappwebview_android.webview.web_message;
 
+import android.util.Log;
 import android.webkit.ValueCallback;
 
 import androidx.annotation.NonNull;
@@ -9,7 +10,7 @@ import androidx.webkit.WebMessagePortCompat;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.WebMessageChannelApi;
 import com.pichillilorenzo.flutter_inappwebview_android.plugin_scripts_js.JavaScriptBridgeJS;
 import com.pichillilorenzo.flutter_inappwebview_android.types.Disposable;
 import com.pichillilorenzo.flutter_inappwebview_android.types.WebMessageCompatExt;
@@ -24,25 +25,26 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import io.flutter.plugin.common.MethodChannel;
+import io.flutter.plugin.common.BinaryMessenger;
 
-public class WebMessageChannel implements Disposable {
+public class WebMessageChannel implements Disposable, WebMessageChannelApi.WebMessageChannelHostApi {
   protected static final String LOG_TAG = "WebMessageChannel";
-  public static final String METHOD_CHANNEL_NAME_PREFIX = "com.pichillilorenzo/flutter_inappwebview_web_message_channel_";
-  
+
   @NonNull
   public String id;
-  @Nullable
-  public WebMessageChannelChannelDelegate channelDelegate;
   public final List<WebMessagePortCompat> compatPorts;
   public final List<WebMessagePort> ports;
   @Nullable
   public InAppWebViewInterface webView;
+  @Nullable
+  private BinaryMessenger messenger;
+  @Nullable
+  private WebMessageChannelApi.WebMessageChannelFlutterApi flutterApi;
 
   public WebMessageChannel(@NonNull String id, @NonNull InAppWebViewInterface webView) {
     this.id = id;
-    final MethodChannel channel = new AndroidPigeonChannel(webView.getPlugin().messenger, METHOD_CHANNEL_NAME_PREFIX + id);
-    this.channelDelegate = new WebMessageChannelChannelDelegate(this, channel);
+    this.messenger = webView.getPlugin().messenger;
+    this.flutterApi = new WebMessageChannelApi.WebMessageChannelFlutterApi(this.messenger, id);
     if (webView instanceof InAppWebView) {
       this.compatPorts = new ArrayList<>(Arrays.asList(WebViewCompat.createWebMessageChannel((InAppWebView) webView)));
       this.ports = new ArrayList<>();
@@ -51,6 +53,7 @@ public class WebMessageChannel implements Disposable {
       this.compatPorts = new ArrayList<>();
     }
     this.webView = webView;
+    WebMessageChannelApi.WebMessageChannelHostApi.setUp(this.messenger, id, this);
   }
 
   public void initJsInstance(InAppWebViewInterface webView, final ValueCallback<WebMessageChannel> callback) {
@@ -68,8 +71,44 @@ public class WebMessageChannel implements Disposable {
       callback.onReceiveValue(this);
     }
   }
-  
-  public void setWebMessageCallbackForInAppWebView(final int index, @NonNull MethodChannel.Result result) {
+
+  @Override
+  public void setWebMessageCallback(@NonNull Long index) {
+    try {
+      if (!(webView instanceof InAppWebView)) {
+        return;
+      }
+      setWebMessageCallbackForInAppWebView(index.intValue());
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void postMessage(@NonNull Long index, @NonNull WebMessageChannelApi.WebMessageChannelMessage message) {
+    try {
+      if (!(webView instanceof InAppWebView)) {
+        return;
+      }
+      postMessageForInAppWebView(index.intValue(), messageFromApi(message));
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  @Override
+  public void close(@NonNull Long index) {
+    try {
+      if (!(webView instanceof InAppWebView)) {
+        return;
+      }
+      closeForInAppWebView(index.intValue());
+    } catch (RuntimeException e) {
+      throw asFlutterError(e);
+    }
+  }
+
+  private void setWebMessageCallbackForInAppWebView(final int index) {
     if (webView != null && compatPorts.size() > 0 &&
             WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK)) {
       final WebMessagePortCompat webMessagePort = compatPorts.get(index);
@@ -82,16 +121,13 @@ public class WebMessageChannel implements Disposable {
             webMessageChannel.onMessage(index, message != null ? WebMessageCompatExt.fromMapWebMessageCompat(message) : null);
           }
         });
-        result.success(true);
       } catch (Exception e) {
-        result.error(LOG_TAG, e.getMessage(), null);
+        throw new WebMessageChannelApi.FlutterError(LOG_TAG, e.getMessage(), null);
       }
-    } else {
-      result.success(true);
     }
   }
 
-  public void postMessageForInAppWebView(final Integer index, @NonNull WebMessageCompatExt message, @NonNull MethodChannel.Result result) {
+  private void postMessageForInAppWebView(final int index, @NonNull WebMessageCompatExt message) {
     if (webView != null && compatPorts.size() > 0 &&
             WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_PORT_POST_MESSAGE)) {
       WebMessagePortCompat port = compatPorts.get(index);
@@ -113,34 +149,67 @@ public class WebMessageChannel implements Disposable {
         } else {
           port.postMessage(new WebMessageCompat(data != null ? data.toString() : null, webMessagePorts.toArray(new WebMessagePortCompat[0])));
         }
-        result.success(true);
       } catch (Exception e) {
-        result.error(LOG_TAG, e.getMessage(), null);
+        throw new WebMessageChannelApi.FlutterError(LOG_TAG, e.getMessage(), null);
       }
-    } else {
-      result.success(true);
     }
   }
 
-  public void closeForInAppWebView(Integer index, @NonNull MethodChannel.Result result) {
+  private void closeForInAppWebView(final int index) {
     if (webView != null && compatPorts.size() > 0 &&
             WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_PORT_CLOSE)) {
       WebMessagePortCompat port = compatPorts.get(index);
       try {
         port.close();
-        result.success(true);
       } catch (Exception e) {
-        result.error(LOG_TAG, e.getMessage(), null);
+        throw new WebMessageChannelApi.FlutterError(LOG_TAG, e.getMessage(), null);
       }
-    } else {
-      result.success(true);
     }
   }
 
-  public void onMessage(int index, @Nullable WebMessageCompatExt message) {
-    if (channelDelegate != null) {
-      channelDelegate.onMessage(index, message);
+  @NonNull
+  private static WebMessageCompatExt messageFromApi(@NonNull WebMessageChannelApi.WebMessageChannelMessage message) {
+    final int type = message.getType().intValue();
+    // Same payload the old map carried: the bytes for an array buffer, else the string.
+    final Object data = message.getArrayBuffer() != null ? message.getArrayBuffer() : message.getData();
+    List<WebMessagePortCompatExt> portsExt = null;
+    if (!message.getPorts().isEmpty()) {
+      portsExt = new ArrayList<>();
+      for (WebMessageChannelApi.WebMessageChannelPortRef portRef : message.getPorts()) {
+        portsExt.add(new WebMessagePortCompatExt(portRef.getIndex().intValue(), portRef.getWebMessageChannelId()));
+      }
     }
+    return new WebMessageCompatExt(data, type, portsExt);
+  }
+
+  @NonNull
+  private static WebMessageChannelApi.WebMessageChannelMessage messageToApi(@NonNull WebMessageCompatExt message) {
+    final Object data = message.getData();
+    final WebMessageChannelApi.WebMessageChannelMessage.Builder builder =
+            new WebMessageChannelApi.WebMessageChannelMessage.Builder()
+                    .setType((long) message.getType())
+                    .setPorts(new ArrayList<>());
+    if (data instanceof byte[]) {
+      builder.setArrayBuffer((byte[]) data);
+    } else if (data != null) {
+      builder.setData(data.toString());
+    }
+    return builder.build();
+  }
+
+  public void onMessage(int index, @Nullable WebMessageCompatExt message) {
+    if (flutterApi == null) return;
+    flutterApi.onMessage((long) index, message != null ? messageToApi(message) : null,
+            new WebMessageChannelApi.VoidResult() {
+              @Override
+              public void success() {
+              }
+
+              @Override
+              public void error(@NonNull Throwable error) {
+                Log.e(LOG_TAG, "onMessage failed", error);
+              }
+            });
   }
 
   public Map<String, Object> toMap() {
@@ -157,11 +226,20 @@ public class WebMessageChannel implements Disposable {
         } catch (Exception ignored) {}
       }
     }
-    if (channelDelegate != null) {
-      channelDelegate.dispose();
-      channelDelegate = null;
+    if (messenger != null) {
+      WebMessageChannelApi.WebMessageChannelHostApi.setUp(messenger, id, null);
+      messenger = null;
     }
+    flutterApi = null;
     compatPorts.clear();
     webView = null;
+  }
+
+  @NonNull
+  private static WebMessageChannelApi.FlutterError asFlutterError(@NonNull RuntimeException e) {
+    if (e instanceof WebMessageChannelApi.FlutterError) {
+      return (WebMessageChannelApi.FlutterError) e;
+    }
+    return new WebMessageChannelApi.FlutterError("error", e.getMessage(), Log.getStackTraceString(e));
   }
 }

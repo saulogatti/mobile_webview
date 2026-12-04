@@ -1,8 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import '../pigeon/android_pigeon_channel.dart';
+import '../pigeon/web_message_listener_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidWebMessageListener].
 ///
@@ -42,8 +43,12 @@ class AndroidWebMessageListenerCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformWebMessageListener}
-class AndroidWebMessageListener extends PlatformWebMessageListener
-    with ChannelController {
+class AndroidWebMessageListener extends PlatformWebMessageListener {
+  /// Typed channel to the native listener (`messageChannelSuffix` = [_id]);
+  /// null after [dispose], when every call is a no-op like the old closed
+  /// channel.
+  pigeon.WebMessageListenerHostApi? _hostApi;
+
   /// Constructs a [AndroidWebMessageListener].
   AndroidWebMessageListener(PlatformWebMessageListenerCreationParams params)
     : super.implementation(
@@ -57,11 +62,11 @@ class AndroidWebMessageListener extends PlatformWebMessageListener
       !_androidParams.allowedOriginRules.contains(""),
       "allowedOriginRules cannot contain empty strings",
     );
-    channel = AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_web_message_listener_${_id}_${params.jsObjectName}',
+    _hostApi = pigeon.WebMessageListenerHostApi(messageChannelSuffix: _id);
+    pigeon.WebMessageListenerFlutterApi.setUp(
+      _WebMessageListenerEvents(this),
+      messageChannelSuffix: _id,
     );
-    handler = _handleMethod;
-    initMethodCallHandler();
   }
 
   static final AndroidWebMessageListener _staticValue =
@@ -85,36 +90,37 @@ class AndroidWebMessageListener extends PlatformWebMessageListener
   AndroidWebMessageListenerCreationParams get _androidParams =>
       params as AndroidWebMessageListenerCreationParams;
 
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    switch (call.method) {
-      case "onPostMessage":
-        _replyProxy ??= AndroidJavaScriptReplyProxy(
-            PlatformJavaScriptReplyProxyCreationParams(
-              webMessageListener: this,
-            ),
-          );
-        if (onPostMessage != null) {
-          WebMessage? message = call.arguments["message"] != null
-              ? WebMessage.fromMap(
-                  call.arguments["message"].cast<String, dynamic>(),
-                )
-              : null;
-          WebUri? sourceOrigin = call.arguments["sourceOrigin"] != null
-              ? WebUri(call.arguments["sourceOrigin"])
-              : null;
-          bool isMainFrame = call.arguments["isMainFrame"];
-          onPostMessage!(message, sourceOrigin, isMainFrame, _replyProxy!);
-        }
-        break;
-      default:
-        throw UnimplementedError("Unimplemented ${call.method} method");
+  void _onPostMessage(
+    pigeon.WebMessageListenerMessage? apiMessage,
+    String? sourceOriginValue,
+    bool isMainFrame,
+  ) {
+    _replyProxy ??= AndroidJavaScriptReplyProxy(
+      PlatformJavaScriptReplyProxyCreationParams(webMessageListener: this),
+    );
+    if (onPostMessage != null) {
+      WebMessage? message = apiMessage != null
+          ? WebMessage(
+              data: apiMessage.arrayBuffer ?? apiMessage.data,
+              type: WebMessageType.fromNativeValue(apiMessage.type)!,
+            )
+          : null;
+      WebUri? sourceOrigin = sourceOriginValue != null
+          ? WebUri(sourceOriginValue)
+          : null;
+      onPostMessage!(message, sourceOrigin, isMainFrame, _replyProxy!);
     }
-    return null;
   }
 
   @override
   void dispose() {
-    disposeChannel();
+    if (_hostApi != null) {
+      pigeon.WebMessageListenerFlutterApi.setUp(
+        null,
+        messageChannelSuffix: _id,
+      );
+    }
+    _hostApi = null;
   }
 
   @override
@@ -179,13 +185,33 @@ class AndroidJavaScriptReplyProxy extends PlatformJavaScriptReplyProxy {
 
   @override
   Future<void> postMessage(WebMessage message) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('message', () => message.toMap());
-    await _androidWebMessageListener.channel?.invokeMethod('postMessage', args);
+    final data = message.data;
+    await _androidWebMessageListener._hostApi?.postMessage(
+      pigeon.WebMessageListenerMessage(
+        data: data is Uint8List ? null : data?.toString(),
+        arrayBuffer: data is Uint8List ? data : null,
+        type: message.type.toNativeValue()!,
+      ),
+    );
   }
 
   @override
   String toString() {
     return 'AndroidJavaScriptReplyProxy{}';
+  }
+}
+
+class _WebMessageListenerEvents implements pigeon.WebMessageListenerFlutterApi {
+  _WebMessageListenerEvents(this._listener);
+
+  final AndroidWebMessageListener _listener;
+
+  @override
+  void onPostMessage(
+    pigeon.WebMessageListenerMessage? message,
+    String? sourceOrigin,
+    bool isMainFrame,
+  ) {
+    _listener._onPostMessage(message, sourceOrigin, isMainFrame);
   }
 }

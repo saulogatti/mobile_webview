@@ -28,7 +28,6 @@ Future<Object?> invokeAndroidCommand(
   'clearFormData' => api.clearFormData(target, arguments),
   'clearHistory' => api.clearHistory(target, arguments),
   'clearSslPreferences' => api.clearSslPreferences(target, arguments),
-  'close' => api.close(target, arguments),
   'createWebMessageChannel' => api.createWebMessageChannel(target, arguments),
   'disableWebView' => api.disableWebView(target, arguments),
   'disposeKeepAlive' => api.disposeKeepAlive(target, arguments),
@@ -45,10 +44,8 @@ Future<Object?> invokeAndroidCommand(
   'getDefaultUserAgent' => api.getDefaultUserAgent(target, arguments),
   'getHitTestResult' => api.getHitTestResult(target, arguments),
   'getJavaScriptBridgeName' => api.getJavaScriptBridgeName(target, arguments),
-  'getMaxToolbarItems' => api.getMaxToolbarItems(target, arguments),
   'getMetaThemeColor' => api.getMetaThemeColor(target, arguments),
   'getOriginalUrl' => api.getOriginalUrl(target, arguments),
-  'getPackageName' => api.getPackageName(target, arguments),
   'getProgress' => api.getProgress(target, arguments),
   'getSafeBrowsingPrivacyPolicyUrl' => api.getSafeBrowsingPrivacyPolicyUrl(
     target,
@@ -65,7 +62,6 @@ Future<Object?> invokeAndroidCommand(
   'goBack' => api.goBack(target, arguments),
   'goBackOrForward' => api.goBackOrForward(target, arguments),
   'goForward' => api.goForward(target, arguments),
-  'hide' => api.hide(target, arguments),
   'hideInputMethod' => api.hideInputMethod(target, arguments),
   'injectCSSCode' => api.injectCSSCode(target, arguments),
   'injectCSSFileFromUrl' => api.injectCSSFileFromUrl(target, arguments),
@@ -73,28 +69,17 @@ Future<Object?> invokeAndroidCommand(
     target,
     arguments,
   ),
-  'isAvailable' => api.isAvailable(target, arguments),
-  'isEngagementSignalsApiAvailable' => api.isEngagementSignalsApiAvailable(
-    target,
-    arguments,
-  ),
-  'isHidden' => api.isHidden(target, arguments),
   'isInFullscreen' => api.isInFullscreen(target, arguments),
   'isLoading' => api.isLoading(target, arguments),
   'isMultiProcessEnabled' => api.isMultiProcessEnabled(target, arguments),
   'isSecureContext' => api.isSecureContext(target, arguments),
-  'launchUrl' => api.launchUrl(target, arguments),
   'loadData' => api.loadData(target, arguments),
   'loadFile' => api.loadFile(target, arguments),
   'loadUrl' => api.loadUrl(target, arguments),
-  'mayLaunchUrl' => api.mayLaunchUrl(target, arguments),
-  'open' => api.open(target, arguments),
-  'openWithSystemBrowser' => api.openWithSystemBrowser(target, arguments),
   'pageDown' => api.pageDown(target, arguments),
   'pageUp' => api.pageUp(target, arguments),
   'pause' => api.pause(target, arguments),
   'pauseTimers' => api.pauseTimers(target, arguments),
-  'postMessage' => api.postMessage(target, arguments),
   'postUrl' => api.postUrl(target, arguments),
   'postWebMessage' => api.postWebMessage(target, arguments),
   'printCurrentPage' => api.printCurrentPage(target, arguments),
@@ -108,10 +93,6 @@ Future<Object?> invokeAndroidCommand(
   'requestFocus' => api.requestFocus(target, arguments),
   'requestFocusNodeHref' => api.requestFocusNodeHref(target, arguments),
   'requestImageRef' => api.requestImageRef(target, arguments),
-  'requestPostMessageChannel' => api.requestPostMessageChannel(
-    target,
-    arguments,
-  ),
   'restoreState' => api.restoreState(target, arguments),
   'resume' => api.resume(target, arguments),
   'resumeTimers' => api.resumeTimers(target, arguments),
@@ -127,15 +108,10 @@ Future<Object?> invokeAndroidCommand(
     target,
     arguments,
   ),
-  'setWebMessageCallback' => api.setWebMessageCallback(target, arguments),
-  'show' => api.show(target, arguments),
   'showInputMethod' => api.showInputMethod(target, arguments),
   'startSafeBrowsing' => api.startSafeBrowsing(target, arguments),
   'stopLoading' => api.stopLoading(target, arguments),
   'takeScreenshot' => api.takeScreenshot(target, arguments),
-  'updateActionButton' => api.updateActionButton(target, arguments),
-  'updateSecondaryToolbar' => api.updateSecondaryToolbar(target, arguments),
-  'validateRelationship' => api.validateRelationship(target, arguments),
   'zoomBy' => api.zoomBy(target, arguments),
   'zoomIn' => api.zoomIn(target, arguments),
   'zoomOut' => api.zoomOut(target, arguments),
@@ -152,12 +128,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
   );
 
   @override
-  Future<Object?> onBrowserCreated(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onBrowserCreated', target, arguments);
-
-  @override
   Future<Object?> onCallJsHandler(
     String target,
     Map<String?, Object?>? arguments,
@@ -168,16 +138,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
     String target,
     Map<String?, Object?>? arguments,
   ) => dispatch('onCloseWindow', target, arguments);
-
-  @override
-  Future<Object?> onClosed(String target, Map<String?, Object?>? arguments) =>
-      dispatch('onClosed', target, arguments);
-
-  @override
-  Future<Object?> onCompletedInitialLoad(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onCompletedInitialLoad', target, arguments);
 
   @override
   Future<Object?> onConsoleMessage(
@@ -216,10 +176,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
   ) => dispatch('onEnterFullscreen', target, arguments);
 
   @override
-  Future<Object?> onExit(String target, Map<String?, Object?>? arguments) =>
-      dispatch('onExit', target, arguments);
-
-  @override
   Future<Object?> onExitFullscreen(
     String target,
     Map<String?, Object?>? arguments,
@@ -250,22 +206,10 @@ abstract class AndroidEventForwarder extends AndroidEvents {
   ) => dispatch('onGeolocationPermissionsShowPrompt', target, arguments);
 
   @override
-  Future<Object?> onGreatestScrollPercentageIncreased(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onGreatestScrollPercentageIncreased', target, arguments);
-
-  @override
   Future<Object?> onHideContextMenu(
     String target,
     Map<String?, Object?>? arguments,
   ) => dispatch('onHideContextMenu', target, arguments);
-
-  @override
-  Future<Object?> onItemActionPerform(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onItemActionPerform', target, arguments);
 
   @override
   Future<Object?> onJsAlert(String target, Map<String?, Object?>? arguments) =>
@@ -310,32 +254,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
   ) => dispatch('onLongPressHitTestResult', target, arguments);
 
   @override
-  Future<Object?> onMenuItemClicked(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onMenuItemClicked', target, arguments);
-
-  @override
-  Future<Object?> onMessage(String target, Map<String?, Object?>? arguments) =>
-      dispatch('onMessage', target, arguments);
-
-  @override
-  Future<Object?> onMessageChannelReady(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onMessageChannelReady', target, arguments);
-
-  @override
-  Future<Object?> onNavigationEvent(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onNavigationEvent', target, arguments);
-
-  @override
-  Future<Object?> onOpened(String target, Map<String?, Object?>? arguments) =>
-      dispatch('onOpened', target, arguments);
-
-  @override
   Future<Object?> onOverScrolled(
     String target,
     Map<String?, Object?>? arguments,
@@ -358,12 +276,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
     String target,
     Map<String?, Object?>? arguments,
   ) => dispatch('onPermissionRequestCanceled', target, arguments);
-
-  @override
-  Future<Object?> onPostMessage(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onPostMessage', target, arguments);
 
   @override
   Future<Object?> onPrintRequest(
@@ -426,12 +338,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
   ) => dispatch('onReceivedTouchIconUrl', target, arguments);
 
   @override
-  Future<Object?> onRelationshipValidationResult(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onRelationshipValidationResult', target, arguments);
-
-  @override
   Future<Object?> onRenderProcessGone(
     String target,
     Map<String?, Object?>? arguments,
@@ -468,24 +374,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
   ) => dispatch('onScrollChanged', target, arguments);
 
   @override
-  Future<Object?> onSecondaryItemActionPerform(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onSecondaryItemActionPerform', target, arguments);
-
-  @override
-  Future<Object?> onServiceConnected(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onServiceConnected', target, arguments);
-
-  @override
-  Future<Object?> onSessionEnded(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onSessionEnded', target, arguments);
-
-  @override
   Future<Object?> onShowFileChooser(
     String target,
     Map<String?, Object?>? arguments,
@@ -502,12 +390,6 @@ abstract class AndroidEventForwarder extends AndroidEvents {
     String target,
     Map<String?, Object?>? arguments,
   ) => dispatch('onUpdateVisitedHistory', target, arguments);
-
-  @override
-  Future<Object?> onVerticalScrollEvent(
-    String target,
-    Map<String?, Object?>? arguments,
-  ) => dispatch('onVerticalScrollEvent', target, arguments);
 
   @override
   Future<Object?> onZoomScaleChanged(

@@ -1,0 +1,106 @@
+import 'package:pigeon/pigeon.dart';
+
+@ConfigurePigeon(
+  PigeonOptions(
+    dartPackageName: 'flutter_inappwebview_android',
+    dartOut: 'lib/src/pigeon/chrome_safari_browser_api.g.dart',
+    javaOut: 'android/src/main/java/com/pichillilorenzo/flutter_inappwebview_android/pigeon/ChromeSafariBrowserApi.java',
+    javaOptions: JavaOptions(
+      package: 'com.pichillilorenzo.flutter_inappwebview_android.pigeon',
+    ),
+  ),
+)
+/// Singleton manager of Chrome Custom Tabs (no suffix).
+///
+/// [settings], [actionButton], [secondaryToolbar] and [menuItemList] keep the
+/// platform interface maps (they carry icon bytes, ids, descriptions and
+/// resource names) until those models become typed. The browser [id] is the
+/// suffix of [ChromeSafariBrowserHostApi] and [ChromeSafariBrowserFlutterApi],
+/// so Dart registers the FlutterApi before `open`.
+@HostApi()
+abstract class ChromeSafariBrowserManagerHostApi {
+  /// Starts the Custom Tabs activity. Returns false when there is no
+  /// activity; fails with code `ChromeBrowserManager` when Custom Tabs is not
+  /// available.
+  bool open(
+    String id,
+    String? url,
+    Map<String?, String?>? headers,
+    List<String?>? otherLikelyURLs,
+    String? referrer,
+    Map<String?, Object?> settings,
+    Map<String?, Object?>? actionButton,
+    Map<String?, Object?>? secondaryToolbar,
+    List<Map<String?, Object?>?> menuItemList,
+  );
+
+  bool isAvailable();
+
+  int getMaxToolbarItems();
+
+  String? getPackageName(List<String?>? packages, bool ignoreDefault);
+}
+
+/// Per-browser API (`messageChannelSuffix` = browser id). Every command
+/// answers false (or the messaging error code for `postMessage`) once the
+/// browser is gone or has no Custom Tabs session.
+@HostApi()
+abstract class ChromeSafariBrowserHostApi {
+  bool launchUrl(
+    String url,
+    Map<String?, String?>? headers,
+    String? referrer,
+    List<String?>? otherLikelyURLs,
+  );
+
+  bool mayLaunchUrl(String? url, List<String?>? otherLikelyURLs);
+
+  bool updateActionButton(Uint8List icon, String description);
+
+  bool updateSecondaryToolbar(Map<String?, Object?> secondaryToolbar);
+
+  bool validateRelationship(int relation, String origin);
+
+  bool requestPostMessageChannel(String sourceOrigin, String? targetOrigin);
+
+  /// Returns the native `CustomTabsService` result code.
+  int postMessage(String message);
+
+  bool isEngagementSignalsApiAvailable();
+
+  bool close();
+}
+
+/// Java to Dart events (`messageChannelSuffix` = browser id).
+@FlutterApi()
+abstract class ChromeSafariBrowserFlutterApi {
+  void onServiceConnected();
+
+  void onOpened();
+
+  void onCompletedInitialLoad();
+
+  void onNavigationEvent(int navigationEvent);
+
+  void onClosed();
+
+  void onItemActionPerform(int id, String url, String? title);
+
+  void onSecondaryItemActionPerform(String name, String? url);
+
+  void onRelationshipValidationResult(
+    int relation,
+    String requestedOrigin,
+    bool result,
+  );
+
+  void onMessageChannelReady();
+
+  void onPostMessage(String message);
+
+  void onVerticalScrollEvent(bool isDirectionUp);
+
+  void onGreatestScrollPercentageIncreased(int scrollPercentage);
+
+  void onSessionEnded(bool didUserInteract);
+}

@@ -240,40 +240,6 @@ public class WebViewChannelDelegate extends ChannelDelegateImpl {
           result.success((webView != null) ? webView.getCustomSettingsMap() : null);
         }
         break;
-      case close:
-        if (webView != null && webView.getInAppBrowserDelegate() instanceof InAppBrowserActivity) {
-          InAppBrowserActivity inAppBrowserActivity = (InAppBrowserActivity) webView.getInAppBrowserDelegate();
-          inAppBrowserActivity.close(result);
-        } else {
-          result.notImplemented();
-        }
-        break;
-      case show:
-        if (webView != null && webView.getInAppBrowserDelegate() instanceof InAppBrowserActivity) {
-          InAppBrowserActivity inAppBrowserActivity = (InAppBrowserActivity) webView.getInAppBrowserDelegate();
-          inAppBrowserActivity.show();
-          result.success(true);
-        } else {
-          result.notImplemented();
-        }
-        break;
-      case hide:
-        if (webView != null && webView.getInAppBrowserDelegate() instanceof InAppBrowserActivity) {
-          InAppBrowserActivity inAppBrowserActivity = (InAppBrowserActivity) webView.getInAppBrowserDelegate();
-          inAppBrowserActivity.hide();
-          result.success(true);
-        } else {
-          result.notImplemented();
-        }
-        break;
-      case isHidden:
-        if (webView != null && webView.getInAppBrowserDelegate() instanceof InAppBrowserActivity) {
-          InAppBrowserActivity inAppBrowserActivity = (InAppBrowserActivity) webView.getInAppBrowserDelegate();
-          result.success(inAppBrowserActivity.isHidden);
-        } else {
-          result.notImplemented();
-        }
-        break;
       case getCopyBackForwardList:
         result.success((webView != null) ? webView.getCopyBackForwardList() : null);
         break;

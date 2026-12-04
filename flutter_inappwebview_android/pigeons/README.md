@@ -52,7 +52,12 @@ keys). They must keep passing while a module migrates.
 5. **Errors**: Java reports failures as `FlutterError(code, message,
    details)`. Keep the codes the module used before, so app code catching
    `PlatformException` sees the same thing.
-6. **Leaving the adapter**: remove a method from `AndroidCommands` /
+6. **`int` is `Long` in Java**: Pigeon encodes every Dart `int` as int64,
+   also inside an untyped `Map`/`List`. Typed fields are `Long`; convert
+   explicitly. An untyped map that reaches the legacy parsers (settings, user
+   scripts, context menu, menu items, action buttons), which cast to
+   `(Integer)`/`(int)`, must go through `PigeonValues.restoreMap(...)` first.
+7. **Leaving the adapter**: remove a method from `AndroidCommands` /
    `AndroidEvents` only when no module still sends it. Shared names include
    `close`, `dispose`, `open`, `setSize`, `postMessage`, `getInfo`, `cancel`,
    `start`, `stop`, `findAll`, `findNext`, `clearMatches`,

@@ -150,7 +150,7 @@ public class InAppBrowserActivity extends AppCompatActivity implements InAppBrow
     findInteractionController.prepare();
 
     final MethodChannel channel = new AndroidPigeonChannel(manager.plugin.messenger, METHOD_CHANNEL_NAME_PREFIX + id);
-    channelDelegate = new InAppBrowserChannelDelegate(channel);
+    channelDelegate = new InAppBrowserChannelDelegate(this, manager.plugin.messenger, id);
     webView.channelDelegate = new WebViewChannelDelegate(webView, channel);
 
     fromActivity = b.getString("fromActivity");
@@ -389,14 +389,14 @@ public class InAppBrowserActivity extends AppCompatActivity implements InAppBrow
   public boolean onKeyDown(int keyCode, KeyEvent event) {
     if (keyCode == KeyEvent.KEYCODE_BACK) {
       if (customSettings.shouldCloseOnBackButtonPressed) {
-        close(null);
+        close();
         return true;
       }
       if (customSettings.allowGoBackWithBackButton) {
         if (canGoBack())
           goBack();
         else if (customSettings.closeOnCannotGoBack)
-          close(null);
+          close();
         return true;
       }
       if (!customSettings.shouldCloseOnBackButtonPressed) {
@@ -406,16 +406,12 @@ public class InAppBrowserActivity extends AppCompatActivity implements InAppBrow
     return super.onKeyDown(keyCode, event);
   }
 
-  public void close(final MethodChannel.Result result) {
+  public void close() {
     if (channelDelegate != null) {
       channelDelegate.onExit();
     }
 
     dispose();
-
-    if (result != null) {
-      result.success(true);
-    }
   }
 
   public void reload() {
@@ -485,7 +481,7 @@ public class InAppBrowserActivity extends AppCompatActivity implements InAppBrow
   }
 
   public void closeButtonClicked(MenuItem item) {
-    close(null);
+    close();
   }
 
   public void setSettings(InAppBrowserSettings newSettings, HashMap<String, Object> newSettingsMap) {

@@ -70,9 +70,6 @@ abstract class AndroidCommands {
   Object? clearSslPreferences(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? close(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? createWebMessageChannel(
     String target,
     Map<String?, Object?>? arguments,
@@ -127,16 +124,10 @@ abstract class AndroidCommands {
   );
 
   @asyncCallback
-  Object? getMaxToolbarItems(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? getMetaThemeColor(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getOriginalUrl(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? getPackageName(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? getProgress(String target, Map<String?, Object?>? arguments);
@@ -181,9 +172,6 @@ abstract class AndroidCommands {
   Object? goForward(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? hide(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? hideInputMethod(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -197,18 +185,6 @@ abstract class AndroidCommands {
     String target,
     Map<String?, Object?>? arguments,
   );
-
-  @asyncCallback
-  Object? isAvailable(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? isEngagementSignalsApiAvailable(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? isHidden(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? isInFullscreen(String target, Map<String?, Object?>? arguments);
@@ -226,9 +202,6 @@ abstract class AndroidCommands {
   Object? isSecureContext(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? launchUrl(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? loadData(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -236,18 +209,6 @@ abstract class AndroidCommands {
 
   @asyncCallback
   Object? loadUrl(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? mayLaunchUrl(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? open(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? openWithSystemBrowser(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
 
   @asyncCallback
   Object? pageDown(String target, Map<String?, Object?>? arguments);
@@ -260,9 +221,6 @@ abstract class AndroidCommands {
 
   @asyncCallback
   Object? pauseTimers(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? postMessage(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? postUrl(String target, Map<String?, Object?>? arguments);
@@ -296,12 +254,6 @@ abstract class AndroidCommands {
 
   @asyncCallback
   Object? requestImageRef(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? requestPostMessageChannel(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
 
   @asyncCallback
   Object? restoreState(String target, Map<String?, Object?>? arguments);
@@ -349,15 +301,6 @@ abstract class AndroidCommands {
   );
 
   @asyncCallback
-  Object? setWebMessageCallback(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? show(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? showInputMethod(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -368,18 +311,6 @@ abstract class AndroidCommands {
 
   @asyncCallback
   Object? takeScreenshot(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? updateActionButton(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? updateSecondaryToolbar(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? validateRelationship(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? zoomBy(String target, Map<String?, Object?>? arguments);
@@ -394,22 +325,10 @@ abstract class AndroidCommands {
 @FlutterApi()
 abstract class AndroidEvents {
   @asyncCallback
-  Object? onBrowserCreated(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? onCallJsHandler(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? onCloseWindow(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? onClosed(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? onCompletedInitialLoad(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
 
   @asyncCallback
   Object? onConsoleMessage(String target, Map<String?, Object?>? arguments);
@@ -433,9 +352,6 @@ abstract class AndroidEvents {
   Object? onEnterFullscreen(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? onExit(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? onExitFullscreen(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -457,16 +373,7 @@ abstract class AndroidEvents {
   );
 
   @asyncCallback
-  Object? onGreatestScrollPercentageIncreased(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
   Object? onHideContextMenu(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? onItemActionPerform(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? onJsAlert(String target, Map<String?, Object?>? arguments);
@@ -499,24 +406,6 @@ abstract class AndroidEvents {
   );
 
   @asyncCallback
-  Object? onMenuItemClicked(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? onMessage(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? onMessageChannelReady(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? onNavigationEvent(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? onOpened(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? onOverScrolled(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -530,9 +419,6 @@ abstract class AndroidEvents {
     String target,
     Map<String?, Object?>? arguments,
   );
-
-  @asyncCallback
-  Object? onPostMessage(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
   Object? onPrintRequest(String target, Map<String?, Object?>? arguments);
@@ -580,12 +466,6 @@ abstract class AndroidEvents {
   );
 
   @asyncCallback
-  Object? onRelationshipValidationResult(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
   Object? onRenderProcessGone(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -610,18 +490,6 @@ abstract class AndroidEvents {
   Object? onScrollChanged(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
-  Object? onSecondaryItemActionPerform(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? onServiceConnected(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
-  Object? onSessionEnded(String target, Map<String?, Object?>? arguments);
-
-  @asyncCallback
   Object? onShowFileChooser(String target, Map<String?, Object?>? arguments);
 
   @asyncCallback
@@ -629,12 +497,6 @@ abstract class AndroidEvents {
 
   @asyncCallback
   Object? onUpdateVisitedHistory(
-    String target,
-    Map<String?, Object?>? arguments,
-  );
-
-  @asyncCallback
-  Object? onVerticalScrollEvent(
     String target,
     Map<String?, Object?>? arguments,
   );

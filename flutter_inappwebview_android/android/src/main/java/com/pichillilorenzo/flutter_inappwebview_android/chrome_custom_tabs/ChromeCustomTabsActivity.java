@@ -23,7 +23,6 @@ import androidx.browser.customtabs.CustomTabsSession;
 import androidx.browser.customtabs.EngagementSignalsCallback;
 
 import com.pichillilorenzo.flutter_inappwebview_android.R;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
 import com.pichillilorenzo.flutter_inappwebview_android.types.AndroidResource;
 import com.pichillilorenzo.flutter_inappwebview_android.types.CustomTabsActionButton;
 import com.pichillilorenzo.flutter_inappwebview_android.types.CustomTabsMenuItem;
@@ -35,11 +34,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import io.flutter.plugin.common.MethodChannel;
-
 public class ChromeCustomTabsActivity extends Activity implements Disposable {
   protected static final String LOG_TAG = "CustomTabsActivity";
-  public static final String METHOD_CHANNEL_NAME_PREFIX = "com.pichillilorenzo/flutter_chromesafaribrowser_";
 
   public String id;
   @Nullable
@@ -99,8 +95,7 @@ public class ChromeCustomTabsActivity extends Activity implements Disposable {
 
     manager.browsers.put(id, this);
 
-    MethodChannel channel = new AndroidPigeonChannel(manager.plugin.messenger, METHOD_CHANNEL_NAME_PREFIX + id);
-    channelDelegate = new ChromeCustomTabsChannelDelegate(this, channel);
+    channelDelegate = new ChromeCustomTabsChannelDelegate(this, manager.plugin.messenger, id);
 
     initialUrl = b.getString("url");
     initialHeaders = (Map<String, String>) b.getSerializable("headers");

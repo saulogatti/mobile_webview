@@ -3,10 +3,9 @@ import 'dart:collection';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import '../pigeon/android_pigeon_channel.dart';
+import '../pigeon/chrome_safari_browser_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidChromeSafariBrowser].
 ///
@@ -30,8 +29,7 @@ class AndroidChromeSafariBrowserCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformChromeSafariBrowser}
-class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
-    with ChannelController {
+class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser {
   @override
   final String id = IdGenerator.generate();
 
@@ -57,16 +55,23 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
   final Map<int, ChromeSafariBrowserMenuItem> _menuItems = HashMap();
   ChromeSafariBrowserSecondaryToolbar? _secondaryToolbar;
   bool _isOpened = false;
-  static const MethodChannel _staticChannel = AndroidPigeonChannel(
-    'com.pichillilorenzo/flutter_chromesafaribrowser',
-  );
+
+  static final pigeon.ChromeSafariBrowserManagerHostApi _managerApi =
+      pigeon.ChromeSafariBrowserManagerHostApi();
+
+  /// Typed channel to the native browser (`messageChannelSuffix` = [id]);
+  /// null until the browser is opened and after [dispose], when every call
+  /// is a no-op like the old closed channel.
+  pigeon.ChromeSafariBrowserHostApi? _hostApi;
 
   void _init() {
-    channel = AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_chromesafaribrowser_$id',
+    // The FlutterApi handler must exist before `open`, or the first events
+    // would be lost.
+    _hostApi = pigeon.ChromeSafariBrowserHostApi(messageChannelSuffix: id);
+    pigeon.ChromeSafariBrowserFlutterApi.setUp(
+      _ChromeSafariBrowserEvents(this),
+      messageChannelSuffix: id,
     );
-    handler = _handleMethod;
-    initMethodCallHandler();
   }
 
   void _debugLog(String method, dynamic args) {
@@ -79,112 +84,133 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
     );
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {
-    _debugLog(call.method, call.arguments);
+  void _onServiceConnected() {
+    _debugLog('onServiceConnected', const <String, dynamic>{});
+    eventHandler?.onServiceConnected();
+  }
 
-    switch (call.method) {
-      case "onServiceConnected":
-        eventHandler?.onServiceConnected();
-        break;
-      case "onOpened":
-        eventHandler?.onOpened();
-        break;
-      case "onCompletedInitialLoad":
-        final bool? didLoadSuccessfully = call.arguments["didLoadSuccessfully"];
-        eventHandler?.onCompletedInitialLoad(didLoadSuccessfully);
-        break;
-      case "onNavigationEvent":
-        final navigationEvent = CustomTabsNavigationEventType.fromNativeValue(
-          call.arguments["navigationEvent"],
-        );
-        eventHandler?.onNavigationEvent(navigationEvent);
-        break;
-      case "onRelationshipValidationResult":
-        final relation = CustomTabsRelationType.fromNativeValue(
-          call.arguments["relation"],
-        );
-        final requestedOrigin = call.arguments["requestedOrigin"] != null
-            ? WebUri(call.arguments["requestedOrigin"])
-            : null;
-        final bool result = call.arguments["result"];
-        eventHandler?.onRelationshipValidationResult(
-          relation,
-          requestedOrigin,
-          result,
-        );
-        break;
-      case "onClosed":
-        _isOpened = false;
-        final onClosed = eventHandler?.onClosed;
-        dispose();
-        onClosed?.call();
-        break;
-      case "onItemActionPerform":
-        String url = call.arguments["url"];
-        String title = call.arguments["title"];
-        int id = call.arguments["id"].toInt();
-        if (_actionButton?.id == id) {
-          if (_actionButton?.action != null) {
-            _actionButton?.action!(url, title);
-          }
-          if (_actionButton?.onClick != null) {
-            _actionButton?.onClick!(WebUri(url), title);
-          }
-        } else if (_menuItems[id] != null) {
-          if (_menuItems[id]?.onClick != null) {
-            _menuItems[id]?.onClick!(WebUri(url), title);
-          }
-        }
-        break;
-      case "onSecondaryItemActionPerform":
-        final clickableIDs = _secondaryToolbar?.clickableIDs;
-        if (clickableIDs != null) {
-          WebUri? url = call.arguments["url"] != null
-              ? WebUri(call.arguments["url"])
-              : null;
-          String name = call.arguments["name"];
-          for (final clickable in clickableIDs) {
-            var clickableFullname = clickable.id.name;
-            if (clickable.id.defType != null &&
-                !clickableFullname.contains("/")) {
-              clickableFullname = "${clickable.id.defType}/$clickableFullname";
-            }
-            if (clickable.id.defPackage != null &&
-                !clickableFullname.contains(":")) {
-              clickableFullname =
-                  "${clickable.id.defPackage}:$clickableFullname";
-            }
-            if (clickableFullname == name) {
-              if (clickable.onClick != null) {
-                clickable.onClick!(url);
-              }
-              break;
-            }
-          }
-        }
-        break;
-      case "onMessageChannelReady":
-        eventHandler?.onMessageChannelReady();
-        break;
-      case "onPostMessage":
-        final String message = call.arguments["message"];
-        eventHandler?.onPostMessage(message);
-        break;
-      case "onVerticalScrollEvent":
-        final bool isDirectionUp = call.arguments["isDirectionUp"];
-        eventHandler?.onVerticalScrollEvent(isDirectionUp);
-        break;
-      case "onGreatestScrollPercentageIncreased":
-        final int scrollPercentage = call.arguments["scrollPercentage"];
-        eventHandler?.onGreatestScrollPercentageIncreased(scrollPercentage);
-        break;
-      case "onSessionEnded":
-        final bool didUserInteract = call.arguments["didUserInteract"];
-        eventHandler?.onSessionEnded(didUserInteract);
-        break;
-      default:
-        throw UnimplementedError("Unimplemented ${call.method} method");
+  void _onOpened() {
+    _debugLog('onOpened', const <String, dynamic>{});
+    eventHandler?.onOpened();
+  }
+
+  void _onCompletedInitialLoad() {
+    _debugLog('onCompletedInitialLoad', const <String, dynamic>{});
+    // Android never reports whether the initial load succeeded.
+    eventHandler?.onCompletedInitialLoad(null);
+  }
+
+  void _onNavigationEvent(int navigationEvent) {
+    _debugLog('onNavigationEvent', <String, dynamic>{
+      'navigationEvent': navigationEvent,
+    });
+    eventHandler?.onNavigationEvent(
+      CustomTabsNavigationEventType.fromNativeValue(navigationEvent),
+    );
+  }
+
+  void _onRelationshipValidationResult(
+    int relation,
+    String requestedOrigin,
+    bool result,
+  ) {
+    _debugLog('onRelationshipValidationResult', <String, dynamic>{
+      'relation': relation,
+      'requestedOrigin': requestedOrigin,
+      'result': result,
+    });
+    eventHandler?.onRelationshipValidationResult(
+      CustomTabsRelationType.fromNativeValue(relation),
+      WebUri(requestedOrigin),
+      result,
+    );
+  }
+
+  void _onClosed() {
+    _debugLog('onClosed', const <String, dynamic>{});
+    _isOpened = false;
+    final onClosed = eventHandler?.onClosed;
+    dispose();
+    onClosed?.call();
+  }
+
+  void _onItemActionPerform(int id, String url, String? title) {
+    _debugLog('onItemActionPerform', <String, dynamic>{
+      'id': id,
+      'url': url,
+      'title': title,
+    });
+    final actionTitle = title ?? '';
+    if (_actionButton?.id == id) {
+      if (_actionButton?.action != null) {
+        _actionButton?.action!(url, actionTitle);
+      }
+      if (_actionButton?.onClick != null) {
+        _actionButton?.onClick!(WebUri(url), actionTitle);
+      }
+    } else if (_menuItems[id] != null) {
+      if (_menuItems[id]?.onClick != null) {
+        _menuItems[id]?.onClick!(WebUri(url), actionTitle);
+      }
     }
+  }
+
+  void _onSecondaryItemActionPerform(String name, String? urlString) {
+    _debugLog('onSecondaryItemActionPerform', <String, dynamic>{
+      'name': name,
+      'url': urlString,
+    });
+    final clickableIDs = _secondaryToolbar?.clickableIDs;
+    if (clickableIDs != null) {
+      WebUri? url = urlString != null ? WebUri(urlString) : null;
+      for (final clickable in clickableIDs) {
+        var clickableFullname = clickable.id.name;
+        if (clickable.id.defType != null && !clickableFullname.contains("/")) {
+          clickableFullname = "${clickable.id.defType}/$clickableFullname";
+        }
+        if (clickable.id.defPackage != null &&
+            !clickableFullname.contains(":")) {
+          clickableFullname = "${clickable.id.defPackage}:$clickableFullname";
+        }
+        if (clickableFullname == name) {
+          if (clickable.onClick != null) {
+            clickable.onClick!(url);
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  void _onMessageChannelReady() {
+    _debugLog('onMessageChannelReady', const <String, dynamic>{});
+    eventHandler?.onMessageChannelReady();
+  }
+
+  void _onPostMessage(String message) {
+    _debugLog('onPostMessage', <String, dynamic>{'message': message});
+    eventHandler?.onPostMessage(message);
+  }
+
+  void _onVerticalScrollEvent(bool isDirectionUp) {
+    _debugLog('onVerticalScrollEvent', <String, dynamic>{
+      'isDirectionUp': isDirectionUp,
+    });
+    eventHandler?.onVerticalScrollEvent(isDirectionUp);
+  }
+
+  void _onGreatestScrollPercentageIncreased(int scrollPercentage) {
+    _debugLog('onGreatestScrollPercentageIncreased', <String, dynamic>{
+      'scrollPercentage': scrollPercentage,
+    });
+    eventHandler?.onGreatestScrollPercentageIncreased(scrollPercentage);
+  }
+
+  void _onSessionEnded(bool didUserInteract) {
+    _debugLog('onSessionEnded', <String, dynamic>{
+      'didUserInteract': didUserInteract,
+    });
+    eventHandler?.onSessionEnded(didUserInteract);
   }
 
   @override
@@ -219,20 +245,17 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
     var initialSettings =
         settings?.toMap() ?? ChromeSafariBrowserSettings().toMap();
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('id', () => id);
-    args.putIfAbsent('url', () => url?.toString());
-    args.putIfAbsent('headers', () => headers);
-    args.putIfAbsent(
-      'otherLikelyURLs',
-      () => otherLikelyURLs?.map((e) => e.toString()).toList(),
+    await _managerApi.open(
+      id,
+      url?.toString(),
+      headers,
+      otherLikelyURLs?.map((e) => e.toString()).toList(),
+      referrer?.toString(),
+      initialSettings,
+      _actionButton?.toMap(),
+      _secondaryToolbar?.toMap(),
+      menuItemList,
     );
-    args.putIfAbsent('referrer', () => referrer?.toString());
-    args.putIfAbsent('settings', () => initialSettings);
-    args.putIfAbsent('actionButton', () => _actionButton?.toMap());
-    args.putIfAbsent('secondaryToolbar', () => _secondaryToolbar?.toMap());
-    args.putIfAbsent('menuItemList', () => menuItemList);
-    await _staticChannel.invokeMethod('open', args);
   }
 
   @override
@@ -242,15 +265,12 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
     List<WebUri>? otherLikelyURLs,
     WebUri? referrer,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('url', () => url.toString());
-    args.putIfAbsent('headers', () => headers);
-    args.putIfAbsent(
-      'otherLikelyURLs',
-      () => otherLikelyURLs?.map((e) => e.toString()).toList(),
+    await _hostApi?.launchUrl(
+      url.toString(),
+      headers,
+      referrer?.toString(),
+      otherLikelyURLs?.map((e) => e.toString()).toList(),
     );
-    args.putIfAbsent('referrer', () => referrer?.toString());
-    await channel?.invokeMethod("launchUrl", args);
   }
 
   @override
@@ -258,13 +278,11 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
     WebUri? url,
     List<WebUri>? otherLikelyURLs,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('url', () => url?.toString());
-    args.putIfAbsent(
-      'otherLikelyURLs',
-      () => otherLikelyURLs?.map((e) => e.toString()).toList(),
-    );
-    return await channel?.invokeMethod<bool>("mayLaunchUrl", args) ?? false;
+    return await _hostApi?.mayLaunchUrl(
+          url?.toString(),
+          otherLikelyURLs?.map((e) => e.toString()).toList(),
+        ) ??
+        false;
   }
 
   @override
@@ -272,17 +290,16 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
     required CustomTabsRelationType relation,
     required WebUri origin,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('relation', () => relation.toNativeValue());
-    args.putIfAbsent('origin', () => origin.toString());
-    return await channel?.invokeMethod<bool>("validateRelationship", args) ??
+    return await _hostApi?.validateRelationship(
+          relation.toNativeValue()!,
+          origin.toString(),
+        ) ??
         false;
   }
 
   @override
   Future<void> close() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod("close", args);
+    await _hostApi?.close();
   }
 
   @override
@@ -295,10 +312,7 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
     required Uint8List icon,
     required String description,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('icon', () => icon);
-    args.putIfAbsent('description', () => description);
-    await channel?.invokeMethod("updateActionButton", args);
+    await _hostApi?.updateActionButton(icon, description);
     _actionButton?.icon = icon;
     _actionButton?.description = description;
   }
@@ -314,9 +328,7 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
   Future<void> updateSecondaryToolbar(
     ChromeSafariBrowserSecondaryToolbar secondaryToolbar,
   ) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('secondaryToolbar', () => secondaryToolbar.toMap());
-    await channel?.invokeMethod("updateSecondaryToolbar", args);
+    await _hostApi?.updateSecondaryToolbar(secondaryToolbar.toMap());
     _secondaryToolbar = secondaryToolbar;
   }
 
@@ -337,48 +349,34 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
     required WebUri sourceOrigin,
     WebUri? targetOrigin,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("sourceOrigin", () => sourceOrigin.toString());
-    args.putIfAbsent("targetOrigin", () => targetOrigin.toString());
-    return await channel?.invokeMethod<bool>(
-          "requestPostMessageChannel",
-          args,
+    return await _hostApi?.requestPostMessageChannel(
+          sourceOrigin.toString(),
+          targetOrigin?.toString(),
         ) ??
         false;
   }
 
   @override
   Future<CustomTabsPostMessageResultType> postMessage(String message) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("message", () => message);
     return CustomTabsPostMessageResultType.fromNativeValue(
-          await channel?.invokeMethod<int>("postMessage", args),
+          await _hostApi?.postMessage(message),
         ) ??
         CustomTabsPostMessageResultType.FAILURE_MESSAGING_ERROR;
   }
 
   @override
   Future<bool> isEngagementSignalsApiAvailable() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>(
-          "isEngagementSignalsApiAvailable",
-          args,
-        ) ??
-        false;
+    return await _hostApi?.isEngagementSignalsApiAvailable() ?? false;
   }
 
   @override
   Future<bool> isAvailable() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await _staticChannel.invokeMethod<bool>("isAvailable", args) ??
-        false;
+    return await _managerApi.isAvailable();
   }
 
   @override
   Future<int> getMaxToolbarItems() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await _staticChannel.invokeMethod<int>("getMaxToolbarItems", args) ??
-        0;
+    return await _managerApi.getMaxToolbarItems();
   }
 
   @override
@@ -386,10 +384,7 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
     List<String>? packages,
     bool ignoreDefault = false,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("packages", () => packages);
-    args.putIfAbsent("ignoreDefault", () => ignoreDefault);
-    return await _staticChannel.invokeMethod<String?>("getPackageName", args);
+    return await _managerApi.getPackageName(packages, ignoreDefault);
   }
 
   @override
@@ -401,6 +396,72 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
   @mustCallSuper
   void dispose() {
     super.dispose();
-    disposeChannel();
+    if (_hostApi != null) {
+      pigeon.ChromeSafariBrowserFlutterApi.setUp(
+        null,
+        messageChannelSuffix: id,
+      );
+      _hostApi = null;
+    }
   }
+}
+
+class _ChromeSafariBrowserEvents
+    implements pigeon.ChromeSafariBrowserFlutterApi {
+  _ChromeSafariBrowserEvents(this._browser);
+
+  final AndroidChromeSafariBrowser _browser;
+
+  @override
+  void onServiceConnected() => _browser._onServiceConnected();
+
+  @override
+  void onOpened() => _browser._onOpened();
+
+  @override
+  void onCompletedInitialLoad() => _browser._onCompletedInitialLoad();
+
+  @override
+  void onNavigationEvent(int navigationEvent) =>
+      _browser._onNavigationEvent(navigationEvent);
+
+  @override
+  void onClosed() => _browser._onClosed();
+
+  @override
+  void onItemActionPerform(int id, String url, String? title) =>
+      _browser._onItemActionPerform(id, url, title);
+
+  @override
+  void onSecondaryItemActionPerform(String name, String? url) =>
+      _browser._onSecondaryItemActionPerform(name, url);
+
+  @override
+  void onRelationshipValidationResult(
+    int relation,
+    String requestedOrigin,
+    bool result,
+  ) => _browser._onRelationshipValidationResult(
+    relation,
+    requestedOrigin,
+    result,
+  );
+
+  @override
+  void onMessageChannelReady() => _browser._onMessageChannelReady();
+
+  @override
+  void onPostMessage(String message) => _browser._onPostMessage(message);
+
+  @override
+  void onVerticalScrollEvent(bool isDirectionUp) =>
+      _browser._onVerticalScrollEvent(isDirectionUp);
+
+  @override
+  void onGreatestScrollPercentageIncreased(int scrollPercentage) =>
+      _browser._onGreatestScrollPercentageIncreased(scrollPercentage);
+
+  @override
+  void onSessionEnded(bool didUserInteract) =>
+      _browser._onSessionEnded(didUserInteract);
 }

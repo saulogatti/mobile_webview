@@ -36,8 +36,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.pichillilorenzo.flutter_inappwebview_android.InAppWebViewFlutterPlugin;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
-import com.pichillilorenzo.flutter_inappwebview_android.types.ChannelDelegateImpl;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.InAppBrowserApi;
+import com.pichillilorenzo.flutter_inappwebview_android.pigeon.PigeonValues;
+import com.pichillilorenzo.flutter_inappwebview_android.types.Disposable;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -46,50 +47,54 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel;
-import io.flutter.plugin.common.MethodChannel.Result;
+import io.flutter.plugin.common.BinaryMessenger;
 
 /**
  * InAppBrowserManager
  */
-public class InAppBrowserManager extends ChannelDelegateImpl {
+public class InAppBrowserManager implements Disposable, InAppBrowserApi.InAppBrowserManagerHostApi {
   protected static final String LOG_TAG = "InAppBrowserManager";
-  public static final String METHOD_CHANNEL_NAME = "com.pichillilorenzo/flutter_inappbrowser";
-  
+
   @Nullable
   public InAppWebViewFlutterPlugin plugin;
+  @Nullable
+  private BinaryMessenger messenger;
   public String id;
   public static final Map<String, InAppBrowserManager> shared = new HashMap<>();
 
   public InAppBrowserManager(final InAppWebViewFlutterPlugin plugin) {
-    super(new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME));
     this.id = UUID.randomUUID().toString();
     this.plugin = plugin;
+    this.messenger = plugin.messenger;
     shared.put(this.id, this);
+    InAppBrowserApi.InAppBrowserManagerHostApi.setUp(this.messenger, this);
   }
 
   @Override
-  public void onMethodCall(@NonNull MethodCall call, @NonNull MethodChannel.Result result) {
-    switch (call.method) {
-      case "open":
-        if (plugin != null && plugin.activity != null) {
-          open(plugin.activity, (Map<String, Object>) call.arguments());
-          result.success(true);
-        } else {
-          result.success(false);
-        }
-        break;
-      case "openWithSystemBrowser":
-        if (plugin != null && plugin.activity != null) {
-          String url = (String) call.argument("url");
-          openWithSystemBrowser(plugin.activity, url, result);
-        } else {
-          result.success(false);
-        }
-        break;
-      default:
-        result.notImplemented();
+  public void open(@NonNull String id, @NonNull Map<String, Object> params) {
+    try {
+      if (plugin != null && plugin.activity != null) {
+        // windowId, settings, user scripts and menu items are read with Integer
+        // casts; Pigeon sends ints inside this untyped map as Long.
+        open(plugin.activity, id, PigeonValues.restoreMap(params));
+      }
+    } catch (InAppBrowserApi.FlutterError e) {
+      throw e;
+    } catch (RuntimeException e) {
+      throw new InAppBrowserApi.FlutterError("error", e.getMessage(), Log.getStackTraceString(e));
+    }
+  }
+
+  @Override
+  public void openWithSystemBrowser(@NonNull String url) {
+    try {
+      if (plugin != null && plugin.activity != null) {
+        openWithSystemBrowser(plugin.activity, url);
+      }
+    } catch (InAppBrowserApi.FlutterError e) {
+      throw e;
+    } catch (RuntimeException e) {
+      throw new InAppBrowserApi.FlutterError("error", e.getMessage(), Log.getStackTraceString(e));
     }
   }
 
@@ -106,10 +111,9 @@ public class InAppBrowserManager extends ChannelDelegateImpl {
    * Display a new browser with the specified URL.
    *
    * @param url the url to load.
-   * @param result
-   * @return "" if ok, or error message.
+   * @throws InAppBrowserApi.FlutterError if the url cannot be opened.
    */
-  public void openWithSystemBrowser(Activity activity, String url, Result result) {
+  public void openWithSystemBrowser(Activity activity, String url) {
     try {
       Intent intent;
       intent = new Intent(Intent.ACTION_VIEW);
@@ -124,11 +128,10 @@ public class InAppBrowserManager extends ChannelDelegateImpl {
       intent.putExtra(Browser.EXTRA_APPLICATION_ID, activity.getPackageName());
       // CB-10795: Avoid circular loops by preventing it from opening in the current app
       this.openExternalExcludeCurrentApp(activity, intent);
-      result.success(true);
       // not catching FileUriExposedException explicitly because buildtools<24 doesn't know about it
     } catch (java.lang.RuntimeException e) {
       Log.d(LOG_TAG, url + " cannot be opened: " + e.toString());
-      result.error(LOG_TAG, url + " cannot be opened!", null);
+      throw new InAppBrowserApi.FlutterError(LOG_TAG, url + " cannot be opened!", null);
     }
   }
 
@@ -168,8 +171,7 @@ public class InAppBrowserManager extends ChannelDelegateImpl {
     }
   }
 
-  public void open(Activity activity, Map<String, Object> arguments) {
-    String id = (String) arguments.get("id");
+  public void open(Activity activity, String id, Map<String, Object> arguments) {
     Map<String, Object> urlRequest = (Map<String, Object>) arguments.get("urlRequest");
     String assetFilePath = (String) arguments.get("assetFilePath");
     String data = (String) arguments.get("data");
@@ -213,7 +215,10 @@ public class InAppBrowserManager extends ChannelDelegateImpl {
 
   @Override
   public void dispose() {
-    super.dispose();
+    if (messenger != null) {
+      InAppBrowserApi.InAppBrowserManagerHostApi.setUp(messenger, null);
+      messenger = null;
+    }
     shared.remove(this.id);
     plugin = null;
   }

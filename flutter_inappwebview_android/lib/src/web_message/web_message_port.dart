@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
+import '../pigeon/web_message_channel_api.g.dart' as pigeon;
 import 'web_message_channel.dart';
 
 /// Object specifying creation parameters for creating a [AndroidWebMessagePort].
@@ -46,28 +49,35 @@ class AndroidWebMessagePort extends PlatformWebMessagePort {
 
   @override
   Future<void> setWebMessageCallback(WebMessageCallback? onMessage) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('index', () => params.index);
-    await _webMessageChannel.internalChannel?.invokeMethod(
-      'setWebMessageCallback',
-      args,
+    await _webMessageChannel.internalHostApi?.setWebMessageCallback(
+      params.index,
     );
     _onMessage = onMessage;
   }
 
   @override
   Future<void> postMessage(WebMessage message) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('index', () => params.index);
-    args.putIfAbsent('message', () => message.toMap());
-    await _webMessageChannel.internalChannel?.invokeMethod('postMessage', args);
+    final data = message.data;
+    await _webMessageChannel.internalHostApi?.postMessage(
+      params.index,
+      pigeon.WebMessageChannelMessage(
+        data: data is Uint8List ? null : data?.toString(),
+        arrayBuffer: data is Uint8List ? data : null,
+        type: message.type.toNativeValue()!,
+        ports: (message.ports ?? const <IWebMessagePort>[]).map((port) {
+          final map = port.toMap();
+          return pigeon.WebMessageChannelPortRef(
+            index: map['index'] as int,
+            webMessageChannelId: map['webMessageChannelId'] as String,
+          );
+        }).toList(),
+      ),
+    );
   }
 
   @override
   Future<void> close() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('index', () => params.index);
-    await _webMessageChannel.internalChannel?.invokeMethod('close', args);
+    await _webMessageChannel.internalHostApi?.close(params.index);
   }
 
   @override
