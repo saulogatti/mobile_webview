@@ -280,8 +280,6 @@ public class AndroidApi {
 
     void cancel(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void clearAllAuthCredentials(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void clearAllCache(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void clearCache(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
@@ -296,21 +294,13 @@ public class AndroidApi {
 
     void clearMatches(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void clearProxyOverride(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void clearSslPreferences(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void close(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void createWebMessageChannel(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void deleteAllCookies(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void deleteAllData(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void deleteCookie(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void deleteCookies(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void deleteOrigin(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
@@ -328,13 +318,9 @@ public class AndroidApi {
 
     void findNext(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void flush(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void formatDate(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void getActiveFindSession(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void getAllAuthCredentials(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void getAllowContentAccess(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
@@ -350,8 +336,6 @@ public class AndroidApi {
 
     void getContentWidth(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void getCookies(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void getCopyBackForwardList(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void getCurrentWebViewPackage(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
@@ -361,8 +345,6 @@ public class AndroidApi {
     void getDefaultUserAgent(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void getHitTestResult(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void getHttpAuthCredentials(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void getInfo(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
@@ -484,12 +466,6 @@ public class AndroidApi {
 
     void removeAllUserScripts(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void removeHttpAuthCredential(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void removeHttpAuthCredentials(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void removeSessionCookies(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void removeUserScript(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void removeUserScriptsByGroupName(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
@@ -534,17 +510,11 @@ public class AndroidApi {
 
     void setContextMenu(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void setCookie(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void setDistanceToTriggerSync(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void setEnabled(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
-    void setHttpAuthCredential(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
     void setJavaScriptBridgeName(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
-
-    void setProxyOverride(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
     void setRefreshing(@NonNull String target, @Nullable Map<String, Object> arguments, @NonNull NullableResult<Object> result);
 
@@ -903,36 +873,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearAllAuthCredentials" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.clearAllAuthCredentials(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearAllCache" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -1143,36 +1083,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearProxyOverride" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.clearProxyOverride(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearSslPreferences" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -1263,36 +1173,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteAllCookies" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.deleteAllCookies(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteAllData" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -1315,66 +1195,6 @@ public class AndroidApi {
                     };
 
                 api.deleteAllData(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteCookie" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.deleteCookie(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteCookies" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.deleteCookies(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
@@ -1623,36 +1443,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.flush" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.flush(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.formatDate" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -1705,36 +1495,6 @@ public class AndroidApi {
                     };
 
                 api.getActiveFindSession(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getAllAuthCredentials" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getAllAuthCredentials(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
@@ -1953,36 +1713,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCookies" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getCookies(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCopyBackForwardList" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -2125,36 +1855,6 @@ public class AndroidApi {
                     };
 
                 api.getHitTestResult(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getHttpAuthCredentials" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.getHttpAuthCredentials(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
@@ -3963,96 +3663,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeHttpAuthCredential" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.removeHttpAuthCredential(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeHttpAuthCredentials" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.removeHttpAuthCredentials(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeSessionCookies" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.removeSessionCookies(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeUserScript" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -4713,36 +4323,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setCookie" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.setCookie(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setDistanceToTriggerSync" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -4803,36 +4383,6 @@ public class AndroidApi {
       {
         BasicMessageChannel<Object> channel =
             new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setHttpAuthCredential" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.setHttpAuthCredential(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
                 binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setJavaScriptBridgeName" + messageChannelSuffix, getCodec());
         if (api != null) {
           channel.setMessageHandler(
@@ -4855,36 +4405,6 @@ public class AndroidApi {
                     };
 
                 api.setJavaScriptBridgeName(targetArg, argumentsArg, resultCallback);
-              });
-        } else {
-          channel.setMessageHandler(null);
-        }
-      }
-      {
-        BasicMessageChannel<Object> channel =
-            new BasicMessageChannel<>(
-                binaryMessenger, "dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setProxyOverride" + messageChannelSuffix, getCodec());
-        if (api != null) {
-          channel.setMessageHandler(
-              (message, reply) -> {
-                ArrayList<Object> wrapped = new ArrayList<>();
-                ArrayList<Object> args = (ArrayList<Object>) message;
-                String targetArg = (String) args.get(0);
-                Map<String, Object> argumentsArg = (Map<String, Object>) args.get(1);
-                NullableResult<Object> resultCallback =
-                    new NullableResult<Object>() {
-                      public void success(Object result) {
-                        wrapped.add(0, result);
-                        reply.reply(wrapped);
-                      }
-
-                      public void error(Throwable error) {
-                        ArrayList<Object> wrappedError = wrapError(error);
-                        reply.reply(wrappedError);
-                      }
-                    };
-
-                api.setProxyOverride(targetArg, argumentsArg, resultCallback);
               });
         } else {
           channel.setMessageHandler(null);

@@ -1,10 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import 'pigeon/android_pigeon_channel.dart';
+import 'pigeon/cookie_manager_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidCookieManager].
 ///
@@ -30,8 +29,7 @@ class AndroidCookieManagerCreationParams
 }
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformCookieManager}
-class AndroidCookieManager extends PlatformCookieManager
-    with ChannelController {
+class AndroidCookieManager extends PlatformCookieManager implements Disposable {
   /// Creates a new [AndroidCookieManager].
   AndroidCookieManager(PlatformCookieManagerCreationParams params)
     : super.implementation(
@@ -40,13 +38,10 @@ class AndroidCookieManager extends PlatformCookieManager
             : AndroidCookieManagerCreationParams.fromPlatformCookieManagerCreationParams(
                 params,
               ),
-      ) {
-    channel = const AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_cookiemanager',
-    );
-    handler = handleMethod;
-    initMethodCallHandler();
-  }
+      );
+
+  static final pigeon.CookieManagerHostApi _hostApi =
+      pigeon.CookieManagerHostApi();
 
   static final AndroidCookieManager _staticValue = AndroidCookieManager(
     AndroidCookieManagerCreationParams(PlatformCookieManagerCreationParams()),
@@ -72,7 +67,19 @@ class AndroidCookieManager extends PlatformCookieManager
     return _instance!;
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {}
+  Cookie _toCookie(pigeon.AndroidCookie cookie) {
+    return Cookie(
+      name: cookie.name,
+      value: cookie.value,
+      expiresDate: cookie.expiresDate,
+      isSessionOnly: cookie.isSessionOnly,
+      domain: cookie.domain,
+      sameSite: HTTPCookieSameSitePolicy.fromNativeValue(cookie.sameSite),
+      isSecure: cookie.isSecure,
+      isHttpOnly: cookie.isHttpOnly,
+      path: cookie.path,
+    );
+  }
 
   @override
   Future<bool> setCookie({
@@ -92,19 +99,20 @@ class AndroidCookieManager extends PlatformCookieManager
     assert(name.isNotEmpty);
     assert(path.isNotEmpty);
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('url', () => url.toString());
-    args.putIfAbsent('name', () => name);
-    args.putIfAbsent('value', () => value);
-    args.putIfAbsent('domain', () => domain);
-    args.putIfAbsent('path', () => path);
-    args.putIfAbsent('expiresDate', () => expiresDate?.toString());
-    args.putIfAbsent('maxAge', () => maxAge);
-    args.putIfAbsent('isSecure', () => isSecure);
-    args.putIfAbsent('isHttpOnly', () => isHttpOnly);
-    args.putIfAbsent('sameSite', () => sameSite?.toNativeValue());
-
-    return await channel?.invokeMethod<bool>('setCookie', args) ?? false;
+    return await _hostApi.setCookie(
+      pigeon.AndroidCookieWriteRequest(
+        url: url.toString(),
+        name: name,
+        value: value,
+        path: path,
+        domain: domain,
+        expiresDate: expiresDate,
+        maxAge: maxAge,
+        isSecure: isSecure,
+        isHttpOnly: isHttpOnly,
+        sameSite: sameSite?.toNativeValue(),
+      ),
+    );
   }
 
   @override
@@ -114,32 +122,8 @@ class AndroidCookieManager extends PlatformCookieManager
   }) async {
     assert(url.toString().isNotEmpty);
 
-    List<Cookie> cookies = [];
-
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('url', () => url.toString());
-    List<dynamic> cookieListMap =
-        await channel?.invokeMethod<List>('getCookies', args) ?? [];
-    cookieListMap = cookieListMap.cast<Map<dynamic, dynamic>>();
-
-    for (var cookieMap in cookieListMap) {
-      cookies.add(
-        Cookie(
-          name: cookieMap["name"],
-          value: cookieMap["value"],
-          expiresDate: cookieMap["expiresDate"],
-          isSessionOnly: cookieMap["isSessionOnly"],
-          domain: cookieMap["domain"],
-          sameSite: HTTPCookieSameSitePolicy.fromNativeValue(
-            cookieMap["sameSite"],
-          ),
-          isSecure: cookieMap["isSecure"],
-          isHttpOnly: cookieMap["isHttpOnly"],
-          path: cookieMap["path"],
-        ),
-      );
-    }
-    return cookies;
+    final cookies = await _hostApi.getCookies(url.toString());
+    return cookies.map(_toCookie).toList();
   }
 
   @override
@@ -151,27 +135,10 @@ class AndroidCookieManager extends PlatformCookieManager
     assert(url.toString().isNotEmpty);
     assert(name.isNotEmpty);
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('url', () => url.toString());
-    List<dynamic> cookies =
-        await channel?.invokeMethod<List>('getCookies', args) ?? [];
-    cookies = cookies.cast<Map<dynamic, dynamic>>();
-    for (var i = 0; i < cookies.length; i++) {
-      cookies[i] = cookies[i].cast<String, dynamic>();
-      if (cookies[i]["name"] == name) {
-        return Cookie(
-          name: cookies[i]["name"],
-          value: cookies[i]["value"],
-          expiresDate: cookies[i]["expiresDate"],
-          isSessionOnly: cookies[i]["isSessionOnly"],
-          domain: cookies[i]["domain"],
-          sameSite: HTTPCookieSameSitePolicy.fromNativeValue(
-            cookies[i]["sameSite"],
-          ),
-          isSecure: cookies[i]["isSecure"],
-          isHttpOnly: cookies[i]["isHttpOnly"],
-          path: cookies[i]["path"],
-        );
+    final cookies = await _hostApi.getCookies(url.toString());
+    for (final cookie in cookies) {
+      if (cookie.name == name) {
+        return _toCookie(cookie);
       }
     }
     return null;
@@ -188,12 +155,7 @@ class AndroidCookieManager extends PlatformCookieManager
     assert(url.toString().isNotEmpty);
     assert(name.isNotEmpty);
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('url', () => url.toString());
-    args.putIfAbsent('name', () => name);
-    args.putIfAbsent('domain', () => domain);
-    args.putIfAbsent('path', () => path);
-    return await channel?.invokeMethod<bool>('deleteCookie', args) ?? false;
+    return await _hostApi.deleteCookie(url.toString(), name, path, domain);
   }
 
   @override
@@ -205,38 +167,26 @@ class AndroidCookieManager extends PlatformCookieManager
   }) async {
     assert(url.toString().isNotEmpty);
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('url', () => url.toString());
-    args.putIfAbsent('domain', () => domain);
-    args.putIfAbsent('path', () => path);
-    return await channel?.invokeMethod<bool>('deleteCookies', args) ?? false;
+    return await _hostApi.deleteCookies(url.toString(), path, domain);
   }
 
   @override
   Future<bool> deleteAllCookies() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('deleteAllCookies', args) ?? false;
+    return await _hostApi.deleteAllCookies();
   }
 
   @override
   Future<bool> removeSessionCookies() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('removeSessionCookies', args) ??
-        false;
+    return await _hostApi.removeSessionCookies();
   }
 
   @override
   Future<void> flush() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('flush', args);
+    await _hostApi.flush();
   }
 
   @override
   void dispose() {
     // empty
   }
-}
-
-extension InternalCookieManager on AndroidCookieManager {
-  Future<dynamic> Function(MethodCall call) get handleMethod => _handleMethod;
 }

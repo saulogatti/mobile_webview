@@ -1,10 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
-import 'pigeon/android_pigeon_channel.dart';
+import 'pigeon/proxy_controller_api.g.dart' as pigeon;
 
 /// Object specifying creation parameters for creating a [AndroidProxyController].
 ///
@@ -31,7 +30,7 @@ class AndroidProxyControllerCreationParams
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformProxyController}
 class AndroidProxyController extends PlatformProxyController
-    with ChannelController {
+    implements Disposable {
   /// Creates a new [AndroidProxyController].
   AndroidProxyController(PlatformProxyControllerCreationParams params)
     : super.implementation(
@@ -40,13 +39,10 @@ class AndroidProxyController extends PlatformProxyController
             : AndroidProxyControllerCreationParams.fromPlatformProxyControllerCreationParams(
                 params,
               ),
-      ) {
-    channel = const AndroidPigeonChannel(
-      'com.pichillilorenzo/flutter_inappwebview_proxycontroller',
-    );
-    handler = handleMethod;
-    initMethodCallHandler();
-  }
+      );
+
+  static final pigeon.ProxyControllerHostApi _hostApi =
+      pigeon.ProxyControllerHostApi();
 
   static AndroidProxyController? _instance;
 
@@ -75,27 +71,32 @@ class AndroidProxyController extends PlatformProxyController
     return _staticValue;
   }
 
-  Future<dynamic> _handleMethod(MethodCall call) async {}
-
   @override
   Future<void> setProxyOverride({required ProxySettings settings}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("settings", () => settings.toMap());
-    await channel?.invokeMethod('setProxyOverride', args);
+    await _hostApi.setProxyOverride(
+      pigeon.ProxyOverrideSettings(
+        bypassRules: settings.bypassRules,
+        directs: settings.directs,
+        proxyRules: settings.proxyRules
+            .map(
+              (rule) => pigeon.ProxyOverrideRule(
+                url: rule.url,
+                schemeFilter: rule.schemeFilter?.toNativeValue(),
+              ),
+            )
+            .toList(),
+        reverseBypassEnabled: settings.reverseBypassEnabled,
+        bypassSimpleHostnames: settings.bypassSimpleHostnames,
+        removeImplicitRules: settings.removeImplicitRules,
+      ),
+    );
   }
 
   @override
-  Future<void> clearProxyOverride() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('clearProxyOverride', args);
-  }
+  Future<void> clearProxyOverride() => _hostApi.clearProxyOverride();
 
   @override
   void dispose() {
     // empty
   }
-}
-
-extension InternalProxyController on AndroidProxyController {
-  Future<dynamic> Function(MethodCall call) get handleMethod => _handleMethod;
 }

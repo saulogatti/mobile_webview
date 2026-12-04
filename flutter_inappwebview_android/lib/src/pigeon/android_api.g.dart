@@ -264,24 +264,6 @@ class AndroidCommands {
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> clearAllAuthCredentials(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearAllAuthCredentials$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
   Future<Object?> clearAllCache(String target, Map<String?, Object?>? arguments) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearAllCache$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -408,24 +390,6 @@ class AndroidCommands {
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> clearProxyOverride(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearProxyOverride$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
   Future<Object?> clearSslPreferences(String target, Map<String?, Object?>? arguments) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.clearSslPreferences$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -480,62 +444,8 @@ class AndroidCommands {
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> deleteAllCookies(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteAllCookies$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
   Future<Object?> deleteAllData(String target, Map<String?, Object?>? arguments) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteAllData$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> deleteCookie(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteCookie$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> deleteCookies(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.deleteCookies$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -696,24 +606,6 @@ class AndroidCommands {
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> flush(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.flush$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
   Future<Object?> formatDate(String target, Map<String?, Object?>? arguments) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.formatDate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -734,24 +626,6 @@ class AndroidCommands {
 
   Future<Object?> getActiveFindSession(String target, Map<String?, Object?>? arguments) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getActiveFindSession$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getAllAuthCredentials(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getAllAuthCredentials$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -894,24 +768,6 @@ class AndroidCommands {
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> getCookies(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCookies$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
   Future<Object?> getCopyBackForwardList(String target, Map<String?, Object?>? arguments) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getCopyBackForwardList$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -986,24 +842,6 @@ class AndroidCommands {
 
   Future<Object?> getHitTestResult(String target, Map<String?, Object?>? arguments) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getHitTestResult$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> getHttpAuthCredentials(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.getHttpAuthCredentials$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2100,60 +1938,6 @@ class AndroidCommands {
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> removeHttpAuthCredential(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeHttpAuthCredential$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> removeHttpAuthCredentials(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeHttpAuthCredentials$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> removeSessionCookies(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeSessionCookies$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
   Future<Object?> removeUserScript(String target, Map<String?, Object?>? arguments) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.removeUserScript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -2550,24 +2334,6 @@ class AndroidCommands {
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setCookie(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setCookie$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
   Future<Object?> setDistanceToTriggerSync(String target, Map<String?, Object?>? arguments) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setDistanceToTriggerSync$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -2604,44 +2370,8 @@ class AndroidCommands {
     return pigeonVar_replyValue;
   }
 
-  Future<Object?> setHttpAuthCredential(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setHttpAuthCredential$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
   Future<Object?> setJavaScriptBridgeName(String target, Map<String?, Object?>? arguments) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target, arguments]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue;
-  }
-
-  Future<Object?> setProxyOverride(String target, Map<String?, Object?>? arguments) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_android.AndroidCommands.setProxyOverride$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
