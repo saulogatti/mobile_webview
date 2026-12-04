@@ -210,8 +210,10 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
     super(context, containerView, customSettings.useHybridComposition);
     this.plugin = plugin;
     this.id = id;
-    final MethodChannel channel = new AndroidPigeonChannel(plugin.messenger, METHOD_CHANNEL_NAME_PREFIX + id);
-    this.channelDelegate = new WebViewChannelDelegate(this, channel);
+    final String channelName = METHOD_CHANNEL_NAME_PREFIX + id;
+    final MethodChannel channel = new AndroidPigeonChannel(plugin.messenger, channelName);
+    this.channelDelegate = new WebViewChannelDelegate(this, channel, plugin.messenger,
+            WebViewChannelDelegate.messageChannelSuffix(channelName));
     this.windowId = windowId;
     this.customSettings = customSettings;
     this.contextMenu = contextMenu;
@@ -781,7 +783,7 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
     WebStorage.getInstance().deleteAllData();
   }
 
-  public void takeScreenshot(final @Nullable Map<String, Object> screenshotConfiguration, final MethodChannel.Result result) {
+  public void takeScreenshot(final @Nullable Map<String, Object> screenshotConfiguration, final ValueCallback<byte[]> result) {
     final float pixelDensity = Util.getPixelDensity(getContext());
 
     mainLooperHandler.post(new Runnable() {
@@ -846,11 +848,11 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
             Log.e(LOG_TAG, "", e);
           }
           screenshotBitmap.recycle();
-          result.success(byteArrayOutputStream.toByteArray());
+          result.onReceiveValue(byteArrayOutputStream.toByteArray());
 
         } catch (IllegalArgumentException e) {
           Log.e(LOG_TAG, "", e);
-          result.success(null);
+          result.onReceiveValue(null);
         }
       }
     });

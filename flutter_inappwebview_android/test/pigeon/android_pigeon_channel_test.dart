@@ -8,81 +8,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('AndroidPigeonChannel commands', () {
-    test('sends the channel name as target and the arguments map', () async {
-      final mock = AndroidPigeonMock()..onCommand('canGoBack', (_, _) => true);
+    // Every command moved to a typed HostApi (slice 4e1), so the adapter has
+    // no Dart to Java command left.
+    test('any command fails like a missing plugin', () async {
       const channel = AndroidPigeonChannel('fixture/target');
 
-      final result = await channel.invokeMethod<bool>('canGoBack', {'a': 1});
-
-      expect(result, isTrue);
-      final call = mock.single('canGoBack');
-      expect(call.target, 'fixture/target');
-      expect(call.arguments, {'a': 1});
-    });
-
-    test('sends null arguments when none are given', () async {
-      final mock = AndroidPigeonMock()..onCommand('clearCache');
-      const channel = AndroidPigeonChannel('fixture/target');
-
-      await channel.invokeMethod<void>('clearCache');
-
-      expect(mock.single('clearCache').arguments, isNull);
-    });
-
-    test('an unknown method fails like a missing plugin', () async {
-      const channel = AndroidPigeonChannel('fixture/target');
-
+      await expectLater(
+        channel.invokeMethod<void>('getScrollX', {'a': 1}),
+        throwsA(isA<MissingPluginException>()),
+      );
       await expectLater(
         channel.invokeMethod<void>('notACommand'),
         throwsA(isA<MissingPluginException>()),
-      );
-    });
-
-    test('a command with no native handler fails like a missing plugin', () {
-      const channel = AndroidPigeonChannel('fixture/target');
-
-      expect(
-        channel.invokeMethod<bool>('canGoForward'),
-        throwsA(isA<MissingPluginException>()),
-      );
-    });
-
-    test(
-      'the adapter "unimplemented" error becomes MissingPluginException',
-      () async {
-        AndroidPigeonMock().onCommand(
-          'canGoBack',
-          (_, _) =>
-              throw PlatformException(code: 'android-pigeon-unimplemented'),
-        );
-        const channel = AndroidPigeonChannel('fixture/target');
-
-        await expectLater(
-          channel.invokeMethod<bool>('canGoBack'),
-          throwsA(isA<MissingPluginException>()),
-        );
-      },
-    );
-
-    test('other native errors keep code, message and details', () async {
-      AndroidPigeonMock().onCommand(
-        'canGoBack',
-        (_, _) => throw PlatformException(
-          code: 'boom',
-          message: 'native failure',
-          details: {'reason': 'fixture'},
-        ),
-      );
-      const channel = AndroidPigeonChannel('fixture/target');
-
-      await expectLater(
-        channel.invokeMethod<bool>('canGoBack'),
-        throwsA(
-          isA<PlatformException>()
-              .having((e) => e.code, 'code', 'boom')
-              .having((e) => e.message, 'message', 'native failure')
-              .having((e) => e.details, 'details', {'reason': 'fixture'}),
-        ),
       );
     });
   });

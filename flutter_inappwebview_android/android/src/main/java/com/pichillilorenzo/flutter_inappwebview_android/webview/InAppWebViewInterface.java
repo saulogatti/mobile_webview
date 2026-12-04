@@ -50,7 +50,7 @@ public interface InAppWebViewInterface {
   boolean canGoBackOrForward(int steps);
   void stopLoading();
   boolean isLoading();
-  void takeScreenshot(Map<String, Object> screenshotConfiguration, MethodChannel.Result result);
+  void takeScreenshot(Map<String, Object> screenshotConfiguration, ValueCallback<byte[]> result);
   void setSettings(InAppWebViewSettings newSettings, HashMap<String, Object> newSettingsMap);
   InAppWebViewSettings getCustomSettings();
   Map<String, Object> getCustomSettingsMap();

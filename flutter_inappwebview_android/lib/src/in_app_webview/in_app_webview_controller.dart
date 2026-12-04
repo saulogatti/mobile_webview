@@ -9,25 +9,30 @@ import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';
 
 import '../pigeon/android_pigeon_channel.dart';
+import '../pigeon/in_app_webview_api.g.dart' as pigeon;
+import '../pigeon/in_app_webview_manager_api.g.dart' as pigeon;
 import '../in_app_browser/in_app_browser.dart';
 import '../print_job/main.dart';
 import '../web_message/main.dart';
 import '../web_storage/web_storage.dart';
-import '_static_channel.dart';
 import 'headless_in_app_webview.dart';
 
 ///Controls a WebView, such as an [InAppWebView] widget instance, a [AndroidHeadlessInAppWebView] instance or [AndroidInAppBrowser] WebView instance.
 ///
 ///If you are using the [InAppWebView] widget, an [InAppWebViewController] instance can be obtained by setting the [InAppWebView.onWebViewCreated]
 ///callback. Instead, if you are using an [AndroidInAppBrowser] instance, you can get it through the [AndroidInAppBrowser.webViewController] attribute.
-class AndroidInAppWebViewController extends PlatformInAppWebViewController with ChannelController {
-  static final MethodChannel _staticChannel = IN_APP_WEBVIEW_STATIC_CHANNEL;
+class AndroidInAppWebViewController extends PlatformInAppWebViewController
+    with ChannelController {
+  static final pigeon.InAppWebViewManagerHostApi _managerApi =
+      pigeon.InAppWebViewManagerHostApi();
 
   // static map that contains the properties to be saved and restored for keep alive feature
-  static final Map<InAppWebViewKeepAlive, InAppWebViewControllerKeepAliveProps?> _keepAliveMap = {};
-  static final AndroidInAppWebViewController _staticValue = AndroidInAppWebViewController(
-    AndroidInAppWebViewControllerCreationParams(id: null),
-  );
+  static final Map<InAppWebViewKeepAlive, InAppWebViewControllerKeepAliveProps?>
+  _keepAliveMap = {};
+  static final AndroidInAppWebViewController _staticValue =
+      AndroidInAppWebViewController(
+        AndroidInAppWebViewControllerCreationParams(id: null),
+      );
   // List of properties to be saved and restored for keep alive feature
   Map<String, Function> _javaScriptHandlersMap = HashMap<String, Function>();
   Map<UserScriptInjectionTime, List<UserScript>> _userScripts = {
@@ -45,28 +50,48 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   dynamic _controllerFromPlatform;
 
+  // Typed commands of this WebView. The suffix is the old channel name without
+  // the `com.pichillilorenzo/` prefix, and Java builds the same one.
+  late final pigeon.InAppWebViewHostApi _hostApi;
+
+  /// The typed command API, or `null` once the controller is disposed (the old
+  /// `channel?.invokeMethod` calls did nothing after dispose). Reading
+  /// [channel] keeps the debug assertion against use after dispose.
+  pigeon.InAppWebViewHostApi? get _api => channel == null ? null : _hostApi;
+
   @override
   late AndroidWebStorage webStorage;
 
-  AndroidInAppWebViewController(PlatformInAppWebViewControllerCreationParams params)
-    : super.implementation(
+  AndroidInAppWebViewController(
+    PlatformInAppWebViewControllerCreationParams params,
+  ) : super.implementation(
         params is AndroidInAppWebViewControllerCreationParams
             ? params
             : AndroidInAppWebViewControllerCreationParams.fromPlatformInAppWebViewControllerCreationParams(
                 params,
               ),
       ) {
-    channel = AndroidPigeonChannel('com.pichillilorenzo/flutter_inappwebview_$id');
+    channel = AndroidPigeonChannel(
+      'com.pichillilorenzo/flutter_inappwebview_$id',
+    );
+    _hostApi = pigeon.InAppWebViewHostApi(
+      messageChannelSuffix: 'flutter_inappwebview_$id',
+    );
     handler = handleMethod;
     initMethodCallHandler();
 
     final initialUserScripts = webviewParams?.initialUserScripts;
     if (initialUserScripts != null) {
       for (final userScript in initialUserScripts) {
-        if (userScript.injectionTime == UserScriptInjectionTime.AT_DOCUMENT_START) {
-          _userScripts[UserScriptInjectionTime.AT_DOCUMENT_START]?.add(userScript);
+        if (userScript.injectionTime ==
+            UserScriptInjectionTime.AT_DOCUMENT_START) {
+          _userScripts[UserScriptInjectionTime.AT_DOCUMENT_START]?.add(
+            userScript,
+          );
         } else {
-          _userScripts[UserScriptInjectionTime.AT_DOCUMENT_END]?.add(userScript);
+          _userScripts[UserScriptInjectionTime.AT_DOCUMENT_END]?.add(
+            userScript,
+          );
         }
       }
     }
@@ -87,14 +112,22 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
               ),
       ) {
     this.channel = channel;
+    _hostApi = pigeon.InAppWebViewHostApi(
+      messageChannelSuffix: 'flutter_inappbrowser_$id',
+    );
     _inAppBrowser = inAppBrowser;
 
     if (initialUserScripts != null) {
       for (final userScript in initialUserScripts) {
-        if (userScript.injectionTime == UserScriptInjectionTime.AT_DOCUMENT_START) {
-          _userScripts[UserScriptInjectionTime.AT_DOCUMENT_START]?.add(userScript);
+        if (userScript.injectionTime ==
+            UserScriptInjectionTime.AT_DOCUMENT_START) {
+          _userScripts[UserScriptInjectionTime.AT_DOCUMENT_START]?.add(
+            userScript,
+          );
         } else {
-          _userScripts[UserScriptInjectionTime.AT_DOCUMENT_END]?.add(userScript);
+          _userScripts[UserScriptInjectionTime.AT_DOCUMENT_END]?.add(
+            userScript,
+          );
         }
       }
     }
@@ -106,28 +139,36 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
   }
 
   @override
-  Future<String> get tRexRunnerCss async =>
-      await rootBundle.loadString('packages/flutter_inappwebview/assets/t_rex_runner/t-rex.css');
+  Future<String> get tRexRunnerCss async => await rootBundle.loadString(
+    'packages/flutter_inappwebview/assets/t_rex_runner/t-rex.css',
+  );
 
   @override
-  Future<String> get tRexRunnerHtml async =>
-      await rootBundle.loadString('packages/flutter_inappwebview/assets/t_rex_runner/t-rex.html');
+  Future<String> get tRexRunnerHtml async => await rootBundle.loadString(
+    'packages/flutter_inappwebview/assets/t_rex_runner/t-rex.html',
+  );
 
-  PlatformInAppBrowserEvents? get _inAppBrowserEventHandler => _inAppBrowser?.eventHandler;
+  PlatformInAppBrowserEvents? get _inAppBrowserEventHandler =>
+      _inAppBrowser?.eventHandler;
 
   @override
-  void addJavaScriptHandler({required String handlerName, required Function callback}) {
-    assert(!kJavaScriptHandlerForbiddenNames.contains(handlerName), '"$handlerName" is a forbidden name!');
+  void addJavaScriptHandler({
+    required String handlerName,
+    required Function callback,
+  }) {
+    assert(
+      !kJavaScriptHandlerForbiddenNames.contains(handlerName),
+      '"$handlerName" is a forbidden name!',
+    );
     _javaScriptHandlersMap[handlerName] = (callback);
   }
 
   @override
   Future<void> addUserScript({required UserScript userScript}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('userScript', () => userScript.toMap());
-    if (!(_userScripts[userScript.injectionTime]?.contains(userScript) ?? false)) {
+    if (!(_userScripts[userScript.injectionTime]?.contains(userScript) ??
+        false)) {
       _userScripts[userScript.injectionTime]?.add(userScript);
-      await channel?.invokeMethod('addUserScript', args);
+      await _api?.addUserScript(userScript.toMap().cast<String?, Object?>());
     }
   }
 
@@ -139,18 +180,25 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
   }
 
   @override
-  Future<void> addWebMessageListener(PlatformWebMessageListener webMessageListener) async {
-    assert(!_webMessageListeners.contains(webMessageListener), "$webMessageListener was already added.");
+  Future<void> addWebMessageListener(
+    PlatformWebMessageListener webMessageListener,
+  ) async {
     assert(
-      !_webMessageListenerObjNames.contains(webMessageListener.params.jsObjectName),
+      !_webMessageListeners.contains(webMessageListener),
+      "$webMessageListener was already added.",
+    );
+    assert(
+      !_webMessageListenerObjNames.contains(
+        webMessageListener.params.jsObjectName,
+      ),
       "jsObjectName ${webMessageListener.params.jsObjectName} was already added.",
     );
     _webMessageListeners.add(webMessageListener as AndroidWebMessageListener);
     _webMessageListenerObjNames.add(webMessageListener.params.jsObjectName);
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('webMessageListener', () => webMessageListener.toMap());
-    await channel?.invokeMethod('addWebMessageListener', args);
+    await _api?.addWebMessageListener(
+      webMessageListener.toMap().cast<String?, Object?>(),
+    );
   }
 
   @override
@@ -159,93 +207,80 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
     Map<String, dynamic> arguments = const <String, dynamic>{},
     ContentWorld? contentWorld,
   }) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('functionBody', () => functionBody);
-    args.putIfAbsent('arguments', () => arguments);
-    args.putIfAbsent('contentWorld', () => contentWorld?.toMap());
-    var data = await channel?.invokeMethod('callAsyncJavaScript', args);
-    if (data == null) {
+    final result = await _api?.callAsyncJavaScript(
+      functionBody,
+      arguments.cast<String?, Object?>(),
+      contentWorld?.toMap().cast<String?, Object?>(),
+    );
+    if (result == null) {
       return null;
     }
-    data = json.decode(data);
-    return CallAsyncJavaScriptResult(value: data["value"], error: data["error"]);
+    final data = json.decode(result);
+    return CallAsyncJavaScriptResult(
+      value: data["value"],
+      error: data["error"],
+    );
   }
 
   @override
   Future<bool> canGoBack() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('canGoBack', args) ?? false;
+    return await _api?.canGoBack() ?? false;
   }
 
   @override
   Future<bool> canGoBackOrForward({required int steps}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('steps', () => steps);
-    return await channel?.invokeMethod<bool>('canGoBackOrForward', args) ?? false;
+    return await _api?.canGoBackOrForward(steps) ?? false;
   }
 
   @override
   Future<bool> canGoForward() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('canGoForward', args) ?? false;
+    return await _api?.canGoForward() ?? false;
   }
 
   @override
   Future<bool> canScrollHorizontally() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('canScrollHorizontally', args) ?? false;
+    return await _api?.canScrollHorizontally() ?? false;
   }
 
   @override
   Future<bool> canScrollVertically() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('canScrollVertically', args) ?? false;
+    return await _api?.canScrollVertically() ?? false;
   }
 
   @override
   Future<void> clearAllCache({bool includeDiskFiles = true}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('includeDiskFiles', () => includeDiskFiles);
-    await _staticChannel.invokeMethod('clearAllCache', args);
+    await _managerApi.clearAllCache(includeDiskFiles);
   }
 
   @override
   Future<void> clearClientCertPreferences() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await _staticChannel.invokeMethod('clearClientCertPreferences', args);
+    await _managerApi.clearClientCertPreferences();
   }
 
   @override
   Future<void> clearFocus() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod('clearFocus', args);
+    await _api?.clearFocus();
   }
 
   @override
   Future<void> clearFormData() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod('clearFormData', args);
+    return await _api?.clearFormData();
   }
 
   @override
   Future<void> clearHistory() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod('clearHistory', args);
+    return await _api?.clearHistory();
   }
 
   @override
   Future<void> clearSslPreferences() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('clearSslPreferences', args);
+    await _api?.clearSslPreferences();
   }
 
   @override
   Future<AndroidWebMessageChannel?> createWebMessageChannel() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic>? result = (await channel?.invokeMethod(
-      'createWebMessageChannel',
-      args,
-    ))?.cast<String, dynamic>();
+    Map<String, dynamic>? result = (await _api?.createWebMessageChannel())
+        ?.cast<String, dynamic>();
     final webMessageChannel = AndroidWebMessageChannel.static().fromMap(result);
     if (webMessageChannel != null) {
       _webMessageChannels.add(webMessageChannel);
@@ -255,8 +290,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   Future<void> disableWebView() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await _staticChannel.invokeMethod('disableWebView', args);
+    await _managerApi.disableWebView();
   }
 
   @override
@@ -283,24 +317,24 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   Future<void> disposeKeepAlive(InAppWebViewKeepAlive keepAlive) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('keepAliveId', () => keepAlive.id);
-    await _staticChannel.invokeMethod('disposeKeepAlive', args);
+    await _managerApi.disposeKeepAlive(keepAlive.id);
     _keepAliveMap[keepAlive] = null;
   }
 
   @override
   Future<void> enableSlowWholeDocumentDraw() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await _staticChannel.invokeMethod('enableSlowWholeDocumentDraw', args);
+    await _managerApi.enableSlowWholeDocumentDraw();
   }
 
   @override
-  Future<dynamic> evaluateJavascript({required String source, ContentWorld? contentWorld}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('source', () => source);
-    args.putIfAbsent('contentWorld', () => contentWorld?.toMap());
-    var data = await channel?.invokeMethod('evaluateJavascript', args);
+  Future<dynamic> evaluateJavascript({
+    required String source,
+    ContentWorld? contentWorld,
+  }) async {
+    dynamic data = await _api?.evaluateJavascript(
+      source,
+      contentWorld?.toMap().cast<String?, Object?>(),
+    );
     if (data != null) {
       try {
         // try to json decode the data coming from JavaScript
@@ -313,21 +347,19 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   Future<SslCertificate?> getCertificate() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic>? sslCertificateMap = (await channel?.invokeMethod(
-      'getCertificate',
-      args,
-    ))?.cast<String, dynamic>();
+    Map<String, dynamic>? sslCertificateMap = (await _api?.getCertificate())
+        ?.cast<String, dynamic>();
     return SslCertificate.fromMap(sslCertificateMap);
   }
 
   @override
   Future<int?> getContentHeight() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    var height = await channel?.invokeMethod('getContentHeight', args);
+    var height = await _api?.getContentHeight();
     if (height == null || height == 0) {
       // try to use javascript
-      var scrollHeight = await evaluateJavascript(source: "document.documentElement.scrollHeight;");
+      var scrollHeight = await evaluateJavascript(
+        source: "document.documentElement.scrollHeight;",
+      );
       if (scrollHeight != null && scrollHeight is num) {
         height = scrollHeight.toInt();
       }
@@ -337,11 +369,12 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   Future<int?> getContentWidth() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    var height = await channel?.invokeMethod('getContentWidth', args);
+    var height = await _api?.getContentWidth();
     if (height == null || height == 0) {
       // try to use javascript
-      var scrollHeight = await evaluateJavascript(source: "document.documentElement.scrollWidth;");
+      var scrollHeight = await evaluateJavascript(
+        source: "document.documentElement.scrollWidth;",
+      );
       if (scrollHeight != null && scrollHeight is num) {
         height = scrollHeight.toInt();
       }
@@ -351,28 +384,26 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   Future<WebHistory?> getCopyBackForwardList() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic>? result = (await channel?.invokeMethod(
-      'getCopyBackForwardList',
-      args,
-    ))?.cast<String, dynamic>();
+    Map<String, dynamic>? result = (await _api?.getCopyBackForwardList())
+        ?.cast<String, dynamic>();
     return WebHistory.fromMap(result);
   }
 
   @override
   Future<WebViewPackageInfo?> getCurrentWebViewPackage() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<String, dynamic>? packageInfo = (await _staticChannel.invokeMethod(
-      'getCurrentWebViewPackage',
-      args,
-    ))?.cast<String, dynamic>();
-    return WebViewPackageInfo.fromMap(packageInfo);
+    final packageInfo = await _managerApi.getCurrentWebViewPackage();
+    if (packageInfo == null) {
+      return null;
+    }
+    return WebViewPackageInfo(
+      packageName: packageInfo.packageName,
+      versionName: packageInfo.versionName,
+    );
   }
 
   @override
   Future<String> getDefaultUserAgent() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await _staticChannel.invokeMethod<String>('getDefaultUserAgent', args) ?? '';
+    return await _managerApi.getDefaultUserAgent() ?? '';
   }
 
   @override
@@ -439,13 +470,22 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
               manifestUrl = manifestUrl.substring(1);
             }
             manifestUrl =
-                ((assetPathBase == null) ? "${webviewUrl.scheme}://${webviewUrl.host}/" : assetPathBase) +
+                ((assetPathBase == null)
+                    ? "${webviewUrl.scheme}://${webviewUrl.host}/"
+                    : assetPathBase) +
                 manifestUrl;
           }
           continue;
         }
         favicons.addAll(
-          _createFavicons(webviewUrl, assetPathBase, link["href"], link["rel"], link["sizes"], false),
+          _createFavicons(
+            webviewUrl,
+            assetPathBase,
+            link["href"],
+            link["rel"],
+            link["sizes"],
+            false,
+          ),
         );
       }
     }
@@ -461,7 +501,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         favicons.add(Favicon(url: faviconUri, rel: "shortcut icon"));
       }
     } catch (e) {
-      developer.log("/favicon.ico file not found: $e", name: runtimeType.toString());
+      developer.log(
+        "/favicon.ico file not found: $e",
+        name: runtimeType.toString(),
+      );
     }
 
     // try to get the manifest file
@@ -477,16 +520,28 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
           manifestResponse.statusCode == 200 &&
           manifestResponse.headers.contentType?.mimeType == "application/json";
     } catch (e) {
-      developer.log("Manifest file not found: $e", name: runtimeType.toString());
+      developer.log(
+        "Manifest file not found: $e",
+        name: runtimeType.toString(),
+      );
     }
 
     if (manifestFound) {
       try {
-        Map<String, dynamic> manifest = json.decode(await manifestResponse!.transform(Utf8Decoder()).join());
+        Map<String, dynamic> manifest = json.decode(
+          await manifestResponse!.transform(Utf8Decoder()).join(),
+        );
         if (manifest.containsKey("icons")) {
           for (Map<String, dynamic> icon in manifest["icons"]) {
             favicons.addAll(
-              _createFavicons(webviewUrl, assetPathBase, icon["src"], icon["rel"], icon["sizes"], true),
+              _createFavicons(
+                webviewUrl,
+                assetPathBase,
+                icon["src"],
+                icon["rel"],
+                icon["sizes"],
+                true,
+              ),
             );
           }
         }
@@ -504,20 +559,15 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   Future<InAppWebViewHitTestResult?> getHitTestResult() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<dynamic, dynamic>? hitTestResultMap = await channel?.invokeMethod('getHitTestResult', args);
+    final hitTestResult = await _api?.getHitTestResult();
 
-    if (hitTestResultMap == null) {
+    if (hitTestResult == null) {
       return null;
     }
 
-    hitTestResultMap = hitTestResultMap.cast<String, dynamic>();
-
-    InAppWebViewHitTestResultType? type = InAppWebViewHitTestResultType.fromNativeValue(
-      hitTestResultMap["type"]?.toInt(),
-    );
-    String? extra = hitTestResultMap["extra"];
-    return InAppWebViewHitTestResult(type: type, extra: extra);
+    InAppWebViewHitTestResultType? type =
+        InAppWebViewHitTestResultType.fromNativeValue(hitTestResult.type);
+    return InAppWebViewHitTestResult(type: type, extra: hitTestResult.extra);
   }
 
   @override
@@ -526,7 +576,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
     InAppWebViewSettings? settings = await getSettings();
     if (settings != null && settings.javaScriptEnabled == true) {
-      html = await evaluateJavascript(source: "window.document.getElementsByTagName('html')[0].outerHTML;");
+      html = await evaluateJavascript(
+        source: "window.document.getElementsByTagName('html')[0].outerHTML;",
+      );
       if (html != null && html.isNotEmpty) return html;
     }
 
@@ -546,7 +598,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
       try {
         HttpClient client = HttpClient();
         var htmlRequest = await client.getUrl(webviewUrl);
-        html = await (await htmlRequest.close()).transform(Utf8Decoder()).join();
+        html = await (await htmlRequest.close())
+            .transform(Utf8Decoder())
+            .join();
       } catch (e) {
         developer.log(e.toString(), name: runtimeType.toString());
       }
@@ -557,8 +611,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   Future<String> getJavaScriptBridgeName() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await _staticChannel.invokeMethod<String>('getJavaScriptBridgeName', args) ?? '';
+    return await _managerApi.getJavaScriptBridgeName() ?? '';
   }
 
   @override
@@ -611,10 +664,21 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
       var attrs = <MetaTagAttribute>[];
 
       for (var metaTagAttr in metaTag["attrs"]) {
-        attrs.add(MetaTagAttribute(name: metaTagAttr["name"], value: metaTagAttr["value"]));
+        attrs.add(
+          MetaTagAttribute(
+            name: metaTagAttr["name"],
+            value: metaTagAttr["value"],
+          ),
+        );
       }
 
-      metaTags.add(MetaTag(name: metaTag["name"], content: metaTag["content"], attrs: attrs));
+      metaTags.add(
+        MetaTag(
+          name: metaTag["name"],
+          content: metaTag["content"],
+          attrs: attrs,
+        ),
+      );
     }
 
     return metaTags;
@@ -624,15 +688,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
   Future<Color?> getMetaThemeColor() async {
     Color? themeColor;
 
-    try {
-      Map<String, dynamic> args = <String, dynamic>{};
-      themeColor = UtilColor.fromStringRepresentation(await channel?.invokeMethod('getMetaThemeColor', args));
-      return themeColor;
-    } catch (e) {
-      // not implemented
-    }
-
-    // try using javascript
+    // Android has no native `getMetaThemeColor` (the old channel answered "not
+    // implemented" and this fell back to JavaScript), so it reads the meta tag
+    // with JavaScript directly.
     var metaTags = await getMetaTags();
     MetaTag? metaTagThemeColor;
 
@@ -649,54 +707,48 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
     var colorValue = metaTagThemeColor.content;
 
-    themeColor = colorValue != null ? UtilColor.fromStringRepresentation(colorValue) : null;
+    themeColor = colorValue != null
+        ? UtilColor.fromStringRepresentation(colorValue)
+        : null;
 
     return themeColor;
   }
 
   @override
   Future<WebUri?> getOriginalUrl() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    String? url = await channel?.invokeMethod<String?>('getOriginalUrl', args);
+    String? url = await _api?.getOriginalUrl();
     return url != null ? WebUri(url) : null;
   }
 
   @override
   Future<int?> getProgress() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<int?>('getProgress', args);
+    return await _api?.getProgress();
   }
 
   @override
   Future<WebUri?> getSafeBrowsingPrivacyPolicyUrl() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    String? url = await _staticChannel.invokeMethod('getSafeBrowsingPrivacyPolicyUrl', args);
+    String? url = await _managerApi.getSafeBrowsingPrivacyPolicyUrl();
     return url != null ? WebUri(url) : null;
   }
 
   @override
   Future<int?> getScrollX() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<int?>('getScrollX', args);
+    return await _api?.getScrollX();
   }
 
   @override
   Future<int?> getScrollY() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<int?>('getScrollY', args);
+    return await _api?.getScrollY();
   }
 
   @override
   Future<String?> getSelectedText() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<String?>('getSelectedText', args);
+    return await _api?.getSelectedText();
   }
 
   @override
   Future<InAppWebViewSettings?> getSettings() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-
-    Map<dynamic, dynamic>? settings = await channel?.invokeMethod('getSettings', args);
+    Map<dynamic, dynamic>? settings = await _api?.getSettings();
     if (settings != null) {
       settings = settings.cast<String, dynamic>();
       return InAppWebViewSettings.fromMap(settings as Map<String, dynamic>);
@@ -707,21 +759,18 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   Future<String?> getTitle() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<String?>('getTitle', args);
+    return await _api?.getTitle();
   }
 
   @override
   Future<WebUri?> getUrl() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    String? url = await channel?.invokeMethod<String?>('getUrl', args);
+    String? url = await _api?.getUrl();
     return url != null ? WebUri(url) : null;
   }
 
   @override
   Future<String?> getVariationsHeader() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await _staticChannel.invokeMethod<String?>('getVariationsHeader', args);
+    return await _managerApi.getVariationsHeader();
   }
 
   @override
@@ -731,27 +780,22 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   Future<double?> getZoomScale() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<double?>('getZoomScale', args);
+    return await _api?.getZoomScale();
   }
 
   @override
   Future<void> goBack() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('goBack', args);
+    await _api?.goBack();
   }
 
   @override
   Future<void> goBackOrForward({required int steps}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('steps', () => steps);
-    await channel?.invokeMethod('goBackOrForward', args);
+    await _api?.goBackOrForward(steps);
   }
 
   @override
   Future<void> goForward() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('goForward', args);
+    await _api?.goForward();
   }
 
   @override
@@ -769,26 +813,26 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   bool hasUserScript({required UserScript userScript}) {
-    return _userScripts[userScript.injectionTime]?.contains(userScript) ?? false;
+    return _userScripts[userScript.injectionTime]?.contains(userScript) ??
+        false;
   }
 
   @override
   bool hasWebMessageListener(PlatformWebMessageListener webMessageListener) {
     return _webMessageListeners.contains(webMessageListener) ||
-        _webMessageListenerObjNames.contains(webMessageListener.params.jsObjectName);
+        _webMessageListenerObjNames.contains(
+          webMessageListener.params.jsObjectName,
+        );
   }
 
   @override
   Future<void> hideInputMethod() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod('hideInputMethod', args);
+    await _api?.hideInputMethod();
   }
 
   @override
   Future<void> injectCSSCode({required String source}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('source', () => source);
-    await channel?.invokeMethod('injectCSSCode', args);
+    await _api?.injectCSSCode(source);
   }
 
   @override
@@ -803,14 +847,16 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
     CSSLinkHtmlTagAttributes? cssLinkHtmlTagAttributes,
   }) async {
     assert(urlFile.toString().isNotEmpty);
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('urlFile', () => urlFile.toString());
-    args.putIfAbsent('cssLinkHtmlTagAttributes', () => cssLinkHtmlTagAttributes?.toMap());
-    await channel?.invokeMethod('injectCSSFileFromUrl', args);
+    await _api?.injectCSSFileFromUrl(
+      urlFile.toString(),
+      cssLinkHtmlTagAttributes?.toMap().cast<String?, Object?>(),
+    );
   }
 
   @override
-  Future<dynamic> injectJavascriptFileFromAsset({required String assetFilePath}) async {
+  Future<dynamic> injectJavascriptFileFromAsset({
+    required String assetFilePath,
+  }) async {
     String source = await rootBundle.loadString(assetFilePath);
     return await evaluateJavascript(source: source);
   }
@@ -825,34 +871,30 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
     if (scriptHtmlTagAttributes != null && id != null) {
       _injectedScriptsFromURL[id] = scriptHtmlTagAttributes;
     }
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('urlFile', () => urlFile.toString());
-    args.putIfAbsent('scriptHtmlTagAttributes', () => scriptHtmlTagAttributes?.toMap());
-    await channel?.invokeMethod('injectJavascriptFileFromUrl', args);
+    await _api?.injectJavascriptFileFromUrl(
+      urlFile.toString(),
+      scriptHtmlTagAttributes?.toMap().cast<String?, Object?>(),
+    );
   }
 
   @override
   Future<bool> isInFullscreen() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('isInFullscreen', args) ?? false;
+    return await _api?.isInFullscreen() ?? false;
   }
 
   @override
   Future<bool> isLoading() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('isLoading', args) ?? false;
+    return await _api?.isLoading() ?? false;
   }
 
   @override
   Future<bool> isMultiProcessEnabled() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await _staticChannel.invokeMethod<bool>('isMultiProcessEnabled', args) ?? false;
+    return await _managerApi.isMultiProcessEnabled();
   }
 
   @override
   Future<bool> isSecureContext() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('isSecureContext', args) ?? false;
+    return await _api?.isSecureContext() ?? false;
   }
 
   @override
@@ -868,28 +910,20 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
       allowingReadAccessTo == null || allowingReadAccessTo.isScheme("file"),
     );
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('data', () => data);
-    args.putIfAbsent('mimeType', () => mimeType);
-    args.putIfAbsent('encoding', () => encoding);
-    args.putIfAbsent('baseUrl', () => baseUrl?.toString() ?? "about:blank");
-    args.putIfAbsent(
-      'historyUrl',
-      () => historyUrl?.toString() ?? "about:blank",
+    // `allowingReadAccessTo` is iOS only: Android never read it.
+    await _api?.loadData(
+      data,
+      mimeType,
+      encoding,
+      baseUrl?.toString() ?? "about:blank",
+      historyUrl?.toString() ?? "about:blank",
     );
-    args.putIfAbsent(
-      'allowingReadAccessTo',
-      () => allowingReadAccessTo?.toString(),
-    );
-    await channel?.invokeMethod('loadData', args);
   }
 
   @override
   Future<void> loadFile({required String assetFilePath}) async {
     assert(assetFilePath.isNotEmpty);
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('assetFilePath', () => assetFilePath);
-    await channel?.invokeMethod('loadFile', args);
+    await _api?.loadFile(assetFilePath);
   }
 
   @override
@@ -902,74 +936,76 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
       allowingReadAccessTo == null || allowingReadAccessTo.isScheme("file"),
     );
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('urlRequest', () => urlRequest.toMap());
-    args.putIfAbsent(
-      'allowingReadAccessTo',
-      () => allowingReadAccessTo?.toString(),
+    // `allowingReadAccessTo` is iOS only: Android never read it.
+    await _api?.loadUrl(
+      pigeon.AndroidURLRequest(
+        url: urlRequest.url?.toString(),
+        method: urlRequest.method,
+        body: urlRequest.body,
+        headers: urlRequest.headers?.cast<String?, String?>(),
+      ),
     );
-    await channel?.invokeMethod('loadUrl', args);
   }
 
   @override
   Future<bool> pageDown({required bool bottom}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("bottom", () => bottom);
-    return await channel?.invokeMethod<bool>('pageDown', args) ?? false;
+    return await _api?.pageDown(bottom) ?? false;
   }
 
   @override
   Future<bool> pageUp({required bool top}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("top", () => top);
-    return await channel?.invokeMethod<bool>('pageUp', args) ?? false;
+    return await _api?.pageUp(top) ?? false;
   }
 
   @override
   Future<void> pause() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('pause', args);
+    await _api?.pause();
   }
 
   @override
   Future<void> pauseTimers() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('pauseTimers', args);
+    await _api?.pauseTimers();
   }
 
   @override
-  Future<void> postUrl({required WebUri url, required Uint8List postData}) async {
+  Future<void> postUrl({
+    required WebUri url,
+    required Uint8List postData,
+  }) async {
     assert(url.toString().isNotEmpty);
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('url', () => url.toString());
-    args.putIfAbsent('postData', () => postData);
-    await channel?.invokeMethod('postUrl', args);
+    await _api?.postUrl(url.toString(), postData);
   }
 
   @override
-  Future<void> postWebMessage({required WebMessage message, WebUri? targetOrigin}) async {
+  Future<void> postWebMessage({
+    required WebMessage message,
+    WebUri? targetOrigin,
+  }) async {
     targetOrigin ??= WebUri('');
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('message', () => message.toMap());
-    args.putIfAbsent('targetOrigin', () => targetOrigin.toString());
-    await channel?.invokeMethod('postWebMessage', args);
+    await _api?.postWebMessage(
+      message.toMap().cast<String?, Object?>(),
+      targetOrigin.toString(),
+    );
   }
 
   @override
-  Future<AndroidPrintJobController?> printCurrentPage({PrintJobSettings? settings}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("settings", () => settings?.toMap());
-    String? jobId = await channel?.invokeMethod<String?>('printCurrentPage', args);
+  Future<AndroidPrintJobController?> printCurrentPage({
+    PrintJobSettings? settings,
+  }) async {
+    String? jobId = await _api?.printCurrentPage(
+      settings?.toMap().cast<String?, Object?>(),
+    );
     if (jobId != null) {
-      return AndroidPrintJobController(PlatformPrintJobControllerCreationParams(id: jobId));
+      return AndroidPrintJobController(
+        PlatformPrintJobControllerCreationParams(id: jobId),
+      );
     }
     return null;
   }
 
   @override
   Future<void> reload() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('reload', args);
+    await _api?.reload();
   }
 
   @override
@@ -977,8 +1013,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
     _userScripts[UserScriptInjectionTime.AT_DOCUMENT_START]?.clear();
     _userScripts[UserScriptInjectionTime.AT_DOCUMENT_END]?.clear();
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('removeAllUserScripts', args);
+    await _api?.removeAllUserScripts();
   }
 
   @override
@@ -994,16 +1029,18 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
     }
 
     _userScripts[userScript.injectionTime]?.remove(userScript);
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('userScript', () => userScript.toMap());
-    args.putIfAbsent('index', () => index);
-    await channel?.invokeMethod('removeUserScript', args);
+    await _api?.removeUserScript(
+      userScript.toMap().cast<String?, Object?>(),
+      index,
+    );
 
     return true;
   }
 
   @override
-  Future<void> removeUserScripts({required List<UserScript> userScripts}) async {
+  Future<void> removeUserScripts({
+    required List<UserScript> userScripts,
+  }) async {
     for (final userScript in userScripts) {
       await removeUserScript(userScript: userScript);
     }
@@ -1029,103 +1066,98 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
       }
     }
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('groupName', () => groupName);
-    await channel?.invokeMethod('removeUserScriptsByGroupName', args);
+    await _api?.removeUserScriptsByGroupName(groupName);
   }
 
   @override
-  Future<bool?> requestFocus({FocusDirection? direction, InAppWebViewRect? previouslyFocusedRect}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("direction", () => direction?.toNativeValue());
-    args.putIfAbsent("previouslyFocusedRect", () => previouslyFocusedRect?.toMap());
-    return await channel?.invokeMethod<bool>('requestFocus', args);
+  Future<bool?> requestFocus({
+    FocusDirection? direction,
+    InAppWebViewRect? previouslyFocusedRect,
+  }) async {
+    return await _api?.requestFocus(
+      direction?.toNativeValue(),
+      previouslyFocusedRect?.toMap().cast<String?, Object?>(),
+    );
   }
 
   @override
   Future<RequestFocusNodeHrefResult?> requestFocusNodeHref() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<dynamic, dynamic>? result = await channel?.invokeMethod('requestFocusNodeHref', args);
+    final result = await _api?.requestFocusNodeHref();
     return result != null
         ? RequestFocusNodeHrefResult(
-            url: result['url'] != null ? WebUri(result['url']) : null,
-            title: result['title'],
-            src: result['src'],
+            url: result.url != null ? WebUri(result.url!) : null,
+            title: result.title,
+            src: result.src,
           )
         : null;
   }
 
   @override
   Future<RequestImageRefResult?> requestImageRef() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    Map<dynamic, dynamic>? result = await channel?.invokeMethod('requestImageRef', args);
+    final result = await _api?.requestImageRef();
     return result != null
-        ? RequestImageRefResult(url: result['url'] != null ? WebUri(result['url']) : null)
+        ? RequestImageRefResult(
+            url: result.url != null ? WebUri(result.url!) : null,
+          )
         : null;
   }
 
   @override
   Future<bool> restoreState(Uint8List? state) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('state', () => state);
-    return await channel?.invokeMethod<bool>('restoreState', args) ?? false;
+    return await _api?.restoreState(state) ?? false;
   }
 
   @override
   Future<void> resume() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('resume', args);
+    await _api?.resume();
   }
 
   @override
   Future<void> resumeTimers() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('resumeTimers', args);
+    await _api?.resumeTimers();
   }
 
   @override
   Future<Uint8List?> saveState() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<Uint8List?>('saveState', args);
+    return await _api?.saveState();
   }
 
   @override
-  Future<String?> saveWebArchive({required String filePath, bool autoname = false}) async {
+  Future<String?> saveWebArchive({
+    required String filePath,
+    bool autoname = false,
+  }) async {
     if (!autoname) {
       assert(
-        WebArchiveFormat.MHT.isSupported() && filePath.endsWith(".${WebArchiveFormat.MHT.toNativeValue()!}"),
+        WebArchiveFormat.MHT.isSupported() &&
+            filePath.endsWith(".${WebArchiveFormat.MHT.toNativeValue()!}"),
       );
     }
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("filePath", () => filePath);
-    args.putIfAbsent("autoname", () => autoname);
-    return await channel?.invokeMethod<String?>('saveWebArchive', args);
+    return await _api?.saveWebArchive(filePath, autoname);
   }
 
   @override
-  Future<void> scrollBy({required int x, required int y, bool animated = false}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('x', () => x);
-    args.putIfAbsent('y', () => y);
-    args.putIfAbsent('animated', () => animated);
-    await channel?.invokeMethod('scrollBy', args);
+  Future<void> scrollBy({
+    required int x,
+    required int y,
+    bool animated = false,
+  }) async {
+    await _api?.scrollBy(x, y, animated);
   }
 
   @override
-  Future<void> scrollTo({required int x, required int y, bool animated = false}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('x', () => x);
-    args.putIfAbsent('y', () => y);
-    args.putIfAbsent('animated', () => animated);
-    await channel?.invokeMethod('scrollTo', args);
+  Future<void> scrollTo({
+    required int x,
+    required int y,
+    bool animated = false,
+  }) async {
+    await _api?.scrollTo(x, y, animated);
   }
 
   @override
   Future<void> setContextMenu(ContextMenu? contextMenu) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent("contextMenu", () => contextMenu?.toMap());
-    await channel?.invokeMethod('setContextMenu', args);
+    await _api?.setContextMenu(contextMenu?.toMap().cast<String?, Object?>());
     _inAppBrowser?.setContextMenu(contextMenu);
   }
 
@@ -1135,16 +1167,12 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
       RegExp(r'^[a-zA-Z_]\w*$').hasMatch(bridgeName),
       'bridgeName must be a non-empty string with only alphanumeric and underscore characters. It can\'t start with a number.',
     );
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('bridgeName', () => bridgeName);
-    await _staticChannel.invokeMethod('setJavaScriptBridgeName', args);
+    await _managerApi.setJavaScriptBridgeName(bridgeName);
   }
 
   @override
   Future<bool> setSafeBrowsingAllowlist({required List<String> hosts}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('hosts', () => hosts);
-    return await _staticChannel.invokeMethod<bool>('setSafeBrowsingAllowlist', args) ?? false;
+    return await _managerApi.setSafeBrowsingAllowlist(hosts);
   }
 
   @override
@@ -1155,42 +1183,36 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
   @override
   Future<void> setSettings({required InAppWebViewSettings settings}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-
-    args.putIfAbsent('settings', () => settings.toMap());
-    await channel?.invokeMethod('setSettings', args);
+    await _api?.setSettings(settings.toMap().cast<String?, Object?>());
   }
 
   @override
   Future<void> setWebContentsDebuggingEnabled(bool debuggingEnabled) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('debuggingEnabled', () => debuggingEnabled);
-    return await _staticChannel.invokeMethod('setWebContentsDebuggingEnabled', args);
+    await _managerApi.setWebContentsDebuggingEnabled(debuggingEnabled);
   }
 
   @override
   Future<void> showInputMethod() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod('showInputMethod', args);
+    await _api?.showInputMethod();
   }
 
   @override
   Future<bool> startSafeBrowsing() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('startSafeBrowsing', args) ?? false;
+    return await _api?.startSafeBrowsing() ?? false;
   }
 
   @override
   Future<void> stopLoading() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    await channel?.invokeMethod('stopLoading', args);
+    await _api?.stopLoading();
   }
 
   @override
-  Future<Uint8List?> takeScreenshot({ScreenshotConfiguration? screenshotConfiguration}) async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('screenshotConfiguration', () => screenshotConfiguration?.toMap());
-    return await channel?.invokeMethod<Uint8List?>('takeScreenshot', args);
+  Future<Uint8List?> takeScreenshot({
+    ScreenshotConfiguration? screenshotConfiguration,
+  }) async {
+    return await _api?.takeScreenshot(
+      screenshotConfiguration?.toMap().cast<String?, Object?>(),
+    );
   }
 
   @override
@@ -1200,22 +1222,17 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
   }) async {
     assert(zoomFactor > 0.01 && zoomFactor <= 100.0);
 
-    Map<String, dynamic> args = <String, dynamic>{};
-    args.putIfAbsent('zoomFactor', () => zoomFactor);
-    args.putIfAbsent('animated', () => animated);
-    return await channel?.invokeMethod('zoomBy', args);
+    await _api?.zoomBy(zoomFactor);
   }
 
   @override
   Future<bool> zoomIn() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('zoomIn', args) ?? false;
+    return await _api?.zoomIn() ?? false;
   }
 
   @override
   Future<bool> zoomOut() async {
-    Map<String, dynamic> args = <String, dynamic>{};
-    return await channel?.invokeMethod<bool>('zoomOut', args) ?? false;
+    return await _api?.zoomOut() ?? false;
   }
 
   List<Favicon> _createFavicons(
@@ -1233,11 +1250,18 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
       if (urlIcon.startsWith("/")) {
         urlIcon = urlIcon.substring(1);
       }
-      urlIcon = ((assetPathBase == null) ? "${url.scheme}://${url.host}/" : assetPathBase) + urlIcon;
+      urlIcon =
+          ((assetPathBase == null)
+              ? "${url.scheme}://${url.host}/"
+              : assetPathBase) +
+          urlIcon;
     }
     if (isManifest) {
       rel = (sizes != null)
-          ? urlSplit[urlSplit.length - 1].replaceFirst("-$sizes", "").split(" ")[0].split(".")[0]
+          ? urlSplit[urlSplit.length - 1]
+                .replaceFirst("-$sizes", "")
+                .split(" ")[0]
+                .split(".")[0]
           : null;
     }
     if (sizes != null && sizes.isNotEmpty && sizes != "any") {
@@ -1245,10 +1269,14 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
       for (String size in sizesSplit) {
         int width = int.parse(size.split("x")[0]);
         int height = int.parse(size.split("x")[1]);
-        favicons.add(Favicon(url: WebUri(urlIcon), rel: rel, width: width, height: height));
+        favicons.add(
+          Favicon(url: WebUri(urlIcon), rel: rel, width: width, height: height),
+        );
       }
     } else {
-      favicons.add(Favicon(url: WebUri(urlIcon), rel: rel, width: null, height: null));
+      favicons.add(
+        Favicon(url: WebUri(urlIcon), rel: rel, width: null, height: null),
+      );
     }
 
     return favicons;
@@ -1257,7 +1285,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
   void _debugLog(String method, dynamic args) {
     debugLog(
       className: runtimeType.toString(),
-      name: _inAppBrowser == null ? "WebView" : _inAppBrowser.runtimeType.toString(),
+      name: _inAppBrowser == null
+          ? "WebView"
+          : _inAppBrowser.runtimeType.toString(),
       id: (getViewId() ?? _inAppBrowser?.id).toString(),
       debugLoggingSettings: PlatformInAppWebViewController.debugLoggingSettings,
       method: method,
@@ -1266,7 +1296,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
   }
 
   Future<dynamic> _handleMethod(MethodCall call) async {
-    if (PlatformInAppWebViewController.debugLoggingSettings.enabled && call.method != "onCallJsHandler") {
+    if (PlatformInAppWebViewController.debugLoggingSettings.enabled &&
+        call.method != "onCallJsHandler") {
       _debugLog(call.method, call.arguments);
     }
 
@@ -1333,39 +1364,56 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         }
         break;
       case "onProgressChanged":
-        if ((webviewParams != null && webviewParams!.onProgressChanged != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onProgressChanged != null) ||
             _inAppBrowserEventHandler != null) {
           int progress = call.arguments["progress"];
-          if (webviewParams != null && webviewParams!.onProgressChanged != null) {
-            webviewParams!.onProgressChanged!(_controllerFromPlatform, progress);
+          if (webviewParams != null &&
+              webviewParams!.onProgressChanged != null) {
+            webviewParams!.onProgressChanged!(
+              _controllerFromPlatform,
+              progress,
+            );
           } else {
             _inAppBrowserEventHandler!.onProgressChanged(progress);
           }
         }
         break;
       case "shouldOverrideUrlLoading":
-        if ((webviewParams != null && webviewParams!.shouldOverrideUrlLoading != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.shouldOverrideUrlLoading != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          NavigationAction navigationAction = NavigationAction.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          NavigationAction navigationAction = NavigationAction.fromMap(
+            arguments,
+          )!;
 
-          if (webviewParams != null && webviewParams!.shouldOverrideUrlLoading != null) {
+          if (webviewParams != null &&
+              webviewParams!.shouldOverrideUrlLoading != null) {
             return (await webviewParams!.shouldOverrideUrlLoading!(
               _controllerFromPlatform,
               navigationAction,
             ))?.toNativeValue();
           }
-          return (await _inAppBrowserEventHandler!.shouldOverrideUrlLoading(navigationAction))
-              ?.toNativeValue();
+          return (await _inAppBrowserEventHandler!.shouldOverrideUrlLoading(
+            navigationAction,
+          ))?.toNativeValue();
         }
         break;
       case "onConsoleMessage":
-        if ((webviewParams != null && webviewParams!.onConsoleMessage != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onConsoleMessage != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
           ConsoleMessage consoleMessage = ConsoleMessage.fromMap(arguments)!;
-          if (webviewParams != null && webviewParams!.onConsoleMessage != null) {
-            webviewParams!.onConsoleMessage!(_controllerFromPlatform, consoleMessage);
+          if (webviewParams != null &&
+              webviewParams!.onConsoleMessage != null) {
+            webviewParams!.onConsoleMessage!(
+              _controllerFromPlatform,
+              consoleMessage,
+            );
           } else {
             _inAppBrowserEventHandler!.onConsoleMessage(consoleMessage);
           }
@@ -1413,13 +1461,21 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
       case "onCreateWindow":
         if ((webviewParams != null && webviewParams!.onCreateWindow != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          CreateWindowAction createWindowAction = CreateWindowAction.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          CreateWindowAction createWindowAction = CreateWindowAction.fromMap(
+            arguments,
+          )!;
 
           if (webviewParams != null && webviewParams!.onCreateWindow != null) {
-            return await webviewParams!.onCreateWindow!(_controllerFromPlatform, createWindowAction);
+            return await webviewParams!.onCreateWindow!(
+              _controllerFromPlatform,
+              createWindowAction,
+            );
           } else {
-            return await _inAppBrowserEventHandler!.onCreateWindow(createWindowAction);
+            return await _inAppBrowserEventHandler!.onCreateWindow(
+              createWindowAction,
+            );
           }
         }
         break;
@@ -1444,7 +1500,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         if ((webviewParams != null &&
                 (webviewParams!.onGeolocationPermissionsShowPrompt != null ||
                     // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnGeolocationPermissionsShowPrompt != null)) ||
+                    webviewParams!.androidOnGeolocationPermissionsShowPrompt !=
+                        null)) ||
             _inAppBrowserEventHandler != null) {
           String origin = call.arguments["origin"];
 
@@ -1458,12 +1515,17 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
               return (await params
                       .webviewParams!
                       // ignore: deprecated_member_use_from_same_package
-                      .androidOnGeolocationPermissionsShowPrompt!(_controllerFromPlatform, origin))
+                      .androidOnGeolocationPermissionsShowPrompt!(
+                    _controllerFromPlatform,
+                    origin,
+                  ))
                   ?.toMap();
             }
           } else {
-            return ((await _inAppBrowserEventHandler!.onGeolocationPermissionsShowPrompt(origin)) ??
-                    (await _inAppBrowserEventHandler!.androidOnGeolocationPermissionsShowPrompt(origin)))
+            return ((await _inAppBrowserEventHandler!
+                        .onGeolocationPermissionsShowPrompt(origin)) ??
+                    (await _inAppBrowserEventHandler!
+                        .androidOnGeolocationPermissionsShowPrompt(origin)))
                 ?.toMap();
           }
         }
@@ -1472,17 +1534,23 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         if (webviewParams != null &&
             (webviewParams!.onGeolocationPermissionsHidePrompt != null ||
                 // ignore: deprecated_member_use_from_same_package
-                webviewParams!.androidOnGeolocationPermissionsHidePrompt != null)) {
+                webviewParams!.androidOnGeolocationPermissionsHidePrompt !=
+                    null)) {
           if (webviewParams!.onGeolocationPermissionsHidePrompt != null) {
-            webviewParams!.onGeolocationPermissionsHidePrompt!(_controllerFromPlatform);
+            webviewParams!.onGeolocationPermissionsHidePrompt!(
+              _controllerFromPlatform,
+            );
           } else {
             // ignore: deprecated_member_use_from_same_package
-            webviewParams!.androidOnGeolocationPermissionsHidePrompt!(_controllerFromPlatform);
+            webviewParams!.androidOnGeolocationPermissionsHidePrompt!(
+              _controllerFromPlatform,
+            );
           }
         } else if (_inAppBrowserEventHandler != null) {
           _inAppBrowserEventHandler!.onGeolocationPermissionsHidePrompt();
           // ignore: deprecated_member_use_from_same_package
-          _inAppBrowserEventHandler!.androidOnGeolocationPermissionsHidePrompt();
+          _inAppBrowserEventHandler!
+              .androidOnGeolocationPermissionsHidePrompt();
         }
         break;
       case "shouldInterceptRequest":
@@ -1491,7 +1559,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
                     // ignore: deprecated_member_use_from_same_package
                     webviewParams!.androidShouldInterceptRequest != null)) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
           WebResourceRequest request = WebResourceRequest.fromMap(arguments)!;
 
           if (webviewParams != null) {
@@ -1508,8 +1577,11 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
               ))?.toMap();
             }
           } else {
-            return ((await _inAppBrowserEventHandler!.shouldInterceptRequest(request)) ??
-                    (await _inAppBrowserEventHandler!.androidShouldInterceptRequest(request)))
+            return ((await _inAppBrowserEventHandler!.shouldInterceptRequest(
+                      request,
+                    )) ??
+                    (await _inAppBrowserEventHandler!
+                        .androidShouldInterceptRequest(request)))
                 ?.toMap();
           }
         }
@@ -1518,7 +1590,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         if ((webviewParams != null &&
                 (webviewParams!.onRenderProcessUnresponsive != null ||
                     // ignore: deprecated_member_use_from_same_package
-                    webviewParams!.androidOnRenderProcessUnresponsive != null)) ||
+                    webviewParams!.androidOnRenderProcessUnresponsive !=
+                        null)) ||
             _inAppBrowserEventHandler != null) {
           String? url = call.arguments["url"];
           WebUri? uri = url != null ? WebUri(url) : null;
@@ -1537,8 +1610,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
               ))?.toNativeValue();
             }
           } else {
-            return ((await _inAppBrowserEventHandler!.onRenderProcessUnresponsive(uri)) ??
-                    (await _inAppBrowserEventHandler!.androidOnRenderProcessUnresponsive(uri)))
+            return ((await _inAppBrowserEventHandler!
+                        .onRenderProcessUnresponsive(uri)) ??
+                    (await _inAppBrowserEventHandler!
+                        .androidOnRenderProcessUnresponsive(uri)))
                 ?.toNativeValue();
           }
         }
@@ -1566,8 +1641,11 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
               ))?.toNativeValue();
             }
           } else {
-            return ((await _inAppBrowserEventHandler!.onRenderProcessResponsive(uri)) ??
-                    (await _inAppBrowserEventHandler!.androidOnRenderProcessResponsive(uri)))
+            return ((await _inAppBrowserEventHandler!.onRenderProcessResponsive(
+                      uri,
+                    )) ??
+                    (await _inAppBrowserEventHandler!
+                        .androidOnRenderProcessResponsive(uri)))
                 ?.toNativeValue();
           }
         }
@@ -1578,15 +1656,24 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
                     // ignore: deprecated_member_use_from_same_package
                     webviewParams!.androidOnRenderProcessGone != null)) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          RenderProcessGoneDetail detail = RenderProcessGoneDetail.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          RenderProcessGoneDetail detail = RenderProcessGoneDetail.fromMap(
+            arguments,
+          )!;
 
           if (webviewParams != null) {
             if (webviewParams!.onRenderProcessGone != null) {
-              webviewParams!.onRenderProcessGone!(_controllerFromPlatform, detail);
+              webviewParams!.onRenderProcessGone!(
+                _controllerFromPlatform,
+                detail,
+              );
             } else {
               // ignore: deprecated_member_use_from_same_package
-              webviewParams!.androidOnRenderProcessGone!(_controllerFromPlatform, detail);
+              webviewParams!.androidOnRenderProcessGone!(
+                _controllerFromPlatform,
+                detail,
+              );
             }
           } else if (_inAppBrowserEventHandler != null) {
             _inAppBrowserEventHandler!.onRenderProcessGone(detail);
@@ -1618,9 +1705,13 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
               ))?.toNativeValue();
             }
           } else {
-            return ((await _inAppBrowserEventHandler!.onFormResubmission(uri)) ??
+            return ((await _inAppBrowserEventHandler!.onFormResubmission(
+                      uri,
+                    )) ??
                     // ignore: deprecated_member_use_from_same_package
-                    (await _inAppBrowserEventHandler!.androidOnFormResubmission(uri)))
+                    (await _inAppBrowserEventHandler!.androidOnFormResubmission(
+                      uri,
+                    )))
                 ?.toNativeValue();
           }
         }
@@ -1645,14 +1736,19 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
                     // ignore: deprecated_member_use_from_same_package
                     webviewParams!.androidOnReceivedIcon != null)) ||
             _inAppBrowserEventHandler != null) {
-          Uint8List icon = Uint8List.fromList(call.arguments["icon"].cast<int>());
+          Uint8List icon = Uint8List.fromList(
+            call.arguments["icon"].cast<int>(),
+          );
 
           if (webviewParams != null) {
             if (webviewParams!.onReceivedIcon != null) {
               webviewParams!.onReceivedIcon!(_controllerFromPlatform, icon);
             } else {
               // ignore: deprecated_member_use_from_same_package
-              webviewParams!.androidOnReceivedIcon!(_controllerFromPlatform, icon);
+              webviewParams!.androidOnReceivedIcon!(
+                _controllerFromPlatform,
+                icon,
+              );
             }
           } else {
             _inAppBrowserEventHandler!.onReceivedIcon(icon);
@@ -1673,54 +1769,84 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
           if (webviewParams != null) {
             if (webviewParams!.onReceivedTouchIconUrl != null) {
-              webviewParams!.onReceivedTouchIconUrl!(_controllerFromPlatform, uri, precomposed);
+              webviewParams!.onReceivedTouchIconUrl!(
+                _controllerFromPlatform,
+                uri,
+                precomposed,
+              );
             } else {
               // ignore: deprecated_member_use_from_same_package
-              webviewParams!.androidOnReceivedTouchIconUrl!(_controllerFromPlatform, uri, precomposed);
+              webviewParams!.androidOnReceivedTouchIconUrl!(
+                _controllerFromPlatform,
+                uri,
+                precomposed,
+              );
             }
           } else {
             _inAppBrowserEventHandler!.onReceivedTouchIconUrl(uri, precomposed);
             // ignore: deprecated_member_use_from_same_package
-            _inAppBrowserEventHandler!.androidOnReceivedTouchIconUrl(uri, precomposed);
+            _inAppBrowserEventHandler!.androidOnReceivedTouchIconUrl(
+              uri,
+              precomposed,
+            );
           }
         }
         break;
       case "onJsAlert":
         if ((webviewParams != null && webviewParams!.onJsAlert != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
           JsAlertRequest jsAlertRequest = JsAlertRequest.fromMap(arguments)!;
 
           if (webviewParams != null && webviewParams!.onJsAlert != null) {
-            return (await webviewParams!.onJsAlert!(_controllerFromPlatform, jsAlertRequest))?.toMap();
+            return (await webviewParams!.onJsAlert!(
+              _controllerFromPlatform,
+              jsAlertRequest,
+            ))?.toMap();
           } else {
-            return (await _inAppBrowserEventHandler!.onJsAlert(jsAlertRequest))?.toMap();
+            return (await _inAppBrowserEventHandler!.onJsAlert(jsAlertRequest))
+                ?.toMap();
           }
         }
         break;
       case "onJsConfirm":
         if ((webviewParams != null && webviewParams!.onJsConfirm != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          JsConfirmRequest jsConfirmRequest = JsConfirmRequest.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          JsConfirmRequest jsConfirmRequest = JsConfirmRequest.fromMap(
+            arguments,
+          )!;
 
           if (webviewParams != null && webviewParams!.onJsConfirm != null) {
-            return (await webviewParams!.onJsConfirm!(_controllerFromPlatform, jsConfirmRequest))?.toMap();
+            return (await webviewParams!.onJsConfirm!(
+              _controllerFromPlatform,
+              jsConfirmRequest,
+            ))?.toMap();
           } else {
-            return (await _inAppBrowserEventHandler!.onJsConfirm(jsConfirmRequest))?.toMap();
+            return (await _inAppBrowserEventHandler!.onJsConfirm(
+              jsConfirmRequest,
+            ))?.toMap();
           }
         }
         break;
       case "onJsPrompt":
         if ((webviewParams != null && webviewParams!.onJsPrompt != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
           JsPromptRequest jsPromptRequest = JsPromptRequest.fromMap(arguments)!;
 
           if (webviewParams != null && webviewParams!.onJsPrompt != null) {
-            return (await webviewParams!.onJsPrompt!(_controllerFromPlatform, jsPromptRequest))?.toMap();
+            return (await webviewParams!.onJsPrompt!(
+              _controllerFromPlatform,
+              jsPromptRequest,
+            ))?.toMap();
           } else {
-            return (await _inAppBrowserEventHandler!.onJsPrompt(jsPromptRequest))?.toMap();
+            return (await _inAppBrowserEventHandler!.onJsPrompt(
+              jsPromptRequest,
+            ))?.toMap();
           }
         }
         break;
@@ -1730,8 +1856,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
                     // ignore: deprecated_member_use_from_same_package
                     webviewParams!.androidOnJsBeforeUnload != null)) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          JsBeforeUnloadRequest jsBeforeUnloadRequest = JsBeforeUnloadRequest.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          JsBeforeUnloadRequest jsBeforeUnloadRequest =
+              JsBeforeUnloadRequest.fromMap(arguments)!;
 
           if (webviewParams != null) {
             if (webviewParams!.onJsBeforeUnload != null) {
@@ -1747,8 +1875,12 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
               ))?.toMap();
             }
           } else {
-            return ((await _inAppBrowserEventHandler!.onJsBeforeUnload(jsBeforeUnloadRequest)) ??
-                    (await _inAppBrowserEventHandler!.androidOnJsBeforeUnload(jsBeforeUnloadRequest)))
+            return ((await _inAppBrowserEventHandler!.onJsBeforeUnload(
+                      jsBeforeUnloadRequest,
+                    )) ??
+                    (await _inAppBrowserEventHandler!.androidOnJsBeforeUnload(
+                      jsBeforeUnloadRequest,
+                    )))
                 ?.toMap();
           }
         }
@@ -1760,7 +1892,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
                     webviewParams!.androidOnSafeBrowsingHit != null)) ||
             _inAppBrowserEventHandler != null) {
           String url = call.arguments["url"];
-          SafeBrowsingThreat? threatType = SafeBrowsingThreat.fromNativeValue(call.arguments["threatType"]);
+          SafeBrowsingThreat? threatType = SafeBrowsingThreat.fromNativeValue(
+            call.arguments["threatType"],
+          );
           WebUri uri = WebUri(url);
 
           if (webviewParams != null) {
@@ -1779,8 +1913,14 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
               ))?.toMap();
             }
           } else {
-            return ((await _inAppBrowserEventHandler!.onSafeBrowsingHit(uri, threatType)) ??
-                    (await _inAppBrowserEventHandler!.androidOnSafeBrowsingHit(uri, threatType)))
+            return ((await _inAppBrowserEventHandler!.onSafeBrowsingHit(
+                      uri,
+                      threatType,
+                    )) ??
+                    (await _inAppBrowserEventHandler!.androidOnSafeBrowsingHit(
+                      uri,
+                      threatType,
+                    )))
                 ?.toMap();
           }
         }
@@ -1791,33 +1931,52 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
                     // ignore: deprecated_member_use_from_same_package
                     webviewParams!.androidOnReceivedLoginRequest != null)) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
           LoginRequest loginRequest = LoginRequest.fromMap(arguments)!;
 
           if (webviewParams != null) {
             if (webviewParams!.onReceivedLoginRequest != null) {
-              webviewParams!.onReceivedLoginRequest!(_controllerFromPlatform, loginRequest);
+              webviewParams!.onReceivedLoginRequest!(
+                _controllerFromPlatform,
+                loginRequest,
+              );
             } else {
               // ignore: deprecated_member_use_from_same_package
-              webviewParams!.androidOnReceivedLoginRequest!(_controllerFromPlatform, loginRequest);
+              webviewParams!.androidOnReceivedLoginRequest!(
+                _controllerFromPlatform,
+                loginRequest,
+              );
             }
           } else {
             _inAppBrowserEventHandler!.onReceivedLoginRequest(loginRequest);
             // ignore: deprecated_member_use_from_same_package
-            _inAppBrowserEventHandler!.androidOnReceivedLoginRequest(loginRequest);
+            _inAppBrowserEventHandler!.androidOnReceivedLoginRequest(
+              loginRequest,
+            );
           }
         }
         break;
       case "onPermissionRequestCanceled":
-        if ((webviewParams != null && webviewParams!.onPermissionRequestCanceled != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onPermissionRequestCanceled != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          PermissionRequest permissionRequest = PermissionRequest.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          PermissionRequest permissionRequest = PermissionRequest.fromMap(
+            arguments,
+          )!;
 
-          if (webviewParams != null && webviewParams!.onPermissionRequestCanceled != null) {
-            webviewParams!.onPermissionRequestCanceled!(_controllerFromPlatform, permissionRequest);
+          if (webviewParams != null &&
+              webviewParams!.onPermissionRequestCanceled != null) {
+            webviewParams!.onPermissionRequestCanceled!(
+              _controllerFromPlatform,
+              permissionRequest,
+            );
           } else {
-            _inAppBrowserEventHandler!.onPermissionRequestCanceled(permissionRequest);
+            _inAppBrowserEventHandler!.onPermissionRequestCanceled(
+              permissionRequest,
+            );
           }
         }
         break;
@@ -1832,50 +1991,70 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         }
         break;
       case "onReceivedHttpAuthRequest":
-        if ((webviewParams != null && webviewParams!.onReceivedHttpAuthRequest != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onReceivedHttpAuthRequest != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          HttpAuthenticationChallenge challenge = HttpAuthenticationChallenge.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          HttpAuthenticationChallenge challenge =
+              HttpAuthenticationChallenge.fromMap(arguments)!;
 
-          if (webviewParams != null && webviewParams!.onReceivedHttpAuthRequest != null) {
+          if (webviewParams != null &&
+              webviewParams!.onReceivedHttpAuthRequest != null) {
             return (await webviewParams!.onReceivedHttpAuthRequest!(
               _controllerFromPlatform,
               challenge,
             ))?.toMap();
           } else {
-            return (await _inAppBrowserEventHandler!.onReceivedHttpAuthRequest(challenge))?.toMap();
+            return (await _inAppBrowserEventHandler!.onReceivedHttpAuthRequest(
+              challenge,
+            ))?.toMap();
           }
         }
         break;
       case "onReceivedServerTrustAuthRequest":
-        if ((webviewParams != null && webviewParams!.onReceivedServerTrustAuthRequest != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onReceivedServerTrustAuthRequest != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          ServerTrustChallenge challenge = ServerTrustChallenge.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          ServerTrustChallenge challenge = ServerTrustChallenge.fromMap(
+            arguments,
+          )!;
 
-          if (webviewParams != null && webviewParams!.onReceivedServerTrustAuthRequest != null) {
+          if (webviewParams != null &&
+              webviewParams!.onReceivedServerTrustAuthRequest != null) {
             return (await webviewParams!.onReceivedServerTrustAuthRequest!(
               _controllerFromPlatform,
               challenge,
             ))?.toMap();
           } else {
-            return (await _inAppBrowserEventHandler!.onReceivedServerTrustAuthRequest(challenge))?.toMap();
+            return (await _inAppBrowserEventHandler!
+                    .onReceivedServerTrustAuthRequest(challenge))
+                ?.toMap();
           }
         }
         break;
       case "onReceivedClientCertRequest":
-        if ((webviewParams != null && webviewParams!.onReceivedClientCertRequest != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onReceivedClientCertRequest != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          ClientCertChallenge challenge = ClientCertChallenge.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          ClientCertChallenge challenge = ClientCertChallenge.fromMap(
+            arguments,
+          )!;
 
-          if (webviewParams != null && webviewParams!.onReceivedClientCertRequest != null) {
+          if (webviewParams != null &&
+              webviewParams!.onReceivedClientCertRequest != null) {
             return (await webviewParams!.onReceivedClientCertRequest!(
               _controllerFromPlatform,
               challenge,
             ))?.toMap();
           } else {
-            return (await _inAppBrowserEventHandler!.onReceivedClientCertRequest(challenge))?.toMap();
+            return (await _inAppBrowserEventHandler!
+                    .onReceivedClientCertRequest(challenge))
+                ?.toMap();
           }
         }
         break;
@@ -1894,20 +2073,27 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
             ? (await callback(_controllerFromPlatform, permission))?.toMap()
             : (await browser?.onPermissionRequest(permission))?.toMap();
       case "onUpdateVisitedHistory":
-        if ((webviewParams != null && webviewParams!.onUpdateVisitedHistory != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onUpdateVisitedHistory != null) ||
             _inAppBrowserEventHandler != null) {
           String? url = call.arguments["url"];
           bool? isReload = call.arguments["isReload"];
           WebUri? uri = url != null ? WebUri(url) : null;
-          if (webviewParams != null && webviewParams!.onUpdateVisitedHistory != null) {
-            webviewParams!.onUpdateVisitedHistory!(_controllerFromPlatform, uri, isReload);
+          if (webviewParams != null &&
+              webviewParams!.onUpdateVisitedHistory != null) {
+            webviewParams!.onUpdateVisitedHistory!(
+              _controllerFromPlatform,
+              uri,
+              isReload,
+            );
           } else {
             _inAppBrowserEventHandler!.onUpdateVisitedHistory(uri, isReload);
           }
         }
         break;
       case "onWebContentProcessDidTerminate":
-        final onWebContentProcessDidTerminate = webviewParams?.onWebContentProcessDidTerminate;
+        final onWebContentProcessDidTerminate =
+            webviewParams?.onWebContentProcessDidTerminate;
         if (onWebContentProcessDidTerminate != null) {
           onWebContentProcessDidTerminate(_controllerFromPlatform);
         } else {
@@ -1915,11 +2101,13 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         }
         break;
       case "onPageCommitVisible":
-        if ((webviewParams != null && webviewParams!.onPageCommitVisible != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onPageCommitVisible != null) ||
             _inAppBrowserEventHandler != null) {
           String? url = call.arguments["url"];
           WebUri? uri = url != null ? WebUri(url) : null;
-          if (webviewParams != null && webviewParams!.onPageCommitVisible != null) {
+          if (webviewParams != null &&
+              webviewParams!.onPageCommitVisible != null) {
             webviewParams!.onPageCommitVisible!(_controllerFromPlatform, uri);
           } else {
             _inAppBrowserEventHandler!.onPageCommitVisible(uri);
@@ -1927,11 +2115,13 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         }
         break;
       case "onDidReceiveServerRedirectForProvisionalNavigation":
-        final onRedirect = webviewParams?.onDidReceiveServerRedirectForProvisionalNavigation;
+        final onRedirect =
+            webviewParams?.onDidReceiveServerRedirectForProvisionalNavigation;
         if (onRedirect != null) {
           onRedirect(_controllerFromPlatform);
         } else {
-          _inAppBrowserEventHandler?.onDidReceiveServerRedirectForProvisionalNavigation();
+          _inAppBrowserEventHandler
+              ?.onDidReceiveServerRedirectForProvisionalNavigation();
         }
         break;
       case "onNavigationResponse":
@@ -1966,13 +2156,20 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
             : (await browser?.shouldAllowDeprecatedTLS(challenge))
                   ?.toNativeValue();
       case "onLongPressHitTestResult":
-        if ((webviewParams != null && webviewParams!.onLongPressHitTestResult != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onLongPressHitTestResult != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          InAppWebViewHitTestResult hitTestResult = InAppWebViewHitTestResult.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          InAppWebViewHitTestResult hitTestResult =
+              InAppWebViewHitTestResult.fromMap(arguments)!;
 
-          if (webviewParams != null && webviewParams!.onLongPressHitTestResult != null) {
-            webviewParams!.onLongPressHitTestResult!(_controllerFromPlatform, hitTestResult);
+          if (webviewParams != null &&
+              webviewParams!.onLongPressHitTestResult != null) {
+            webviewParams!.onLongPressHitTestResult!(
+              _controllerFromPlatform,
+              hitTestResult,
+            );
           } else {
             _inAppBrowserEventHandler!.onLongPressHitTestResult(hitTestResult);
           }
@@ -1982,13 +2179,16 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         ContextMenu? contextMenu;
         if (webviewParams != null && webviewParams!.contextMenu != null) {
           contextMenu = webviewParams!.contextMenu;
-        } else if (_inAppBrowserEventHandler != null && _inAppBrowser!.contextMenu != null) {
+        } else if (_inAppBrowserEventHandler != null &&
+            _inAppBrowser!.contextMenu != null) {
           contextMenu = _inAppBrowser!.contextMenu;
         }
 
         if (contextMenu != null && contextMenu.onCreateContextMenu != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          InAppWebViewHitTestResult hitTestResult = InAppWebViewHitTestResult.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          InAppWebViewHitTestResult hitTestResult =
+              InAppWebViewHitTestResult.fromMap(arguments)!;
 
           contextMenu.onCreateContextMenu!(hitTestResult);
         }
@@ -1997,7 +2197,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         ContextMenu? contextMenu;
         if (webviewParams != null && webviewParams!.contextMenu != null) {
           contextMenu = webviewParams!.contextMenu;
-        } else if (_inAppBrowserEventHandler != null && _inAppBrowser!.contextMenu != null) {
+        } else if (_inAppBrowserEventHandler != null &&
+            _inAppBrowser!.contextMenu != null) {
           contextMenu = _inAppBrowser!.contextMenu;
         }
 
@@ -2009,7 +2210,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
         ContextMenu? contextMenu;
         if (webviewParams != null && webviewParams!.contextMenu != null) {
           contextMenu = webviewParams!.contextMenu;
-        } else if (_inAppBrowserEventHandler != null && _inAppBrowser!.contextMenu != null) {
+        } else if (_inAppBrowserEventHandler != null &&
+            _inAppBrowser!.contextMenu != null) {
           contextMenu = _inAppBrowser!.contextMenu;
         }
 
@@ -2065,7 +2267,13 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
           bool clampedY = call.arguments["clampedY"];
 
           if (webviewParams != null && webviewParams!.onOverScrolled != null) {
-            webviewParams!.onOverScrolled!(_controllerFromPlatform, x, y, clampedX, clampedY);
+            webviewParams!.onOverScrolled!(
+              _controllerFromPlatform,
+              x,
+              y,
+              clampedX,
+              clampedY,
+            );
           } else {
             _inAppBrowserEventHandler!.onOverScrolled(x, y, clampedX, clampedY);
           }
@@ -2103,83 +2311,138 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
       case "onInjectedScriptLoaded":
         String id = call.arguments[0];
         var onLoadCallback = _injectedScriptsFromURL[id]?.onLoad;
-        if ((webviewParams != null || _inAppBrowserEventHandler != null) && onLoadCallback != null) {
+        if ((webviewParams != null || _inAppBrowserEventHandler != null) &&
+            onLoadCallback != null) {
           onLoadCallback();
         }
         break;
       case "onInjectedScriptError":
         String id = call.arguments[0];
         var onErrorCallback = _injectedScriptsFromURL[id]?.onError;
-        if ((webviewParams != null || _inAppBrowserEventHandler != null) && onErrorCallback != null) {
+        if ((webviewParams != null || _inAppBrowserEventHandler != null) &&
+            onErrorCallback != null) {
           onErrorCallback();
         }
         break;
       case "onCameraCaptureStateChanged":
-        if ((webviewParams != null && webviewParams!.onCameraCaptureStateChanged != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onCameraCaptureStateChanged != null) ||
             _inAppBrowserEventHandler != null) {
-          var oldState = MediaCaptureState.fromNativeValue(call.arguments["oldState"]);
-          var newState = MediaCaptureState.fromNativeValue(call.arguments["newState"]);
+          var oldState = MediaCaptureState.fromNativeValue(
+            call.arguments["oldState"],
+          );
+          var newState = MediaCaptureState.fromNativeValue(
+            call.arguments["newState"],
+          );
 
-          if (webviewParams != null && webviewParams!.onCameraCaptureStateChanged != null) {
-            webviewParams!.onCameraCaptureStateChanged!(_controllerFromPlatform, oldState, newState);
+          if (webviewParams != null &&
+              webviewParams!.onCameraCaptureStateChanged != null) {
+            webviewParams!.onCameraCaptureStateChanged!(
+              _controllerFromPlatform,
+              oldState,
+              newState,
+            );
           } else {
-            _inAppBrowserEventHandler!.onCameraCaptureStateChanged(oldState, newState);
+            _inAppBrowserEventHandler!.onCameraCaptureStateChanged(
+              oldState,
+              newState,
+            );
           }
         }
         break;
       case "onMicrophoneCaptureStateChanged":
-        if ((webviewParams != null && webviewParams!.onMicrophoneCaptureStateChanged != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onMicrophoneCaptureStateChanged != null) ||
             _inAppBrowserEventHandler != null) {
-          var oldState = MediaCaptureState.fromNativeValue(call.arguments["oldState"]);
-          var newState = MediaCaptureState.fromNativeValue(call.arguments["newState"]);
+          var oldState = MediaCaptureState.fromNativeValue(
+            call.arguments["oldState"],
+          );
+          var newState = MediaCaptureState.fromNativeValue(
+            call.arguments["newState"],
+          );
 
-          if (webviewParams != null && webviewParams!.onMicrophoneCaptureStateChanged != null) {
-            webviewParams!.onMicrophoneCaptureStateChanged!(_controllerFromPlatform, oldState, newState);
+          if (webviewParams != null &&
+              webviewParams!.onMicrophoneCaptureStateChanged != null) {
+            webviewParams!.onMicrophoneCaptureStateChanged!(
+              _controllerFromPlatform,
+              oldState,
+              newState,
+            );
           } else {
-            _inAppBrowserEventHandler!.onMicrophoneCaptureStateChanged(oldState, newState);
+            _inAppBrowserEventHandler!.onMicrophoneCaptureStateChanged(
+              oldState,
+              newState,
+            );
           }
         }
         break;
       case "onContentSizeChanged":
-        if ((webviewParams != null && webviewParams!.onContentSizeChanged != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onContentSizeChanged != null) ||
             _inAppBrowserEventHandler != null) {
-          var oldContentSize = MapSize.fromMap(call.arguments["oldContentSize"]?.cast<String, dynamic>())!;
-          var newContentSize = MapSize.fromMap(call.arguments["newContentSize"]?.cast<String, dynamic>())!;
+          var oldContentSize = MapSize.fromMap(
+            call.arguments["oldContentSize"]?.cast<String, dynamic>(),
+          )!;
+          var newContentSize = MapSize.fromMap(
+            call.arguments["newContentSize"]?.cast<String, dynamic>(),
+          )!;
 
-          if (webviewParams != null && webviewParams!.onContentSizeChanged != null) {
-            webviewParams!.onContentSizeChanged!(_controllerFromPlatform, oldContentSize, newContentSize);
+          if (webviewParams != null &&
+              webviewParams!.onContentSizeChanged != null) {
+            webviewParams!.onContentSizeChanged!(
+              _controllerFromPlatform,
+              oldContentSize,
+              newContentSize,
+            );
           } else {
-            _inAppBrowserEventHandler!.onContentSizeChanged(oldContentSize, newContentSize);
+            _inAppBrowserEventHandler!.onContentSizeChanged(
+              oldContentSize,
+              newContentSize,
+            );
           }
         }
         break;
       case "onShowFileChooser":
-        if ((webviewParams != null && webviewParams!.onShowFileChooser != null) ||
+        if ((webviewParams != null &&
+                webviewParams!.onShowFileChooser != null) ||
             _inAppBrowserEventHandler != null) {
-          Map<String, dynamic> arguments = call.arguments.cast<String, dynamic>();
-          ShowFileChooserRequest request = ShowFileChooserRequest.fromMap(arguments)!;
+          Map<String, dynamic> arguments = call.arguments
+              .cast<String, dynamic>();
+          ShowFileChooserRequest request = ShowFileChooserRequest.fromMap(
+            arguments,
+          )!;
 
-          if (webviewParams != null && webviewParams!.onShowFileChooser != null) {
-            return (await webviewParams!.onShowFileChooser!(_controllerFromPlatform, request))?.toMap();
+          if (webviewParams != null &&
+              webviewParams!.onShowFileChooser != null) {
+            return (await webviewParams!.onShowFileChooser!(
+              _controllerFromPlatform,
+              request,
+            ))?.toMap();
           } else {
-            return (await _inAppBrowserEventHandler!.onShowFileChooser(request))?.toMap();
+            return (await _inAppBrowserEventHandler!.onShowFileChooser(request))
+                ?.toMap();
           }
         }
         break;
       case "onCallJsHandler":
         String handlerName = call.arguments["handlerName"];
-        Map<String, dynamic> handlerDataMap = call.arguments["data"].cast<String, dynamic>();
+        Map<String, dynamic> handlerDataMap = call.arguments["data"]
+            .cast<String, dynamic>();
         // decode args to json
         handlerDataMap["args"] = jsonDecode(handlerDataMap["args"]);
-        final handlerData = JavaScriptHandlerFunctionData.fromMap(handlerDataMap)!;
+        final handlerData = JavaScriptHandlerFunctionData.fromMap(
+          handlerDataMap,
+        )!;
 
         _debugLog(handlerName, handlerData);
 
         switch (handlerName) {
           case "onLoadResource":
-            if ((webviewParams != null && webviewParams!.onLoadResource != null) ||
+            if ((webviewParams != null &&
+                    webviewParams!.onLoadResource != null) ||
                 _inAppBrowserEventHandler != null) {
-              Map<String, dynamic> arguments = handlerData.args[0].cast<String, dynamic>();
+              Map<String, dynamic> arguments = handlerData.args[0]
+                  .cast<String, dynamic>();
               arguments["startTime"] = arguments["startTime"] is int
                   ? arguments["startTime"].toDouble()
                   : arguments["startTime"];
@@ -2189,35 +2452,52 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 
               var response = LoadedResource.fromMap(arguments)!;
 
-              if (webviewParams != null && webviewParams!.onLoadResource != null) {
-                webviewParams!.onLoadResource!(_controllerFromPlatform, response);
+              if (webviewParams != null &&
+                  webviewParams!.onLoadResource != null) {
+                webviewParams!.onLoadResource!(
+                  _controllerFromPlatform,
+                  response,
+                );
               } else {
                 _inAppBrowserEventHandler!.onLoadResource(response);
               }
             }
             return null;
           case "shouldInterceptAjaxRequest":
-            if ((webviewParams != null && webviewParams!.shouldInterceptAjaxRequest != null) ||
+            if ((webviewParams != null &&
+                    webviewParams!.shouldInterceptAjaxRequest != null) ||
                 _inAppBrowserEventHandler != null) {
-              Map<String, dynamic> arguments = handlerData.args[0].cast<String, dynamic>();
+              Map<String, dynamic> arguments = handlerData.args[0]
+                  .cast<String, dynamic>();
               AjaxRequest request = AjaxRequest.fromMap(arguments)!;
 
-              if (webviewParams != null && webviewParams!.shouldInterceptAjaxRequest != null) {
+              if (webviewParams != null &&
+                  webviewParams!.shouldInterceptAjaxRequest != null) {
                 return jsonEncode(
-                  await params.webviewParams!.shouldInterceptAjaxRequest!(_controllerFromPlatform, request),
+                  await params.webviewParams!.shouldInterceptAjaxRequest!(
+                    _controllerFromPlatform,
+                    request,
+                  ),
                 );
               } else {
-                return jsonEncode(await _inAppBrowserEventHandler!.shouldInterceptAjaxRequest(request));
+                return jsonEncode(
+                  await _inAppBrowserEventHandler!.shouldInterceptAjaxRequest(
+                    request,
+                  ),
+                );
               }
             }
             return null;
           case "onAjaxReadyStateChange":
-            if ((webviewParams != null && webviewParams!.onAjaxReadyStateChange != null) ||
+            if ((webviewParams != null &&
+                    webviewParams!.onAjaxReadyStateChange != null) ||
                 _inAppBrowserEventHandler != null) {
-              Map<String, dynamic> arguments = handlerData.args[0].cast<String, dynamic>();
+              Map<String, dynamic> arguments = handlerData.args[0]
+                  .cast<String, dynamic>();
               AjaxRequest request = AjaxRequest.fromMap(arguments)!;
 
-              if (webviewParams != null && webviewParams!.onAjaxReadyStateChange != null) {
+              if (webviewParams != null &&
+                  webviewParams!.onAjaxReadyStateChange != null) {
                 return jsonEncode(
                   (await webviewParams!.onAjaxReadyStateChange!(
                     _controllerFromPlatform,
@@ -2226,40 +2506,59 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
                 );
               } else {
                 return jsonEncode(
-                  (await _inAppBrowserEventHandler!.onAjaxReadyStateChange(request))?.toNativeValue(),
+                  (await _inAppBrowserEventHandler!.onAjaxReadyStateChange(
+                    request,
+                  ))?.toNativeValue(),
                 );
               }
             }
             return null;
           case "onAjaxProgress":
-            if ((webviewParams != null && webviewParams!.onAjaxProgress != null) ||
+            if ((webviewParams != null &&
+                    webviewParams!.onAjaxProgress != null) ||
                 _inAppBrowserEventHandler != null) {
-              Map<String, dynamic> arguments = handlerData.args[0].cast<String, dynamic>();
+              Map<String, dynamic> arguments = handlerData.args[0]
+                  .cast<String, dynamic>();
               AjaxRequest request = AjaxRequest.fromMap(arguments)!;
 
-              if (webviewParams != null && webviewParams!.onAjaxProgress != null) {
+              if (webviewParams != null &&
+                  webviewParams!.onAjaxProgress != null) {
                 return jsonEncode(
-                  (await webviewParams!.onAjaxProgress!(_controllerFromPlatform, request))?.toNativeValue(),
+                  (await webviewParams!.onAjaxProgress!(
+                    _controllerFromPlatform,
+                    request,
+                  ))?.toNativeValue(),
                 );
               } else {
                 return jsonEncode(
-                  (await _inAppBrowserEventHandler!.onAjaxProgress(request))?.toNativeValue(),
+                  (await _inAppBrowserEventHandler!.onAjaxProgress(request))
+                      ?.toNativeValue(),
                 );
               }
             }
             return null;
           case "shouldInterceptFetchRequest":
-            if ((webviewParams != null && webviewParams!.shouldInterceptFetchRequest != null) ||
+            if ((webviewParams != null &&
+                    webviewParams!.shouldInterceptFetchRequest != null) ||
                 _inAppBrowserEventHandler != null) {
-              Map<String, dynamic> arguments = handlerData.args[0].cast<String, dynamic>();
+              Map<String, dynamic> arguments = handlerData.args[0]
+                  .cast<String, dynamic>();
               FetchRequest request = FetchRequest.fromMap(arguments)!;
 
-              if (webviewParams != null && webviewParams!.shouldInterceptFetchRequest != null) {
+              if (webviewParams != null &&
+                  webviewParams!.shouldInterceptFetchRequest != null) {
                 return jsonEncode(
-                  await webviewParams!.shouldInterceptFetchRequest!(_controllerFromPlatform, request),
+                  await webviewParams!.shouldInterceptFetchRequest!(
+                    _controllerFromPlatform,
+                    request,
+                  ),
                 );
               } else {
-                return jsonEncode(await _inAppBrowserEventHandler!.shouldInterceptFetchRequest(request));
+                return jsonEncode(
+                  await _inAppBrowserEventHandler!.shouldInterceptFetchRequest(
+                    request,
+                  ),
+                );
               }
             }
             return null;
@@ -2278,14 +2577,16 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
           case "onInjectedScriptLoaded":
             String id = handlerData.args[0];
             var onLoadCallback = _injectedScriptsFromURL[id]?.onLoad;
-            if ((webviewParams != null || _inAppBrowserEventHandler != null) && onLoadCallback != null) {
+            if ((webviewParams != null || _inAppBrowserEventHandler != null) &&
+                onLoadCallback != null) {
               onLoadCallback();
             }
             return null;
           case "onInjectedScriptError":
             String id = handlerData.args[0];
             var onErrorCallback = _injectedScriptsFromURL[id]?.onError;
-            if ((webviewParams != null || _inAppBrowserEventHandler != null) && onErrorCallback != null) {
+            if ((webviewParams != null || _inAppBrowserEventHandler != null) &&
+                onErrorCallback != null) {
               onErrorCallback();
             }
             return null;
@@ -2295,20 +2596,25 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
           // convert result to json
           try {
             var jsHandlerResult;
-            if (_javaScriptHandlersMap[handlerName] is JavaScriptHandlerCallback) {
-              jsHandlerResult = await (_javaScriptHandlersMap[handlerName] as JavaScriptHandlerCallback)(
-                handlerData.args,
-              );
-            } else if (_javaScriptHandlersMap[handlerName] is JavaScriptHandlerFunction) {
-              jsHandlerResult = await (_javaScriptHandlersMap[handlerName] as JavaScriptHandlerFunction)(
-                handlerData,
-              );
+            if (_javaScriptHandlersMap[handlerName]
+                is JavaScriptHandlerCallback) {
+              jsHandlerResult =
+                  await (_javaScriptHandlersMap[handlerName]
+                      as JavaScriptHandlerCallback)(handlerData.args);
+            } else if (_javaScriptHandlersMap[handlerName]
+                is JavaScriptHandlerFunction) {
+              jsHandlerResult =
+                  await (_javaScriptHandlersMap[handlerName]
+                      as JavaScriptHandlerFunction)(handlerData);
             } else {
               jsHandlerResult = await _javaScriptHandlersMap[handlerName]!();
             }
             return jsonEncode(jsHandlerResult);
           } catch (error, stacktrace) {
-            developer.log('$error\n$stacktrace', name: 'JavaScript Handler "$handlerName"');
+            developer.log(
+              '$error\n$stacktrace',
+              name: 'JavaScript Handler "$handlerName"',
+            );
             throw Exception(error.toString().replaceFirst('Exception: ', ''));
           }
         }
@@ -2320,7 +2626,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
   }
 
   void _init(PlatformInAppWebViewControllerCreationParams params) {
-    _controllerFromPlatform = params.webviewParams?.controllerFromPlatform?.call(this) ?? this;
+    _controllerFromPlatform =
+        params.webviewParams?.controllerFromPlatform?.call(this) ?? this;
 
     webStorage = AndroidWebStorage(
       AndroidWebStorageCreationParams(
@@ -2330,7 +2637,9 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
     );
 
     if (params.webviewParams is PlatformInAppWebViewWidgetCreationParams) {
-      final keepAlive = (params.webviewParams as PlatformInAppWebViewWidgetCreationParams).keepAlive;
+      final keepAlive =
+          (params.webviewParams as PlatformInAppWebViewWidgetCreationParams)
+              .keepAlive;
       if (keepAlive != null) {
         InAppWebViewControllerKeepAliveProps? props = _keepAliveMap[keepAlive];
         if (props == null) {
@@ -2349,8 +2658,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
           _javaScriptHandlersMap = props.javaScriptHandlersMap;
           _userScripts = props.userScripts;
           _webMessageListenerObjNames = props.webMessageListenerObjNames;
-          _webMessageChannels = props.webMessageChannels as Set<AndroidWebMessageChannel>;
-          _webMessageListeners = props.webMessageListeners as Set<AndroidWebMessageListener>;
+          _webMessageChannels =
+              props.webMessageChannels as Set<AndroidWebMessageChannel>;
+          _webMessageListeners =
+              props.webMessageListeners as Set<AndroidWebMessageListener>;
         }
       }
     }
@@ -2367,9 +2678,13 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController with 
 /// value to avoid breaking changes. See [PlatformInAppWebViewControllerCreationParams] for
 /// more information.
 @immutable
-class AndroidInAppWebViewControllerCreationParams extends PlatformInAppWebViewControllerCreationParams {
+class AndroidInAppWebViewControllerCreationParams
+    extends PlatformInAppWebViewControllerCreationParams {
   /// Creates a new [AndroidInAppWebViewControllerCreationParams] instance.
-  const AndroidInAppWebViewControllerCreationParams({required super.id, super.webviewParams});
+  const AndroidInAppWebViewControllerCreationParams({
+    required super.id,
+    super.webviewParams,
+  });
 
   /// Creates a [AndroidInAppWebViewControllerCreationParams] instance based on [PlatformInAppWebViewControllerCreationParams].
   factory AndroidInAppWebViewControllerCreationParams.fromPlatformInAppWebViewControllerCreationParams(
@@ -2377,7 +2692,10 @@ class AndroidInAppWebViewControllerCreationParams extends PlatformInAppWebViewCo
     // ignore: avoid_unused_constructor_parameters
     PlatformInAppWebViewControllerCreationParams params,
   ) {
-    return AndroidInAppWebViewControllerCreationParams(id: params.id, webviewParams: params.webviewParams);
+    return AndroidInAppWebViewControllerCreationParams(
+      id: params.id,
+      webviewParams: params.webviewParams,
+    );
   }
 }
 
