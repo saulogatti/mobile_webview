@@ -12,7 +12,6 @@ import com.pichillilorenzo.flutter_inappwebview_android.chrome_custom_tabs.NoHis
 import com.pichillilorenzo.flutter_inappwebview_android.credential_database.CredentialDatabaseHandler;
 import com.pichillilorenzo.flutter_inappwebview_android.headless_in_app_webview.HeadlessInAppWebViewManager;
 import com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.InAppBrowserManager;
-import com.pichillilorenzo.flutter_inappwebview_android.pigeon.AndroidPigeonChannel;
 import com.pichillilorenzo.flutter_inappwebview_android.print_job.PrintJobManager;
 import com.pichillilorenzo.flutter_inappwebview_android.process_global_config.ProcessGlobalConfigManager;
 import com.pichillilorenzo.flutter_inappwebview_android.proxy.ProxyManager;
@@ -181,7 +180,6 @@ public class InAppWebViewFlutterPlugin implements FlutterPlugin, ActivityAware {
       processGlobalConfigManager.dispose();
       processGlobalConfigManager = null;
     }
-    AndroidPigeonChannel.detach(binding.getBinaryMessenger());
   }
 
   @Override

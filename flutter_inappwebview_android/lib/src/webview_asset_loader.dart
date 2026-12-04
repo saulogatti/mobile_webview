@@ -28,7 +28,7 @@ class AndroidPathHandlerCreationParams
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformPathHandler}
 abstract mixin class AndroidPathHandler
-    implements ChannelController, PlatformPathHandler {
+    implements Disposable, PlatformPathHandler {
   final String _id = IdGenerator.generate();
 
   @override
@@ -116,7 +116,7 @@ class AndroidAssetsPathHandlerCreationParams
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformAssetsPathHandler}
 class AndroidAssetsPathHandler extends PlatformAssetsPathHandler
-    with AndroidPathHandler, ChannelController {
+    with AndroidPathHandler {
   /// Constructs a [AndroidAssetsPathHandler].
   AndroidAssetsPathHandler(PlatformAssetsPathHandlerCreationParams params)
     : super.implementation(
@@ -166,7 +166,7 @@ class AndroidResourcesPathHandlerCreationParams
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformResourcesPathHandler}
 class AndroidResourcesPathHandler extends PlatformResourcesPathHandler
-    with AndroidPathHandler, ChannelController {
+    with AndroidPathHandler {
   /// Constructs a [AndroidResourcesPathHandler].
   AndroidResourcesPathHandler(PlatformResourcesPathHandlerCreationParams params)
     : super.implementation(
@@ -218,7 +218,7 @@ class AndroidInternalStoragePathHandlerCreationParams
 ///{@macro flutter_inappwebview_platform_interface.PlatformInternalStoragePathHandler}
 class AndroidInternalStoragePathHandler
     extends PlatformInternalStoragePathHandler
-    with AndroidPathHandler, ChannelController {
+    with AndroidPathHandler {
   /// Constructs a [AndroidInternalStoragePathHandler].
   AndroidInternalStoragePathHandler(
     PlatformInternalStoragePathHandlerCreationParams params,
@@ -282,7 +282,7 @@ class AndroidCustomPathHandlerCreationParams
 
 ///{@macro flutter_inappwebview_platform_interface.PlatformCustomPathHandler}
 class AndroidCustomPathHandler extends PlatformCustomPathHandler
-    with AndroidPathHandler, ChannelController {
+    with AndroidPathHandler {
   /// Constructs a [AndroidCustomPathHandler].
   AndroidCustomPathHandler(PlatformCustomPathHandlerCreationParams params)
     : super.implementation(

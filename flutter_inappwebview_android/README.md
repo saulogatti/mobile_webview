@@ -21,5 +21,5 @@ the workspace dependencies.
 dart run pigeons/generate.dart
 ```
 
-The script generates the Dart and Java bindings and dispatchers from
-`pigeons/android_api.dart`. Update all four generated files with the contract.
+The script runs `pigeon` on every `pigeons/*_api.dart` schema (one per module)
+and formats `lib/src/pigeon`. Update the generated files with the contract.
