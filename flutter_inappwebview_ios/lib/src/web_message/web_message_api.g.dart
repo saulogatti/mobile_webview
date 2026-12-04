@@ -6,8 +6,12 @@
 import 'dart:async';
 import 'dart:typed_data' show Float64List, Int32List, Int64List;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
-import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
+import 'package:meta/meta.dart' show immutable, internal, protected, visibleForTesting;
+import './web_message_api.g.dart'
+    if (dart.library.ffi) './web_message_api.native_interop.g.dart'
+    as pigeon_native;
 
 Object? _extractReplyValueOrThrow(
     List<Object?>? replyList,
@@ -112,15 +116,15 @@ enum JavaScriptUserScriptTime {
   documentEnd;
 }
 
+enum WebViewLoadEvent {
+  started,
+  stopped;
+}
+
 enum WebViewNavigationPolicy {
   cancel,
   allow,
   download;
-}
-
-enum WebViewLoadEvent {
-  started,
-  stopped;
 }
 
 enum WebViewPermissionResource {
@@ -130,87 +134,84 @@ enum WebViewPermissionResource {
   deviceOrientationAndMotion;
 }
 
-sealed class WebMessagePayload {
-}
-
-class WebMessageText extends WebMessagePayload {
-  WebMessageText({
-    this.value,
-  });
-
-  String? value;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      value,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebMessageText decode(Object result) {
-    result as List<Object?>;
-    return WebMessageText(
-      value: result[0] as String?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebMessageText || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(value, other.value);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebMessageText(value: $value)';
-  }
-}
-
-class WebMessageBytes extends WebMessagePayload {
-  WebMessageBytes({
+class CookieWriteRequest {
+  CookieWriteRequest({
+    required this.url,
+    required this.name,
     required this.value,
+    required this.path,
+    this.domain,
+    this.expiresDateMilliseconds,
+    this.maxAge,
+    this.isSecure,
+    this.isHttpOnly,
+    this.sameSite,
   });
 
-  Uint8List value;
+  String url;
+
+  String name;
+
+  String value;
+
+  String path;
+
+  String? domain;
+
+  int? expiresDateMilliseconds;
+
+  int? maxAge;
+
+  bool? isSecure;
+
+  bool? isHttpOnly;
+
+  String? sameSite;
 
   List<Object?> _toList() {
     return <Object?>[
+      url,
+      name,
       value,
+      path,
+      domain,
+      expiresDateMilliseconds,
+      maxAge,
+      isSecure,
+      isHttpOnly,
+      sameSite,
     ];
   }
 
   Object encode() {
     return _toList();  }
 
-  static WebMessageBytes decode(Object result) {
+  static CookieWriteRequest decode(Object result) {
     result as List<Object?>;
-    return WebMessageBytes(
-      value: result[0]! as Uint8List,
+    return CookieWriteRequest(
+      url: result[0]! as String,
+      name: result[1]! as String,
+      value: result[2]! as String,
+      path: result[3]! as String,
+      domain: result[4] as String?,
+      expiresDateMilliseconds: result[5] as int?,
+      maxAge: result[6] as int?,
+      isSecure: result[7] as bool?,
+      isHttpOnly: result[8] as bool?,
+      sameSite: result[9] as String?,
     );
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
-    if (other is! WebMessageBytes || other.runtimeType != runtimeType) {
+    if (other is! CookieWriteRequest || other.runtimeType != runtimeType) {
       return false;
     }
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(value, other.value);
+    return _deepEquals(url, other.url) && _deepEquals(name, other.name) && _deepEquals(value, other.value) && _deepEquals(path, other.path) && _deepEquals(domain, other.domain) && _deepEquals(expiresDateMilliseconds, other.expiresDateMilliseconds) && _deepEquals(maxAge, other.maxAge) && _deepEquals(isSecure, other.isSecure) && _deepEquals(isHttpOnly, other.isHttpOnly) && _deepEquals(sameSite, other.sameSite);
   }
 
   @override
@@ -219,153 +220,478 @@ class WebMessageBytes extends WebMessagePayload {
 
   @override
   String toString() {
-    return 'WebMessageBytes(value: $value)';
+    return 'CookieWriteRequest(url: $url, name: $name, value: $value, path: $path, domain: $domain, expiresDateMilliseconds: $expiresDateMilliseconds, maxAge: $maxAge, isSecure: $isSecure, isHttpOnly: $isHttpOnly, sameSite: $sameSite)';
   }
 }
 
-class WebMessagePortReference {
-  WebMessagePortReference({
-    required this.channelId,
-    required this.index,
+class CSSLinkAttributes {
+  CSSLinkAttributes({
+    this.id,
+    this.media,
+    this.crossOrigin,
+    this.integrity,
+    this.referrerPolicy,
+    this.disabled,
+    this.alternate,
+    this.title,
   });
 
-  String channelId;
+  String? id;
 
-  int index;
+  String? media;
 
-  List<Object?> _toList() {
-    return <Object?>[
-      channelId,
-      index,
-    ];
-  }
+  String? crossOrigin;
 
-  Object encode() {
-    return _toList();  }
+  String? integrity;
 
-  static WebMessagePortReference decode(Object result) {
-    result as List<Object?>;
-    return WebMessagePortReference(
-      channelId: result[0]! as String,
-      index: result[1]! as int,
-    );
-  }
+  String? referrerPolicy;
 
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebMessagePortReference || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(channelId, other.channelId) && _deepEquals(index, other.index);
-  }
+  bool? disabled;
 
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+  bool? alternate;
 
-  @override
-  String toString() {
-    return 'WebMessagePortReference(channelId: $channelId, index: $index)';
-  }
-}
-
-class WebMessageData {
-  WebMessageData({
-    required this.payload,
-    required this.ports,
-  });
-
-  WebMessagePayload payload;
-
-  List<WebMessagePortReference> ports;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      payload,
-      ports,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebMessageData decode(Object result) {
-    result as List<Object?>;
-    return WebMessageData(
-      payload: result[0]! as WebMessagePayload,
-      ports: (result[1]! as List<Object?>).cast<WebMessagePortReference>(),
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebMessageData || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(payload, other.payload) && _deepEquals(ports, other.ports);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebMessageData(payload: $payload, ports: $ports)';
-  }
-}
-
-class WebMessageListenerRegistration {
-  WebMessageListenerRegistration({
-    required this.id,
-    required this.jsObjectName,
-    required this.allowedOriginRules,
-  });
-
-  String id;
-
-  String jsObjectName;
-
-  List<String> allowedOriginRules;
+  String? title;
 
   List<Object?> _toList() {
     return <Object?>[
       id,
-      jsObjectName,
-      allowedOriginRules,
+      media,
+      crossOrigin,
+      integrity,
+      referrerPolicy,
+      disabled,
+      alternate,
+      title,
     ];
   }
 
   Object encode() {
     return _toList();  }
 
-  static WebMessageListenerRegistration decode(Object result) {
+  static CSSLinkAttributes decode(Object result) {
     result as List<Object?>;
-    return WebMessageListenerRegistration(
+    return CSSLinkAttributes(
+      id: result[0] as String?,
+      media: result[1] as String?,
+      crossOrigin: result[2] as String?,
+      integrity: result[3] as String?,
+      referrerPolicy: result[4] as String?,
+      disabled: result[5] as bool?,
+      alternate: result[6] as bool?,
+      title: result[7] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CSSLinkAttributes || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) && _deepEquals(media, other.media) && _deepEquals(crossOrigin, other.crossOrigin) && _deepEquals(integrity, other.integrity) && _deepEquals(referrerPolicy, other.referrerPolicy) && _deepEquals(disabled, other.disabled) && _deepEquals(alternate, other.alternate) && _deepEquals(title, other.title);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CSSLinkAttributes(id: $id, media: $media, crossOrigin: $crossOrigin, integrity: $integrity, referrerPolicy: $referrerPolicy, disabled: $disabled, alternate: $alternate, title: $title)';
+  }
+}
+
+class FindInteractionSession {
+  FindInteractionSession({
+    required this.resultCount,
+    required this.highlightedResultIndex,
+    required this.searchResultDisplayStyle,
+  });
+
+  int resultCount;
+
+  int highlightedResultIndex;
+
+  int searchResultDisplayStyle;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      resultCount,
+      highlightedResultIndex,
+      searchResultDisplayStyle,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static FindInteractionSession decode(Object result) {
+    result as List<Object?>;
+    return FindInteractionSession(
+      resultCount: result[0]! as int,
+      highlightedResultIndex: result[1]! as int,
+      searchResultDisplayStyle: result[2]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! FindInteractionSession || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(resultCount, other.resultCount) && _deepEquals(highlightedResultIndex, other.highlightedResultIndex) && _deepEquals(searchResultDisplayStyle, other.searchResultDisplayStyle);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'FindInteractionSession(resultCount: $resultCount, highlightedResultIndex: $highlightedResultIndex, searchResultDisplayStyle: $searchResultDisplayStyle)';
+  }
+}
+
+class HeadlessWebViewSize {
+  HeadlessWebViewSize({
+    required this.width,
+    required this.height,
+  });
+
+  double width;
+
+  double height;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      width,
+      height,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static HeadlessWebViewSize decode(Object result) {
+    result as List<Object?>;
+    return HeadlessWebViewSize(
+      width: result[0]! as double,
+      height: result[1]! as double,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! HeadlessWebViewSize || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(width, other.width) && _deepEquals(height, other.height);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'HeadlessWebViewSize(width: $width, height: $height)';
+  }
+}
+
+class HttpAuthCredentialGroup {
+  HttpAuthCredentialGroup({
+    required this.protectionSpace,
+    required this.credentials,
+  });
+
+  WebViewProtectionSpace protectionSpace;
+
+  List<WebViewAuthCredential> credentials;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      protectionSpace,
+      credentials,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static HttpAuthCredentialGroup decode(Object result) {
+    result as List<Object?>;
+    return HttpAuthCredentialGroup(
+      protectionSpace: result[0]! as WebViewProtectionSpace,
+      credentials: (result[1]! as List<Object?>).cast<WebViewAuthCredential>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! HttpAuthCredentialGroup || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(protectionSpace, other.protectionSpace) && _deepEquals(credentials, other.credentials);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'HttpAuthCredentialGroup(protectionSpace: $protectionSpace, credentials: $credentials)';
+  }
+}
+
+class HttpAuthProtectionSpaceKey {
+  HttpAuthProtectionSpaceKey({
+    required this.host,
+    required this.port,
+    this.protocolName,
+    this.realm,
+  });
+
+  String host;
+
+  int port;
+
+  String? protocolName;
+
+  String? realm;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      host,
+      port,
+      protocolName,
+      realm,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static HttpAuthProtectionSpaceKey decode(Object result) {
+    result as List<Object?>;
+    return HttpAuthProtectionSpaceKey(
+      host: result[0]! as String,
+      port: result[1]! as int,
+      protocolName: result[2] as String?,
+      realm: result[3] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! HttpAuthProtectionSpaceKey || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(host, other.host) && _deepEquals(port, other.port) && _deepEquals(protocolName, other.protocolName) && _deepEquals(realm, other.realm);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'HttpAuthProtectionSpaceKey(host: $host, port: $port, protocolName: $protocolName, realm: $realm)';
+  }
+}
+
+class InAppBrowserDataSource extends InAppBrowserSource {
+  InAppBrowserDataSource({
+    required this.data,
+    required this.mimeType,
+    required this.encoding,
+    required this.baseUrl,
+  });
+
+  String data;
+
+  String mimeType;
+
+  String encoding;
+
+  String baseUrl;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      data,
+      mimeType,
+      encoding,
+      baseUrl,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static InAppBrowserDataSource decode(Object result) {
+    result as List<Object?>;
+    return InAppBrowserDataSource(
+      data: result[0]! as String,
+      mimeType: result[1]! as String,
+      encoding: result[2]! as String,
+      baseUrl: result[3]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! InAppBrowserDataSource || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(data, other.data) && _deepEquals(mimeType, other.mimeType) && _deepEquals(encoding, other.encoding) && _deepEquals(baseUrl, other.baseUrl);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'InAppBrowserDataSource(data: $data, mimeType: $mimeType, encoding: $encoding, baseUrl: $baseUrl)';
+  }
+}
+
+class InAppBrowserFileSource extends InAppBrowserSource {
+  InAppBrowserFileSource({
+    required this.assetFilePath,
+  });
+
+  String assetFilePath;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      assetFilePath,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static InAppBrowserFileSource decode(Object result) {
+    result as List<Object?>;
+    return InAppBrowserFileSource(
+      assetFilePath: result[0]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! InAppBrowserFileSource || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(assetFilePath, other.assetFilePath);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'InAppBrowserFileSource(assetFilePath: $assetFilePath)';
+  }
+}
+
+class InAppBrowserOpenRequest {
+  InAppBrowserOpenRequest({
+    required this.id,
+    this.windowId,
+    required this.source,
+    required this.settings,
+    required this.contextMenu,
+    required this.initialUserScripts,
+    required this.pullToRefreshSettings,
+    required this.menuItems,
+  });
+
+  String id;
+
+  int? windowId;
+
+  InAppBrowserSource source;
+
+  Map<String, Object?> settings;
+
+  Map<String, Object?> contextMenu;
+
+  List<Map<String, Object?>> initialUserScripts;
+
+  Map<String, Object?> pullToRefreshSettings;
+
+  List<Map<String, Object?>> menuItems;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      id,
+      windowId,
+      source,
+      settings,
+      contextMenu,
+      initialUserScripts,
+      pullToRefreshSettings,
+      menuItems,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static InAppBrowserOpenRequest decode(Object result) {
+    result as List<Object?>;
+    return InAppBrowserOpenRequest(
       id: result[0]! as String,
-      jsObjectName: result[1]! as String,
-      allowedOriginRules: (result[2]! as List<Object?>).cast<String>(),
+      windowId: result[1] as int?,
+      source: result[2]! as InAppBrowserSource,
+      settings: (result[3]! as Map<Object?, Object?>).cast<String, Object?>(),
+      contextMenu: (result[4]! as Map<Object?, Object?>).cast<String, Object?>(),
+      initialUserScripts: (result[5]! as List<Object?>).cast<Map<String, Object?>>(),
+      pullToRefreshSettings: (result[6]! as Map<Object?, Object?>).cast<String, Object?>(),
+      menuItems: (result[7]! as List<Object?>).cast<Map<String, Object?>>(),
     );
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
-    if (other is! WebMessageListenerRegistration || other.runtimeType != runtimeType) {
+    if (other is! InAppBrowserOpenRequest || other.runtimeType != runtimeType) {
       return false;
     }
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) && _deepEquals(jsObjectName, other.jsObjectName) && _deepEquals(allowedOriginRules, other.allowedOriginRules);
+    return _deepEquals(id, other.id) && _deepEquals(windowId, other.windowId) && _deepEquals(source, other.source) && _deepEquals(settings, other.settings) && _deepEquals(contextMenu, other.contextMenu) && _deepEquals(initialUserScripts, other.initialUserScripts) && _deepEquals(pullToRefreshSettings, other.pullToRefreshSettings) && _deepEquals(menuItems, other.menuItems);
   }
 
   @override
@@ -374,63 +700,46 @@ class WebMessageListenerRegistration {
 
   @override
   String toString() {
-    return 'WebMessageListenerRegistration(id: $id, jsObjectName: $jsObjectName, allowedOriginRules: $allowedOriginRules)';
+    return 'InAppBrowserOpenRequest(id: $id, windowId: $windowId, source: $source, settings: $settings, contextMenu: $contextMenu, initialUserScripts: $initialUserScripts, pullToRefreshSettings: $pullToRefreshSettings, menuItems: $menuItems)';
   }
 }
 
-class JavaScriptHandlerRequest {
-  JavaScriptHandlerRequest({
-    required this.handlerName,
-    required this.argumentsJson,
-    required this.isMainFrame,
-    this.origin,
-    this.requestUrl,
+sealed class InAppBrowserSource {
+}
+
+class InAppBrowserUrlSource extends InAppBrowserSource {
+  InAppBrowserUrlSource({
+    required this.request,
   });
 
-  String handlerName;
-
-  String argumentsJson;
-
-  bool isMainFrame;
-
-  String? origin;
-
-  String? requestUrl;
+  WebViewNavigationRequest request;
 
   List<Object?> _toList() {
     return <Object?>[
-      handlerName,
-      argumentsJson,
-      isMainFrame,
-      origin,
-      requestUrl,
+      request,
     ];
   }
 
   Object encode() {
     return _toList();  }
 
-  static JavaScriptHandlerRequest decode(Object result) {
+  static InAppBrowserUrlSource decode(Object result) {
     result as List<Object?>;
-    return JavaScriptHandlerRequest(
-      handlerName: result[0]! as String,
-      argumentsJson: result[1]! as String,
-      isMainFrame: result[2]! as bool,
-      origin: result[3] as String?,
-      requestUrl: result[4] as String?,
+    return InAppBrowserUrlSource(
+      request: result[0]! as WebViewNavigationRequest,
     );
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
-    if (other is! JavaScriptHandlerRequest || other.runtimeType != runtimeType) {
+    if (other is! InAppBrowserUrlSource || other.runtimeType != runtimeType) {
       return false;
     }
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(handlerName, other.handlerName) && _deepEquals(argumentsJson, other.argumentsJson) && _deepEquals(isMainFrame, other.isMainFrame) && _deepEquals(origin, other.origin) && _deepEquals(requestUrl, other.requestUrl);
+    return _deepEquals(request, other.request);
   }
 
   @override
@@ -439,100 +748,7 @@ class JavaScriptHandlerRequest {
 
   @override
   String toString() {
-    return 'JavaScriptHandlerRequest(handlerName: $handlerName, argumentsJson: $argumentsJson, isMainFrame: $isMainFrame, origin: $origin, requestUrl: $requestUrl)';
-  }
-}
-
-sealed class JavaScriptHandlerReply {
-}
-
-class JavaScriptHandlerResult extends JavaScriptHandlerReply {
-  JavaScriptHandlerResult({
-    required this.json,
-  });
-
-  String json;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      json,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static JavaScriptHandlerResult decode(Object result) {
-    result as List<Object?>;
-    return JavaScriptHandlerResult(
-      json: result[0]! as String,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! JavaScriptHandlerResult || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(json, other.json);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'JavaScriptHandlerResult(json: $json)';
-  }
-}
-
-class JavaScriptHandlerFailure extends JavaScriptHandlerReply {
-  JavaScriptHandlerFailure({
-    required this.message,
-  });
-
-  String message;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      message,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static JavaScriptHandlerFailure decode(Object result) {
-    result as List<Object?>;
-    return JavaScriptHandlerFailure(
-      message: result[0]! as String,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! JavaScriptHandlerFailure || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(message, other.message);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'JavaScriptHandlerFailure(message: $message)';
+    return 'InAppBrowserUrlSource(request: $request)';
   }
 }
 
@@ -671,6 +887,164 @@ class JavaScriptFileAttributes {
   }
 }
 
+class JavaScriptHandlerFailure extends JavaScriptHandlerReply {
+  JavaScriptHandlerFailure({
+    required this.message,
+  });
+
+  String message;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      message,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static JavaScriptHandlerFailure decode(Object result) {
+    result as List<Object?>;
+    return JavaScriptHandlerFailure(
+      message: result[0]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! JavaScriptHandlerFailure || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(message, other.message);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'JavaScriptHandlerFailure(message: $message)';
+  }
+}
+
+sealed class JavaScriptHandlerReply {
+}
+
+class JavaScriptHandlerRequest {
+  JavaScriptHandlerRequest({
+    required this.handlerName,
+    required this.argumentsJson,
+    required this.isMainFrame,
+    this.origin,
+    this.requestUrl,
+  });
+
+  String handlerName;
+
+  String argumentsJson;
+
+  bool isMainFrame;
+
+  String? origin;
+
+  String? requestUrl;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      handlerName,
+      argumentsJson,
+      isMainFrame,
+      origin,
+      requestUrl,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static JavaScriptHandlerRequest decode(Object result) {
+    result as List<Object?>;
+    return JavaScriptHandlerRequest(
+      handlerName: result[0]! as String,
+      argumentsJson: result[1]! as String,
+      isMainFrame: result[2]! as bool,
+      origin: result[3] as String?,
+      requestUrl: result[4] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! JavaScriptHandlerRequest || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(handlerName, other.handlerName) && _deepEquals(argumentsJson, other.argumentsJson) && _deepEquals(isMainFrame, other.isMainFrame) && _deepEquals(origin, other.origin) && _deepEquals(requestUrl, other.requestUrl);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'JavaScriptHandlerRequest(handlerName: $handlerName, argumentsJson: $argumentsJson, isMainFrame: $isMainFrame, origin: $origin, requestUrl: $requestUrl)';
+  }
+}
+
+class JavaScriptHandlerResult extends JavaScriptHandlerReply {
+  JavaScriptHandlerResult({
+    required this.json,
+  });
+
+  String json;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      json,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static JavaScriptHandlerResult decode(Object result) {
+    result as List<Object?>;
+    return JavaScriptHandlerResult(
+      json: result[0]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! JavaScriptHandlerResult || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(json, other.json);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'JavaScriptHandlerResult(json: $json)';
+  }
+}
+
 class JavaScriptUserScript {
   JavaScriptUserScript({
     required this.source,
@@ -741,74 +1115,49 @@ class JavaScriptUserScript {
   }
 }
 
-class CSSLinkAttributes {
-  CSSLinkAttributes({
-    this.id,
-    this.media,
-    this.crossOrigin,
-    this.integrity,
-    this.referrerPolicy,
-    this.disabled,
-    this.alternate,
-    this.title,
+class ProxyOverrideRelayHop {
+  ProxyOverrideRelayHop({
+    this.http3RelayEndpoint,
+    this.http2RelayEndpoint,
+    this.additionalHTTPHeaders,
   });
 
-  String? id;
+  String? http3RelayEndpoint;
 
-  String? media;
+  String? http2RelayEndpoint;
 
-  String? crossOrigin;
-
-  String? integrity;
-
-  String? referrerPolicy;
-
-  bool? disabled;
-
-  bool? alternate;
-
-  String? title;
+  Map<String, String>? additionalHTTPHeaders;
 
   List<Object?> _toList() {
     return <Object?>[
-      id,
-      media,
-      crossOrigin,
-      integrity,
-      referrerPolicy,
-      disabled,
-      alternate,
-      title,
+      http3RelayEndpoint,
+      http2RelayEndpoint,
+      additionalHTTPHeaders,
     ];
   }
 
   Object encode() {
     return _toList();  }
 
-  static CSSLinkAttributes decode(Object result) {
+  static ProxyOverrideRelayHop decode(Object result) {
     result as List<Object?>;
-    return CSSLinkAttributes(
-      id: result[0] as String?,
-      media: result[1] as String?,
-      crossOrigin: result[2] as String?,
-      integrity: result[3] as String?,
-      referrerPolicy: result[4] as String?,
-      disabled: result[5] as bool?,
-      alternate: result[6] as bool?,
-      title: result[7] as String?,
+    return ProxyOverrideRelayHop(
+      http3RelayEndpoint: result[0] as String?,
+      http2RelayEndpoint: result[1] as String?,
+      additionalHTTPHeaders: (result[2] as Map<Object?, Object?>?)?.cast<String, String>(),
     );
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
-    if (other is! CSSLinkAttributes || other.runtimeType != runtimeType) {
+    if (other is! ProxyOverrideRelayHop || other.runtimeType != runtimeType) {
       return false;
     }
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) && _deepEquals(media, other.media) && _deepEquals(crossOrigin, other.crossOrigin) && _deepEquals(integrity, other.integrity) && _deepEquals(referrerPolicy, other.referrerPolicy) && _deepEquals(disabled, other.disabled) && _deepEquals(alternate, other.alternate) && _deepEquals(title, other.title);
+    return _deepEquals(http3RelayEndpoint, other.http3RelayEndpoint) && _deepEquals(http2RelayEndpoint, other.http2RelayEndpoint) && _deepEquals(additionalHTTPHeaders, other.additionalHTTPHeaders);
   }
 
   @override
@@ -817,1816 +1166,78 @@ class CSSLinkAttributes {
 
   @override
   String toString() {
-    return 'CSSLinkAttributes(id: $id, media: $media, crossOrigin: $crossOrigin, integrity: $integrity, referrerPolicy: $referrerPolicy, disabled: $disabled, alternate: $alternate, title: $title)';
+    return 'ProxyOverrideRelayHop(http3RelayEndpoint: $http3RelayEndpoint, http2RelayEndpoint: $http2RelayEndpoint, additionalHTTPHeaders: $additionalHTTPHeaders)';
   }
 }
 
-class WebViewNavigationRequest {
-  WebViewNavigationRequest({
-    this.url,
-    this.method,
-    this.headers,
-    this.body,
-    this.allowsCellularAccess,
-    this.allowsConstrainedNetworkAccess,
-    this.allowsExpensiveNetworkAccess,
-    this.cachePolicy,
-    this.httpShouldHandleCookies,
-    this.httpShouldUsePipelining,
-    this.networkServiceType,
-    this.timeoutInterval,
-    this.mainDocumentUrl,
-    this.assumesHttp3Capable,
-    this.attribution,
-  });
-
-  String? url;
-
-  String? method;
-
-  Map<String, String>? headers;
-
-  Uint8List? body;
-
-  bool? allowsCellularAccess;
-
-  bool? allowsConstrainedNetworkAccess;
-
-  bool? allowsExpensiveNetworkAccess;
-
-  int? cachePolicy;
-
-  bool? httpShouldHandleCookies;
-
-  bool? httpShouldUsePipelining;
-
-  int? networkServiceType;
-
-  double? timeoutInterval;
-
-  String? mainDocumentUrl;
-
-  bool? assumesHttp3Capable;
-
-  int? attribution;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      url,
-      method,
-      headers,
-      body,
-      allowsCellularAccess,
-      allowsConstrainedNetworkAccess,
-      allowsExpensiveNetworkAccess,
-      cachePolicy,
-      httpShouldHandleCookies,
-      httpShouldUsePipelining,
-      networkServiceType,
-      timeoutInterval,
-      mainDocumentUrl,
-      assumesHttp3Capable,
-      attribution,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewNavigationRequest decode(Object result) {
-    result as List<Object?>;
-    return WebViewNavigationRequest(
-      url: result[0] as String?,
-      method: result[1] as String?,
-      headers: (result[2] as Map<Object?, Object?>?)?.cast<String, String>(),
-      body: result[3] as Uint8List?,
-      allowsCellularAccess: result[4] as bool?,
-      allowsConstrainedNetworkAccess: result[5] as bool?,
-      allowsExpensiveNetworkAccess: result[6] as bool?,
-      cachePolicy: result[7] as int?,
-      httpShouldHandleCookies: result[8] as bool?,
-      httpShouldUsePipelining: result[9] as bool?,
-      networkServiceType: result[10] as int?,
-      timeoutInterval: result[11] as double?,
-      mainDocumentUrl: result[12] as String?,
-      assumesHttp3Capable: result[13] as bool?,
-      attribution: result[14] as int?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewNavigationRequest || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(url, other.url) && _deepEquals(method, other.method) && _deepEquals(headers, other.headers) && _deepEquals(body, other.body) && _deepEquals(allowsCellularAccess, other.allowsCellularAccess) && _deepEquals(allowsConstrainedNetworkAccess, other.allowsConstrainedNetworkAccess) && _deepEquals(allowsExpensiveNetworkAccess, other.allowsExpensiveNetworkAccess) && _deepEquals(cachePolicy, other.cachePolicy) && _deepEquals(httpShouldHandleCookies, other.httpShouldHandleCookies) && _deepEquals(httpShouldUsePipelining, other.httpShouldUsePipelining) && _deepEquals(networkServiceType, other.networkServiceType) && _deepEquals(timeoutInterval, other.timeoutInterval) && _deepEquals(mainDocumentUrl, other.mainDocumentUrl) && _deepEquals(assumesHttp3Capable, other.assumesHttp3Capable) && _deepEquals(attribution, other.attribution);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewNavigationRequest(url: $url, method: $method, headers: $headers, body: $body, allowsCellularAccess: $allowsCellularAccess, allowsConstrainedNetworkAccess: $allowsConstrainedNetworkAccess, allowsExpensiveNetworkAccess: $allowsExpensiveNetworkAccess, cachePolicy: $cachePolicy, httpShouldHandleCookies: $httpShouldHandleCookies, httpShouldUsePipelining: $httpShouldUsePipelining, networkServiceType: $networkServiceType, timeoutInterval: $timeoutInterval, mainDocumentUrl: $mainDocumentUrl, assumesHttp3Capable: $assumesHttp3Capable, attribution: $attribution)';
-  }
-}
-
-class WebViewSimulatedResponse {
-  WebViewSimulatedResponse({
-    this.url,
-    this.mimeType,
-    this.expectedContentLength,
-    this.textEncodingName,
-  });
-
-  String? url;
-
-  String? mimeType;
-
-  int? expectedContentLength;
-
-  String? textEncodingName;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      url,
-      mimeType,
-      expectedContentLength,
-      textEncodingName,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewSimulatedResponse decode(Object result) {
-    result as List<Object?>;
-    return WebViewSimulatedResponse(
-      url: result[0] as String?,
-      mimeType: result[1] as String?,
-      expectedContentLength: result[2] as int?,
-      textEncodingName: result[3] as String?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewSimulatedResponse || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(url, other.url) && _deepEquals(mimeType, other.mimeType) && _deepEquals(expectedContentLength, other.expectedContentLength) && _deepEquals(textEncodingName, other.textEncodingName);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewSimulatedResponse(url: $url, mimeType: $mimeType, expectedContentLength: $expectedContentLength, textEncodingName: $textEncodingName)';
-  }
-}
-
-class WebViewHistoryItemData {
-  WebViewHistoryItemData({
+class ProxyOverrideRule {
+  ProxyOverrideRule({
     required this.url,
-    required this.originalUrl,
-    this.title,
-    required this.index,
-    required this.offset,
-  });
-
-  String url;
-
-  String originalUrl;
-
-  String? title;
-
-  int index;
-
-  int offset;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      url,
-      originalUrl,
-      title,
-      index,
-      offset,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewHistoryItemData decode(Object result) {
-    result as List<Object?>;
-    return WebViewHistoryItemData(
-      url: result[0]! as String,
-      originalUrl: result[1]! as String,
-      title: result[2] as String?,
-      index: result[3]! as int,
-      offset: result[4]! as int,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewHistoryItemData || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(url, other.url) && _deepEquals(originalUrl, other.originalUrl) && _deepEquals(title, other.title) && _deepEquals(index, other.index) && _deepEquals(offset, other.offset);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewHistoryItemData(url: $url, originalUrl: $originalUrl, title: $title, index: $index, offset: $offset)';
-  }
-}
-
-class WebViewHistorySnapshot {
-  WebViewHistorySnapshot({
-    required this.currentIndex,
-    required this.items,
-  });
-
-  int currentIndex;
-
-  List<WebViewHistoryItemData> items;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      currentIndex,
-      items,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewHistorySnapshot decode(Object result) {
-    result as List<Object?>;
-    return WebViewHistorySnapshot(
-      currentIndex: result[0]! as int,
-      items: (result[1]! as List<Object?>).cast<WebViewHistoryItemData>(),
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewHistorySnapshot || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(currentIndex, other.currentIndex) && _deepEquals(items, other.items);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewHistorySnapshot(currentIndex: $currentIndex, items: $items)';
-  }
-}
-
-class WebViewSecurityOrigin {
-  WebViewSecurityOrigin({
-    required this.host,
-    required this.port,
-    required this.scheme,
-  });
-
-  String host;
-
-  int port;
-
-  String scheme;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      host,
-      port,
-      scheme,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewSecurityOrigin decode(Object result) {
-    result as List<Object?>;
-    return WebViewSecurityOrigin(
-      host: result[0]! as String,
-      port: result[1]! as int,
-      scheme: result[2]! as String,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewSecurityOrigin || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(host, other.host) && _deepEquals(port, other.port) && _deepEquals(scheme, other.scheme);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewSecurityOrigin(host: $host, port: $port, scheme: $scheme)';
-  }
-}
-
-class WebViewNavigationFrame {
-  WebViewNavigationFrame({
-    required this.isMainFrame,
-    this.request,
-    required this.securityOrigin,
-  });
-
-  bool isMainFrame;
-
-  WebViewNavigationRequest? request;
-
-  WebViewSecurityOrigin securityOrigin;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      isMainFrame,
-      request,
-      securityOrigin,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewNavigationFrame decode(Object result) {
-    result as List<Object?>;
-    return WebViewNavigationFrame(
-      isMainFrame: result[0]! as bool,
-      request: result[1] as WebViewNavigationRequest?,
-      securityOrigin: result[2]! as WebViewSecurityOrigin,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewNavigationFrame || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(isMainFrame, other.isMainFrame) && _deepEquals(request, other.request) && _deepEquals(securityOrigin, other.securityOrigin);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewNavigationFrame(isMainFrame: $isMainFrame, request: $request, securityOrigin: $securityOrigin)';
-  }
-}
-
-class WebViewNavigationAction {
-  WebViewNavigationAction({
-    required this.request,
-    required this.isForMainFrame,
-    required this.navigationType,
-    required this.sourceFrame,
-    this.targetFrame,
-    required this.shouldPerformDownload,
-  });
-
-  WebViewNavigationRequest request;
-
-  bool isForMainFrame;
-
-  int navigationType;
-
-  WebViewNavigationFrame sourceFrame;
-
-  WebViewNavigationFrame? targetFrame;
-
-  bool shouldPerformDownload;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      request,
-      isForMainFrame,
-      navigationType,
-      sourceFrame,
-      targetFrame,
-      shouldPerformDownload,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewNavigationAction decode(Object result) {
-    result as List<Object?>;
-    return WebViewNavigationAction(
-      request: result[0]! as WebViewNavigationRequest,
-      isForMainFrame: result[1]! as bool,
-      navigationType: result[2]! as int,
-      sourceFrame: result[3]! as WebViewNavigationFrame,
-      targetFrame: result[4] as WebViewNavigationFrame?,
-      shouldPerformDownload: result[5]! as bool,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewNavigationAction || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(request, other.request) && _deepEquals(isForMainFrame, other.isForMainFrame) && _deepEquals(navigationType, other.navigationType) && _deepEquals(sourceFrame, other.sourceFrame) && _deepEquals(targetFrame, other.targetFrame) && _deepEquals(shouldPerformDownload, other.shouldPerformDownload);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewNavigationAction(request: $request, isForMainFrame: $isForMainFrame, navigationType: $navigationType, sourceFrame: $sourceFrame, targetFrame: $targetFrame, shouldPerformDownload: $shouldPerformDownload)';
-  }
-}
-
-class WebViewNavigationResponse {
-  WebViewNavigationResponse({
-    this.url,
-    this.mimeType,
-    this.suggestedFilename,
-    this.textEncodingName,
-    required this.expectedContentLength,
-    this.headers,
-    this.statusCode,
-    required this.isForMainFrame,
-    required this.canShowMimeType,
-  });
-
-  String? url;
-
-  String? mimeType;
-
-  String? suggestedFilename;
-
-  String? textEncodingName;
-
-  int expectedContentLength;
-
-  Map<String, String>? headers;
-
-  int? statusCode;
-
-  bool isForMainFrame;
-
-  bool canShowMimeType;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      url,
-      mimeType,
-      suggestedFilename,
-      textEncodingName,
-      expectedContentLength,
-      headers,
-      statusCode,
-      isForMainFrame,
-      canShowMimeType,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewNavigationResponse decode(Object result) {
-    result as List<Object?>;
-    return WebViewNavigationResponse(
-      url: result[0] as String?,
-      mimeType: result[1] as String?,
-      suggestedFilename: result[2] as String?,
-      textEncodingName: result[3] as String?,
-      expectedContentLength: result[4]! as int,
-      headers: (result[5] as Map<Object?, Object?>?)?.cast<String, String>(),
-      statusCode: result[6] as int?,
-      isForMainFrame: result[7]! as bool,
-      canShowMimeType: result[8]! as bool,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewNavigationResponse || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(url, other.url) && _deepEquals(mimeType, other.mimeType) && _deepEquals(suggestedFilename, other.suggestedFilename) && _deepEquals(textEncodingName, other.textEncodingName) && _deepEquals(expectedContentLength, other.expectedContentLength) && _deepEquals(headers, other.headers) && _deepEquals(statusCode, other.statusCode) && _deepEquals(isForMainFrame, other.isForMainFrame) && _deepEquals(canShowMimeType, other.canShowMimeType);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewNavigationResponse(url: $url, mimeType: $mimeType, suggestedFilename: $suggestedFilename, textEncodingName: $textEncodingName, expectedContentLength: $expectedContentLength, headers: $headers, statusCode: $statusCode, isForMainFrame: $isForMainFrame, canShowMimeType: $canShowMimeType)';
-  }
-}
-
-class WebViewResourceRequest {
-  WebViewResourceRequest({
-    required this.url,
-    this.headers,
-    required this.isRedirect,
-    required this.hasGesture,
-    this.isForMainFrame,
-    required this.method,
-  });
-
-  String url;
-
-  Map<String, String>? headers;
-
-  bool isRedirect;
-
-  bool hasGesture;
-
-  bool? isForMainFrame;
-
-  String method;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      url,
-      headers,
-      isRedirect,
-      hasGesture,
-      isForMainFrame,
-      method,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewResourceRequest decode(Object result) {
-    result as List<Object?>;
-    return WebViewResourceRequest(
-      url: result[0]! as String,
-      headers: (result[1] as Map<Object?, Object?>?)?.cast<String, String>(),
-      isRedirect: result[2]! as bool,
-      hasGesture: result[3]! as bool,
-      isForMainFrame: result[4] as bool?,
-      method: result[5]! as String,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewResourceRequest || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(url, other.url) && _deepEquals(headers, other.headers) && _deepEquals(isRedirect, other.isRedirect) && _deepEquals(hasGesture, other.hasGesture) && _deepEquals(isForMainFrame, other.isForMainFrame) && _deepEquals(method, other.method);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewResourceRequest(url: $url, headers: $headers, isRedirect: $isRedirect, hasGesture: $hasGesture, isForMainFrame: $isForMainFrame, method: $method)';
-  }
-}
-
-class WebViewResourceError {
-  WebViewResourceError({
-    required this.code,
-    required this.errorDescription,
-  });
-
-  int code;
-
-  String errorDescription;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      code,
-      errorDescription,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewResourceError decode(Object result) {
-    result as List<Object?>;
-    return WebViewResourceError(
-      code: result[0]! as int,
-      errorDescription: result[1]! as String,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewResourceError || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(code, other.code) && _deepEquals(errorDescription, other.errorDescription);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewResourceError(code: $code, errorDescription: $errorDescription)';
-  }
-}
-
-class WebViewResourceResponse {
-  WebViewResourceResponse({
-    required this.contentType,
-    required this.contentEncoding,
-    this.data,
-    this.headers,
-    this.statusCode,
-    this.reasonPhrase,
-  });
-
-  String contentType;
-
-  String contentEncoding;
-
-  Uint8List? data;
-
-  Map<String, String>? headers;
-
-  int? statusCode;
-
-  String? reasonPhrase;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      contentType,
-      contentEncoding,
-      data,
-      headers,
-      statusCode,
-      reasonPhrase,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewResourceResponse decode(Object result) {
-    result as List<Object?>;
-    return WebViewResourceResponse(
-      contentType: result[0]! as String,
-      contentEncoding: result[1]! as String,
-      data: result[2] as Uint8List?,
-      headers: (result[3] as Map<Object?, Object?>?)?.cast<String, String>(),
-      statusCode: result[4] as int?,
-      reasonPhrase: result[5] as String?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewResourceResponse || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(contentType, other.contentType) && _deepEquals(contentEncoding, other.contentEncoding) && _deepEquals(data, other.data) && _deepEquals(headers, other.headers) && _deepEquals(statusCode, other.statusCode) && _deepEquals(reasonPhrase, other.reasonPhrase);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewResourceResponse(contentType: $contentType, contentEncoding: $contentEncoding, data: $data, headers: $headers, statusCode: $statusCode, reasonPhrase: $reasonPhrase)';
-  }
-}
-
-class WebViewWindowFeatures {
-  WebViewWindowFeatures({
-    this.allowsResizing,
-    this.height,
-    this.menuBarVisibility,
-    this.statusBarVisibility,
-    this.toolbarsVisibility,
-    this.width,
-    this.x,
-    this.y,
-  });
-
-  bool? allowsResizing;
-
-  double? height;
-
-  bool? menuBarVisibility;
-
-  bool? statusBarVisibility;
-
-  bool? toolbarsVisibility;
-
-  double? width;
-
-  double? x;
-
-  double? y;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      allowsResizing,
-      height,
-      menuBarVisibility,
-      statusBarVisibility,
-      toolbarsVisibility,
-      width,
-      x,
-      y,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewWindowFeatures decode(Object result) {
-    result as List<Object?>;
-    return WebViewWindowFeatures(
-      allowsResizing: result[0] as bool?,
-      height: result[1] as double?,
-      menuBarVisibility: result[2] as bool?,
-      statusBarVisibility: result[3] as bool?,
-      toolbarsVisibility: result[4] as bool?,
-      width: result[5] as double?,
-      x: result[6] as double?,
-      y: result[7] as double?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewWindowFeatures || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(allowsResizing, other.allowsResizing) && _deepEquals(height, other.height) && _deepEquals(menuBarVisibility, other.menuBarVisibility) && _deepEquals(statusBarVisibility, other.statusBarVisibility) && _deepEquals(toolbarsVisibility, other.toolbarsVisibility) && _deepEquals(width, other.width) && _deepEquals(x, other.x) && _deepEquals(y, other.y);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewWindowFeatures(allowsResizing: $allowsResizing, height: $height, menuBarVisibility: $menuBarVisibility, statusBarVisibility: $statusBarVisibility, toolbarsVisibility: $toolbarsVisibility, width: $width, x: $x, y: $y)';
-  }
-}
-
-class WebViewNewWindowRequest {
-  WebViewNewWindowRequest({
-    required this.action,
-    required this.windowId,
-    required this.features,
-    this.isDialog,
-  });
-
-  WebViewNavigationAction action;
-
-  int windowId;
-
-  WebViewWindowFeatures features;
-
-  bool? isDialog;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      action,
-      windowId,
-      features,
-      isDialog,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewNewWindowRequest decode(Object result) {
-    result as List<Object?>;
-    return WebViewNewWindowRequest(
-      action: result[0]! as WebViewNavigationAction,
-      windowId: result[1]! as int,
-      features: result[2]! as WebViewWindowFeatures,
-      isDialog: result[3] as bool?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewNewWindowRequest || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(action, other.action) && _deepEquals(windowId, other.windowId) && _deepEquals(features, other.features) && _deepEquals(isDialog, other.isDialog);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewNewWindowRequest(action: $action, windowId: $windowId, features: $features, isDialog: $isDialog)';
-  }
-}
-
-class WebViewCustomSchemeResponse {
-  WebViewCustomSchemeResponse({
-    required this.data,
-    required this.contentType,
-    required this.contentEncoding,
-  });
-
-  Uint8List data;
-
-  String contentType;
-
-  String contentEncoding;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      data,
-      contentType,
-      contentEncoding,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewCustomSchemeResponse decode(Object result) {
-    result as List<Object?>;
-    return WebViewCustomSchemeResponse(
-      data: result[0]! as Uint8List,
-      contentType: result[1]! as String,
-      contentEncoding: result[2]! as String,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewCustomSchemeResponse || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(data, other.data) && _deepEquals(contentType, other.contentType) && _deepEquals(contentEncoding, other.contentEncoding);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewCustomSchemeResponse(data: $data, contentType: $contentType, contentEncoding: $contentEncoding)';
-  }
-}
-
-class WebViewDownloadRequest {
-  WebViewDownloadRequest({
-    required this.url,
-    required this.contentLength,
-    this.userAgent,
-    this.contentDisposition,
-    this.mimeType,
-    this.suggestedFilename,
-    this.textEncodingName,
-  });
-
-  String url;
-
-  int contentLength;
-
-  String? userAgent;
-
-  String? contentDisposition;
-
-  String? mimeType;
-
-  String? suggestedFilename;
-
-  String? textEncodingName;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      url,
-      contentLength,
-      userAgent,
-      contentDisposition,
-      mimeType,
-      suggestedFilename,
-      textEncodingName,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewDownloadRequest decode(Object result) {
-    result as List<Object?>;
-    return WebViewDownloadRequest(
-      url: result[0]! as String,
-      contentLength: result[1]! as int,
-      userAgent: result[2] as String?,
-      contentDisposition: result[3] as String?,
-      mimeType: result[4] as String?,
-      suggestedFilename: result[5] as String?,
-      textEncodingName: result[6] as String?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewDownloadRequest || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(url, other.url) && _deepEquals(contentLength, other.contentLength) && _deepEquals(userAgent, other.userAgent) && _deepEquals(contentDisposition, other.contentDisposition) && _deepEquals(mimeType, other.mimeType) && _deepEquals(suggestedFilename, other.suggestedFilename) && _deepEquals(textEncodingName, other.textEncodingName);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewDownloadRequest(url: $url, contentLength: $contentLength, userAgent: $userAgent, contentDisposition: $contentDisposition, mimeType: $mimeType, suggestedFilename: $suggestedFilename, textEncodingName: $textEncodingName)';
-  }
-}
-
-class WebViewJavaScriptDialogRequest {
-  WebViewJavaScriptDialogRequest({
-    this.url,
-    required this.message,
-    required this.isMainFrame,
-    this.defaultValue,
-  });
-
-  String? url;
-
-  String message;
-
-  bool isMainFrame;
-
-  String? defaultValue;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      url,
-      message,
-      isMainFrame,
-      defaultValue,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewJavaScriptDialogRequest decode(Object result) {
-    result as List<Object?>;
-    return WebViewJavaScriptDialogRequest(
-      url: result[0] as String?,
-      message: result[1]! as String,
-      isMainFrame: result[2]! as bool,
-      defaultValue: result[3] as String?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewJavaScriptDialogRequest || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(url, other.url) && _deepEquals(message, other.message) && _deepEquals(isMainFrame, other.isMainFrame) && _deepEquals(defaultValue, other.defaultValue);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewJavaScriptDialogRequest(url: $url, message: $message, isMainFrame: $isMainFrame, defaultValue: $defaultValue)';
-  }
-}
-
-class WebViewJavaScriptDialogResponse {
-  WebViewJavaScriptDialogResponse({
-    required this.message,
-    required this.confirmButtonTitle,
-    required this.handledByClient,
-    this.cancelButtonTitle,
-    this.defaultValue,
-    this.value,
-    this.action,
-  });
-
-  String message;
-
-  String confirmButtonTitle;
-
-  bool handledByClient;
-
-  String? cancelButtonTitle;
-
-  String? defaultValue;
-
-  String? value;
-
-  int? action;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      message,
-      confirmButtonTitle,
-      handledByClient,
-      cancelButtonTitle,
-      defaultValue,
-      value,
-      action,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewJavaScriptDialogResponse decode(Object result) {
-    result as List<Object?>;
-    return WebViewJavaScriptDialogResponse(
-      message: result[0]! as String,
-      confirmButtonTitle: result[1]! as String,
-      handledByClient: result[2]! as bool,
-      cancelButtonTitle: result[3] as String?,
-      defaultValue: result[4] as String?,
-      value: result[5] as String?,
-      action: result[6] as int?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewJavaScriptDialogResponse || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(message, other.message) && _deepEquals(confirmButtonTitle, other.confirmButtonTitle) && _deepEquals(handledByClient, other.handledByClient) && _deepEquals(cancelButtonTitle, other.cancelButtonTitle) && _deepEquals(defaultValue, other.defaultValue) && _deepEquals(value, other.value) && _deepEquals(action, other.action);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewJavaScriptDialogResponse(message: $message, confirmButtonTitle: $confirmButtonTitle, handledByClient: $handledByClient, cancelButtonTitle: $cancelButtonTitle, defaultValue: $defaultValue, value: $value, action: $action)';
-  }
-}
-
-class WebViewPermissionRequest {
-  WebViewPermissionRequest({
-    required this.origin,
-    required this.resources,
-    required this.frame,
-  });
-
-  String origin;
-
-  List<WebViewPermissionResource> resources;
-
-  WebViewNavigationFrame frame;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      origin,
-      resources,
-      frame,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewPermissionRequest decode(Object result) {
-    result as List<Object?>;
-    return WebViewPermissionRequest(
-      origin: result[0]! as String,
-      resources: (result[1]! as List<Object?>).cast<WebViewPermissionResource>(),
-      frame: result[2]! as WebViewNavigationFrame,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewPermissionRequest || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(origin, other.origin) && _deepEquals(resources, other.resources) && _deepEquals(frame, other.frame);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewPermissionRequest(origin: $origin, resources: $resources, frame: $frame)';
-  }
-}
-
-class WebViewProtectionSpace {
-  WebViewProtectionSpace({
-    required this.host,
-    required this.port,
-    required this.authenticationMethod,
-    required this.receivesCredentialSecurely,
-    this.protocolName,
-    this.realm,
-    this.proxyType,
-    this.distinguishedNames,
-    this.certificate,
-    this.sslErrorCode,
-    this.sslErrorMessage,
-  });
-
-  String host;
-
-  int port;
-
-  String authenticationMethod;
-
-  bool receivesCredentialSecurely;
-
-  String? protocolName;
-
-  String? realm;
-
-  String? proxyType;
-
-  List<Uint8List>? distinguishedNames;
-
-  Uint8List? certificate;
-
-  int? sslErrorCode;
-
-  String? sslErrorMessage;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      host,
-      port,
-      authenticationMethod,
-      receivesCredentialSecurely,
-      protocolName,
-      realm,
-      proxyType,
-      distinguishedNames,
-      certificate,
-      sslErrorCode,
-      sslErrorMessage,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewProtectionSpace decode(Object result) {
-    result as List<Object?>;
-    return WebViewProtectionSpace(
-      host: result[0]! as String,
-      port: result[1]! as int,
-      authenticationMethod: result[2]! as String,
-      receivesCredentialSecurely: result[3]! as bool,
-      protocolName: result[4] as String?,
-      realm: result[5] as String?,
-      proxyType: result[6] as String?,
-      distinguishedNames: (result[7] as List<Object?>?)?.cast<Uint8List>(),
-      certificate: result[8] as Uint8List?,
-      sslErrorCode: result[9] as int?,
-      sslErrorMessage: result[10] as String?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewProtectionSpace || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(host, other.host) && _deepEquals(port, other.port) && _deepEquals(authenticationMethod, other.authenticationMethod) && _deepEquals(receivesCredentialSecurely, other.receivesCredentialSecurely) && _deepEquals(protocolName, other.protocolName) && _deepEquals(realm, other.realm) && _deepEquals(proxyType, other.proxyType) && _deepEquals(distinguishedNames, other.distinguishedNames) && _deepEquals(certificate, other.certificate) && _deepEquals(sslErrorCode, other.sslErrorCode) && _deepEquals(sslErrorMessage, other.sslErrorMessage);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewProtectionSpace(host: $host, port: $port, authenticationMethod: $authenticationMethod, receivesCredentialSecurely: $receivesCredentialSecurely, protocolName: $protocolName, realm: $realm, proxyType: $proxyType, distinguishedNames: $distinguishedNames, certificate: $certificate, sslErrorCode: $sslErrorCode, sslErrorMessage: $sslErrorMessage)';
-  }
-}
-
-class WebViewAuthFailureResponse {
-  WebViewAuthFailureResponse({
-    required this.expectedContentLength,
-    this.mimeType,
-    this.suggestedFilename,
-    this.textEncodingName,
-    this.url,
-    this.headers,
-    this.statusCode,
-  });
-
-  int expectedContentLength;
-
-  String? mimeType;
-
-  String? suggestedFilename;
-
-  String? textEncodingName;
-
-  String? url;
-
-  Map<String, String>? headers;
-
-  int? statusCode;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      expectedContentLength,
-      mimeType,
-      suggestedFilename,
-      textEncodingName,
-      url,
-      headers,
-      statusCode,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewAuthFailureResponse decode(Object result) {
-    result as List<Object?>;
-    return WebViewAuthFailureResponse(
-      expectedContentLength: result[0]! as int,
-      mimeType: result[1] as String?,
-      suggestedFilename: result[2] as String?,
-      textEncodingName: result[3] as String?,
-      url: result[4] as String?,
-      headers: (result[5] as Map<Object?, Object?>?)?.cast<String, String>(),
-      statusCode: result[6] as int?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewAuthFailureResponse || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(expectedContentLength, other.expectedContentLength) && _deepEquals(mimeType, other.mimeType) && _deepEquals(suggestedFilename, other.suggestedFilename) && _deepEquals(textEncodingName, other.textEncodingName) && _deepEquals(url, other.url) && _deepEquals(headers, other.headers) && _deepEquals(statusCode, other.statusCode);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewAuthFailureResponse(expectedContentLength: $expectedContentLength, mimeType: $mimeType, suggestedFilename: $suggestedFilename, textEncodingName: $textEncodingName, url: $url, headers: $headers, statusCode: $statusCode)';
-  }
-}
-
-class WebViewAuthCredential {
-  WebViewAuthCredential({
-    required this.certificates,
-    required this.persistence,
+    this.allowFailover,
+    this.excludedDomains,
+    this.matchDomains,
     this.username,
     this.password,
+    this.relayHop1,
+    this.relayHop2,
   });
 
-  List<Uint8List> certificates;
+  String url;
 
-  int persistence;
+  bool? allowFailover;
+
+  List<String>? excludedDomains;
+
+  List<String>? matchDomains;
 
   String? username;
 
   String? password;
 
-  List<Object?> _toList() {
-    return <Object?>[
-      certificates,
-      persistence,
-      username,
-      password,
-    ];
-  }
+  ProxyOverrideRelayHop? relayHop1;
 
-  Object encode() {
-    return _toList();  }
-
-  static WebViewAuthCredential decode(Object result) {
-    result as List<Object?>;
-    return WebViewAuthCredential(
-      certificates: (result[0]! as List<Object?>).cast<Uint8List>(),
-      persistence: result[1]! as int,
-      username: result[2] as String?,
-      password: result[3] as String?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewAuthCredential || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(certificates, other.certificates) && _deepEquals(persistence, other.persistence) && _deepEquals(username, other.username) && _deepEquals(password, other.password);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewAuthCredential(certificates: $certificates, persistence: $persistence, username: $username, password: $password)';
-  }
-}
-
-class WebViewAuthenticationChallenge {
-  WebViewAuthenticationChallenge({
-    required this.protectionSpace,
-    required this.previousFailureCount,
-    this.failureResponse,
-    this.error,
-    this.proposedCredential,
-  });
-
-  WebViewProtectionSpace protectionSpace;
-
-  int previousFailureCount;
-
-  WebViewAuthFailureResponse? failureResponse;
-
-  String? error;
-
-  WebViewAuthCredential? proposedCredential;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      protectionSpace,
-      previousFailureCount,
-      failureResponse,
-      error,
-      proposedCredential,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewAuthenticationChallenge decode(Object result) {
-    result as List<Object?>;
-    return WebViewAuthenticationChallenge(
-      protectionSpace: result[0]! as WebViewProtectionSpace,
-      previousFailureCount: result[1]! as int,
-      failureResponse: result[2] as WebViewAuthFailureResponse?,
-      error: result[3] as String?,
-      proposedCredential: result[4] as WebViewAuthCredential?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewAuthenticationChallenge || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(protectionSpace, other.protectionSpace) && _deepEquals(previousFailureCount, other.previousFailureCount) && _deepEquals(failureResponse, other.failureResponse) && _deepEquals(error, other.error) && _deepEquals(proposedCredential, other.proposedCredential);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewAuthenticationChallenge(protectionSpace: $protectionSpace, previousFailureCount: $previousFailureCount, failureResponse: $failureResponse, error: $error, proposedCredential: $proposedCredential)';
-  }
-}
-
-class WebViewHttpAuthResponse {
-  WebViewHttpAuthResponse({
-    required this.username,
-    required this.password,
-    required this.permanentPersistence,
-    this.action,
-  });
-
-  String username;
-
-  String password;
-
-  bool permanentPersistence;
-
-  int? action;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      username,
-      password,
-      permanentPersistence,
-      action,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewHttpAuthResponse decode(Object result) {
-    result as List<Object?>;
-    return WebViewHttpAuthResponse(
-      username: result[0]! as String,
-      password: result[1]! as String,
-      permanentPersistence: result[2]! as bool,
-      action: result[3] as int?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewHttpAuthResponse || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(username, other.username) && _deepEquals(password, other.password) && _deepEquals(permanentPersistence, other.permanentPersistence) && _deepEquals(action, other.action);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewHttpAuthResponse(username: $username, password: $password, permanentPersistence: $permanentPersistence, action: $action)';
-  }
-}
-
-class WebViewClientCertResponse {
-  WebViewClientCertResponse({
-    required this.certificatePath,
-    this.certificatePassword,
-    this.keyStoreType,
-    this.action,
-  });
-
-  String certificatePath;
-
-  String? certificatePassword;
-
-  String? keyStoreType;
-
-  int? action;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      certificatePath,
-      certificatePassword,
-      keyStoreType,
-      action,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewClientCertResponse decode(Object result) {
-    result as List<Object?>;
-    return WebViewClientCertResponse(
-      certificatePath: result[0]! as String,
-      certificatePassword: result[1] as String?,
-      keyStoreType: result[2] as String?,
-      action: result[3] as int?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewClientCertResponse || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(certificatePath, other.certificatePath) && _deepEquals(certificatePassword, other.certificatePassword) && _deepEquals(keyStoreType, other.keyStoreType) && _deepEquals(action, other.action);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewClientCertResponse(certificatePath: $certificatePath, certificatePassword: $certificatePassword, keyStoreType: $keyStoreType, action: $action)';
-  }
-}
-
-class WebViewHitTestResult {
-  WebViewHitTestResult({
-    required this.type,
-    this.extra,
-  });
-
-  int type;
-
-  String? extra;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      type,
-      extra,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewHitTestResult decode(Object result) {
-    result as List<Object?>;
-    return WebViewHitTestResult(
-      type: result[0]! as int,
-      extra: result[1] as String?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewHitTestResult || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(type, other.type) && _deepEquals(extra, other.extra);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewHitTestResult(type: $type, extra: $extra)';
-  }
-}
-
-sealed class WebViewContextMenuItemId {
-}
-
-class WebViewContextMenuIntegerId extends WebViewContextMenuItemId {
-  WebViewContextMenuIntegerId({
-    required this.value,
-  });
-
-  int value;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      value,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewContextMenuIntegerId decode(Object result) {
-    result as List<Object?>;
-    return WebViewContextMenuIntegerId(
-      value: result[0]! as int,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewContextMenuIntegerId || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(value, other.value);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewContextMenuIntegerId(value: $value)';
-  }
-}
-
-class WebViewContextMenuStringId extends WebViewContextMenuItemId {
-  WebViewContextMenuStringId({
-    required this.value,
-  });
-
-  String value;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      value,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewContextMenuStringId decode(Object result) {
-    result as List<Object?>;
-    return WebViewContextMenuStringId(
-      value: result[0]! as String,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewContextMenuStringId || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(value, other.value);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewContextMenuStringId(value: $value)';
-  }
-}
-
-class WebViewFocusNode {
-  WebViewFocusNode({
-    this.url,
-    this.title,
-    this.src,
-  });
-
-  String? url;
-
-  String? title;
-
-  String? src;
+  ProxyOverrideRelayHop? relayHop2;
 
   List<Object?> _toList() {
     return <Object?>[
       url,
-      title,
-      src,
+      allowFailover,
+      excludedDomains,
+      matchDomains,
+      username,
+      password,
+      relayHop1,
+      relayHop2,
     ];
   }
 
   Object encode() {
     return _toList();  }
 
-  static WebViewFocusNode decode(Object result) {
+  static ProxyOverrideRule decode(Object result) {
     result as List<Object?>;
-    return WebViewFocusNode(
-      url: result[0] as String?,
-      title: result[1] as String?,
-      src: result[2] as String?,
+    return ProxyOverrideRule(
+      url: result[0]! as String,
+      allowFailover: result[1] as bool?,
+      excludedDomains: (result[2] as List<Object?>?)?.cast<String>(),
+      matchDomains: (result[3] as List<Object?>?)?.cast<String>(),
+      username: result[4] as String?,
+      password: result[5] as String?,
+      relayHop1: result[6] as ProxyOverrideRelayHop?,
+      relayHop2: result[7] as ProxyOverrideRelayHop?,
     );
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
-    if (other is! WebViewFocusNode || other.runtimeType != runtimeType) {
+    if (other is! ProxyOverrideRule || other.runtimeType != runtimeType) {
       return false;
     }
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(url, other.url) && _deepEquals(title, other.title) && _deepEquals(src, other.src);
+    return _deepEquals(url, other.url) && _deepEquals(allowFailover, other.allowFailover) && _deepEquals(excludedDomains, other.excludedDomains) && _deepEquals(matchDomains, other.matchDomains) && _deepEquals(username, other.username) && _deepEquals(password, other.password) && _deepEquals(relayHop1, other.relayHop1) && _deepEquals(relayHop2, other.relayHop2);
   }
 
   @override
@@ -2635,335 +1246,7 @@ class WebViewFocusNode {
 
   @override
   String toString() {
-    return 'WebViewFocusNode(url: $url, title: $title, src: $src)';
-  }
-}
-
-class WebViewImageReference {
-  WebViewImageReference({
-    this.url,
-  });
-
-  String? url;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      url,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static WebViewImageReference decode(Object result) {
-    result as List<Object?>;
-    return WebViewImageReference(
-      url: result[0] as String?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! WebViewImageReference || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(url, other.url);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'WebViewImageReference(url: $url)';
-  }
-}
-
-sealed class InAppBrowserSource {
-}
-
-class InAppBrowserUrlSource extends InAppBrowserSource {
-  InAppBrowserUrlSource({
-    required this.request,
-  });
-
-  WebViewNavigationRequest request;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      request,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static InAppBrowserUrlSource decode(Object result) {
-    result as List<Object?>;
-    return InAppBrowserUrlSource(
-      request: result[0]! as WebViewNavigationRequest,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! InAppBrowserUrlSource || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(request, other.request);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'InAppBrowserUrlSource(request: $request)';
-  }
-}
-
-class InAppBrowserFileSource extends InAppBrowserSource {
-  InAppBrowserFileSource({
-    required this.assetFilePath,
-  });
-
-  String assetFilePath;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      assetFilePath,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static InAppBrowserFileSource decode(Object result) {
-    result as List<Object?>;
-    return InAppBrowserFileSource(
-      assetFilePath: result[0]! as String,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! InAppBrowserFileSource || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(assetFilePath, other.assetFilePath);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'InAppBrowserFileSource(assetFilePath: $assetFilePath)';
-  }
-}
-
-class InAppBrowserDataSource extends InAppBrowserSource {
-  InAppBrowserDataSource({
-    required this.data,
-    required this.mimeType,
-    required this.encoding,
-    required this.baseUrl,
-  });
-
-  String data;
-
-  String mimeType;
-
-  String encoding;
-
-  String baseUrl;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      data,
-      mimeType,
-      encoding,
-      baseUrl,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static InAppBrowserDataSource decode(Object result) {
-    result as List<Object?>;
-    return InAppBrowserDataSource(
-      data: result[0]! as String,
-      mimeType: result[1]! as String,
-      encoding: result[2]! as String,
-      baseUrl: result[3]! as String,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! InAppBrowserDataSource || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(data, other.data) && _deepEquals(mimeType, other.mimeType) && _deepEquals(encoding, other.encoding) && _deepEquals(baseUrl, other.baseUrl);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'InAppBrowserDataSource(data: $data, mimeType: $mimeType, encoding: $encoding, baseUrl: $baseUrl)';
-  }
-}
-
-class InAppBrowserOpenRequest {
-  InAppBrowserOpenRequest({
-    required this.id,
-    this.windowId,
-    required this.source,
-    required this.settings,
-    required this.contextMenu,
-    required this.initialUserScripts,
-    required this.pullToRefreshSettings,
-    required this.menuItems,
-  });
-
-  String id;
-
-  int? windowId;
-
-  InAppBrowserSource source;
-
-  Map<String, Object?> settings;
-
-  Map<String, Object?> contextMenu;
-
-  List<Map<String, Object?>> initialUserScripts;
-
-  Map<String, Object?> pullToRefreshSettings;
-
-  List<Map<String, Object?>> menuItems;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      id,
-      windowId,
-      source,
-      settings,
-      contextMenu,
-      initialUserScripts,
-      pullToRefreshSettings,
-      menuItems,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static InAppBrowserOpenRequest decode(Object result) {
-    result as List<Object?>;
-    return InAppBrowserOpenRequest(
-      id: result[0]! as String,
-      windowId: result[1] as int?,
-      source: result[2]! as InAppBrowserSource,
-      settings: (result[3]! as Map<Object?, Object?>).cast<String, Object?>(),
-      contextMenu: (result[4]! as Map<Object?, Object?>).cast<String, Object?>(),
-      initialUserScripts: (result[5]! as List<Object?>).cast<Map<String, Object?>>(),
-      pullToRefreshSettings: (result[6]! as Map<Object?, Object?>).cast<String, Object?>(),
-      menuItems: (result[7]! as List<Object?>).cast<Map<String, Object?>>(),
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! InAppBrowserOpenRequest || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(id, other.id) && _deepEquals(windowId, other.windowId) && _deepEquals(source, other.source) && _deepEquals(settings, other.settings) && _deepEquals(contextMenu, other.contextMenu) && _deepEquals(initialUserScripts, other.initialUserScripts) && _deepEquals(pullToRefreshSettings, other.pullToRefreshSettings) && _deepEquals(menuItems, other.menuItems);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'InAppBrowserOpenRequest(id: $id, windowId: $windowId, source: $source, settings: $settings, contextMenu: $contextMenu, initialUserScripts: $initialUserScripts, pullToRefreshSettings: $pullToRefreshSettings, menuItems: $menuItems)';
-  }
-}
-
-class HeadlessWebViewSize {
-  HeadlessWebViewSize({
-    required this.width,
-    required this.height,
-  });
-
-  double width;
-
-  double height;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      width,
-      height,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static HeadlessWebViewSize decode(Object result) {
-    result as List<Object?>;
-    return HeadlessWebViewSize(
-      width: result[0]! as double,
-      height: result[1]! as double,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! HeadlessWebViewSize || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(width, other.width) && _deepEquals(height, other.height);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'HeadlessWebViewSize(width: $width, height: $height)';
+    return 'ProxyOverrideRule(url: $url, allowFailover: $allowFailover, excludedDomains: $excludedDomains, matchDomains: $matchDomains, username: $username, password: $password, relayHop1: $relayHop1, relayHop2: $relayHop2)';
   }
 }
 
@@ -3142,49 +1425,39 @@ class WebAuthenticationSessionRequest {
   }
 }
 
-class FindInteractionSession {
-  FindInteractionSession({
-    required this.resultCount,
-    required this.highlightedResultIndex,
-    required this.searchResultDisplayStyle,
+class WebMessageBytes extends WebMessagePayload {
+  WebMessageBytes({
+    required this.value,
   });
 
-  int resultCount;
-
-  int highlightedResultIndex;
-
-  int searchResultDisplayStyle;
+  Uint8List value;
 
   List<Object?> _toList() {
     return <Object?>[
-      resultCount,
-      highlightedResultIndex,
-      searchResultDisplayStyle,
+      value,
     ];
   }
 
   Object encode() {
     return _toList();  }
 
-  static FindInteractionSession decode(Object result) {
+  static WebMessageBytes decode(Object result) {
     result as List<Object?>;
-    return FindInteractionSession(
-      resultCount: result[0]! as int,
-      highlightedResultIndex: result[1]! as int,
-      searchResultDisplayStyle: result[2]! as int,
+    return WebMessageBytes(
+      value: result[0]! as Uint8List,
     );
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
-    if (other is! FindInteractionSession || other.runtimeType != runtimeType) {
+    if (other is! WebMessageBytes || other.runtimeType != runtimeType) {
       return false;
     }
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(resultCount, other.resultCount) && _deepEquals(highlightedResultIndex, other.highlightedResultIndex) && _deepEquals(searchResultDisplayStyle, other.searchResultDisplayStyle);
+    return _deepEquals(value, other.value);
   }
 
   @override
@@ -3193,7 +1466,210 @@ class FindInteractionSession {
 
   @override
   String toString() {
-    return 'FindInteractionSession(resultCount: $resultCount, highlightedResultIndex: $highlightedResultIndex, searchResultDisplayStyle: $searchResultDisplayStyle)';
+    return 'WebMessageBytes(value: $value)';
+  }
+}
+
+class WebMessageData {
+  WebMessageData({
+    required this.payload,
+    required this.ports,
+  });
+
+  WebMessagePayload payload;
+
+  List<WebMessagePortReference> ports;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      payload,
+      ports,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebMessageData decode(Object result) {
+    result as List<Object?>;
+    return WebMessageData(
+      payload: result[0]! as WebMessagePayload,
+      ports: (result[1]! as List<Object?>).cast<WebMessagePortReference>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebMessageData || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(payload, other.payload) && _deepEquals(ports, other.ports);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebMessageData(payload: $payload, ports: $ports)';
+  }
+}
+
+class WebMessageListenerRegistration {
+  WebMessageListenerRegistration({
+    required this.id,
+    required this.jsObjectName,
+    required this.allowedOriginRules,
+  });
+
+  String id;
+
+  String jsObjectName;
+
+  List<String> allowedOriginRules;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      id,
+      jsObjectName,
+      allowedOriginRules,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebMessageListenerRegistration decode(Object result) {
+    result as List<Object?>;
+    return WebMessageListenerRegistration(
+      id: result[0]! as String,
+      jsObjectName: result[1]! as String,
+      allowedOriginRules: (result[2]! as List<Object?>).cast<String>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebMessageListenerRegistration || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) && _deepEquals(jsObjectName, other.jsObjectName) && _deepEquals(allowedOriginRules, other.allowedOriginRules);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebMessageListenerRegistration(id: $id, jsObjectName: $jsObjectName, allowedOriginRules: $allowedOriginRules)';
+  }
+}
+
+sealed class WebMessagePayload {
+}
+
+class WebMessagePortReference {
+  WebMessagePortReference({
+    required this.channelId,
+    required this.index,
+  });
+
+  String channelId;
+
+  int index;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      channelId,
+      index,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebMessagePortReference decode(Object result) {
+    result as List<Object?>;
+    return WebMessagePortReference(
+      channelId: result[0]! as String,
+      index: result[1]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebMessagePortReference || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(channelId, other.channelId) && _deepEquals(index, other.index);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebMessagePortReference(channelId: $channelId, index: $index)';
+  }
+}
+
+class WebMessageText extends WebMessagePayload {
+  WebMessageText({
+    this.value,
+  });
+
+  String? value;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      value,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebMessageText decode(Object result) {
+    result as List<Object?>;
+    return WebMessageText(
+      value: result[0] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebMessageText || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(value, other.value);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebMessageText(value: $value)';
   }
 }
 
@@ -3247,84 +1723,54 @@ class WebStorageDataRecord {
   }
 }
 
-class CookieWriteRequest {
-  CookieWriteRequest({
-    required this.url,
-    required this.name,
-    required this.value,
-    required this.path,
-    this.domain,
-    this.expiresDateMilliseconds,
-    this.maxAge,
-    this.isSecure,
-    this.isHttpOnly,
-    this.sameSite,
+class WebViewAuthCredential {
+  WebViewAuthCredential({
+    required this.certificates,
+    required this.persistence,
+    this.username,
+    this.password,
   });
 
-  String url;
+  List<Uint8List> certificates;
 
-  String name;
+  int persistence;
 
-  String value;
+  String? username;
 
-  String path;
-
-  String? domain;
-
-  int? expiresDateMilliseconds;
-
-  int? maxAge;
-
-  bool? isSecure;
-
-  bool? isHttpOnly;
-
-  String? sameSite;
+  String? password;
 
   List<Object?> _toList() {
     return <Object?>[
-      url,
-      name,
-      value,
-      path,
-      domain,
-      expiresDateMilliseconds,
-      maxAge,
-      isSecure,
-      isHttpOnly,
-      sameSite,
+      certificates,
+      persistence,
+      username,
+      password,
     ];
   }
 
   Object encode() {
     return _toList();  }
 
-  static CookieWriteRequest decode(Object result) {
+  static WebViewAuthCredential decode(Object result) {
     result as List<Object?>;
-    return CookieWriteRequest(
-      url: result[0]! as String,
-      name: result[1]! as String,
-      value: result[2]! as String,
-      path: result[3]! as String,
-      domain: result[4] as String?,
-      expiresDateMilliseconds: result[5] as int?,
-      maxAge: result[6] as int?,
-      isSecure: result[7] as bool?,
-      isHttpOnly: result[8] as bool?,
-      sameSite: result[9] as String?,
+    return WebViewAuthCredential(
+      certificates: (result[0]! as List<Object?>).cast<Uint8List>(),
+      persistence: result[1]! as int,
+      username: result[2] as String?,
+      password: result[3] as String?,
     );
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
-    if (other is! CookieWriteRequest || other.runtimeType != runtimeType) {
+    if (other is! WebViewAuthCredential || other.runtimeType != runtimeType) {
       return false;
     }
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(url, other.url) && _deepEquals(name, other.name) && _deepEquals(value, other.value) && _deepEquals(path, other.path) && _deepEquals(domain, other.domain) && _deepEquals(expiresDateMilliseconds, other.expiresDateMilliseconds) && _deepEquals(maxAge, other.maxAge) && _deepEquals(isSecure, other.isSecure) && _deepEquals(isHttpOnly, other.isHttpOnly) && _deepEquals(sameSite, other.sameSite);
+    return _deepEquals(certificates, other.certificates) && _deepEquals(persistence, other.persistence) && _deepEquals(username, other.username) && _deepEquals(password, other.password);
   }
 
   @override
@@ -3333,7 +1779,300 @@ class CookieWriteRequest {
 
   @override
   String toString() {
-    return 'CookieWriteRequest(url: $url, name: $name, value: $value, path: $path, domain: $domain, expiresDateMilliseconds: $expiresDateMilliseconds, maxAge: $maxAge, isSecure: $isSecure, isHttpOnly: $isHttpOnly, sameSite: $sameSite)';
+    return 'WebViewAuthCredential(certificates: $certificates, persistence: $persistence, username: $username, password: $password)';
+  }
+}
+
+class WebViewAuthenticationChallenge {
+  WebViewAuthenticationChallenge({
+    required this.protectionSpace,
+    required this.previousFailureCount,
+    this.failureResponse,
+    this.error,
+    this.proposedCredential,
+  });
+
+  WebViewProtectionSpace protectionSpace;
+
+  int previousFailureCount;
+
+  WebViewAuthFailureResponse? failureResponse;
+
+  String? error;
+
+  WebViewAuthCredential? proposedCredential;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      protectionSpace,
+      previousFailureCount,
+      failureResponse,
+      error,
+      proposedCredential,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewAuthenticationChallenge decode(Object result) {
+    result as List<Object?>;
+    return WebViewAuthenticationChallenge(
+      protectionSpace: result[0]! as WebViewProtectionSpace,
+      previousFailureCount: result[1]! as int,
+      failureResponse: result[2] as WebViewAuthFailureResponse?,
+      error: result[3] as String?,
+      proposedCredential: result[4] as WebViewAuthCredential?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewAuthenticationChallenge || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(protectionSpace, other.protectionSpace) && _deepEquals(previousFailureCount, other.previousFailureCount) && _deepEquals(failureResponse, other.failureResponse) && _deepEquals(error, other.error) && _deepEquals(proposedCredential, other.proposedCredential);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewAuthenticationChallenge(protectionSpace: $protectionSpace, previousFailureCount: $previousFailureCount, failureResponse: $failureResponse, error: $error, proposedCredential: $proposedCredential)';
+  }
+}
+
+class WebViewAuthFailureResponse {
+  WebViewAuthFailureResponse({
+    required this.expectedContentLength,
+    this.mimeType,
+    this.suggestedFilename,
+    this.textEncodingName,
+    this.url,
+    this.headers,
+    this.statusCode,
+  });
+
+  int expectedContentLength;
+
+  String? mimeType;
+
+  String? suggestedFilename;
+
+  String? textEncodingName;
+
+  String? url;
+
+  Map<String, String>? headers;
+
+  int? statusCode;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      expectedContentLength,
+      mimeType,
+      suggestedFilename,
+      textEncodingName,
+      url,
+      headers,
+      statusCode,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewAuthFailureResponse decode(Object result) {
+    result as List<Object?>;
+    return WebViewAuthFailureResponse(
+      expectedContentLength: result[0]! as int,
+      mimeType: result[1] as String?,
+      suggestedFilename: result[2] as String?,
+      textEncodingName: result[3] as String?,
+      url: result[4] as String?,
+      headers: (result[5] as Map<Object?, Object?>?)?.cast<String, String>(),
+      statusCode: result[6] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewAuthFailureResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(expectedContentLength, other.expectedContentLength) && _deepEquals(mimeType, other.mimeType) && _deepEquals(suggestedFilename, other.suggestedFilename) && _deepEquals(textEncodingName, other.textEncodingName) && _deepEquals(url, other.url) && _deepEquals(headers, other.headers) && _deepEquals(statusCode, other.statusCode);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewAuthFailureResponse(expectedContentLength: $expectedContentLength, mimeType: $mimeType, suggestedFilename: $suggestedFilename, textEncodingName: $textEncodingName, url: $url, headers: $headers, statusCode: $statusCode)';
+  }
+}
+
+class WebViewClientCertResponse {
+  WebViewClientCertResponse({
+    required this.certificatePath,
+    this.certificatePassword,
+    this.keyStoreType,
+    this.action,
+  });
+
+  String certificatePath;
+
+  String? certificatePassword;
+
+  String? keyStoreType;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      certificatePath,
+      certificatePassword,
+      keyStoreType,
+      action,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewClientCertResponse decode(Object result) {
+    result as List<Object?>;
+    return WebViewClientCertResponse(
+      certificatePath: result[0]! as String,
+      certificatePassword: result[1] as String?,
+      keyStoreType: result[2] as String?,
+      action: result[3] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewClientCertResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(certificatePath, other.certificatePath) && _deepEquals(certificatePassword, other.certificatePassword) && _deepEquals(keyStoreType, other.keyStoreType) && _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewClientCertResponse(certificatePath: $certificatePath, certificatePassword: $certificatePassword, keyStoreType: $keyStoreType, action: $action)';
+  }
+}
+
+class WebViewContextMenuIntegerId extends WebViewContextMenuItemId {
+  WebViewContextMenuIntegerId({
+    required this.value,
+  });
+
+  int value;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      value,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewContextMenuIntegerId decode(Object result) {
+    result as List<Object?>;
+    return WebViewContextMenuIntegerId(
+      value: result[0]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewContextMenuIntegerId || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(value, other.value);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewContextMenuIntegerId(value: $value)';
+  }
+}
+
+sealed class WebViewContextMenuItemId {
+}
+
+class WebViewContextMenuStringId extends WebViewContextMenuItemId {
+  WebViewContextMenuStringId({
+    required this.value,
+  });
+
+  String value;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      value,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewContextMenuStringId decode(Object result) {
+    result as List<Object?>;
+    return WebViewContextMenuStringId(
+      value: result[0]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewContextMenuStringId || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(value, other.value);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewContextMenuStringId(value: $value)';
   }
 }
 
@@ -3422,54 +2161,1119 @@ class WebViewCookie {
   }
 }
 
-class HttpAuthProtectionSpaceKey {
-  HttpAuthProtectionSpaceKey({
+class WebViewCustomSchemeResponse {
+  WebViewCustomSchemeResponse({
+    required this.data,
+    required this.contentType,
+    required this.contentEncoding,
+  });
+
+  Uint8List data;
+
+  String contentType;
+
+  String contentEncoding;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      data,
+      contentType,
+      contentEncoding,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewCustomSchemeResponse decode(Object result) {
+    result as List<Object?>;
+    return WebViewCustomSchemeResponse(
+      data: result[0]! as Uint8List,
+      contentType: result[1]! as String,
+      contentEncoding: result[2]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewCustomSchemeResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(data, other.data) && _deepEquals(contentType, other.contentType) && _deepEquals(contentEncoding, other.contentEncoding);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewCustomSchemeResponse(data: $data, contentType: $contentType, contentEncoding: $contentEncoding)';
+  }
+}
+
+class WebViewDownloadRequest {
+  WebViewDownloadRequest({
+    required this.url,
+    required this.contentLength,
+    this.userAgent,
+    this.contentDisposition,
+    this.mimeType,
+    this.suggestedFilename,
+    this.textEncodingName,
+  });
+
+  String url;
+
+  int contentLength;
+
+  String? userAgent;
+
+  String? contentDisposition;
+
+  String? mimeType;
+
+  String? suggestedFilename;
+
+  String? textEncodingName;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      url,
+      contentLength,
+      userAgent,
+      contentDisposition,
+      mimeType,
+      suggestedFilename,
+      textEncodingName,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewDownloadRequest decode(Object result) {
+    result as List<Object?>;
+    return WebViewDownloadRequest(
+      url: result[0]! as String,
+      contentLength: result[1]! as int,
+      userAgent: result[2] as String?,
+      contentDisposition: result[3] as String?,
+      mimeType: result[4] as String?,
+      suggestedFilename: result[5] as String?,
+      textEncodingName: result[6] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewDownloadRequest || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(url, other.url) && _deepEquals(contentLength, other.contentLength) && _deepEquals(userAgent, other.userAgent) && _deepEquals(contentDisposition, other.contentDisposition) && _deepEquals(mimeType, other.mimeType) && _deepEquals(suggestedFilename, other.suggestedFilename) && _deepEquals(textEncodingName, other.textEncodingName);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewDownloadRequest(url: $url, contentLength: $contentLength, userAgent: $userAgent, contentDisposition: $contentDisposition, mimeType: $mimeType, suggestedFilename: $suggestedFilename, textEncodingName: $textEncodingName)';
+  }
+}
+
+class WebViewFocusNode {
+  WebViewFocusNode({
+    this.url,
+    this.title,
+    this.src,
+  });
+
+  String? url;
+
+  String? title;
+
+  String? src;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      url,
+      title,
+      src,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewFocusNode decode(Object result) {
+    result as List<Object?>;
+    return WebViewFocusNode(
+      url: result[0] as String?,
+      title: result[1] as String?,
+      src: result[2] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewFocusNode || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(url, other.url) && _deepEquals(title, other.title) && _deepEquals(src, other.src);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewFocusNode(url: $url, title: $title, src: $src)';
+  }
+}
+
+class WebViewHistoryItemData {
+  WebViewHistoryItemData({
+    required this.url,
+    required this.originalUrl,
+    this.title,
+    required this.index,
+    required this.offset,
+  });
+
+  String url;
+
+  String originalUrl;
+
+  String? title;
+
+  int index;
+
+  int offset;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      url,
+      originalUrl,
+      title,
+      index,
+      offset,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewHistoryItemData decode(Object result) {
+    result as List<Object?>;
+    return WebViewHistoryItemData(
+      url: result[0]! as String,
+      originalUrl: result[1]! as String,
+      title: result[2] as String?,
+      index: result[3]! as int,
+      offset: result[4]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewHistoryItemData || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(url, other.url) && _deepEquals(originalUrl, other.originalUrl) && _deepEquals(title, other.title) && _deepEquals(index, other.index) && _deepEquals(offset, other.offset);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewHistoryItemData(url: $url, originalUrl: $originalUrl, title: $title, index: $index, offset: $offset)';
+  }
+}
+
+class WebViewHistorySnapshot {
+  WebViewHistorySnapshot({
+    required this.currentIndex,
+    required this.items,
+  });
+
+  int currentIndex;
+
+  List<WebViewHistoryItemData> items;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      currentIndex,
+      items,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewHistorySnapshot decode(Object result) {
+    result as List<Object?>;
+    return WebViewHistorySnapshot(
+      currentIndex: result[0]! as int,
+      items: (result[1]! as List<Object?>).cast<WebViewHistoryItemData>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewHistorySnapshot || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(currentIndex, other.currentIndex) && _deepEquals(items, other.items);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewHistorySnapshot(currentIndex: $currentIndex, items: $items)';
+  }
+}
+
+class WebViewHitTestResult {
+  WebViewHitTestResult({
+    required this.type,
+    this.extra,
+  });
+
+  int type;
+
+  String? extra;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      type,
+      extra,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewHitTestResult decode(Object result) {
+    result as List<Object?>;
+    return WebViewHitTestResult(
+      type: result[0]! as int,
+      extra: result[1] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewHitTestResult || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(type, other.type) && _deepEquals(extra, other.extra);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewHitTestResult(type: $type, extra: $extra)';
+  }
+}
+
+class WebViewHttpAuthResponse {
+  WebViewHttpAuthResponse({
+    required this.username,
+    required this.password,
+    required this.permanentPersistence,
+    this.action,
+  });
+
+  String username;
+
+  String password;
+
+  bool permanentPersistence;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      username,
+      password,
+      permanentPersistence,
+      action,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewHttpAuthResponse decode(Object result) {
+    result as List<Object?>;
+    return WebViewHttpAuthResponse(
+      username: result[0]! as String,
+      password: result[1]! as String,
+      permanentPersistence: result[2]! as bool,
+      action: result[3] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewHttpAuthResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(username, other.username) && _deepEquals(password, other.password) && _deepEquals(permanentPersistence, other.permanentPersistence) && _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewHttpAuthResponse(username: $username, password: $password, permanentPersistence: $permanentPersistence, action: $action)';
+  }
+}
+
+class WebViewImageReference {
+  WebViewImageReference({
+    this.url,
+  });
+
+  String? url;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      url,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewImageReference decode(Object result) {
+    result as List<Object?>;
+    return WebViewImageReference(
+      url: result[0] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewImageReference || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(url, other.url);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewImageReference(url: $url)';
+  }
+}
+
+class WebViewJavaScriptDialogRequest {
+  WebViewJavaScriptDialogRequest({
+    this.url,
+    required this.message,
+    required this.isMainFrame,
+    this.defaultValue,
+  });
+
+  String? url;
+
+  String message;
+
+  bool isMainFrame;
+
+  String? defaultValue;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      url,
+      message,
+      isMainFrame,
+      defaultValue,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewJavaScriptDialogRequest decode(Object result) {
+    result as List<Object?>;
+    return WebViewJavaScriptDialogRequest(
+      url: result[0] as String?,
+      message: result[1]! as String,
+      isMainFrame: result[2]! as bool,
+      defaultValue: result[3] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewJavaScriptDialogRequest || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(url, other.url) && _deepEquals(message, other.message) && _deepEquals(isMainFrame, other.isMainFrame) && _deepEquals(defaultValue, other.defaultValue);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewJavaScriptDialogRequest(url: $url, message: $message, isMainFrame: $isMainFrame, defaultValue: $defaultValue)';
+  }
+}
+
+class WebViewJavaScriptDialogResponse {
+  WebViewJavaScriptDialogResponse({
+    required this.message,
+    required this.confirmButtonTitle,
+    required this.handledByClient,
+    this.cancelButtonTitle,
+    this.defaultValue,
+    this.value,
+    this.action,
+  });
+
+  String message;
+
+  String confirmButtonTitle;
+
+  bool handledByClient;
+
+  String? cancelButtonTitle;
+
+  String? defaultValue;
+
+  String? value;
+
+  int? action;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      message,
+      confirmButtonTitle,
+      handledByClient,
+      cancelButtonTitle,
+      defaultValue,
+      value,
+      action,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewJavaScriptDialogResponse decode(Object result) {
+    result as List<Object?>;
+    return WebViewJavaScriptDialogResponse(
+      message: result[0]! as String,
+      confirmButtonTitle: result[1]! as String,
+      handledByClient: result[2]! as bool,
+      cancelButtonTitle: result[3] as String?,
+      defaultValue: result[4] as String?,
+      value: result[5] as String?,
+      action: result[6] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewJavaScriptDialogResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(message, other.message) && _deepEquals(confirmButtonTitle, other.confirmButtonTitle) && _deepEquals(handledByClient, other.handledByClient) && _deepEquals(cancelButtonTitle, other.cancelButtonTitle) && _deepEquals(defaultValue, other.defaultValue) && _deepEquals(value, other.value) && _deepEquals(action, other.action);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewJavaScriptDialogResponse(message: $message, confirmButtonTitle: $confirmButtonTitle, handledByClient: $handledByClient, cancelButtonTitle: $cancelButtonTitle, defaultValue: $defaultValue, value: $value, action: $action)';
+  }
+}
+
+class WebViewNavigationAction {
+  WebViewNavigationAction({
+    required this.request,
+    required this.isForMainFrame,
+    required this.navigationType,
+    required this.sourceFrame,
+    this.targetFrame,
+    required this.shouldPerformDownload,
+  });
+
+  WebViewNavigationRequest request;
+
+  bool isForMainFrame;
+
+  int navigationType;
+
+  WebViewNavigationFrame sourceFrame;
+
+  WebViewNavigationFrame? targetFrame;
+
+  bool shouldPerformDownload;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      request,
+      isForMainFrame,
+      navigationType,
+      sourceFrame,
+      targetFrame,
+      shouldPerformDownload,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewNavigationAction decode(Object result) {
+    result as List<Object?>;
+    return WebViewNavigationAction(
+      request: result[0]! as WebViewNavigationRequest,
+      isForMainFrame: result[1]! as bool,
+      navigationType: result[2]! as int,
+      sourceFrame: result[3]! as WebViewNavigationFrame,
+      targetFrame: result[4] as WebViewNavigationFrame?,
+      shouldPerformDownload: result[5]! as bool,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewNavigationAction || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(request, other.request) && _deepEquals(isForMainFrame, other.isForMainFrame) && _deepEquals(navigationType, other.navigationType) && _deepEquals(sourceFrame, other.sourceFrame) && _deepEquals(targetFrame, other.targetFrame) && _deepEquals(shouldPerformDownload, other.shouldPerformDownload);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewNavigationAction(request: $request, isForMainFrame: $isForMainFrame, navigationType: $navigationType, sourceFrame: $sourceFrame, targetFrame: $targetFrame, shouldPerformDownload: $shouldPerformDownload)';
+  }
+}
+
+class WebViewNavigationFrame {
+  WebViewNavigationFrame({
+    required this.isMainFrame,
+    this.request,
+    required this.securityOrigin,
+  });
+
+  bool isMainFrame;
+
+  WebViewNavigationRequest? request;
+
+  WebViewSecurityOrigin securityOrigin;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      isMainFrame,
+      request,
+      securityOrigin,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewNavigationFrame decode(Object result) {
+    result as List<Object?>;
+    return WebViewNavigationFrame(
+      isMainFrame: result[0]! as bool,
+      request: result[1] as WebViewNavigationRequest?,
+      securityOrigin: result[2]! as WebViewSecurityOrigin,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewNavigationFrame || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(isMainFrame, other.isMainFrame) && _deepEquals(request, other.request) && _deepEquals(securityOrigin, other.securityOrigin);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewNavigationFrame(isMainFrame: $isMainFrame, request: $request, securityOrigin: $securityOrigin)';
+  }
+}
+
+class WebViewNavigationRequest {
+  WebViewNavigationRequest({
+    this.url,
+    this.method,
+    this.headers,
+    this.body,
+    this.allowsCellularAccess,
+    this.allowsConstrainedNetworkAccess,
+    this.allowsExpensiveNetworkAccess,
+    this.cachePolicy,
+    this.httpShouldHandleCookies,
+    this.httpShouldUsePipelining,
+    this.networkServiceType,
+    this.timeoutInterval,
+    this.mainDocumentUrl,
+    this.assumesHttp3Capable,
+    this.attribution,
+  });
+
+  String? url;
+
+  String? method;
+
+  Map<String, String>? headers;
+
+  Uint8List? body;
+
+  bool? allowsCellularAccess;
+
+  bool? allowsConstrainedNetworkAccess;
+
+  bool? allowsExpensiveNetworkAccess;
+
+  int? cachePolicy;
+
+  bool? httpShouldHandleCookies;
+
+  bool? httpShouldUsePipelining;
+
+  int? networkServiceType;
+
+  double? timeoutInterval;
+
+  String? mainDocumentUrl;
+
+  bool? assumesHttp3Capable;
+
+  int? attribution;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      url,
+      method,
+      headers,
+      body,
+      allowsCellularAccess,
+      allowsConstrainedNetworkAccess,
+      allowsExpensiveNetworkAccess,
+      cachePolicy,
+      httpShouldHandleCookies,
+      httpShouldUsePipelining,
+      networkServiceType,
+      timeoutInterval,
+      mainDocumentUrl,
+      assumesHttp3Capable,
+      attribution,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewNavigationRequest decode(Object result) {
+    result as List<Object?>;
+    return WebViewNavigationRequest(
+      url: result[0] as String?,
+      method: result[1] as String?,
+      headers: (result[2] as Map<Object?, Object?>?)?.cast<String, String>(),
+      body: result[3] as Uint8List?,
+      allowsCellularAccess: result[4] as bool?,
+      allowsConstrainedNetworkAccess: result[5] as bool?,
+      allowsExpensiveNetworkAccess: result[6] as bool?,
+      cachePolicy: result[7] as int?,
+      httpShouldHandleCookies: result[8] as bool?,
+      httpShouldUsePipelining: result[9] as bool?,
+      networkServiceType: result[10] as int?,
+      timeoutInterval: result[11] as double?,
+      mainDocumentUrl: result[12] as String?,
+      assumesHttp3Capable: result[13] as bool?,
+      attribution: result[14] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewNavigationRequest || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(url, other.url) && _deepEquals(method, other.method) && _deepEquals(headers, other.headers) && _deepEquals(body, other.body) && _deepEquals(allowsCellularAccess, other.allowsCellularAccess) && _deepEquals(allowsConstrainedNetworkAccess, other.allowsConstrainedNetworkAccess) && _deepEquals(allowsExpensiveNetworkAccess, other.allowsExpensiveNetworkAccess) && _deepEquals(cachePolicy, other.cachePolicy) && _deepEquals(httpShouldHandleCookies, other.httpShouldHandleCookies) && _deepEquals(httpShouldUsePipelining, other.httpShouldUsePipelining) && _deepEquals(networkServiceType, other.networkServiceType) && _deepEquals(timeoutInterval, other.timeoutInterval) && _deepEquals(mainDocumentUrl, other.mainDocumentUrl) && _deepEquals(assumesHttp3Capable, other.assumesHttp3Capable) && _deepEquals(attribution, other.attribution);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewNavigationRequest(url: $url, method: $method, headers: $headers, body: $body, allowsCellularAccess: $allowsCellularAccess, allowsConstrainedNetworkAccess: $allowsConstrainedNetworkAccess, allowsExpensiveNetworkAccess: $allowsExpensiveNetworkAccess, cachePolicy: $cachePolicy, httpShouldHandleCookies: $httpShouldHandleCookies, httpShouldUsePipelining: $httpShouldUsePipelining, networkServiceType: $networkServiceType, timeoutInterval: $timeoutInterval, mainDocumentUrl: $mainDocumentUrl, assumesHttp3Capable: $assumesHttp3Capable, attribution: $attribution)';
+  }
+}
+
+class WebViewNavigationResponse {
+  WebViewNavigationResponse({
+    this.url,
+    this.mimeType,
+    this.suggestedFilename,
+    this.textEncodingName,
+    required this.expectedContentLength,
+    this.headers,
+    this.statusCode,
+    required this.isForMainFrame,
+    required this.canShowMimeType,
+  });
+
+  String? url;
+
+  String? mimeType;
+
+  String? suggestedFilename;
+
+  String? textEncodingName;
+
+  int expectedContentLength;
+
+  Map<String, String>? headers;
+
+  int? statusCode;
+
+  bool isForMainFrame;
+
+  bool canShowMimeType;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      url,
+      mimeType,
+      suggestedFilename,
+      textEncodingName,
+      expectedContentLength,
+      headers,
+      statusCode,
+      isForMainFrame,
+      canShowMimeType,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewNavigationResponse decode(Object result) {
+    result as List<Object?>;
+    return WebViewNavigationResponse(
+      url: result[0] as String?,
+      mimeType: result[1] as String?,
+      suggestedFilename: result[2] as String?,
+      textEncodingName: result[3] as String?,
+      expectedContentLength: result[4]! as int,
+      headers: (result[5] as Map<Object?, Object?>?)?.cast<String, String>(),
+      statusCode: result[6] as int?,
+      isForMainFrame: result[7]! as bool,
+      canShowMimeType: result[8]! as bool,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewNavigationResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(url, other.url) && _deepEquals(mimeType, other.mimeType) && _deepEquals(suggestedFilename, other.suggestedFilename) && _deepEquals(textEncodingName, other.textEncodingName) && _deepEquals(expectedContentLength, other.expectedContentLength) && _deepEquals(headers, other.headers) && _deepEquals(statusCode, other.statusCode) && _deepEquals(isForMainFrame, other.isForMainFrame) && _deepEquals(canShowMimeType, other.canShowMimeType);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewNavigationResponse(url: $url, mimeType: $mimeType, suggestedFilename: $suggestedFilename, textEncodingName: $textEncodingName, expectedContentLength: $expectedContentLength, headers: $headers, statusCode: $statusCode, isForMainFrame: $isForMainFrame, canShowMimeType: $canShowMimeType)';
+  }
+}
+
+class WebViewNewWindowRequest {
+  WebViewNewWindowRequest({
+    required this.action,
+    required this.windowId,
+    required this.features,
+    this.isDialog,
+  });
+
+  WebViewNavigationAction action;
+
+  int windowId;
+
+  WebViewWindowFeatures features;
+
+  bool? isDialog;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      action,
+      windowId,
+      features,
+      isDialog,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewNewWindowRequest decode(Object result) {
+    result as List<Object?>;
+    return WebViewNewWindowRequest(
+      action: result[0]! as WebViewNavigationAction,
+      windowId: result[1]! as int,
+      features: result[2]! as WebViewWindowFeatures,
+      isDialog: result[3] as bool?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewNewWindowRequest || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(action, other.action) && _deepEquals(windowId, other.windowId) && _deepEquals(features, other.features) && _deepEquals(isDialog, other.isDialog);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewNewWindowRequest(action: $action, windowId: $windowId, features: $features, isDialog: $isDialog)';
+  }
+}
+
+class WebViewPermissionRequest {
+  WebViewPermissionRequest({
+    required this.origin,
+    required this.resources,
+    required this.frame,
+  });
+
+  String origin;
+
+  List<WebViewPermissionResource> resources;
+
+  WebViewNavigationFrame frame;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      origin,
+      resources,
+      frame,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewPermissionRequest decode(Object result) {
+    result as List<Object?>;
+    return WebViewPermissionRequest(
+      origin: result[0]! as String,
+      resources: (result[1]! as List<Object?>).cast<WebViewPermissionResource>(),
+      frame: result[2]! as WebViewNavigationFrame,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewPermissionRequest || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(origin, other.origin) && _deepEquals(resources, other.resources) && _deepEquals(frame, other.frame);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewPermissionRequest(origin: $origin, resources: $resources, frame: $frame)';
+  }
+}
+
+class WebViewProtectionSpace {
+  WebViewProtectionSpace({
     required this.host,
     required this.port,
+    required this.authenticationMethod,
+    required this.receivesCredentialSecurely,
     this.protocolName,
     this.realm,
+    this.proxyType,
+    this.distinguishedNames,
+    this.certificate,
+    this.sslErrorCode,
+    this.sslErrorMessage,
   });
 
   String host;
 
   int port;
 
+  String authenticationMethod;
+
+  bool receivesCredentialSecurely;
+
   String? protocolName;
 
   String? realm;
+
+  String? proxyType;
+
+  List<Uint8List>? distinguishedNames;
+
+  Uint8List? certificate;
+
+  int? sslErrorCode;
+
+  String? sslErrorMessage;
 
   List<Object?> _toList() {
     return <Object?>[
       host,
       port,
+      authenticationMethod,
+      receivesCredentialSecurely,
       protocolName,
       realm,
+      proxyType,
+      distinguishedNames,
+      certificate,
+      sslErrorCode,
+      sslErrorMessage,
     ];
   }
 
   Object encode() {
     return _toList();  }
 
-  static HttpAuthProtectionSpaceKey decode(Object result) {
+  static WebViewProtectionSpace decode(Object result) {
     result as List<Object?>;
-    return HttpAuthProtectionSpaceKey(
+    return WebViewProtectionSpace(
       host: result[0]! as String,
       port: result[1]! as int,
-      protocolName: result[2] as String?,
-      realm: result[3] as String?,
+      authenticationMethod: result[2]! as String,
+      receivesCredentialSecurely: result[3]! as bool,
+      protocolName: result[4] as String?,
+      realm: result[5] as String?,
+      proxyType: result[6] as String?,
+      distinguishedNames: (result[7] as List<Object?>?)?.cast<Uint8List>(),
+      certificate: result[8] as Uint8List?,
+      sslErrorCode: result[9] as int?,
+      sslErrorMessage: result[10] as String?,
     );
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
-    if (other is! HttpAuthProtectionSpaceKey || other.runtimeType != runtimeType) {
+    if (other is! WebViewProtectionSpace || other.runtimeType != runtimeType) {
       return false;
     }
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(host, other.host) && _deepEquals(port, other.port) && _deepEquals(protocolName, other.protocolName) && _deepEquals(realm, other.realm);
+    return _deepEquals(host, other.host) && _deepEquals(port, other.port) && _deepEquals(authenticationMethod, other.authenticationMethod) && _deepEquals(receivesCredentialSecurely, other.receivesCredentialSecurely) && _deepEquals(protocolName, other.protocolName) && _deepEquals(realm, other.realm) && _deepEquals(proxyType, other.proxyType) && _deepEquals(distinguishedNames, other.distinguishedNames) && _deepEquals(certificate, other.certificate) && _deepEquals(sslErrorCode, other.sslErrorCode) && _deepEquals(sslErrorMessage, other.sslErrorMessage);
   }
 
   @override
@@ -3478,48 +3282,48 @@ class HttpAuthProtectionSpaceKey {
 
   @override
   String toString() {
-    return 'HttpAuthProtectionSpaceKey(host: $host, port: $port, protocolName: $protocolName, realm: $realm)';
+    return 'WebViewProtectionSpace(host: $host, port: $port, authenticationMethod: $authenticationMethod, receivesCredentialSecurely: $receivesCredentialSecurely, protocolName: $protocolName, realm: $realm, proxyType: $proxyType, distinguishedNames: $distinguishedNames, certificate: $certificate, sslErrorCode: $sslErrorCode, sslErrorMessage: $sslErrorMessage)';
   }
 }
 
-class HttpAuthCredentialGroup {
-  HttpAuthCredentialGroup({
-    required this.protectionSpace,
-    required this.credentials,
+class WebViewResourceError {
+  WebViewResourceError({
+    required this.code,
+    required this.errorDescription,
   });
 
-  WebViewProtectionSpace protectionSpace;
+  int code;
 
-  List<WebViewAuthCredential> credentials;
+  String errorDescription;
 
   List<Object?> _toList() {
     return <Object?>[
-      protectionSpace,
-      credentials,
+      code,
+      errorDescription,
     ];
   }
 
   Object encode() {
     return _toList();  }
 
-  static HttpAuthCredentialGroup decode(Object result) {
+  static WebViewResourceError decode(Object result) {
     result as List<Object?>;
-    return HttpAuthCredentialGroup(
-      protectionSpace: result[0]! as WebViewProtectionSpace,
-      credentials: (result[1]! as List<Object?>).cast<WebViewAuthCredential>(),
+    return WebViewResourceError(
+      code: result[0]! as int,
+      errorDescription: result[1]! as String,
     );
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
-    if (other is! HttpAuthCredentialGroup || other.runtimeType != runtimeType) {
+    if (other is! WebViewResourceError || other.runtimeType != runtimeType) {
       return false;
     }
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(protectionSpace, other.protectionSpace) && _deepEquals(credentials, other.credentials);
+    return _deepEquals(code, other.code) && _deepEquals(errorDescription, other.errorDescription);
   }
 
   @override
@@ -3528,133 +3332,68 @@ class HttpAuthCredentialGroup {
 
   @override
   String toString() {
-    return 'HttpAuthCredentialGroup(protectionSpace: $protectionSpace, credentials: $credentials)';
+    return 'WebViewResourceError(code: $code, errorDescription: $errorDescription)';
   }
 }
 
-class ProxyOverrideRelayHop {
-  ProxyOverrideRelayHop({
-    this.http3RelayEndpoint,
-    this.http2RelayEndpoint,
-    this.additionalHTTPHeaders,
-  });
-
-  String? http3RelayEndpoint;
-
-  String? http2RelayEndpoint;
-
-  Map<String, String>? additionalHTTPHeaders;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      http3RelayEndpoint,
-      http2RelayEndpoint,
-      additionalHTTPHeaders,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static ProxyOverrideRelayHop decode(Object result) {
-    result as List<Object?>;
-    return ProxyOverrideRelayHop(
-      http3RelayEndpoint: result[0] as String?,
-      http2RelayEndpoint: result[1] as String?,
-      additionalHTTPHeaders: (result[2] as Map<Object?, Object?>?)?.cast<String, String>(),
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! ProxyOverrideRelayHop || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(http3RelayEndpoint, other.http3RelayEndpoint) && _deepEquals(http2RelayEndpoint, other.http2RelayEndpoint) && _deepEquals(additionalHTTPHeaders, other.additionalHTTPHeaders);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'ProxyOverrideRelayHop(http3RelayEndpoint: $http3RelayEndpoint, http2RelayEndpoint: $http2RelayEndpoint, additionalHTTPHeaders: $additionalHTTPHeaders)';
-  }
-}
-
-class ProxyOverrideRule {
-  ProxyOverrideRule({
+class WebViewResourceRequest {
+  WebViewResourceRequest({
     required this.url,
-    this.allowFailover,
-    this.excludedDomains,
-    this.matchDomains,
-    this.username,
-    this.password,
-    this.relayHop1,
-    this.relayHop2,
+    this.headers,
+    required this.isRedirect,
+    required this.hasGesture,
+    this.isForMainFrame,
+    required this.method,
   });
 
   String url;
 
-  bool? allowFailover;
+  Map<String, String>? headers;
 
-  List<String>? excludedDomains;
+  bool isRedirect;
 
-  List<String>? matchDomains;
+  bool hasGesture;
 
-  String? username;
+  bool? isForMainFrame;
 
-  String? password;
-
-  ProxyOverrideRelayHop? relayHop1;
-
-  ProxyOverrideRelayHop? relayHop2;
+  String method;
 
   List<Object?> _toList() {
     return <Object?>[
       url,
-      allowFailover,
-      excludedDomains,
-      matchDomains,
-      username,
-      password,
-      relayHop1,
-      relayHop2,
+      headers,
+      isRedirect,
+      hasGesture,
+      isForMainFrame,
+      method,
     ];
   }
 
   Object encode() {
     return _toList();  }
 
-  static ProxyOverrideRule decode(Object result) {
+  static WebViewResourceRequest decode(Object result) {
     result as List<Object?>;
-    return ProxyOverrideRule(
+    return WebViewResourceRequest(
       url: result[0]! as String,
-      allowFailover: result[1] as bool?,
-      excludedDomains: (result[2] as List<Object?>?)?.cast<String>(),
-      matchDomains: (result[3] as List<Object?>?)?.cast<String>(),
-      username: result[4] as String?,
-      password: result[5] as String?,
-      relayHop1: result[6] as ProxyOverrideRelayHop?,
-      relayHop2: result[7] as ProxyOverrideRelayHop?,
+      headers: (result[1] as Map<Object?, Object?>?)?.cast<String, String>(),
+      isRedirect: result[2]! as bool,
+      hasGesture: result[3]! as bool,
+      isForMainFrame: result[4] as bool?,
+      method: result[5]! as String,
     );
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
-    if (other is! ProxyOverrideRule || other.runtimeType != runtimeType) {
+    if (other is! WebViewResourceRequest || other.runtimeType != runtimeType) {
       return false;
     }
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(url, other.url) && _deepEquals(allowFailover, other.allowFailover) && _deepEquals(excludedDomains, other.excludedDomains) && _deepEquals(matchDomains, other.matchDomains) && _deepEquals(username, other.username) && _deepEquals(password, other.password) && _deepEquals(relayHop1, other.relayHop1) && _deepEquals(relayHop2, other.relayHop2);
+    return _deepEquals(url, other.url) && _deepEquals(headers, other.headers) && _deepEquals(isRedirect, other.isRedirect) && _deepEquals(hasGesture, other.hasGesture) && _deepEquals(isForMainFrame, other.isForMainFrame) && _deepEquals(method, other.method);
   }
 
   @override
@@ -3663,7 +3402,272 @@ class ProxyOverrideRule {
 
   @override
   String toString() {
-    return 'ProxyOverrideRule(url: $url, allowFailover: $allowFailover, excludedDomains: $excludedDomains, matchDomains: $matchDomains, username: $username, password: $password, relayHop1: $relayHop1, relayHop2: $relayHop2)';
+    return 'WebViewResourceRequest(url: $url, headers: $headers, isRedirect: $isRedirect, hasGesture: $hasGesture, isForMainFrame: $isForMainFrame, method: $method)';
+  }
+}
+
+class WebViewResourceResponse {
+  WebViewResourceResponse({
+    required this.contentType,
+    required this.contentEncoding,
+    this.data,
+    this.headers,
+    this.statusCode,
+    this.reasonPhrase,
+  });
+
+  String contentType;
+
+  String contentEncoding;
+
+  Uint8List? data;
+
+  Map<String, String>? headers;
+
+  int? statusCode;
+
+  String? reasonPhrase;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      contentType,
+      contentEncoding,
+      data,
+      headers,
+      statusCode,
+      reasonPhrase,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewResourceResponse decode(Object result) {
+    result as List<Object?>;
+    return WebViewResourceResponse(
+      contentType: result[0]! as String,
+      contentEncoding: result[1]! as String,
+      data: result[2] as Uint8List?,
+      headers: (result[3] as Map<Object?, Object?>?)?.cast<String, String>(),
+      statusCode: result[4] as int?,
+      reasonPhrase: result[5] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewResourceResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(contentType, other.contentType) && _deepEquals(contentEncoding, other.contentEncoding) && _deepEquals(data, other.data) && _deepEquals(headers, other.headers) && _deepEquals(statusCode, other.statusCode) && _deepEquals(reasonPhrase, other.reasonPhrase);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewResourceResponse(contentType: $contentType, contentEncoding: $contentEncoding, data: $data, headers: $headers, statusCode: $statusCode, reasonPhrase: $reasonPhrase)';
+  }
+}
+
+class WebViewSecurityOrigin {
+  WebViewSecurityOrigin({
+    required this.host,
+    required this.port,
+    required this.scheme,
+  });
+
+  String host;
+
+  int port;
+
+  String scheme;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      host,
+      port,
+      scheme,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewSecurityOrigin decode(Object result) {
+    result as List<Object?>;
+    return WebViewSecurityOrigin(
+      host: result[0]! as String,
+      port: result[1]! as int,
+      scheme: result[2]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewSecurityOrigin || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(host, other.host) && _deepEquals(port, other.port) && _deepEquals(scheme, other.scheme);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewSecurityOrigin(host: $host, port: $port, scheme: $scheme)';
+  }
+}
+
+class WebViewSimulatedResponse {
+  WebViewSimulatedResponse({
+    this.url,
+    this.mimeType,
+    this.expectedContentLength,
+    this.textEncodingName,
+  });
+
+  String? url;
+
+  String? mimeType;
+
+  int? expectedContentLength;
+
+  String? textEncodingName;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      url,
+      mimeType,
+      expectedContentLength,
+      textEncodingName,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewSimulatedResponse decode(Object result) {
+    result as List<Object?>;
+    return WebViewSimulatedResponse(
+      url: result[0] as String?,
+      mimeType: result[1] as String?,
+      expectedContentLength: result[2] as int?,
+      textEncodingName: result[3] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewSimulatedResponse || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(url, other.url) && _deepEquals(mimeType, other.mimeType) && _deepEquals(expectedContentLength, other.expectedContentLength) && _deepEquals(textEncodingName, other.textEncodingName);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewSimulatedResponse(url: $url, mimeType: $mimeType, expectedContentLength: $expectedContentLength, textEncodingName: $textEncodingName)';
+  }
+}
+
+class WebViewWindowFeatures {
+  WebViewWindowFeatures({
+    this.allowsResizing,
+    this.height,
+    this.menuBarVisibility,
+    this.statusBarVisibility,
+    this.toolbarsVisibility,
+    this.width,
+    this.x,
+    this.y,
+  });
+
+  bool? allowsResizing;
+
+  double? height;
+
+  bool? menuBarVisibility;
+
+  bool? statusBarVisibility;
+
+  bool? toolbarsVisibility;
+
+  double? width;
+
+  double? x;
+
+  double? y;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      allowsResizing,
+      height,
+      menuBarVisibility,
+      statusBarVisibility,
+      toolbarsVisibility,
+      width,
+      x,
+      y,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static WebViewWindowFeatures decode(Object result) {
+    result as List<Object?>;
+    return WebViewWindowFeatures(
+      allowsResizing: result[0] as bool?,
+      height: result[1] as double?,
+      menuBarVisibility: result[2] as bool?,
+      statusBarVisibility: result[3] as bool?,
+      toolbarsVisibility: result[4] as bool?,
+      width: result[5] as double?,
+      x: result[6] as double?,
+      y: result[7] as double?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WebViewWindowFeatures || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(allowsResizing, other.allowsResizing) && _deepEquals(height, other.height) && _deepEquals(menuBarVisibility, other.menuBarVisibility) && _deepEquals(statusBarVisibility, other.statusBarVisibility) && _deepEquals(toolbarsVisibility, other.toolbarsVisibility) && _deepEquals(width, other.width) && _deepEquals(x, other.x) && _deepEquals(y, other.y);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WebViewWindowFeatures(allowsResizing: $allowsResizing, height: $height, menuBarVisibility: $menuBarVisibility, statusBarVisibility: $statusBarVisibility, toolbarsVisibility: $toolbarsVisibility, width: $width, x: $x, y: $y)';
   }
 }
 
@@ -3678,184 +3682,184 @@ class _PigeonCodec extends StandardMessageCodec {
     }    else if (value is JavaScriptUserScriptTime) {
       buffer.putUint8(129);
       writeValue(buffer, value.index);
-    }    else if (value is WebViewNavigationPolicy) {
+    }    else if (value is WebViewLoadEvent) {
       buffer.putUint8(130);
       writeValue(buffer, value.index);
-    }    else if (value is WebViewLoadEvent) {
+    }    else if (value is WebViewNavigationPolicy) {
       buffer.putUint8(131);
       writeValue(buffer, value.index);
     }    else if (value is WebViewPermissionResource) {
       buffer.putUint8(132);
       writeValue(buffer, value.index);
-    }    else if (value is WebMessageText) {
+    }    else if (value is CookieWriteRequest) {
       buffer.putUint8(133);
       writeValue(buffer, value.encode());
-    }    else if (value is WebMessageBytes) {
+    }    else if (value is CSSLinkAttributes) {
       buffer.putUint8(134);
       writeValue(buffer, value.encode());
-    }    else if (value is WebMessagePortReference) {
+    }    else if (value is FindInteractionSession) {
       buffer.putUint8(135);
       writeValue(buffer, value.encode());
-    }    else if (value is WebMessageData) {
+    }    else if (value is HeadlessWebViewSize) {
       buffer.putUint8(136);
       writeValue(buffer, value.encode());
-    }    else if (value is WebMessageListenerRegistration) {
+    }    else if (value is HttpAuthCredentialGroup) {
       buffer.putUint8(137);
       writeValue(buffer, value.encode());
-    }    else if (value is JavaScriptHandlerRequest) {
+    }    else if (value is HttpAuthProtectionSpaceKey) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    }    else if (value is JavaScriptHandlerResult) {
+    }    else if (value is InAppBrowserDataSource) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    }    else if (value is JavaScriptHandlerFailure) {
+    }    else if (value is InAppBrowserFileSource) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    }    else if (value is JavaScriptExecutionResult) {
+    }    else if (value is InAppBrowserOpenRequest) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    }    else if (value is JavaScriptFileAttributes) {
+    }    else if (value is InAppBrowserUrlSource) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    }    else if (value is JavaScriptUserScript) {
+    }    else if (value is JavaScriptExecutionResult) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    }    else if (value is CSSLinkAttributes) {
+    }    else if (value is JavaScriptFileAttributes) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewNavigationRequest) {
+    }    else if (value is JavaScriptHandlerFailure) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewSimulatedResponse) {
+    }    else if (value is JavaScriptHandlerRequest) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewHistoryItemData) {
+    }    else if (value is JavaScriptHandlerResult) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewHistorySnapshot) {
+    }    else if (value is JavaScriptUserScript) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewSecurityOrigin) {
+    }    else if (value is ProxyOverrideRelayHop) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewNavigationFrame) {
+    }    else if (value is ProxyOverrideRule) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewNavigationAction) {
+    }    else if (value is SafariBrowserMenuItem) {
       buffer.putUint8(151);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewNavigationResponse) {
+    }    else if (value is SafariBrowserOpenRequest) {
       buffer.putUint8(152);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewResourceRequest) {
+    }    else if (value is WebAuthenticationSessionRequest) {
       buffer.putUint8(153);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewResourceError) {
+    }    else if (value is WebMessageBytes) {
       buffer.putUint8(154);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewResourceResponse) {
+    }    else if (value is WebMessageData) {
       buffer.putUint8(155);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewWindowFeatures) {
+    }    else if (value is WebMessageListenerRegistration) {
       buffer.putUint8(156);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewNewWindowRequest) {
+    }    else if (value is WebMessagePortReference) {
       buffer.putUint8(157);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewCustomSchemeResponse) {
+    }    else if (value is WebMessageText) {
       buffer.putUint8(158);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewDownloadRequest) {
+    }    else if (value is WebStorageDataRecord) {
       buffer.putUint8(159);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewJavaScriptDialogRequest) {
+    }    else if (value is WebViewAuthCredential) {
       buffer.putUint8(160);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewJavaScriptDialogResponse) {
+    }    else if (value is WebViewAuthenticationChallenge) {
       buffer.putUint8(161);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewPermissionRequest) {
+    }    else if (value is WebViewAuthFailureResponse) {
       buffer.putUint8(162);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewProtectionSpace) {
+    }    else if (value is WebViewClientCertResponse) {
       buffer.putUint8(163);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewAuthFailureResponse) {
+    }    else if (value is WebViewContextMenuIntegerId) {
       buffer.putUint8(164);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewAuthCredential) {
+    }    else if (value is WebViewContextMenuStringId) {
       buffer.putUint8(165);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewAuthenticationChallenge) {
+    }    else if (value is WebViewCookie) {
       buffer.putUint8(166);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewHttpAuthResponse) {
+    }    else if (value is WebViewCustomSchemeResponse) {
       buffer.putUint8(167);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewClientCertResponse) {
+    }    else if (value is WebViewDownloadRequest) {
       buffer.putUint8(168);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewHitTestResult) {
+    }    else if (value is WebViewFocusNode) {
       buffer.putUint8(169);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewContextMenuIntegerId) {
+    }    else if (value is WebViewHistoryItemData) {
       buffer.putUint8(170);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewContextMenuStringId) {
+    }    else if (value is WebViewHistorySnapshot) {
       buffer.putUint8(171);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewFocusNode) {
+    }    else if (value is WebViewHitTestResult) {
       buffer.putUint8(172);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewImageReference) {
+    }    else if (value is WebViewHttpAuthResponse) {
       buffer.putUint8(173);
       writeValue(buffer, value.encode());
-    }    else if (value is InAppBrowserUrlSource) {
+    }    else if (value is WebViewImageReference) {
       buffer.putUint8(174);
       writeValue(buffer, value.encode());
-    }    else if (value is InAppBrowserFileSource) {
+    }    else if (value is WebViewJavaScriptDialogRequest) {
       buffer.putUint8(175);
       writeValue(buffer, value.encode());
-    }    else if (value is InAppBrowserDataSource) {
+    }    else if (value is WebViewJavaScriptDialogResponse) {
       buffer.putUint8(176);
       writeValue(buffer, value.encode());
-    }    else if (value is InAppBrowserOpenRequest) {
+    }    else if (value is WebViewNavigationAction) {
       buffer.putUint8(177);
       writeValue(buffer, value.encode());
-    }    else if (value is HeadlessWebViewSize) {
+    }    else if (value is WebViewNavigationFrame) {
       buffer.putUint8(178);
       writeValue(buffer, value.encode());
-    }    else if (value is SafariBrowserMenuItem) {
+    }    else if (value is WebViewNavigationRequest) {
       buffer.putUint8(179);
       writeValue(buffer, value.encode());
-    }    else if (value is SafariBrowserOpenRequest) {
+    }    else if (value is WebViewNavigationResponse) {
       buffer.putUint8(180);
       writeValue(buffer, value.encode());
-    }    else if (value is WebAuthenticationSessionRequest) {
+    }    else if (value is WebViewNewWindowRequest) {
       buffer.putUint8(181);
       writeValue(buffer, value.encode());
-    }    else if (value is FindInteractionSession) {
+    }    else if (value is WebViewPermissionRequest) {
       buffer.putUint8(182);
       writeValue(buffer, value.encode());
-    }    else if (value is WebStorageDataRecord) {
+    }    else if (value is WebViewProtectionSpace) {
       buffer.putUint8(183);
       writeValue(buffer, value.encode());
-    }    else if (value is CookieWriteRequest) {
+    }    else if (value is WebViewResourceError) {
       buffer.putUint8(184);
       writeValue(buffer, value.encode());
-    }    else if (value is WebViewCookie) {
+    }    else if (value is WebViewResourceRequest) {
       buffer.putUint8(185);
       writeValue(buffer, value.encode());
-    }    else if (value is HttpAuthProtectionSpaceKey) {
+    }    else if (value is WebViewResourceResponse) {
       buffer.putUint8(186);
       writeValue(buffer, value.encode());
-    }    else if (value is HttpAuthCredentialGroup) {
+    }    else if (value is WebViewSecurityOrigin) {
       buffer.putUint8(187);
       writeValue(buffer, value.encode());
-    }    else if (value is ProxyOverrideRelayHop) {
+    }    else if (value is WebViewSimulatedResponse) {
       buffer.putUint8(188);
       writeValue(buffer, value.encode());
-    }    else if (value is ProxyOverrideRule) {
+    }    else if (value is WebViewWindowFeatures) {
       buffer.putUint8(189);
       writeValue(buffer, value.encode());
     } else {
@@ -3871,152 +3875,650 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : JavaScriptUserScriptTime.values[value];
       case 130:
         final value = readValue(buffer) as int?;
-        return value == null ? null : WebViewNavigationPolicy.values[value];
+        return value == null ? null : WebViewLoadEvent.values[value];
       case 131:
         final value = readValue(buffer) as int?;
-        return value == null ? null : WebViewLoadEvent.values[value];
+        return value == null ? null : WebViewNavigationPolicy.values[value];
       case 132:
         final value = readValue(buffer) as int?;
         return value == null ? null : WebViewPermissionResource.values[value];
       case 133:
-        return WebMessageText.decode(readValue(buffer)!);
-      case 134:
-        return WebMessageBytes.decode(readValue(buffer)!);
-      case 135:
-        return WebMessagePortReference.decode(readValue(buffer)!);
-      case 136:
-        return WebMessageData.decode(readValue(buffer)!);
-      case 137:
-        return WebMessageListenerRegistration.decode(readValue(buffer)!);
-      case 138:
-        return JavaScriptHandlerRequest.decode(readValue(buffer)!);
-      case 139:
-        return JavaScriptHandlerResult.decode(readValue(buffer)!);
-      case 140:
-        return JavaScriptHandlerFailure.decode(readValue(buffer)!);
-      case 141:
-        return JavaScriptExecutionResult.decode(readValue(buffer)!);
-      case 142:
-        return JavaScriptFileAttributes.decode(readValue(buffer)!);
-      case 143:
-        return JavaScriptUserScript.decode(readValue(buffer)!);
-      case 144:
-        return CSSLinkAttributes.decode(readValue(buffer)!);
-      case 145:
-        return WebViewNavigationRequest.decode(readValue(buffer)!);
-      case 146:
-        return WebViewSimulatedResponse.decode(readValue(buffer)!);
-      case 147:
-        return WebViewHistoryItemData.decode(readValue(buffer)!);
-      case 148:
-        return WebViewHistorySnapshot.decode(readValue(buffer)!);
-      case 149:
-        return WebViewSecurityOrigin.decode(readValue(buffer)!);
-      case 150:
-        return WebViewNavigationFrame.decode(readValue(buffer)!);
-      case 151:
-        return WebViewNavigationAction.decode(readValue(buffer)!);
-      case 152:
-        return WebViewNavigationResponse.decode(readValue(buffer)!);
-      case 153:
-        return WebViewResourceRequest.decode(readValue(buffer)!);
-      case 154:
-        return WebViewResourceError.decode(readValue(buffer)!);
-      case 155:
-        return WebViewResourceResponse.decode(readValue(buffer)!);
-      case 156:
-        return WebViewWindowFeatures.decode(readValue(buffer)!);
-      case 157:
-        return WebViewNewWindowRequest.decode(readValue(buffer)!);
-      case 158:
-        return WebViewCustomSchemeResponse.decode(readValue(buffer)!);
-      case 159:
-        return WebViewDownloadRequest.decode(readValue(buffer)!);
-      case 160:
-        return WebViewJavaScriptDialogRequest.decode(readValue(buffer)!);
-      case 161:
-        return WebViewJavaScriptDialogResponse.decode(readValue(buffer)!);
-      case 162:
-        return WebViewPermissionRequest.decode(readValue(buffer)!);
-      case 163:
-        return WebViewProtectionSpace.decode(readValue(buffer)!);
-      case 164:
-        return WebViewAuthFailureResponse.decode(readValue(buffer)!);
-      case 165:
-        return WebViewAuthCredential.decode(readValue(buffer)!);
-      case 166:
-        return WebViewAuthenticationChallenge.decode(readValue(buffer)!);
-      case 167:
-        return WebViewHttpAuthResponse.decode(readValue(buffer)!);
-      case 168:
-        return WebViewClientCertResponse.decode(readValue(buffer)!);
-      case 169:
-        return WebViewHitTestResult.decode(readValue(buffer)!);
-      case 170:
-        return WebViewContextMenuIntegerId.decode(readValue(buffer)!);
-      case 171:
-        return WebViewContextMenuStringId.decode(readValue(buffer)!);
-      case 172:
-        return WebViewFocusNode.decode(readValue(buffer)!);
-      case 173:
-        return WebViewImageReference.decode(readValue(buffer)!);
-      case 174:
-        return InAppBrowserUrlSource.decode(readValue(buffer)!);
-      case 175:
-        return InAppBrowserFileSource.decode(readValue(buffer)!);
-      case 176:
-        return InAppBrowserDataSource.decode(readValue(buffer)!);
-      case 177:
-        return InAppBrowserOpenRequest.decode(readValue(buffer)!);
-      case 178:
-        return HeadlessWebViewSize.decode(readValue(buffer)!);
-      case 179:
-        return SafariBrowserMenuItem.decode(readValue(buffer)!);
-      case 180:
-        return SafariBrowserOpenRequest.decode(readValue(buffer)!);
-      case 181:
-        return WebAuthenticationSessionRequest.decode(readValue(buffer)!);
-      case 182:
-        return FindInteractionSession.decode(readValue(buffer)!);
-      case 183:
-        return WebStorageDataRecord.decode(readValue(buffer)!);
-      case 184:
         return CookieWriteRequest.decode(readValue(buffer)!);
-      case 185:
-        return WebViewCookie.decode(readValue(buffer)!);
-      case 186:
-        return HttpAuthProtectionSpaceKey.decode(readValue(buffer)!);
-      case 187:
+      case 134:
+        return CSSLinkAttributes.decode(readValue(buffer)!);
+      case 135:
+        return FindInteractionSession.decode(readValue(buffer)!);
+      case 136:
+        return HeadlessWebViewSize.decode(readValue(buffer)!);
+      case 137:
         return HttpAuthCredentialGroup.decode(readValue(buffer)!);
-      case 188:
+      case 138:
+        return HttpAuthProtectionSpaceKey.decode(readValue(buffer)!);
+      case 139:
+        return InAppBrowserDataSource.decode(readValue(buffer)!);
+      case 140:
+        return InAppBrowserFileSource.decode(readValue(buffer)!);
+      case 141:
+        return InAppBrowserOpenRequest.decode(readValue(buffer)!);
+      case 142:
+        return InAppBrowserUrlSource.decode(readValue(buffer)!);
+      case 143:
+        return JavaScriptExecutionResult.decode(readValue(buffer)!);
+      case 144:
+        return JavaScriptFileAttributes.decode(readValue(buffer)!);
+      case 145:
+        return JavaScriptHandlerFailure.decode(readValue(buffer)!);
+      case 146:
+        return JavaScriptHandlerRequest.decode(readValue(buffer)!);
+      case 147:
+        return JavaScriptHandlerResult.decode(readValue(buffer)!);
+      case 148:
+        return JavaScriptUserScript.decode(readValue(buffer)!);
+      case 149:
         return ProxyOverrideRelayHop.decode(readValue(buffer)!);
-      case 189:
+      case 150:
         return ProxyOverrideRule.decode(readValue(buffer)!);
+      case 151:
+        return SafariBrowserMenuItem.decode(readValue(buffer)!);
+      case 152:
+        return SafariBrowserOpenRequest.decode(readValue(buffer)!);
+      case 153:
+        return WebAuthenticationSessionRequest.decode(readValue(buffer)!);
+      case 154:
+        return WebMessageBytes.decode(readValue(buffer)!);
+      case 155:
+        return WebMessageData.decode(readValue(buffer)!);
+      case 156:
+        return WebMessageListenerRegistration.decode(readValue(buffer)!);
+      case 157:
+        return WebMessagePortReference.decode(readValue(buffer)!);
+      case 158:
+        return WebMessageText.decode(readValue(buffer)!);
+      case 159:
+        return WebStorageDataRecord.decode(readValue(buffer)!);
+      case 160:
+        return WebViewAuthCredential.decode(readValue(buffer)!);
+      case 161:
+        return WebViewAuthenticationChallenge.decode(readValue(buffer)!);
+      case 162:
+        return WebViewAuthFailureResponse.decode(readValue(buffer)!);
+      case 163:
+        return WebViewClientCertResponse.decode(readValue(buffer)!);
+      case 164:
+        return WebViewContextMenuIntegerId.decode(readValue(buffer)!);
+      case 165:
+        return WebViewContextMenuStringId.decode(readValue(buffer)!);
+      case 166:
+        return WebViewCookie.decode(readValue(buffer)!);
+      case 167:
+        return WebViewCustomSchemeResponse.decode(readValue(buffer)!);
+      case 168:
+        return WebViewDownloadRequest.decode(readValue(buffer)!);
+      case 169:
+        return WebViewFocusNode.decode(readValue(buffer)!);
+      case 170:
+        return WebViewHistoryItemData.decode(readValue(buffer)!);
+      case 171:
+        return WebViewHistorySnapshot.decode(readValue(buffer)!);
+      case 172:
+        return WebViewHitTestResult.decode(readValue(buffer)!);
+      case 173:
+        return WebViewHttpAuthResponse.decode(readValue(buffer)!);
+      case 174:
+        return WebViewImageReference.decode(readValue(buffer)!);
+      case 175:
+        return WebViewJavaScriptDialogRequest.decode(readValue(buffer)!);
+      case 176:
+        return WebViewJavaScriptDialogResponse.decode(readValue(buffer)!);
+      case 177:
+        return WebViewNavigationAction.decode(readValue(buffer)!);
+      case 178:
+        return WebViewNavigationFrame.decode(readValue(buffer)!);
+      case 179:
+        return WebViewNavigationRequest.decode(readValue(buffer)!);
+      case 180:
+        return WebViewNavigationResponse.decode(readValue(buffer)!);
+      case 181:
+        return WebViewNewWindowRequest.decode(readValue(buffer)!);
+      case 182:
+        return WebViewPermissionRequest.decode(readValue(buffer)!);
+      case 183:
+        return WebViewProtectionSpace.decode(readValue(buffer)!);
+      case 184:
+        return WebViewResourceError.decode(readValue(buffer)!);
+      case 185:
+        return WebViewResourceRequest.decode(readValue(buffer)!);
+      case 186:
+        return WebViewResourceResponse.decode(readValue(buffer)!);
+      case 187:
+        return WebViewSecurityOrigin.decode(readValue(buffer)!);
+      case 188:
+        return WebViewSimulatedResponse.decode(readValue(buffer)!);
+      case 189:
+        return WebViewWindowFeatures.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }
   }
 }
 
-class WebMessageHostApi {
-  /// Constructor for [WebMessageHostApi]. The [binaryMessenger] named argument is
+@internal
+const StandardMessageCodec pigeon_WebMessageApimessageCodec = _PigeonCodec();
+const String defaultInstanceName = 'PigeonDefaultClassName32uh4ui3lh445uh4h3l2l455g4y34u';
+
+@internal
+CookieManagerHostApiForNativeInterop? pigeon_getInstance_CookieManagerHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use CookieManagerHostApi instead.',
+  );
+}
+
+
+abstract class CookieManagerHostApiForNativeInterop {
+  /// Returns instance of CookieManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static CookieManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_CookieManagerHostApi(channelName: channelName);
+
+  Future<bool> deleteAllCookies();
+
+  Future<bool> deleteCookie(String url, String name, String path, String? domain);
+
+  Future<bool> deleteCookies(String url, String path, String? domain);
+
+  Future<List<WebViewCookie>> getAllCookies();
+
+  Future<List<WebViewCookie>> getCookies(String url);
+
+  Future<bool> setCookie(CookieWriteRequest request);
+}
+
+class CookieManagerHostApi {
+  /// Constructor for [CookieManagerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  WebMessageHostApi({
+  CookieManagerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      })
+      CookieManagerHostApiForNativeInterop? nativeInteropApi,
+  })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [CookieManagerHostApi] that requests an instance of
+  /// [CookieManagerHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory CookieManagerHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of CookieManagerHostApi instead.',
+      );
+    }
+    final CookieManagerHostApiForNativeInterop? nativeInteropApi =
+        CookieManagerHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No CookieManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return CookieManagerHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+  final CookieManagerHostApiForNativeInterop? _nativeInteropApi;
 
-  Future<String?> createWebMessageChannel() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageHostApi.createWebMessageChannel$pigeonVar_messageChannelSuffix';
+  Future<bool> deleteAllCookies() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.deleteAllCookies();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.deleteAllCookies$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<bool> deleteCookie(String url, String name, String path, String? domain) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.deleteCookie(url, name, path, domain);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.deleteCookie$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url, name, path, domain]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<bool> deleteCookies(String url, String path, String? domain) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.deleteCookies(url, path, domain);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.deleteCookies$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url, path, domain]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<List<WebViewCookie>> getAllCookies() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getAllCookies();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.getAllCookies$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return (pigeonVar_replyValue! as List<Object?>).cast<WebViewCookie>();
+  }
+
+  Future<List<WebViewCookie>> getCookies(String url) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getCookies(url);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.getCookies$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return (pigeonVar_replyValue! as List<Object?>).cast<WebViewCookie>();
+  }
+
+  Future<bool> setCookie(CookieWriteRequest request) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setCookie(request);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.setCookie$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+}
+
+@internal
+FindInteractionFlutterApi pigeon_register_FindInteractionFlutterApi(
+  FindInteractionFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use FindInteractionFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_FindInteractionFlutterApi(
+  FindInteractionFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use FindInteractionFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_FindInteractionFlutterApi(
+  FindInteractionFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use FindInteractionFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [FindInteractionFlutterApi] implementations for Native Interop callers.
+final class FindInteractionFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [FindInteractionFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  FindInteractionFlutterApi register(
+    FindInteractionFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_FindInteractionFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    FindInteractionFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_FindInteractionFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class FindInteractionFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  Future<void> onFindResultReceived(int activeMatchOrdinal, int numberOfMatches, bool isDoneCounting);
+
+  static void setUp(FindInteractionFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) 
+{
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_FindInteractionFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionFlutterApi.onFindResultReceived$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int arg_activeMatchOrdinal = args[0]! as int;
+          final int arg_numberOfMatches = args[1]! as int;
+          final bool arg_isDoneCounting = args[2]! as bool;
+          try {
+            await api.onFindResultReceived(arg_activeMatchOrdinal, arg_numberOfMatches, arg_isDoneCounting);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static FindInteractionFlutterApi implement(FindInteractionFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return FindInteractionFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
+}
+
+@internal
+FindInteractionHostApiForNativeInterop? pigeon_getInstance_FindInteractionHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use FindInteractionHostApi instead.',
+  );
+}
+
+
+abstract class FindInteractionHostApiForNativeInterop {
+  /// Returns instance of FindInteractionHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static FindInteractionHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_FindInteractionHostApi(channelName: channelName);
+
+  Future<void> clearMatches();
+
+  void dismissFindNavigator();
+
+  Future<void> findAll(String? find);
+
+  Future<void> findNext(bool forward);
+
+  FindInteractionSession? getActiveFindSession();
+
+  String? getSearchText();
+
+  bool isFindNavigatorVisible();
+
+  void presentFindNavigator();
+
+  void setSearchText(String? searchText);
+
+  void updateResultCount();
+}
+
+class FindInteractionHostApi {
+  /// Constructor for [FindInteractionHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  FindInteractionHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      FindInteractionHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [FindInteractionHostApi] that requests an instance of
+  /// [FindInteractionHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory FindInteractionHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of FindInteractionHostApi instead.',
+      );
+    }
+    final FindInteractionHostApiForNativeInterop? nativeInteropApi =
+        FindInteractionHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No FindInteractionHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return FindInteractionHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final FindInteractionHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> clearMatches() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.clearMatches();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.clearMatches$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> dismissFindNavigator() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.dismissFindNavigator();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.dismissFindNavigator$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> findAll(String? find) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.findAll(find);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.findAll$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[find]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> findNext(bool forward) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.findNext(forward);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.findNext$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[forward]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<FindInteractionSession?> getActiveFindSession() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getActiveFindSession();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.getActiveFindSession$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as FindInteractionSession?;
+  }
+
+  Future<String?> getSearchText() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getSearchText();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.getSearchText$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -4033,14 +4535,38 @@ class WebMessageHostApi {
     return pigeonVar_replyValue as String?;
   }
 
-  Future<void> postWebMessage(WebMessageData message, String? targetOrigin) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageHostApi.postWebMessage$pigeonVar_messageChannelSuffix';
+  Future<bool> isFindNavigatorVisible() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.isFindNavigatorVisible();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.isFindNavigatorVisible$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[message, targetOrigin]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<void> presentFindNavigator() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.presentFindNavigator();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.presentFindNavigator$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -4050,14 +4576,37 @@ class WebMessageHostApi {
     ;
   }
 
-  Future<void> addWebMessageListener(WebMessageListenerRegistration registration) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageHostApi.addWebMessageListener$pigeonVar_messageChannelSuffix';
+  Future<void> setSearchText(String? searchText) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setSearchText(searchText);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.setSearchText$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[registration]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[searchText]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> updateResultCount() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.updateResultCount();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.updateResultCount$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -4068,31 +4617,200 @@ class WebMessageHostApi {
   }
 }
 
-class WebMessagePortHostApi {
-  /// Constructor for [WebMessagePortHostApi]. The [binaryMessenger] named argument is
+@internal
+HeadlessWebViewFlutterApi pigeon_register_HeadlessWebViewFlutterApi(
+  HeadlessWebViewFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use HeadlessWebViewFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_HeadlessWebViewFlutterApi(
+  HeadlessWebViewFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use HeadlessWebViewFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_HeadlessWebViewFlutterApi(
+  HeadlessWebViewFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use HeadlessWebViewFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [HeadlessWebViewFlutterApi] implementations for Native Interop callers.
+final class HeadlessWebViewFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [HeadlessWebViewFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  HeadlessWebViewFlutterApi register(
+    HeadlessWebViewFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_HeadlessWebViewFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    HeadlessWebViewFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_HeadlessWebViewFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class HeadlessWebViewFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  Future<void> onWebViewCreated();
+
+  static void setUp(HeadlessWebViewFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) 
+{
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_HeadlessWebViewFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewFlutterApi.onWebViewCreated$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            await api.onWebViewCreated();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static HeadlessWebViewFlutterApi implement(HeadlessWebViewFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return HeadlessWebViewFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
+}
+
+@internal
+HeadlessWebViewHostApiForNativeInterop? pigeon_getInstance_HeadlessWebViewHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use HeadlessWebViewHostApi instead.',
+  );
+}
+
+
+abstract class HeadlessWebViewHostApiForNativeInterop {
+  /// Returns instance of HeadlessWebViewHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static HeadlessWebViewHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_HeadlessWebViewHostApi(channelName: channelName);
+
+  void dispose();
+
+  HeadlessWebViewSize? getSize();
+
+  void setSize(HeadlessWebViewSize size);
+}
+
+class HeadlessWebViewHostApi {
+  /// Constructor for [HeadlessWebViewHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  WebMessagePortHostApi({
+  HeadlessWebViewHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      })
+      HeadlessWebViewHostApiForNativeInterop? nativeInteropApi,
+  })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [HeadlessWebViewHostApi] that requests an instance of
+  /// [HeadlessWebViewHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory HeadlessWebViewHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of HeadlessWebViewHostApi instead.',
+      );
+    }
+    final HeadlessWebViewHostApiForNativeInterop? nativeInteropApi =
+        HeadlessWebViewHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No HeadlessWebViewHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return HeadlessWebViewHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+  final HeadlessWebViewHostApiForNativeInterop? _nativeInteropApi;
 
-  Future<void> setWebMessageCallback(int index) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessagePortHostApi.setWebMessageCallback$pigeonVar_messageChannelSuffix';
+  Future<void> dispose() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.dispose();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewHostApi.dispose$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[index]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -4102,31 +4820,38 @@ class WebMessagePortHostApi {
     ;
   }
 
-  Future<void> postMessage(int index, WebMessageData message) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessagePortHostApi.postMessage$pigeonVar_messageChannelSuffix';
+  Future<HeadlessWebViewSize?> getSize() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getSize();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewHostApi.getSize$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[index, message]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
         pigeonVar_replyList,
         pigeonVar_channelName,
         isNullValid: true,
     )
     ;
+    return pigeonVar_replyValue as HeadlessWebViewSize?;
   }
 
-  Future<void> close(int index) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessagePortHostApi.close$pigeonVar_messageChannelSuffix';
+  Future<void> setSize(HeadlessWebViewSize size) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setSize(size);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewHostApi.setSize$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[index]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[size]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -4136,6 +4861,2801 @@ class WebMessagePortHostApi {
     ;
   }
 }
+
+@internal
+HeadlessWebViewManagerHostApiForNativeInterop? pigeon_getInstance_HeadlessWebViewManagerHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use HeadlessWebViewManagerHostApi instead.',
+  );
+}
+
+
+abstract class HeadlessWebViewManagerHostApiForNativeInterop {
+  /// Returns instance of HeadlessWebViewManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static HeadlessWebViewManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_HeadlessWebViewManagerHostApi(channelName: channelName);
+
+  void run(String id, HeadlessWebViewSize initialSize, Map<String, Object?> params);
+}
+
+class HeadlessWebViewManagerHostApi {
+  /// Constructor for [HeadlessWebViewManagerHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  HeadlessWebViewManagerHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      HeadlessWebViewManagerHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [HeadlessWebViewManagerHostApi] that requests an instance of
+  /// [HeadlessWebViewManagerHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory HeadlessWebViewManagerHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of HeadlessWebViewManagerHostApi instead.',
+      );
+    }
+    final HeadlessWebViewManagerHostApiForNativeInterop? nativeInteropApi =
+        HeadlessWebViewManagerHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No HeadlessWebViewManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return HeadlessWebViewManagerHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final HeadlessWebViewManagerHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> run(String id, HeadlessWebViewSize initialSize, Map<String, Object?> params) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.run(id, initialSize, params);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewManagerHostApi.run$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id, initialSize, params]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+HttpAuthCredentialDatabaseHostApiForNativeInterop? pigeon_getInstance_HttpAuthCredentialDatabaseHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use HttpAuthCredentialDatabaseHostApi instead.',
+  );
+}
+
+
+abstract class HttpAuthCredentialDatabaseHostApiForNativeInterop {
+  /// Returns instance of HttpAuthCredentialDatabaseHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static HttpAuthCredentialDatabaseHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_HttpAuthCredentialDatabaseHostApi(channelName: channelName);
+
+  void clearAllAuthCredentials();
+
+  List<HttpAuthCredentialGroup> getAllAuthCredentials();
+
+  List<WebViewAuthCredential> getHttpAuthCredentials(HttpAuthProtectionSpaceKey space);
+
+  void removeHttpAuthCredential(HttpAuthProtectionSpaceKey space, String username, String password);
+
+  void removeHttpAuthCredentials(HttpAuthProtectionSpaceKey space);
+
+  void setHttpAuthCredential(HttpAuthProtectionSpaceKey space, String username, String password);
+}
+
+class HttpAuthCredentialDatabaseHostApi {
+  /// Constructor for [HttpAuthCredentialDatabaseHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  HttpAuthCredentialDatabaseHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      HttpAuthCredentialDatabaseHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [HttpAuthCredentialDatabaseHostApi] that requests an instance of
+  /// [HttpAuthCredentialDatabaseHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory HttpAuthCredentialDatabaseHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of HttpAuthCredentialDatabaseHostApi instead.',
+      );
+    }
+    final HttpAuthCredentialDatabaseHostApiForNativeInterop? nativeInteropApi =
+        HttpAuthCredentialDatabaseHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No HttpAuthCredentialDatabaseHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return HttpAuthCredentialDatabaseHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final HttpAuthCredentialDatabaseHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> clearAllAuthCredentials() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.clearAllAuthCredentials();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.clearAllAuthCredentials$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<List<HttpAuthCredentialGroup>> getAllAuthCredentials() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getAllAuthCredentials();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.getAllAuthCredentials$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return (pigeonVar_replyValue! as List<Object?>).cast<HttpAuthCredentialGroup>();
+  }
+
+  Future<List<WebViewAuthCredential>> getHttpAuthCredentials(HttpAuthProtectionSpaceKey space) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getHttpAuthCredentials(space);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.getHttpAuthCredentials$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[space]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return (pigeonVar_replyValue! as List<Object?>).cast<WebViewAuthCredential>();
+  }
+
+  Future<void> removeHttpAuthCredential(HttpAuthProtectionSpaceKey space, String username, String password) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.removeHttpAuthCredential(space, username, password);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.removeHttpAuthCredential$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[space, username, password]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> removeHttpAuthCredentials(HttpAuthProtectionSpaceKey space) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.removeHttpAuthCredentials(space);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.removeHttpAuthCredentials$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[space]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setHttpAuthCredential(HttpAuthProtectionSpaceKey space, String username, String password) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setHttpAuthCredential(space, username, password);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.setHttpAuthCredential$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[space, username, password]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+InAppBrowserFlutterApi pigeon_register_InAppBrowserFlutterApi(
+  InAppBrowserFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use InAppBrowserFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_InAppBrowserFlutterApi(
+  InAppBrowserFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use InAppBrowserFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_InAppBrowserFlutterApi(
+  InAppBrowserFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use InAppBrowserFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [InAppBrowserFlutterApi] implementations for Native Interop callers.
+final class InAppBrowserFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [InAppBrowserFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  InAppBrowserFlutterApi register(
+    InAppBrowserFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_InAppBrowserFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    InAppBrowserFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_InAppBrowserFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class InAppBrowserFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  Future<void> onBrowserCreated();
+
+  Future<void> onExit();
+
+  Future<void> onMenuItemClicked(int id);
+
+  static void setUp(InAppBrowserFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) 
+{
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_InAppBrowserFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserFlutterApi.onBrowserCreated$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            await api.onBrowserCreated();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserFlutterApi.onExit$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            await api.onExit();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserFlutterApi.onMenuItemClicked$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int arg_id = args[0]! as int;
+          try {
+            await api.onMenuItemClicked(arg_id);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static InAppBrowserFlutterApi implement(InAppBrowserFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return InAppBrowserFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
+}
+
+@internal
+InAppBrowserHostApiForNativeInterop? pigeon_getInstance_InAppBrowserHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use InAppBrowserHostApi instead.',
+  );
+}
+
+
+abstract class InAppBrowserHostApiForNativeInterop {
+  /// Returns instance of InAppBrowserHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static InAppBrowserHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_InAppBrowserHostApi(channelName: channelName);
+
+  Future<void> close();
+
+  Future<void> hide();
+
+  bool isHidden();
+
+  Future<void> show();
+}
+
+class InAppBrowserHostApi {
+  /// Constructor for [InAppBrowserHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  InAppBrowserHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      InAppBrowserHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [InAppBrowserHostApi] that requests an instance of
+  /// [InAppBrowserHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory InAppBrowserHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of InAppBrowserHostApi instead.',
+      );
+    }
+    final InAppBrowserHostApiForNativeInterop? nativeInteropApi =
+        InAppBrowserHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No InAppBrowserHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return InAppBrowserHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final InAppBrowserHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> close() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.close();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.close$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> hide() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.hide();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.hide$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<bool> isHidden() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.isHidden();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.isHidden$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<void> show() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.show();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.show$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+InAppBrowserManagerHostApiForNativeInterop? pigeon_getInstance_InAppBrowserManagerHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use InAppBrowserManagerHostApi instead.',
+  );
+}
+
+
+abstract class InAppBrowserManagerHostApiForNativeInterop {
+  /// Returns instance of InAppBrowserManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static InAppBrowserManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_InAppBrowserManagerHostApi(channelName: channelName);
+
+  void open(InAppBrowserOpenRequest request);
+
+  void openWithSystemBrowser(String url);
+}
+
+class InAppBrowserManagerHostApi {
+  /// Constructor for [InAppBrowserManagerHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  InAppBrowserManagerHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      InAppBrowserManagerHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [InAppBrowserManagerHostApi] that requests an instance of
+  /// [InAppBrowserManagerHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory InAppBrowserManagerHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of InAppBrowserManagerHostApi instead.',
+      );
+    }
+    final InAppBrowserManagerHostApiForNativeInterop? nativeInteropApi =
+        InAppBrowserManagerHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No InAppBrowserManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return InAppBrowserManagerHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final InAppBrowserManagerHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> open(InAppBrowserOpenRequest request) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.open(request);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserManagerHostApi.open$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> openWithSystemBrowser(String url) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.openWithSystemBrowser(url);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserManagerHostApi.openWithSystemBrowser$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+JavaScriptBridgeConfigurationHostApiForNativeInterop? pigeon_getInstance_JavaScriptBridgeConfigurationHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use JavaScriptBridgeConfigurationHostApi instead.',
+  );
+}
+
+
+abstract class JavaScriptBridgeConfigurationHostApiForNativeInterop {
+  /// Returns instance of JavaScriptBridgeConfigurationHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static JavaScriptBridgeConfigurationHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_JavaScriptBridgeConfigurationHostApi(channelName: channelName);
+
+  String getJavaScriptBridgeName();
+
+  void setJavaScriptBridgeName(String bridgeName);
+}
+
+class JavaScriptBridgeConfigurationHostApi {
+  /// Constructor for [JavaScriptBridgeConfigurationHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  JavaScriptBridgeConfigurationHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      JavaScriptBridgeConfigurationHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [JavaScriptBridgeConfigurationHostApi] that requests an instance of
+  /// [JavaScriptBridgeConfigurationHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory JavaScriptBridgeConfigurationHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of JavaScriptBridgeConfigurationHostApi instead.',
+      );
+    }
+    final JavaScriptBridgeConfigurationHostApiForNativeInterop? nativeInteropApi =
+        JavaScriptBridgeConfigurationHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No JavaScriptBridgeConfigurationHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return JavaScriptBridgeConfigurationHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final JavaScriptBridgeConfigurationHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<String> getJavaScriptBridgeName() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getJavaScriptBridgeName();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptBridgeConfigurationHostApi.getJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as String;
+  }
+
+  Future<void> setJavaScriptBridgeName(String bridgeName) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setJavaScriptBridgeName(bridgeName);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptBridgeConfigurationHostApi.setJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[bridgeName]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+JavaScriptBridgeFlutterApi pigeon_register_JavaScriptBridgeFlutterApi(
+  JavaScriptBridgeFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use JavaScriptBridgeFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_JavaScriptBridgeFlutterApi(
+  JavaScriptBridgeFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use JavaScriptBridgeFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_JavaScriptBridgeFlutterApi(
+  JavaScriptBridgeFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use JavaScriptBridgeFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [JavaScriptBridgeFlutterApi] implementations for Native Interop callers.
+final class JavaScriptBridgeFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [JavaScriptBridgeFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  JavaScriptBridgeFlutterApi register(
+    JavaScriptBridgeFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_JavaScriptBridgeFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    JavaScriptBridgeFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_JavaScriptBridgeFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class JavaScriptBridgeFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  Future<JavaScriptHandlerReply> callHandler(JavaScriptHandlerRequest request);
+
+  static void setUp(JavaScriptBridgeFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) 
+{
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_JavaScriptBridgeFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptBridgeFlutterApi.callHandler$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final JavaScriptHandlerRequest arg_request = args[0]! as JavaScriptHandlerRequest;
+          try {
+            final JavaScriptHandlerReply output = await api.callHandler(arg_request);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static JavaScriptBridgeFlutterApi implement(JavaScriptBridgeFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return JavaScriptBridgeFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
+}
+
+@internal
+JavaScriptExecutionHostApiForNativeInterop? pigeon_getInstance_JavaScriptExecutionHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use JavaScriptExecutionHostApi instead.',
+  );
+}
+
+
+abstract class JavaScriptExecutionHostApiForNativeInterop {
+  /// Returns instance of JavaScriptExecutionHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static JavaScriptExecutionHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_JavaScriptExecutionHostApi(channelName: channelName);
+
+  void addUserScript(JavaScriptUserScript script);
+
+  Future<JavaScriptExecutionResult?> callAsyncJavaScript(String functionBody, Map<String, Object?> arguments, String? contentWorldName);
+
+  Future<JavaScriptExecutionResult?> evaluateJavascript(String source, String? contentWorldName);
+
+  Future<void> injectJavascriptFileFromUrl(String url, JavaScriptFileAttributes? attributes, String? callbackId);
+
+  void removeAllUserScripts();
+
+  void removeUserScript(JavaScriptUserScriptTime injectionTime, int index);
+
+  void removeUserScriptsByGroupName(String groupName);
+}
+
+class JavaScriptExecutionHostApi {
+  /// Constructor for [JavaScriptExecutionHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  JavaScriptExecutionHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      JavaScriptExecutionHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [JavaScriptExecutionHostApi] that requests an instance of
+  /// [JavaScriptExecutionHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory JavaScriptExecutionHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of JavaScriptExecutionHostApi instead.',
+      );
+    }
+    final JavaScriptExecutionHostApiForNativeInterop? nativeInteropApi =
+        JavaScriptExecutionHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No JavaScriptExecutionHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return JavaScriptExecutionHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final JavaScriptExecutionHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> addUserScript(JavaScriptUserScript script) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.addUserScript(script);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.addUserScript$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[script]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<JavaScriptExecutionResult?> callAsyncJavaScript(String functionBody, Map<String, Object?> arguments, String? contentWorldName) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.callAsyncJavaScript(functionBody, arguments, contentWorldName);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.callAsyncJavaScript$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[functionBody, arguments, contentWorldName]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as JavaScriptExecutionResult?;
+  }
+
+  Future<JavaScriptExecutionResult?> evaluateJavascript(String source, String? contentWorldName) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.evaluateJavascript(source, contentWorldName);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.evaluateJavascript$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[source, contentWorldName]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as JavaScriptExecutionResult?;
+  }
+
+  Future<void> injectJavascriptFileFromUrl(String url, JavaScriptFileAttributes? attributes, String? callbackId) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.injectJavascriptFileFromUrl(url, attributes, callbackId);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.injectJavascriptFileFromUrl$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url, attributes, callbackId]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> removeAllUserScripts() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.removeAllUserScripts();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.removeAllUserScripts$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> removeUserScript(JavaScriptUserScriptTime injectionTime, int index) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.removeUserScript(injectionTime, index);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.removeUserScript$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[injectionTime, index]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> removeUserScriptsByGroupName(String groupName) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.removeUserScriptsByGroupName(groupName);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.removeUserScriptsByGroupName$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[groupName]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+PrintJobFlutterApi pigeon_register_PrintJobFlutterApi(
+  PrintJobFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use PrintJobFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_PrintJobFlutterApi(
+  PrintJobFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use PrintJobFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_PrintJobFlutterApi(
+  PrintJobFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use PrintJobFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [PrintJobFlutterApi] implementations for Native Interop callers.
+final class PrintJobFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [PrintJobFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  PrintJobFlutterApi register(
+    PrintJobFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_PrintJobFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    PrintJobFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_PrintJobFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class PrintJobFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  Future<void> onComplete(bool completed, String? error);
+
+  static void setUp(PrintJobFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) 
+{
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_PrintJobFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobFlutterApi.onComplete$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final bool arg_completed = args[0]! as bool;
+          final String? arg_error = args[1] as String?;
+          try {
+            await api.onComplete(arg_completed, arg_error);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static PrintJobFlutterApi implement(PrintJobFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return PrintJobFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
+}
+
+@internal
+PrintJobHostApiForNativeInterop? pigeon_getInstance_PrintJobHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use PrintJobHostApi instead.',
+  );
+}
+
+
+abstract class PrintJobHostApiForNativeInterop {
+  /// Returns instance of PrintJobHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static PrintJobHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_PrintJobHostApi(channelName: channelName);
+
+  void dismiss(bool animated);
+
+  void dispose();
+
+  Map<String, Object?>? getInfo();
+}
+
+class PrintJobHostApi {
+  /// Constructor for [PrintJobHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  PrintJobHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      PrintJobHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [PrintJobHostApi] that requests an instance of
+  /// [PrintJobHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory PrintJobHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of PrintJobHostApi instead.',
+      );
+    }
+    final PrintJobHostApiForNativeInterop? nativeInteropApi =
+        PrintJobHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No PrintJobHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return PrintJobHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final PrintJobHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> dismiss(bool animated) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.dismiss(animated);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobHostApi.dismiss$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[animated]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> dispose() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.dispose();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobHostApi.dispose$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<Map<String, Object?>?> getInfo() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getInfo();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobHostApi.getInfo$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return (pigeonVar_replyValue as Map<Object?, Object?>?)?.cast<String, Object?>();
+  }
+}
+
+@internal
+ProxyControllerHostApiForNativeInterop? pigeon_getInstance_ProxyControllerHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use ProxyControllerHostApi instead.',
+  );
+}
+
+
+abstract class ProxyControllerHostApiForNativeInterop {
+  /// Returns instance of ProxyControllerHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static ProxyControllerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_ProxyControllerHostApi(channelName: channelName);
+
+  void clearProxyOverride();
+
+  void setProxyOverride(List<ProxyOverrideRule> rules);
+}
+
+class ProxyControllerHostApi {
+  /// Constructor for [ProxyControllerHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  ProxyControllerHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      ProxyControllerHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [ProxyControllerHostApi] that requests an instance of
+  /// [ProxyControllerHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory ProxyControllerHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of ProxyControllerHostApi instead.',
+      );
+    }
+    final ProxyControllerHostApiForNativeInterop? nativeInteropApi =
+        ProxyControllerHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No ProxyControllerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return ProxyControllerHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final ProxyControllerHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> clearProxyOverride() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.clearProxyOverride();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.ProxyControllerHostApi.clearProxyOverride$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setProxyOverride(List<ProxyOverrideRule> rules) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setProxyOverride(rules);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.ProxyControllerHostApi.setProxyOverride$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[rules]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+PullToRefreshFlutterApi pigeon_register_PullToRefreshFlutterApi(
+  PullToRefreshFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use PullToRefreshFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_PullToRefreshFlutterApi(
+  PullToRefreshFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use PullToRefreshFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_PullToRefreshFlutterApi(
+  PullToRefreshFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use PullToRefreshFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [PullToRefreshFlutterApi] implementations for Native Interop callers.
+final class PullToRefreshFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [PullToRefreshFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  PullToRefreshFlutterApi register(
+    PullToRefreshFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_PullToRefreshFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    PullToRefreshFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_PullToRefreshFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class PullToRefreshFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  Future<void> onRefresh();
+
+  static void setUp(PullToRefreshFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) 
+{
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_PullToRefreshFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshFlutterApi.onRefresh$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            await api.onRefresh();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static PullToRefreshFlutterApi implement(PullToRefreshFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return PullToRefreshFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
+}
+
+@internal
+PullToRefreshHostApiForNativeInterop? pigeon_getInstance_PullToRefreshHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use PullToRefreshHostApi instead.',
+  );
+}
+
+
+abstract class PullToRefreshHostApiForNativeInterop {
+  /// Returns instance of PullToRefreshHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static PullToRefreshHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_PullToRefreshHostApi(channelName: channelName);
+
+  bool isEnabled();
+
+  bool isRefreshing();
+
+  void setBackgroundColor(String color);
+
+  void setColor(String color);
+
+  void setEnabled(bool enabled);
+
+  void setRefreshing(bool refreshing);
+
+  void setStyledTitle(Map<String, Object?> attributedTitle);
+}
+
+class PullToRefreshHostApi {
+  /// Constructor for [PullToRefreshHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  PullToRefreshHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      PullToRefreshHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [PullToRefreshHostApi] that requests an instance of
+  /// [PullToRefreshHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory PullToRefreshHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of PullToRefreshHostApi instead.',
+      );
+    }
+    final PullToRefreshHostApiForNativeInterop? nativeInteropApi =
+        PullToRefreshHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No PullToRefreshHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return PullToRefreshHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final PullToRefreshHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<bool> isEnabled() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.isEnabled();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.isEnabled$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<bool> isRefreshing() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.isRefreshing();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.isRefreshing$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<void> setBackgroundColor(String color) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setBackgroundColor(color);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setBackgroundColor$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[color]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setColor(String color) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setColor(color);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setColor$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[color]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setEnabled(bool enabled) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setEnabled(enabled);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setEnabled$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[enabled]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setRefreshing(bool refreshing) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setRefreshing(refreshing);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setRefreshing$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[refreshing]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setStyledTitle(Map<String, Object?> attributedTitle) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setStyledTitle(attributedTitle);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setStyledTitle$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[attributedTitle]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+SafariBrowserFlutterApi pigeon_register_SafariBrowserFlutterApi(
+  SafariBrowserFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use SafariBrowserFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_SafariBrowserFlutterApi(
+  SafariBrowserFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use SafariBrowserFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_SafariBrowserFlutterApi(
+  SafariBrowserFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use SafariBrowserFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [SafariBrowserFlutterApi] implementations for Native Interop callers.
+final class SafariBrowserFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [SafariBrowserFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  SafariBrowserFlutterApi register(
+    SafariBrowserFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_SafariBrowserFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    SafariBrowserFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_SafariBrowserFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class SafariBrowserFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  Future<void> onClosed();
+
+  Future<void> onCompletedInitialLoad(bool didLoadSuccessfully);
+
+  Future<void> onInitialLoadDidRedirect(String url);
+
+  Future<void> onItemActionPerform(int id, String url, String? title);
+
+  Future<void> onOpened();
+
+  Future<void> onWillOpenInBrowser();
+
+  static void setUp(SafariBrowserFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) 
+{
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_SafariBrowserFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onClosed$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            await api.onClosed();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onCompletedInitialLoad$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final bool arg_didLoadSuccessfully = args[0]! as bool;
+          try {
+            await api.onCompletedInitialLoad(arg_didLoadSuccessfully);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onInitialLoadDidRedirect$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String arg_url = args[0]! as String;
+          try {
+            await api.onInitialLoadDidRedirect(arg_url);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onItemActionPerform$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int arg_id = args[0]! as int;
+          final String arg_url = args[1]! as String;
+          final String? arg_title = args[2] as String?;
+          try {
+            await api.onItemActionPerform(arg_id, arg_url, arg_title);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onOpened$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            await api.onOpened();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onWillOpenInBrowser$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            await api.onWillOpenInBrowser();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static SafariBrowserFlutterApi implement(SafariBrowserFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return SafariBrowserFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
+}
+
+@internal
+SafariBrowserHostApiForNativeInterop? pigeon_getInstance_SafariBrowserHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use SafariBrowserHostApi instead.',
+  );
+}
+
+
+abstract class SafariBrowserHostApiForNativeInterop {
+  /// Returns instance of SafariBrowserHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static SafariBrowserHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_SafariBrowserHostApi(channelName: channelName);
+
+  Future<void> close();
+}
+
+class SafariBrowserHostApi {
+  /// Constructor for [SafariBrowserHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  SafariBrowserHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      SafariBrowserHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [SafariBrowserHostApi] that requests an instance of
+  /// [SafariBrowserHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory SafariBrowserHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of SafariBrowserHostApi instead.',
+      );
+    }
+    final SafariBrowserHostApiForNativeInterop? nativeInteropApi =
+        SafariBrowserHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No SafariBrowserHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return SafariBrowserHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final SafariBrowserHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> close() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.close();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserHostApi.close$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+SafariBrowserManagerHostApiForNativeInterop? pigeon_getInstance_SafariBrowserManagerHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use SafariBrowserManagerHostApi instead.',
+  );
+}
+
+
+abstract class SafariBrowserManagerHostApiForNativeInterop {
+  /// Returns instance of SafariBrowserManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static SafariBrowserManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_SafariBrowserManagerHostApi(channelName: channelName);
+
+  Future<void> clearWebsiteData();
+
+  void invalidatePrewarmingToken(String tokenId);
+
+  bool isAvailable();
+
+  Future<void> open(SafariBrowserOpenRequest request);
+
+  String prewarmConnections(List<String> urls);
+}
+
+class SafariBrowserManagerHostApi {
+  /// Constructor for [SafariBrowserManagerHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  SafariBrowserManagerHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      SafariBrowserManagerHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [SafariBrowserManagerHostApi] that requests an instance of
+  /// [SafariBrowserManagerHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory SafariBrowserManagerHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of SafariBrowserManagerHostApi instead.',
+      );
+    }
+    final SafariBrowserManagerHostApiForNativeInterop? nativeInteropApi =
+        SafariBrowserManagerHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No SafariBrowserManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return SafariBrowserManagerHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final SafariBrowserManagerHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> clearWebsiteData() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.clearWebsiteData();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.clearWebsiteData$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> invalidatePrewarmingToken(String tokenId) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.invalidatePrewarmingToken(tokenId);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.invalidatePrewarmingToken$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[tokenId]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<bool> isAvailable() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.isAvailable();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.isAvailable$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<void> open(SafariBrowserOpenRequest request) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.open(request);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.open$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<String> prewarmConnections(List<String> urls) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.prewarmConnections(urls);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.prewarmConnections$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[urls]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as String;
+  }
+}
+
+@internal
+WebAuthenticationSessionFlutterApi pigeon_register_WebAuthenticationSessionFlutterApi(
+  WebAuthenticationSessionFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebAuthenticationSessionFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_WebAuthenticationSessionFlutterApi(
+  WebAuthenticationSessionFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebAuthenticationSessionFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_WebAuthenticationSessionFlutterApi(
+  WebAuthenticationSessionFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebAuthenticationSessionFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [WebAuthenticationSessionFlutterApi] implementations for Native Interop callers.
+final class WebAuthenticationSessionFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [WebAuthenticationSessionFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  WebAuthenticationSessionFlutterApi register(
+    WebAuthenticationSessionFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_WebAuthenticationSessionFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    WebAuthenticationSessionFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_WebAuthenticationSessionFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class WebAuthenticationSessionFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  Future<void> onComplete(String? callbackUrl, int? errorCode);
+
+  static void setUp(WebAuthenticationSessionFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) 
+{
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_WebAuthenticationSessionFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionFlutterApi.onComplete$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_callbackUrl = args[0] as String?;
+          final int? arg_errorCode = args[1] as int?;
+          try {
+            await api.onComplete(arg_callbackUrl, arg_errorCode);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static WebAuthenticationSessionFlutterApi implement(WebAuthenticationSessionFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return WebAuthenticationSessionFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
+}
+
+@internal
+WebAuthenticationSessionHostApiForNativeInterop? pigeon_getInstance_WebAuthenticationSessionHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebAuthenticationSessionHostApi instead.',
+  );
+}
+
+
+abstract class WebAuthenticationSessionHostApiForNativeInterop {
+  /// Returns instance of WebAuthenticationSessionHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebAuthenticationSessionHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebAuthenticationSessionHostApi(channelName: channelName);
+
+  void cancel();
+
+  bool canStart();
+
+  void dispose();
+
+  bool start();
+}
+
+class WebAuthenticationSessionHostApi {
+  /// Constructor for [WebAuthenticationSessionHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  WebAuthenticationSessionHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      WebAuthenticationSessionHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [WebAuthenticationSessionHostApi] that requests an instance of
+  /// [WebAuthenticationSessionHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebAuthenticationSessionHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebAuthenticationSessionHostApi instead.',
+      );
+    }
+    final WebAuthenticationSessionHostApiForNativeInterop? nativeInteropApi =
+        WebAuthenticationSessionHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebAuthenticationSessionHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return WebAuthenticationSessionHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final WebAuthenticationSessionHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> cancel() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.cancel();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.cancel$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<bool> canStart() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.canStart();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.canStart$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<void> dispose() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.dispose();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.dispose$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<bool> start() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.start();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.start$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+}
+
+@internal
+WebAuthenticationSessionManagerHostApiForNativeInterop? pigeon_getInstance_WebAuthenticationSessionManagerHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebAuthenticationSessionManagerHostApi instead.',
+  );
+}
+
+
+abstract class WebAuthenticationSessionManagerHostApiForNativeInterop {
+  /// Returns instance of WebAuthenticationSessionManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebAuthenticationSessionManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebAuthenticationSessionManagerHostApi(channelName: channelName);
+
+  void create(WebAuthenticationSessionRequest request);
+
+  bool isAvailable();
+}
+
+class WebAuthenticationSessionManagerHostApi {
+  /// Constructor for [WebAuthenticationSessionManagerHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  WebAuthenticationSessionManagerHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      WebAuthenticationSessionManagerHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [WebAuthenticationSessionManagerHostApi] that requests an instance of
+  /// [WebAuthenticationSessionManagerHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebAuthenticationSessionManagerHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebAuthenticationSessionManagerHostApi instead.',
+      );
+    }
+    final WebAuthenticationSessionManagerHostApiForNativeInterop? nativeInteropApi =
+        WebAuthenticationSessionManagerHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebAuthenticationSessionManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return WebAuthenticationSessionManagerHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final WebAuthenticationSessionManagerHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> create(WebAuthenticationSessionRequest request) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.create(request);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionManagerHostApi.create$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<bool> isAvailable() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.isAvailable();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionManagerHostApi.isAvailable$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+}
+
+@internal
+WebMessageFlutterApi pigeon_register_WebMessageFlutterApi(
+  WebMessageFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebMessageFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_WebMessageFlutterApi(
+  WebMessageFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebMessageFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_WebMessageFlutterApi(
+  WebMessageFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebMessageFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [WebMessageFlutterApi] implementations for Native Interop callers.
+final class WebMessageFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [WebMessageFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  WebMessageFlutterApi register(
+    WebMessageFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_WebMessageFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    WebMessageFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_WebMessageFlutterApi(
+    api,
+    name: name,
+  );
+}
+
 
 abstract class WebMessageFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -4147,6 +7667,12 @@ abstract class WebMessageFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_WebMessageFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -4171,33 +7697,144 @@ abstract class WebMessageFlutterApi {
       }
     }
   }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static WebMessageFlutterApi implement(WebMessageFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return WebMessageFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
 }
 
-class WebMessageListenerHostApi {
-  /// Constructor for [WebMessageListenerHostApi]. The [binaryMessenger] named argument is
+@internal
+WebMessageHostApiForNativeInterop? pigeon_getInstance_WebMessageHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebMessageHostApi instead.',
+  );
+}
+
+
+abstract class WebMessageHostApiForNativeInterop {
+  /// Returns instance of WebMessageHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebMessageHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebMessageHostApi(channelName: channelName);
+
+  void addWebMessageListener(WebMessageListenerRegistration registration);
+
+  Future<String?> createWebMessageChannel();
+
+  Future<void> postWebMessage(WebMessageData message, String? targetOrigin);
+}
+
+class WebMessageHostApi {
+  /// Constructor for [WebMessageHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  WebMessageListenerHostApi({
+  WebMessageHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      })
+      WebMessageHostApiForNativeInterop? nativeInteropApi,
+  })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [WebMessageHostApi] that requests an instance of
+  /// [WebMessageHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebMessageHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebMessageHostApi instead.',
+      );
+    }
+    final WebMessageHostApiForNativeInterop? nativeInteropApi =
+        WebMessageHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebMessageHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return WebMessageHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+  final WebMessageHostApiForNativeInterop? _nativeInteropApi;
 
-  Future<void> postReply(String? replyTarget, WebMessagePayload payload) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageListenerHostApi.postReply$pigeonVar_messageChannelSuffix';
+  Future<void> addWebMessageListener(WebMessageListenerRegistration registration) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.addWebMessageListener(registration);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageHostApi.addWebMessageListener$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[replyTarget, payload]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[registration]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<String?> createWebMessageChannel() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.createWebMessageChannel();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageHostApi.createWebMessageChannel$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as String?;
+  }
+
+  Future<void> postWebMessage(WebMessageData message, String? targetOrigin) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.postWebMessage(message, targetOrigin);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageHostApi.postWebMessage$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[message, targetOrigin]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -4207,6 +7844,66 @@ class WebMessageListenerHostApi {
     ;
   }
 }
+
+@internal
+WebMessageListenerFlutterApi pigeon_register_WebMessageListenerFlutterApi(
+  WebMessageListenerFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebMessageListenerFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_WebMessageListenerFlutterApi(
+  WebMessageListenerFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebMessageListenerFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_WebMessageListenerFlutterApi(
+  WebMessageListenerFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebMessageListenerFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [WebMessageListenerFlutterApi] implementations for Native Interop callers.
+final class WebMessageListenerFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [WebMessageListenerFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  WebMessageListenerFlutterApi register(
+    WebMessageListenerFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_WebMessageListenerFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    WebMessageListenerFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_WebMessageListenerFlutterApi(
+    api,
+    name: name,
+  );
+}
+
 
 abstract class WebMessageListenerFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -4218,6 +7915,12 @@ abstract class WebMessageListenerFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_WebMessageListenerFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -4244,172 +7947,99 @@ abstract class WebMessageListenerFlutterApi {
       }
     }
   }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static WebMessageListenerFlutterApi implement(WebMessageListenerFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return WebMessageListenerFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
 }
 
-abstract class JavaScriptBridgeFlutterApi {
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+@internal
+WebMessageListenerHostApiForNativeInterop? pigeon_getInstance_WebMessageListenerHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebMessageListenerHostApi instead.',
+  );
+}
 
-  Future<JavaScriptHandlerReply> callHandler(JavaScriptHandlerRequest request);
 
-  static void setUp(JavaScriptBridgeFlutterApi? api, {
+abstract class WebMessageListenerHostApiForNativeInterop {
+  /// Returns instance of WebMessageListenerHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebMessageListenerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebMessageListenerHostApi(channelName: channelName);
+
+  Future<void> postReply(String? replyTarget, WebMessagePayload payload);
+}
+
+class WebMessageListenerHostApi {
+  /// Constructor for [WebMessageListenerHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  WebMessageListenerHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      WebMessageListenerHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [WebMessageListenerHostApi] that requests an instance of
+  /// [WebMessageListenerHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebMessageListenerHostApi.createWithNativeInteropApi({
     BinaryMessenger? binaryMessenger,
     String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptBridgeFlutterApi.callHandler$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final JavaScriptHandlerRequest arg_request = args[0]! as JavaScriptHandlerRequest;
-          try {
-            final JavaScriptHandlerReply output = await api.callHandler(arg_request);
-            return wrapResponse(result: output);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebMessageListenerHostApi instead.',
+      );
     }
+    final WebMessageListenerHostApiForNativeInterop? nativeInteropApi =
+        WebMessageListenerHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebMessageListenerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return WebMessageListenerHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
   }
-}
-
-class JavaScriptExecutionHostApi {
-  /// Constructor for [JavaScriptExecutionHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  JavaScriptExecutionHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+  final WebMessageListenerHostApiForNativeInterop? _nativeInteropApi;
 
-  Future<JavaScriptExecutionResult?> evaluateJavascript(String source, String? contentWorldName) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.evaluateJavascript$pigeonVar_messageChannelSuffix';
+  Future<void> postReply(String? replyTarget, WebMessagePayload payload) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.postReply(replyTarget, payload);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageListenerHostApi.postReply$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[source, contentWorldName]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as JavaScriptExecutionResult?;
-  }
-
-  Future<JavaScriptExecutionResult?> callAsyncJavaScript(String functionBody, Map<String, Object?> arguments, String? contentWorldName) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.callAsyncJavaScript$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[functionBody, arguments, contentWorldName]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as JavaScriptExecutionResult?;
-  }
-
-  Future<void> injectJavascriptFileFromUrl(String url, JavaScriptFileAttributes? attributes, String? callbackId) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.injectJavascriptFileFromUrl$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url, attributes, callbackId]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> addUserScript(JavaScriptUserScript script) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.addUserScript$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[script]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> removeUserScript(JavaScriptUserScriptTime injectionTime, int index) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.removeUserScript$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[injectionTime, index]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> removeUserScriptsByGroupName(String groupName) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.removeUserScriptsByGroupName$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[groupName]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> removeAllUserScripts() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.removeAllUserScripts$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[replyTarget, payload]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -4420,31 +8050,90 @@ class JavaScriptExecutionHostApi {
   }
 }
 
-class JavaScriptBridgeConfigurationHostApi {
-  /// Constructor for [JavaScriptBridgeConfigurationHostApi]. The [binaryMessenger] named argument is
+@internal
+WebMessagePortHostApiForNativeInterop? pigeon_getInstance_WebMessagePortHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebMessagePortHostApi instead.',
+  );
+}
+
+
+abstract class WebMessagePortHostApiForNativeInterop {
+  /// Returns instance of WebMessagePortHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebMessagePortHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebMessagePortHostApi(channelName: channelName);
+
+  Future<void> close(int index);
+
+  Future<void> postMessage(int index, WebMessageData message);
+
+  Future<void> setWebMessageCallback(int index);
+}
+
+class WebMessagePortHostApi {
+  /// Constructor for [WebMessagePortHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  JavaScriptBridgeConfigurationHostApi({
+  WebMessagePortHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      })
+      WebMessagePortHostApiForNativeInterop? nativeInteropApi,
+  })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [WebMessagePortHostApi] that requests an instance of
+  /// [WebMessagePortHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebMessagePortHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebMessagePortHostApi instead.',
+      );
+    }
+    final WebMessagePortHostApiForNativeInterop? nativeInteropApi =
+        WebMessagePortHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebMessagePortHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return WebMessagePortHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+  final WebMessagePortHostApiForNativeInterop? _nativeInteropApi;
 
-  Future<void> setJavaScriptBridgeName(String bridgeName) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptBridgeConfigurationHostApi.setJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
+  Future<void> close(int index) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.close(index);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessagePortHostApi.close$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[bridgeName]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[index]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -4454,14 +8143,131 @@ class JavaScriptBridgeConfigurationHostApi {
     ;
   }
 
-  Future<String> getJavaScriptBridgeName() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptBridgeConfigurationHostApi.getJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
+  Future<void> postMessage(int index, WebMessageData message) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.postMessage(index, message);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessagePortHostApi.postMessage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[index, message]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setWebMessageCallback(int index) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setWebMessageCallback(index);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessagePortHostApi.setWebMessageCallback$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[index]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+WebStorageManagerHostApiForNativeInterop? pigeon_getInstance_WebStorageManagerHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebStorageManagerHostApi instead.',
+  );
+}
+
+
+abstract class WebStorageManagerHostApiForNativeInterop {
+  /// Returns instance of WebStorageManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebStorageManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebStorageManagerHostApi(channelName: channelName);
+
+  Future<List<WebStorageDataRecord>> fetchDataRecords(List<String> dataTypes);
+
+  Future<void> removeDataFor(List<String> dataTypes, List<String> displayNames);
+
+  Future<void> removeDataModifiedSince(List<String> dataTypes, int timestampMilliseconds);
+}
+
+class WebStorageManagerHostApi {
+  /// Constructor for [WebStorageManagerHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  WebStorageManagerHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      WebStorageManagerHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [WebStorageManagerHostApi] that requests an instance of
+  /// [WebStorageManagerHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebStorageManagerHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebStorageManagerHostApi instead.',
+      );
+    }
+    final WebStorageManagerHostApiForNativeInterop? nativeInteropApi =
+        WebStorageManagerHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebStorageManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return WebStorageManagerHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final WebStorageManagerHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<List<WebStorageDataRecord>> fetchDataRecords(List<String> dataTypes) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.fetchDataRecords(dataTypes);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebStorageManagerHostApi.fetchDataRecords$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[dataTypes]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -4469,8 +8275,72 @@ class JavaScriptBridgeConfigurationHostApi {
         isNullValid: false,
     )
     ;
-    return pigeonVar_replyValue! as String;
+    return (pigeonVar_replyValue! as List<Object?>).cast<WebStorageDataRecord>();
   }
+
+  Future<void> removeDataFor(List<String> dataTypes, List<String> displayNames) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.removeDataFor(dataTypes, displayNames);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebStorageManagerHostApi.removeDataFor$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[dataTypes, displayNames]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> removeDataModifiedSince(List<String> dataTypes, int timestampMilliseconds) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.removeDataModifiedSince(dataTypes, timestampMilliseconds);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebStorageManagerHostApi.removeDataModifiedSince$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[dataTypes, timestampMilliseconds]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+WebViewConfigurationHostApiForNativeInterop? pigeon_getInstance_WebViewConfigurationHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewConfigurationHostApi instead.',
+  );
+}
+
+
+abstract class WebViewConfigurationHostApiForNativeInterop {
+  /// Returns instance of WebViewConfigurationHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebViewConfigurationHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebViewConfigurationHostApi(channelName: channelName);
+
+  Map<String, Object?>? getSettings();
+
+  void injectCSSCode(String source);
+
+  void injectCSSFileFromUrl(String urlFile, CSSLinkAttributes? attributes);
+
+  void setSettings(Map<String, Object?> settings);
 }
 
 class WebViewConfigurationHostApi {
@@ -4480,34 +8350,54 @@ class WebViewConfigurationHostApi {
   WebViewConfigurationHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      })
+      WebViewConfigurationHostApiForNativeInterop? nativeInteropApi,
+  })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [WebViewConfigurationHostApi] that requests an instance of
+  /// [WebViewConfigurationHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebViewConfigurationHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebViewConfigurationHostApi instead.',
+      );
+    }
+    final WebViewConfigurationHostApiForNativeInterop? nativeInteropApi =
+        WebViewConfigurationHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebViewConfigurationHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return WebViewConfigurationHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-
-  Future<void> setSettings(Map<String, Object?> settings) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewConfigurationHostApi.setSettings$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[settings]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
+  final WebViewConfigurationHostApiForNativeInterop? _nativeInteropApi;
 
   Future<Map<String, Object?>?> getSettings() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getSettings();
+    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewConfigurationHostApi.getSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4526,6 +8416,9 @@ class WebViewConfigurationHostApi {
   }
 
   Future<void> injectCSSCode(String source) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.injectCSSCode(source);
+    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewConfigurationHostApi.injectCSSCode$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4543,6 +8436,9 @@ class WebViewConfigurationHostApi {
   }
 
   Future<void> injectCSSFileFromUrl(String urlFile, CSSLinkAttributes? attributes) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.injectCSSFileFromUrl(urlFile, attributes);
+    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewConfigurationHostApi.injectCSSFileFromUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4558,340 +8454,114 @@ class WebViewConfigurationHostApi {
     )
     ;
   }
+
+  Future<void> setSettings(Map<String, Object?> settings) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setSettings(settings);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewConfigurationHostApi.setSettings$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[settings]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
 }
 
-class WebViewViewportHostApi {
-  /// Constructor for [WebViewViewportHostApi]. The [binaryMessenger] named argument is
+@internal
+WebViewManagerHostApiForNativeInterop? pigeon_getInstance_WebViewManagerHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewManagerHostApi instead.',
+  );
+}
+
+
+abstract class WebViewManagerHostApiForNativeInterop {
+  /// Returns instance of WebViewManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebViewManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebViewManagerHostApi(channelName: channelName);
+
+  Future<void> clearAllCache(bool includeDiskFiles);
+
+  void disposeKeepAlive(String keepAliveId);
+
+  Future<String?> getDefaultUserAgent();
+
+  bool handlesURLScheme(String urlScheme);
+}
+
+class WebViewManagerHostApi {
+  /// Constructor for [WebViewManagerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  WebViewViewportHostApi({
+  WebViewManagerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      })
+      WebViewManagerHostApiForNativeInterop? nativeInteropApi,
+  })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
 
 
-  Future<void> scrollTo(int x, int y, bool animated) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.scrollTo$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[x, y, animated]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> scrollBy(int x, int y, bool animated) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.scrollBy$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[x, y, animated]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<int?> getScrollX() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getScrollX$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as int?;
-  }
-
-  Future<int?> getScrollY() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getScrollY$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as int?;
-  }
-
-  Future<bool> canScrollVertically() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.canScrollVertically$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<bool> canScrollHorizontally() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.canScrollHorizontally$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<int?> getContentHeight() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getContentHeight$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as int?;
-  }
-
-  Future<int?> getContentWidth() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getContentWidth$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as int?;
-  }
-
-  Future<void> zoomBy(double zoomFactor, bool animated) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.zoomBy$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[zoomFactor, animated]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<double?> getZoomScale() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getZoomScale$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as double?;
-  }
-}
-
-abstract class WebViewViewportFlutterApi {
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  Future<void> onScrollChanged(int x, int y);
-
-  Future<void> onOverScrolled(int x, int y, bool clampedX, bool clampedY);
-
-  Future<void> onZoomScaleChanged(double oldScale, double newScale);
-
-  Future<void> onContentSizeChanged(double oldWidth, double oldHeight, double newWidth, double newHeight);
-
-  static void setUp(WebViewViewportFlutterApi? api, {
+  /// Creates an instance of [WebViewManagerHostApi] that requests an instance of
+  /// [WebViewManagerHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebViewManagerHostApi.createWithNativeInteropApi({
     BinaryMessenger? binaryMessenger,
     String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportFlutterApi.onScrollChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final int arg_x = args[0]! as int;
-          final int arg_y = args[1]! as int;
-          try {
-            await api.onScrollChanged(arg_x, arg_y);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebViewManagerHostApi instead.',
+      );
     }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportFlutterApi.onOverScrolled$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final int arg_x = args[0]! as int;
-          final int arg_y = args[1]! as int;
-          final bool arg_clampedX = args[2]! as bool;
-          final bool arg_clampedY = args[3]! as bool;
-          try {
-            await api.onOverScrolled(arg_x, arg_y, arg_clampedX, arg_clampedY);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
+    final WebViewManagerHostApiForNativeInterop? nativeInteropApi =
+        WebViewManagerHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebViewManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
     }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportFlutterApi.onZoomScaleChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final double arg_oldScale = args[0]! as double;
-          final double arg_newScale = args[1]! as double;
-          try {
-            await api.onZoomScaleChanged(arg_oldScale, arg_newScale);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportFlutterApi.onContentSizeChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final double arg_oldWidth = args[0]! as double;
-          final double arg_oldHeight = args[1]! as double;
-          final double arg_newWidth = args[2]! as double;
-          final double arg_newHeight = args[3]! as double;
-          try {
-            await api.onContentSizeChanged(arg_oldWidth, arg_oldHeight, arg_newWidth, arg_newHeight);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
+    return WebViewManagerHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
   }
-}
-
-class WebViewNavigationHostApi {
-  /// Constructor for [WebViewNavigationHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  WebViewNavigationHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+  final WebViewManagerHostApiForNativeInterop? _nativeInteropApi;
 
-  Future<void> loadUrl(WebViewNavigationRequest request, String? allowingReadAccessTo) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadUrl$pigeonVar_messageChannelSuffix';
+  Future<void> clearAllCache(bool includeDiskFiles) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.clearAllCache(includeDiskFiles);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.clearAllCache$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request, allowingReadAccessTo]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[includeDiskFiles]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -4901,14 +8571,17 @@ class WebViewNavigationHostApi {
     ;
   }
 
-  Future<void> postUrl(String url, Uint8List postData) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.postUrl$pigeonVar_messageChannelSuffix';
+  Future<void> disposeKeepAlive(String keepAliveId) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.disposeKeepAlive(keepAliveId);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.disposeKeepAlive$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url, postData]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[keepAliveId]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -4918,251 +8591,11 @@ class WebViewNavigationHostApi {
     ;
   }
 
-  Future<void> loadData(String data, String mimeType, String encoding, String baseUrl, String? allowingReadAccessTo) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadData$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[data, mimeType, encoding, baseUrl, allowingReadAccessTo]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> loadFile(String assetFilePath) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadFile$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[assetFilePath]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> loadSimulatedRequest(WebViewNavigationRequest request, Uint8List data, WebViewSimulatedResponse? response) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadSimulatedRequest$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request, data, response]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> reload() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.reload$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> reloadFromOrigin() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.reloadFromOrigin$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> goBack() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.goBack$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<bool> canGoBack() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.canGoBack$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<void> goForward() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.goForward$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<bool> canGoForward() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.canGoForward$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<void> goBackOrForward(int steps) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.goBackOrForward$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[steps]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<bool> canGoBackOrForward(int steps) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.canGoBackOrForward$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[steps]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<void> stopLoading() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.stopLoading$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<bool> isLoading() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.isLoading$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<WebViewHistorySnapshot?> getCopyBackForwardList() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getCopyBackForwardList$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as WebViewHistorySnapshot?;
-  }
-
-  Future<String?> getUrl() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getUrl$pigeonVar_messageChannelSuffix';
+  Future<String?> getDefaultUserAgent() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getDefaultUserAgent();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.getDefaultUserAgent$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -5179,86 +8612,17 @@ class WebViewNavigationHostApi {
     return pigeonVar_replyValue as String?;
   }
 
-  Future<String?> getOriginalUrl() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getOriginalUrl$pigeonVar_messageChannelSuffix';
+  Future<bool> handlesURLScheme(String urlScheme) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.handlesURLScheme(urlScheme);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.handlesURLScheme$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as String?;
-  }
-
-  Future<String?> getTitle() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getTitle$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as String?;
-  }
-
-  Future<int?> getProgress() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getProgress$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as int?;
-  }
-
-  Future<Uint8List?> saveState() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.saveState$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as Uint8List?;
-  }
-
-  Future<bool> restoreState(Uint8List? state) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.restoreState$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[state]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[urlScheme]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -5269,15 +8633,77 @@ class WebViewNavigationHostApi {
     return pigeonVar_replyValue! as bool;
   }
 }
+
+@internal
+WebViewNavigationFlutterApi pigeon_register_WebViewNavigationFlutterApi(
+  WebViewNavigationFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewNavigationFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_WebViewNavigationFlutterApi(
+  WebViewNavigationFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewNavigationFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_WebViewNavigationFlutterApi(
+  WebViewNavigationFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewNavigationFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [WebViewNavigationFlutterApi] implementations for Native Interop callers.
+final class WebViewNavigationFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [WebViewNavigationFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  WebViewNavigationFlutterApi register(
+    WebViewNavigationFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_WebViewNavigationFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    WebViewNavigationFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_WebViewNavigationFlutterApi(
+    api,
+    name: name,
+  );
+}
+
 
 abstract class WebViewNavigationFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
-  Future<WebViewNavigationPolicy?> shouldOverrideUrlLoading(WebViewNavigationAction action);
+  Future<void> onDidReceiveServerRedirectForProvisionalNavigation();
+
+  Future<void> onLoadEvent(WebViewLoadEvent event, String? url);
 
   Future<WebViewNavigationPolicy?> onNavigationResponse(WebViewNavigationResponse response);
 
-  Future<void> onLoadEvent(WebViewLoadEvent event, String? url);
+  Future<void> onPageCommitVisible(String? url);
 
   Future<void> onReceivedError(WebViewResourceRequest request, WebViewResourceError error);
 
@@ -5285,31 +8711,55 @@ abstract class WebViewNavigationFlutterApi {
 
   Future<void> onUpdateVisitedHistory(String? url, bool? isReload);
 
-  Future<void> onPageCommitVisible(String? url);
-
-  Future<void> onDidReceiveServerRedirectForProvisionalNavigation();
-
   Future<void> onWebContentProcessDidTerminate();
+
+  Future<WebViewNavigationPolicy?> shouldOverrideUrlLoading(WebViewNavigationAction action);
 
   static void setUp(WebViewNavigationFlutterApi? api, {
     BinaryMessenger? binaryMessenger,
     String messageChannelSuffix = '',
   }) 
 {
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_WebViewNavigationFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationFlutterApi.shouldOverrideUrlLoading$messageChannelSuffix', pigeonChannelCodec,
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationFlutterApi.onDidReceiveServerRedirectForProvisionalNavigation$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            await api.onDidReceiveServerRedirectForProvisionalNavigation();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationFlutterApi.onLoadEvent$messageChannelSuffix', pigeonChannelCodec,
           binaryMessenger: binaryMessenger);
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final WebViewNavigationAction arg_action = args[0]! as WebViewNavigationAction;
+          final WebViewLoadEvent arg_event = args[0]! as WebViewLoadEvent;
+          final String? arg_url = args[1] as String?;
           try {
-            final WebViewNavigationPolicy? output = await api.shouldOverrideUrlLoading(arg_action);
-            return wrapResponse(result: output);
+            await api.onLoadEvent(arg_event, arg_url);
+            return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
           }          catch (e) {
@@ -5341,17 +8791,16 @@ abstract class WebViewNavigationFlutterApi {
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationFlutterApi.onLoadEvent$messageChannelSuffix', pigeonChannelCodec,
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationFlutterApi.onPageCommitVisible$messageChannelSuffix', pigeonChannelCodec,
           binaryMessenger: binaryMessenger);
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final WebViewLoadEvent arg_event = args[0]! as WebViewLoadEvent;
-          final String? arg_url = args[1] as String?;
+          final String? arg_url = args[0] as String?;
           try {
-            await api.onLoadEvent(arg_event, arg_url);
+            await api.onPageCommitVisible(arg_url);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
@@ -5429,46 +8878,6 @@ abstract class WebViewNavigationFlutterApi {
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationFlutterApi.onPageCommitVisible$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final String? arg_url = args[0] as String?;
-          try {
-            await api.onPageCommitVisible(arg_url);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationFlutterApi.onDidReceiveServerRedirectForProvisionalNavigation$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onDidReceiveServerRedirectForProvisionalNavigation();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
           'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationFlutterApi.onWebContentProcessDidTerminate$messageChannelSuffix', pigeonChannelCodec,
           binaryMessenger: binaryMessenger);
       if (api == null) {
@@ -5486,64 +8895,18 @@ abstract class WebViewNavigationFlutterApi {
         });
       }
     }
-  }
-}
-
-abstract class WebViewUiFlutterApi {
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  Future<bool?> onCreateWindow(WebViewNewWindowRequest request);
-
-  Future<void> onCloseWindow();
-
-  Future<WebViewCustomSchemeResponse?> onLoadResourceWithCustomScheme(WebViewResourceRequest request);
-
-  Future<void> onDownloadStarting(WebViewDownloadRequest request);
-
-  Future<bool?> onPrintRequest(String? url, String? printJobId);
-
-  Future<WebViewJavaScriptDialogResponse?> onJsAlert(WebViewJavaScriptDialogRequest request);
-
-  Future<WebViewJavaScriptDialogResponse?> onJsConfirm(WebViewJavaScriptDialogRequest request);
-
-  Future<WebViewJavaScriptDialogResponse?> onJsPrompt(WebViewJavaScriptDialogRequest request);
-
-  Future<void> onProgressChanged(int progress);
-
-  Future<void> onTitleChanged(String? title);
-
-  Future<void> onConsoleMessage(String message, int messageLevel);
-
-  Future<void> onLongPressHitTestResult(WebViewHitTestResult hitTestResult);
-
-  Future<void> onCreateContextMenu(WebViewHitTestResult hitTestResult);
-
-  Future<void> onContextMenuActionItemClicked(WebViewContextMenuItemId id, String title);
-
-  Future<void> onHideContextMenu();
-
-  Future<void> onEnterFullscreen();
-
-  Future<void> onExitFullscreen();
-
-  static void setUp(WebViewUiFlutterApi? api, {
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onCreateWindow$messageChannelSuffix', pigeonChannelCodec,
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationFlutterApi.shouldOverrideUrlLoading$messageChannelSuffix', pigeonChannelCodec,
           binaryMessenger: binaryMessenger);
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final WebViewNewWindowRequest arg_request = args[0]! as WebViewNewWindowRequest;
+          final WebViewNavigationAction arg_action = args[0]! as WebViewNavigationAction;
           try {
-            final bool? output = await api.onCreateWindow(arg_request);
+            final WebViewNavigationPolicy? output = await api.shouldOverrideUrlLoading(arg_action);
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
@@ -5553,6 +8916,1668 @@ abstract class WebViewUiFlutterApi {
         });
       }
     }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static WebViewNavigationFlutterApi implement(WebViewNavigationFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return WebViewNavigationFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
+}
+
+@internal
+WebViewNavigationHostApiForNativeInterop? pigeon_getInstance_WebViewNavigationHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewNavigationHostApi instead.',
+  );
+}
+
+
+abstract class WebViewNavigationHostApiForNativeInterop {
+  /// Returns instance of WebViewNavigationHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebViewNavigationHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebViewNavigationHostApi(channelName: channelName);
+
+  bool canGoBack();
+
+  bool canGoBackOrForward(int steps);
+
+  bool canGoForward();
+
+  WebViewHistorySnapshot? getCopyBackForwardList();
+
+  String? getOriginalUrl();
+
+  int? getProgress();
+
+  String? getTitle();
+
+  String? getUrl();
+
+  void goBack();
+
+  void goBackOrForward(int steps);
+
+  void goForward();
+
+  bool isLoading();
+
+  void loadData(String data, String mimeType, String encoding, String baseUrl, String? allowingReadAccessTo);
+
+  void loadFile(String assetFilePath);
+
+  void loadSimulatedRequest(WebViewNavigationRequest request, Uint8List data, WebViewSimulatedResponse? response);
+
+  void loadUrl(WebViewNavigationRequest request, String? allowingReadAccessTo);
+
+  void postUrl(String url, Uint8List postData);
+
+  void reload();
+
+  void reloadFromOrigin();
+
+  bool restoreState(Uint8List? state);
+
+  Uint8List? saveState();
+
+  void stopLoading();
+}
+
+class WebViewNavigationHostApi {
+  /// Constructor for [WebViewNavigationHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  WebViewNavigationHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      WebViewNavigationHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [WebViewNavigationHostApi] that requests an instance of
+  /// [WebViewNavigationHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebViewNavigationHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebViewNavigationHostApi instead.',
+      );
+    }
+    final WebViewNavigationHostApiForNativeInterop? nativeInteropApi =
+        WebViewNavigationHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebViewNavigationHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return WebViewNavigationHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final WebViewNavigationHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<bool> canGoBack() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.canGoBack();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.canGoBack$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<bool> canGoBackOrForward(int steps) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.canGoBackOrForward(steps);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.canGoBackOrForward$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[steps]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<bool> canGoForward() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.canGoForward();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.canGoForward$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<WebViewHistorySnapshot?> getCopyBackForwardList() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getCopyBackForwardList();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getCopyBackForwardList$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as WebViewHistorySnapshot?;
+  }
+
+  Future<String?> getOriginalUrl() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getOriginalUrl();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getOriginalUrl$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as String?;
+  }
+
+  Future<int?> getProgress() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getProgress();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getProgress$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as int?;
+  }
+
+  Future<String?> getTitle() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getTitle();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getTitle$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as String?;
+  }
+
+  Future<String?> getUrl() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getUrl();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getUrl$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as String?;
+  }
+
+  Future<void> goBack() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.goBack();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.goBack$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> goBackOrForward(int steps) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.goBackOrForward(steps);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.goBackOrForward$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[steps]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> goForward() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.goForward();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.goForward$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<bool> isLoading() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.isLoading();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.isLoading$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<void> loadData(String data, String mimeType, String encoding, String baseUrl, String? allowingReadAccessTo) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.loadData(data, mimeType, encoding, baseUrl, allowingReadAccessTo);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadData$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[data, mimeType, encoding, baseUrl, allowingReadAccessTo]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> loadFile(String assetFilePath) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.loadFile(assetFilePath);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadFile$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[assetFilePath]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> loadSimulatedRequest(WebViewNavigationRequest request, Uint8List data, WebViewSimulatedResponse? response) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.loadSimulatedRequest(request, data, response);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadSimulatedRequest$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request, data, response]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> loadUrl(WebViewNavigationRequest request, String? allowingReadAccessTo) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.loadUrl(request, allowingReadAccessTo);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadUrl$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request, allowingReadAccessTo]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> postUrl(String url, Uint8List postData) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.postUrl(url, postData);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.postUrl$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url, postData]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> reload() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.reload();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.reload$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> reloadFromOrigin() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.reloadFromOrigin();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.reloadFromOrigin$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<bool> restoreState(Uint8List? state) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.restoreState(state);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.restoreState$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[state]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<Uint8List?> saveState() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.saveState();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.saveState$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as Uint8List?;
+  }
+
+  Future<void> stopLoading() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.stopLoading();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.stopLoading$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+@internal
+WebViewOperationsHostApiForNativeInterop? pigeon_getInstance_WebViewOperationsHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewOperationsHostApi instead.',
+  );
+}
+
+
+abstract class WebViewOperationsHostApiForNativeInterop {
+  /// Returns instance of WebViewOperationsHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebViewOperationsHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebViewOperationsHostApi(channelName: channelName);
+
+  void clearFocus();
+
+  Future<void> closeAllMediaPresentations();
+
+  Future<Uint8List?> createPdf(Map<String, Object?>? configuration);
+
+  Future<Uint8List?> createWebArchiveData();
+
+  int? getCameraCaptureState();
+
+  Uint8List? getCertificate();
+
+  Future<WebViewHitTestResult?> getHitTestResult();
+
+  String? getMetaThemeColor();
+
+  int? getMicrophoneCaptureState();
+
+  Future<String?> getSelectedText();
+
+  bool hasOnlySecureContent();
+
+  void hideInputMethod();
+
+  bool isInFullscreen();
+
+  Future<bool> isSecureContext();
+
+  Future<void> pauseAllMediaPlayback();
+
+  void pauseTimers();
+
+  String? printCurrentPage(Map<String, Object?>? settings);
+
+  bool? requestFocus();
+
+  Future<WebViewFocusNode?> requestFocusNodeHref();
+
+  Future<WebViewImageReference?> requestImageRef();
+
+  Future<int?> requestMediaPlaybackState();
+
+  void resumeTimers();
+
+  Future<String?> saveWebArchive(String filePath, bool autoname);
+
+  Future<void> setAllMediaPlaybackSuspended(bool suspended);
+
+  Future<void> setCameraCaptureState(int state);
+
+  void setContextMenu(Map<String, Object?>? contextMenu);
+
+  void setInputMethodEnabled(bool enabled);
+
+  Future<void> setMicrophoneCaptureState(int state);
+
+  Future<Uint8List?> takeScreenshot(Map<String, Object?>? configuration);
+}
+
+class WebViewOperationsHostApi {
+  /// Constructor for [WebViewOperationsHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  WebViewOperationsHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      WebViewOperationsHostApiForNativeInterop? nativeInteropApi,
+  })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [WebViewOperationsHostApi] that requests an instance of
+  /// [WebViewOperationsHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebViewOperationsHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebViewOperationsHostApi instead.',
+      );
+    }
+    final WebViewOperationsHostApiForNativeInterop? nativeInteropApi =
+        WebViewOperationsHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebViewOperationsHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return WebViewOperationsHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  final WebViewOperationsHostApiForNativeInterop? _nativeInteropApi;
+
+  Future<void> clearFocus() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.clearFocus();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.clearFocus$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> closeAllMediaPresentations() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.closeAllMediaPresentations();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.closeAllMediaPresentations$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<Uint8List?> createPdf(Map<String, Object?>? configuration) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.createPdf(configuration);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.createPdf$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[configuration]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as Uint8List?;
+  }
+
+  Future<Uint8List?> createWebArchiveData() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.createWebArchiveData();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.createWebArchiveData$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as Uint8List?;
+  }
+
+  Future<int?> getCameraCaptureState() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getCameraCaptureState();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getCameraCaptureState$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as int?;
+  }
+
+  Future<Uint8List?> getCertificate() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getCertificate();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getCertificate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as Uint8List?;
+  }
+
+  Future<WebViewHitTestResult?> getHitTestResult() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getHitTestResult();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getHitTestResult$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as WebViewHitTestResult?;
+  }
+
+  Future<String?> getMetaThemeColor() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getMetaThemeColor();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getMetaThemeColor$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as String?;
+  }
+
+  Future<int?> getMicrophoneCaptureState() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getMicrophoneCaptureState();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getMicrophoneCaptureState$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as int?;
+  }
+
+  Future<String?> getSelectedText() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getSelectedText();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getSelectedText$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as String?;
+  }
+
+  Future<bool> hasOnlySecureContent() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.hasOnlySecureContent();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.hasOnlySecureContent$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<void> hideInputMethod() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.hideInputMethod();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.hideInputMethod$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<bool> isInFullscreen() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.isInFullscreen();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.isInFullscreen$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<bool> isSecureContext() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.isSecureContext();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.isSecureContext$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  Future<void> pauseAllMediaPlayback() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.pauseAllMediaPlayback();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.pauseAllMediaPlayback$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> pauseTimers() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.pauseTimers();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.pauseTimers$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<String?> printCurrentPage(Map<String, Object?>? settings) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.printCurrentPage(settings);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.printCurrentPage$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[settings]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as String?;
+  }
+
+  Future<bool?> requestFocus() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.requestFocus();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestFocus$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as bool?;
+  }
+
+  Future<WebViewFocusNode?> requestFocusNodeHref() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.requestFocusNodeHref();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestFocusNodeHref$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as WebViewFocusNode?;
+  }
+
+  Future<WebViewImageReference?> requestImageRef() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.requestImageRef();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestImageRef$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as WebViewImageReference?;
+  }
+
+  Future<int?> requestMediaPlaybackState() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.requestMediaPlaybackState();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestMediaPlaybackState$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as int?;
+  }
+
+  Future<void> resumeTimers() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.resumeTimers();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.resumeTimers$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<String?> saveWebArchive(String filePath, bool autoname) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.saveWebArchive(filePath, autoname);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.saveWebArchive$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[filePath, autoname]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as String?;
+  }
+
+  Future<void> setAllMediaPlaybackSuspended(bool suspended) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setAllMediaPlaybackSuspended(suspended);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setAllMediaPlaybackSuspended$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[suspended]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setCameraCaptureState(int state) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setCameraCaptureState(state);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setCameraCaptureState$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[state]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setContextMenu(Map<String, Object?>? contextMenu) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setContextMenu(contextMenu);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setContextMenu$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[contextMenu]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setInputMethodEnabled(bool enabled) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setInputMethodEnabled(enabled);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setInputMethodEnabled$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[enabled]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> setMicrophoneCaptureState(int state) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.setMicrophoneCaptureState(state);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setMicrophoneCaptureState$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[state]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<Uint8List?> takeScreenshot(Map<String, Object?>? configuration) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.takeScreenshot(configuration);
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.takeScreenshot$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[configuration]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as Uint8List?;
+  }
+}
+
+@internal
+WebViewSecurityFlutterApi pigeon_register_WebViewSecurityFlutterApi(
+  WebViewSecurityFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewSecurityFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_WebViewSecurityFlutterApi(
+  WebViewSecurityFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewSecurityFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_WebViewSecurityFlutterApi(
+  WebViewSecurityFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewSecurityFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [WebViewSecurityFlutterApi] implementations for Native Interop callers.
+final class WebViewSecurityFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [WebViewSecurityFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  WebViewSecurityFlutterApi register(
+    WebViewSecurityFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_WebViewSecurityFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    WebViewSecurityFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_WebViewSecurityFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class WebViewSecurityFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  Future<void> onCameraCaptureStateChanged(int? oldState, int? newState);
+
+  Future<void> onMicrophoneCaptureStateChanged(int? oldState, int? newState);
+
+  Future<int?> onPermissionRequest(WebViewPermissionRequest request);
+
+  Future<WebViewClientCertResponse?> onReceivedClientCertRequest(WebViewProtectionSpace protectionSpace);
+
+  Future<WebViewHttpAuthResponse?> onReceivedHttpAuthRequest(WebViewAuthenticationChallenge challenge);
+
+  Future<int?> onReceivedServerTrustAuthRequest(WebViewProtectionSpace protectionSpace);
+
+  Future<bool?> shouldAllowDeprecatedTLS(WebViewAuthenticationChallenge challenge);
+
+  static void setUp(WebViewSecurityFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) 
+{
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_WebViewSecurityFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onCameraCaptureStateChanged$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int? arg_oldState = args[0] as int?;
+          final int? arg_newState = args[1] as int?;
+          try {
+            await api.onCameraCaptureStateChanged(arg_oldState, arg_newState);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onMicrophoneCaptureStateChanged$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int? arg_oldState = args[0] as int?;
+          final int? arg_newState = args[1] as int?;
+          try {
+            await api.onMicrophoneCaptureStateChanged(arg_oldState, arg_newState);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onPermissionRequest$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final WebViewPermissionRequest arg_request = args[0]! as WebViewPermissionRequest;
+          try {
+            final int? output = await api.onPermissionRequest(arg_request);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onReceivedClientCertRequest$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final WebViewProtectionSpace arg_protectionSpace = args[0]! as WebViewProtectionSpace;
+          try {
+            final WebViewClientCertResponse? output = await api.onReceivedClientCertRequest(arg_protectionSpace);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onReceivedHttpAuthRequest$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final WebViewAuthenticationChallenge arg_challenge = args[0]! as WebViewAuthenticationChallenge;
+          try {
+            final WebViewHttpAuthResponse? output = await api.onReceivedHttpAuthRequest(arg_challenge);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onReceivedServerTrustAuthRequest$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final WebViewProtectionSpace arg_protectionSpace = args[0]! as WebViewProtectionSpace;
+          try {
+            final int? output = await api.onReceivedServerTrustAuthRequest(arg_protectionSpace);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.shouldAllowDeprecatedTLS$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final WebViewAuthenticationChallenge arg_challenge = args[0]! as WebViewAuthenticationChallenge;
+          try {
+            final bool? output = await api.shouldAllowDeprecatedTLS(arg_challenge);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static WebViewSecurityFlutterApi implement(WebViewSecurityFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return WebViewSecurityFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
+}
+
+@internal
+WebViewUiFlutterApi pigeon_register_WebViewUiFlutterApi(
+  WebViewUiFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewUiFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_WebViewUiFlutterApi(
+  WebViewUiFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewUiFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_WebViewUiFlutterApi(
+  WebViewUiFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewUiFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [WebViewUiFlutterApi] implementations for Native Interop callers.
+final class WebViewUiFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [WebViewUiFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  WebViewUiFlutterApi register(
+    WebViewUiFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_WebViewUiFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    WebViewUiFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_WebViewUiFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class WebViewUiFlutterApi {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  Future<void> onCloseWindow();
+
+  Future<void> onConsoleMessage(String message, int messageLevel);
+
+  Future<void> onContextMenuActionItemClicked(WebViewContextMenuItemId id, String title);
+
+  Future<void> onCreateContextMenu(WebViewHitTestResult hitTestResult);
+
+  Future<bool?> onCreateWindow(WebViewNewWindowRequest request);
+
+  Future<void> onDownloadStarting(WebViewDownloadRequest request);
+
+  Future<void> onEnterFullscreen();
+
+  Future<void> onExitFullscreen();
+
+  Future<void> onHideContextMenu();
+
+  Future<WebViewJavaScriptDialogResponse?> onJsAlert(WebViewJavaScriptDialogRequest request);
+
+  Future<WebViewJavaScriptDialogResponse?> onJsConfirm(WebViewJavaScriptDialogRequest request);
+
+  Future<WebViewJavaScriptDialogResponse?> onJsPrompt(WebViewJavaScriptDialogRequest request);
+
+  Future<WebViewCustomSchemeResponse?> onLoadResourceWithCustomScheme(WebViewResourceRequest request);
+
+  Future<void> onLongPressHitTestResult(WebViewHitTestResult hitTestResult);
+
+  Future<bool?> onPrintRequest(String? url, String? printJobId);
+
+  Future<void> onProgressChanged(int progress);
+
+  Future<void> onTitleChanged(String? title);
+
+  static void setUp(WebViewUiFlutterApi? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) 
+{
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_WebViewUiFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
           'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onCloseWindow$messageChannelSuffix', pigeonChannelCodec,
@@ -5574,16 +10599,81 @@ abstract class WebViewUiFlutterApi {
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onLoadResourceWithCustomScheme$messageChannelSuffix', pigeonChannelCodec,
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onConsoleMessage$messageChannelSuffix', pigeonChannelCodec,
           binaryMessenger: binaryMessenger);
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final WebViewResourceRequest arg_request = args[0]! as WebViewResourceRequest;
+          final String arg_message = args[0]! as String;
+          final int arg_messageLevel = args[1]! as int;
           try {
-            final WebViewCustomSchemeResponse? output = await api.onLoadResourceWithCustomScheme(arg_request);
+            await api.onConsoleMessage(arg_message, arg_messageLevel);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onContextMenuActionItemClicked$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final WebViewContextMenuItemId arg_id = args[0]! as WebViewContextMenuItemId;
+          final String arg_title = args[1]! as String;
+          try {
+            await api.onContextMenuActionItemClicked(arg_id, arg_title);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onCreateContextMenu$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final WebViewHitTestResult arg_hitTestResult = args[0]! as WebViewHitTestResult;
+          try {
+            await api.onCreateContextMenu(arg_hitTestResult);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onCreateWindow$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final WebViewNewWindowRequest arg_request = args[0]! as WebViewNewWindowRequest;
+          try {
+            final bool? output = await api.onCreateWindow(arg_request);
             return wrapResponse(result: output);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
@@ -5616,18 +10706,53 @@ abstract class WebViewUiFlutterApi {
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onPrintRequest$messageChannelSuffix', pigeonChannelCodec,
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onEnterFullscreen$messageChannelSuffix', pigeonChannelCodec,
           binaryMessenger: binaryMessenger);
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final String? arg_url = args[0] as String?;
-          final String? arg_printJobId = args[1] as String?;
           try {
-            final bool? output = await api.onPrintRequest(arg_url, arg_printJobId);
-            return wrapResponse(result: output);
+            await api.onEnterFullscreen();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onExitFullscreen$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            await api.onExitFullscreen();
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onHideContextMenu$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            await api.onHideContextMenu();
+            return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
           }          catch (e) {
@@ -5701,6 +10826,70 @@ abstract class WebViewUiFlutterApi {
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onLoadResourceWithCustomScheme$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final WebViewResourceRequest arg_request = args[0]! as WebViewResourceRequest;
+          try {
+            final WebViewCustomSchemeResponse? output = await api.onLoadResourceWithCustomScheme(arg_request);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onLongPressHitTestResult$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final WebViewHitTestResult arg_hitTestResult = args[0]! as WebViewHitTestResult;
+          try {
+            await api.onLongPressHitTestResult(arg_hitTestResult);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onPrintRequest$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String? arg_url = args[0] as String?;
+          final String? arg_printJobId = args[1] as String?;
+          try {
+            final bool? output = await api.onPrintRequest(arg_url, arg_printJobId);
+            return wrapResponse(result: output);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
           'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onProgressChanged$messageChannelSuffix', pigeonChannelCodec,
           binaryMessenger: binaryMessenger);
       if (api == null) {
@@ -5741,293 +10930,118 @@ abstract class WebViewUiFlutterApi {
         });
       }
     }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onConsoleMessage$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final String arg_message = args[0]! as String;
-          final int arg_messageLevel = args[1]! as int;
-          try {
-            await api.onConsoleMessage(arg_message, arg_messageLevel);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onLongPressHitTestResult$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final WebViewHitTestResult arg_hitTestResult = args[0]! as WebViewHitTestResult;
-          try {
-            await api.onLongPressHitTestResult(arg_hitTestResult);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onCreateContextMenu$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final WebViewHitTestResult arg_hitTestResult = args[0]! as WebViewHitTestResult;
-          try {
-            await api.onCreateContextMenu(arg_hitTestResult);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onContextMenuActionItemClicked$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final WebViewContextMenuItemId arg_id = args[0]! as WebViewContextMenuItemId;
-          final String arg_title = args[1]! as String;
-          try {
-            await api.onContextMenuActionItemClicked(arg_id, arg_title);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onHideContextMenu$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onHideContextMenu();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onEnterFullscreen$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onEnterFullscreen();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewUiFlutterApi.onExitFullscreen$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onExitFullscreen();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
+  }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static WebViewUiFlutterApi implement(WebViewUiFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return WebViewUiFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
   }
 }
 
-abstract class WebViewSecurityFlutterApi {
+@internal
+WebViewViewportFlutterApi pigeon_register_WebViewViewportFlutterApi(
+  WebViewViewportFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewViewportFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_unregister_WebViewViewportFlutterApi(
+  WebViewViewportFlutterApi api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewViewportFlutterApi.setUp instead.',
+  );
+}
+
+@internal
+void pigeon_set_up_WebViewViewportFlutterApi(
+  WebViewViewportFlutterApi? api, {
+  String name = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewViewportFlutterApi.setUp instead.',
+  );
+}
+
+/// Registers [WebViewViewportFlutterApi] implementations for Native Interop callers.
+final class WebViewViewportFlutterApiRegistrar {
+  /// Registers [api] under [name] (or the default instance when [name] is
+  /// omitted) and returns [api].
+  ///
+  /// The registration is tied to this isolate's engine, so native code looking
+  /// up the instance for that engine receives [api]. Unlike [WebViewViewportFlutterApi.setUp],
+  /// this does not replace earlier registrations from this isolate.
+  WebViewViewportFlutterApi register(
+    WebViewViewportFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_register_WebViewViewportFlutterApi(
+    api,
+    name: name,
+  );
+
+  /// Removes [api], registered from this isolate under [name] (or the default
+  /// instance when [name] is omitted), leaving other registrations in place.
+  ///
+  /// Instances are matched by identity. Does nothing if [api] is not registered.
+  void unregister(
+    WebViewViewportFlutterApi api, {
+    String name = defaultInstanceName,
+  }) => pigeon_native.pigeon_unregister_WebViewViewportFlutterApi(
+    api,
+    name: name,
+  );
+}
+
+
+abstract class WebViewViewportFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
-  Future<int?> onPermissionRequest(WebViewPermissionRequest request);
+  Future<void> onContentSizeChanged(double oldWidth, double oldHeight, double newWidth, double newHeight);
 
-  Future<WebViewHttpAuthResponse?> onReceivedHttpAuthRequest(WebViewAuthenticationChallenge challenge);
+  Future<void> onOverScrolled(int x, int y, bool clampedX, bool clampedY);
 
-  Future<int?> onReceivedServerTrustAuthRequest(WebViewProtectionSpace protectionSpace);
+  Future<void> onScrollChanged(int x, int y);
 
-  Future<WebViewClientCertResponse?> onReceivedClientCertRequest(WebViewProtectionSpace protectionSpace);
+  Future<void> onZoomScaleChanged(double oldScale, double newScale);
 
-  Future<bool?> shouldAllowDeprecatedTLS(WebViewAuthenticationChallenge challenge);
-
-  Future<void> onCameraCaptureStateChanged(int? oldState, int? newState);
-
-  Future<void> onMicrophoneCaptureStateChanged(int? oldState, int? newState);
-
-  static void setUp(WebViewSecurityFlutterApi? api, {
+  static void setUp(WebViewViewportFlutterApi? api, {
     BinaryMessenger? binaryMessenger,
     String messageChannelSuffix = '',
   }) 
 {
+    if (!kIsWeb) {
+      pigeon_native.pigeon_set_up_WebViewViewportFlutterApi(
+        api,
+        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+      );
+    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onPermissionRequest$messageChannelSuffix', pigeonChannelCodec,
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportFlutterApi.onContentSizeChanged$messageChannelSuffix', pigeonChannelCodec,
           binaryMessenger: binaryMessenger);
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final WebViewPermissionRequest arg_request = args[0]! as WebViewPermissionRequest;
+          final double arg_oldWidth = args[0]! as double;
+          final double arg_oldHeight = args[1]! as double;
+          final double arg_newWidth = args[2]! as double;
+          final double arg_newHeight = args[3]! as double;
           try {
-            final int? output = await api.onPermissionRequest(arg_request);
-            return wrapResponse(result: output);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onReceivedHttpAuthRequest$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final WebViewAuthenticationChallenge arg_challenge = args[0]! as WebViewAuthenticationChallenge;
-          try {
-            final WebViewHttpAuthResponse? output = await api.onReceivedHttpAuthRequest(arg_challenge);
-            return wrapResponse(result: output);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onReceivedServerTrustAuthRequest$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final WebViewProtectionSpace arg_protectionSpace = args[0]! as WebViewProtectionSpace;
-          try {
-            final int? output = await api.onReceivedServerTrustAuthRequest(arg_protectionSpace);
-            return wrapResponse(result: output);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onReceivedClientCertRequest$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final WebViewProtectionSpace arg_protectionSpace = args[0]! as WebViewProtectionSpace;
-          try {
-            final WebViewClientCertResponse? output = await api.onReceivedClientCertRequest(arg_protectionSpace);
-            return wrapResponse(result: output);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.shouldAllowDeprecatedTLS$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final WebViewAuthenticationChallenge arg_challenge = args[0]! as WebViewAuthenticationChallenge;
-          try {
-            final bool? output = await api.shouldAllowDeprecatedTLS(arg_challenge);
-            return wrapResponse(result: output);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onCameraCaptureStateChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final int? arg_oldState = args[0] as int?;
-          final int? arg_newState = args[1] as int?;
-          try {
-            await api.onCameraCaptureStateChanged(arg_oldState, arg_newState);
+            await api.onContentSizeChanged(arg_oldWidth, arg_oldHeight, arg_newWidth, arg_newHeight);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
@@ -6039,17 +11053,63 @@ abstract class WebViewSecurityFlutterApi {
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewSecurityFlutterApi.onMicrophoneCaptureStateChanged$messageChannelSuffix', pigeonChannelCodec,
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportFlutterApi.onOverScrolled$messageChannelSuffix', pigeonChannelCodec,
           binaryMessenger: binaryMessenger);
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
           final List<Object?> args = message! as List<Object?>;
-          final int? arg_oldState = args[0] as int?;
-          final int? arg_newState = args[1] as int?;
+          final int arg_x = args[0]! as int;
+          final int arg_y = args[1]! as int;
+          final bool arg_clampedX = args[2]! as bool;
+          final bool arg_clampedY = args[3]! as bool;
           try {
-            await api.onMicrophoneCaptureStateChanged(arg_oldState, arg_newState);
+            await api.onOverScrolled(arg_x, arg_y, arg_clampedX, arg_clampedY);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportFlutterApi.onScrollChanged$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final int arg_x = args[0]! as int;
+          final int arg_y = args[1]! as int;
+          try {
+            await api.onScrollChanged(arg_x, arg_y);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportFlutterApi.onZoomScaleChanged$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final double arg_oldScale = args[0]! as double;
+          final double arg_newScale = args[1]! as double;
+          try {
+            await api.onZoomScaleChanged(arg_oldScale, arg_newScale);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
@@ -6060,185 +11120,111 @@ abstract class WebViewSecurityFlutterApi {
       }
     }
   }
+
+  /// Registers [api] for Native Interop callers under [name], or the default
+  /// instance when [name] is omitted or empty, and returns [api].
+  static WebViewViewportFlutterApi implement(WebViewViewportFlutterApi api, {
+    String name = defaultInstanceName,
+  }) {
+    return WebViewViewportFlutterApiRegistrar().register(
+      api,
+      name: name.isEmpty ? defaultInstanceName : name,
+    );
+  }
 }
 
-class WebViewOperationsHostApi {
-  /// Constructor for [WebViewOperationsHostApi]. The [binaryMessenger] named argument is
+@internal
+WebViewViewportHostApiForNativeInterop? pigeon_getInstance_WebViewViewportHostApi({
+  String channelName = defaultInstanceName,
+}) {
+  throw UnsupportedError(
+    'Native Interop is not supported on this platform. Use WebViewViewportHostApi instead.',
+  );
+}
+
+
+abstract class WebViewViewportHostApiForNativeInterop {
+  /// Returns instance of WebViewViewportHostApiForNativeInterop with specified [channelName] if one has been registered.
+  static WebViewViewportHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
+      pigeon_native.pigeon_getInstance_WebViewViewportHostApi(channelName: channelName);
+
+  bool canScrollHorizontally();
+
+  bool canScrollVertically();
+
+  int? getContentHeight();
+
+  int? getContentWidth();
+
+  int? getScrollX();
+
+  int? getScrollY();
+
+  double? getZoomScale();
+
+  void scrollBy(int x, int y, bool animated);
+
+  void scrollTo(int x, int y, bool animated);
+
+  void zoomBy(double zoomFactor, bool animated);
+}
+
+class WebViewViewportHostApi {
+  /// Constructor for [WebViewViewportHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  WebViewOperationsHostApi({
+  WebViewViewportHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      })
+      WebViewViewportHostApiForNativeInterop? nativeInteropApi,
+  })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
+  _nativeInteropApi = nativeInteropApi;
+
+
+  /// Creates an instance of [WebViewViewportHostApi] that requests an instance of
+  /// [WebViewViewportHostApiForNativeInterop] from the host platform with a matching instance name
+  /// to [messageChannelSuffix] or the default instance.
+  ///
+  /// Throws [ArgumentError] if no matching instance can be found.
+  factory WebViewViewportHostApi.createWithNativeInteropApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use the default constructor of WebViewViewportHostApi instead.',
+      );
+    }
+    final WebViewViewportHostApiForNativeInterop? nativeInteropApi =
+        WebViewViewportHostApiForNativeInterop.getInstance(
+      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+    );
+    if (nativeInteropApi == null) {
+      throw ArgumentError(
+        'No WebViewViewportHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
+      );
+    }
+    return WebViewViewportHostApi(
+      binaryMessenger: binaryMessenger,
+      messageChannelSuffix: messageChannelSuffix,
+      nativeInteropApi: nativeInteropApi,
+    );
+  }
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+  final WebViewViewportHostApiForNativeInterop? _nativeInteropApi;
 
-  Future<void> clearFocus() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.clearFocus$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<bool?> requestFocus() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestFocus$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as bool?;
-  }
-
-  Future<void> setInputMethodEnabled(bool enabled) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setInputMethodEnabled$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[enabled]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> hideInputMethod() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.hideInputMethod$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> setContextMenu(Map<String, Object?>? contextMenu) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setContextMenu$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[contextMenu]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<WebViewHitTestResult?> getHitTestResult() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getHitTestResult$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as WebViewHitTestResult?;
-  }
-
-  Future<String?> getSelectedText() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getSelectedText$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as String?;
-  }
-
-  Future<WebViewFocusNode?> requestFocusNodeHref() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestFocusNodeHref$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as WebViewFocusNode?;
-  }
-
-  Future<WebViewImageReference?> requestImageRef() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestImageRef$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as WebViewImageReference?;
-  }
-
-  Future<bool> isInFullscreen() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.isInFullscreen$pigeonVar_messageChannelSuffix';
+  Future<bool> canScrollHorizontally() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.canScrollHorizontally();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.canScrollHorizontally$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -6255,116 +11241,11 @@ class WebViewOperationsHostApi {
     return pigeonVar_replyValue! as bool;
   }
 
-  Future<String?> getMetaThemeColor() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getMetaThemeColor$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as String?;
-  }
-
-  Future<Uint8List?> takeScreenshot(Map<String, Object?>? configuration) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.takeScreenshot$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[configuration]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as Uint8List?;
-  }
-
-  Future<String?> printCurrentPage(Map<String, Object?>? settings) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.printCurrentPage$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[settings]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as String?;
-  }
-
-  Future<Uint8List?> createPdf(Map<String, Object?>? configuration) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.createPdf$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[configuration]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as Uint8List?;
-  }
-
-  Future<Uint8List?> createWebArchiveData() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.createWebArchiveData$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as Uint8List?;
-  }
-
-  Future<String?> saveWebArchive(String filePath, bool autoname) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.saveWebArchive$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[filePath, autoname]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as String?;
-  }
-
-  Future<bool> hasOnlySecureContent() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.hasOnlySecureContent$pigeonVar_messageChannelSuffix';
+  Future<bool> canScrollVertically() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.canScrollVertically();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.canScrollVertically$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -6381,129 +11262,11 @@ class WebViewOperationsHostApi {
     return pigeonVar_replyValue! as bool;
   }
 
-  Future<bool> isSecureContext() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.isSecureContext$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<Uint8List?> getCertificate() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getCertificate$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as Uint8List?;
-  }
-
-  Future<void> pauseTimers() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.pauseTimers$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> resumeTimers() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.resumeTimers$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> pauseAllMediaPlayback() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.pauseAllMediaPlayback$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> setAllMediaPlaybackSuspended(bool suspended) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setAllMediaPlaybackSuspended$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[suspended]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> closeAllMediaPresentations() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.closeAllMediaPresentations$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<int?> requestMediaPlaybackState() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestMediaPlaybackState$pigeonVar_messageChannelSuffix';
+  Future<int?> getContentHeight() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getContentHeight();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getContentHeight$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -6520,8 +11283,11 @@ class WebViewOperationsHostApi {
     return pigeonVar_replyValue as int?;
   }
 
-  Future<int?> getCameraCaptureState() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getCameraCaptureState$pigeonVar_messageChannelSuffix';
+  Future<int?> getContentWidth() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getContentWidth();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getContentWidth$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -6538,25 +11304,11 @@ class WebViewOperationsHostApi {
     return pigeonVar_replyValue as int?;
   }
 
-  Future<void> setCameraCaptureState(int state) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setCameraCaptureState$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[state]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<int?> getMicrophoneCaptureState() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getMicrophoneCaptureState$pigeonVar_messageChannelSuffix';
+  Future<int?> getScrollX() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getScrollX();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getScrollX$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -6573,388 +11325,59 @@ class WebViewOperationsHostApi {
     return pigeonVar_replyValue as int?;
   }
 
-  Future<void> setMicrophoneCaptureState(int state) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setMicrophoneCaptureState$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[state]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-}
-
-class WebViewManagerHostApi {
-  /// Constructor for [WebViewManagerHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  WebViewManagerHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> clearAllCache(bool includeDiskFiles) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.clearAllCache$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[includeDiskFiles]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> disposeKeepAlive(String keepAliveId) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.disposeKeepAlive$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[keepAliveId]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<String?> getDefaultUserAgent() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.getDefaultUserAgent$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as String?;
-  }
-
-  Future<bool> handlesURLScheme(String urlScheme) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.handlesURLScheme$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[urlScheme]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-}
-
-class InAppBrowserManagerHostApi {
-  /// Constructor for [InAppBrowserManagerHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  InAppBrowserManagerHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> open(InAppBrowserOpenRequest request) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserManagerHostApi.open$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> openWithSystemBrowser(String url) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserManagerHostApi.openWithSystemBrowser$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-}
-
-class InAppBrowserHostApi {
-  /// Constructor for [InAppBrowserHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  InAppBrowserHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> close() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.close$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> show() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.show$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> hide() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.hide$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<bool> isHidden() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.isHidden$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-}
-
-abstract class InAppBrowserFlutterApi {
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  Future<void> onBrowserCreated();
-
-  Future<void> onMenuItemClicked(int id);
-
-  Future<void> onExit();
-
-  static void setUp(InAppBrowserFlutterApi? api, {
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserFlutterApi.onBrowserCreated$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onBrowserCreated();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
+  Future<int?> getScrollY() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getScrollY();
     }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserFlutterApi.onMenuItemClicked$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final int arg_id = args[0]! as int;
-          try {
-            await api.onMenuItemClicked(arg_id);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getScrollY$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as int?;
+  }
+
+  Future<double?> getZoomScale() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getZoomScale();
     }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserFlutterApi.onExit$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onExit();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getZoomScale$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as double?;
+  }
+
+  Future<void> scrollBy(int x, int y, bool animated) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.scrollBy(x, y, animated);
     }
-  }
-}
-
-class HeadlessWebViewManagerHostApi {
-  /// Constructor for [HeadlessWebViewManagerHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  HeadlessWebViewManagerHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> run(String id, HeadlessWebViewSize initialSize, Map<String, Object?> params) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewManagerHostApi.run$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.scrollBy$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id, initialSize, params]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-}
-
-class HeadlessWebViewHostApi {
-  /// Constructor for [HeadlessWebViewHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  HeadlessWebViewHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> dispose() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewHostApi.dispose$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[x, y, animated]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -6964,100 +11387,17 @@ class HeadlessWebViewHostApi {
     ;
   }
 
-  Future<void> setSize(HeadlessWebViewSize size) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewHostApi.setSize$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[size]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<HeadlessWebViewSize?> getSize() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewHostApi.getSize$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as HeadlessWebViewSize?;
-  }
-}
-
-abstract class HeadlessWebViewFlutterApi {
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  Future<void> onWebViewCreated();
-
-  static void setUp(HeadlessWebViewFlutterApi? api, {
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewFlutterApi.onWebViewCreated$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onWebViewCreated();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
+  Future<void> scrollTo(int x, int y, bool animated) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.scrollTo(x, y, animated);
     }
-  }
-}
-
-class SafariBrowserManagerHostApi {
-  /// Constructor for [SafariBrowserManagerHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  SafariBrowserManagerHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> open(SafariBrowserOpenRequest request) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.open$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.scrollTo$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[x, y, animated]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -7067,1301 +11407,17 @@ class SafariBrowserManagerHostApi {
     ;
   }
 
-  Future<bool> isAvailable() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.isAvailable$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<void> clearWebsiteData() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.clearWebsiteData$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<String> prewarmConnections(List<String> urls) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.prewarmConnections$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[urls]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as String;
-  }
-
-  Future<void> invalidatePrewarmingToken(String tokenId) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.invalidatePrewarmingToken$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[tokenId]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-}
-
-class SafariBrowserHostApi {
-  /// Constructor for [SafariBrowserHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  SafariBrowserHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> close() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserHostApi.close$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-}
-
-abstract class SafariBrowserFlutterApi {
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  Future<void> onOpened();
-
-  Future<void> onCompletedInitialLoad(bool didLoadSuccessfully);
-
-  Future<void> onInitialLoadDidRedirect(String url);
-
-  Future<void> onWillOpenInBrowser();
-
-  Future<void> onClosed();
-
-  Future<void> onItemActionPerform(int id, String url, String? title);
-
-  static void setUp(SafariBrowserFlutterApi? api, {
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onOpened$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onOpened();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
+  Future<void> zoomBy(double zoomFactor, bool animated) async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.zoomBy(zoomFactor, animated);
     }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onCompletedInitialLoad$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final bool arg_didLoadSuccessfully = args[0]! as bool;
-          try {
-            await api.onCompletedInitialLoad(arg_didLoadSuccessfully);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onInitialLoadDidRedirect$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final String arg_url = args[0]! as String;
-          try {
-            await api.onInitialLoadDidRedirect(arg_url);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onWillOpenInBrowser$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onWillOpenInBrowser();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onClosed$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onClosed();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserFlutterApi.onItemActionPerform$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final int arg_id = args[0]! as int;
-          final String arg_url = args[1]! as String;
-          final String? arg_title = args[2] as String?;
-          try {
-            await api.onItemActionPerform(arg_id, arg_url, arg_title);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-  }
-}
-
-class WebAuthenticationSessionManagerHostApi {
-  /// Constructor for [WebAuthenticationSessionManagerHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  WebAuthenticationSessionManagerHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> create(WebAuthenticationSessionRequest request) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionManagerHostApi.create$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.zoomBy$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<bool> isAvailable() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionManagerHostApi.isAvailable$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-}
-
-class WebAuthenticationSessionHostApi {
-  /// Constructor for [WebAuthenticationSessionHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  WebAuthenticationSessionHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<bool> canStart() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.canStart$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<bool> start() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.start$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<void> cancel() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.cancel$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> dispose() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.dispose$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-}
-
-abstract class WebAuthenticationSessionFlutterApi {
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  Future<void> onComplete(String? callbackUrl, int? errorCode);
-
-  static void setUp(WebAuthenticationSessionFlutterApi? api, {
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionFlutterApi.onComplete$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final String? arg_callbackUrl = args[0] as String?;
-          final int? arg_errorCode = args[1] as int?;
-          try {
-            await api.onComplete(arg_callbackUrl, arg_errorCode);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-  }
-}
-
-class FindInteractionHostApi {
-  /// Constructor for [FindInteractionHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  FindInteractionHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> findAll(String? find) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.findAll$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[find]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> findNext(bool forward) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.findNext$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[forward]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> clearMatches() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.clearMatches$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> setSearchText(String? searchText) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.setSearchText$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[searchText]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<String?> getSearchText() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.getSearchText$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as String?;
-  }
-
-  Future<bool> isFindNavigatorVisible() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.isFindNavigatorVisible$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<void> updateResultCount() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.updateResultCount$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> presentFindNavigator() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.presentFindNavigator$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> dismissFindNavigator() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.dismissFindNavigator$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<FindInteractionSession?> getActiveFindSession() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.getActiveFindSession$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as FindInteractionSession?;
-  }
-}
-
-abstract class FindInteractionFlutterApi {
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  Future<void> onFindResultReceived(int activeMatchOrdinal, int numberOfMatches, bool isDoneCounting);
-
-  static void setUp(FindInteractionFlutterApi? api, {
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionFlutterApi.onFindResultReceived$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final int arg_activeMatchOrdinal = args[0]! as int;
-          final int arg_numberOfMatches = args[1]! as int;
-          final bool arg_isDoneCounting = args[2]! as bool;
-          try {
-            await api.onFindResultReceived(arg_activeMatchOrdinal, arg_numberOfMatches, arg_isDoneCounting);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-  }
-}
-
-class PullToRefreshHostApi {
-  /// Constructor for [PullToRefreshHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  PullToRefreshHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> setEnabled(bool enabled) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setEnabled$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[enabled]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<bool> isEnabled() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.isEnabled$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<void> setRefreshing(bool refreshing) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setRefreshing$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[refreshing]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<bool> isRefreshing() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.isRefreshing$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<void> setColor(String color) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setColor$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[color]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> setBackgroundColor(String color) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setBackgroundColor$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[color]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> setStyledTitle(Map<String, Object?> attributedTitle) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setStyledTitle$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[attributedTitle]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-}
-
-abstract class PullToRefreshFlutterApi {
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  Future<void> onRefresh();
-
-  static void setUp(PullToRefreshFlutterApi? api, {
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshFlutterApi.onRefresh$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          try {
-            await api.onRefresh();
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-  }
-}
-
-class PrintJobHostApi {
-  /// Constructor for [PrintJobHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  PrintJobHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> dismiss(bool animated) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobHostApi.dismiss$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[animated]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<Map<String, Object?>?> getInfo() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobHostApi.getInfo$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return (pigeonVar_replyValue as Map<Object?, Object?>?)?.cast<String, Object?>();
-  }
-
-  Future<void> dispose() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobHostApi.dispose$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-}
-
-abstract class PrintJobFlutterApi {
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  Future<void> onComplete(bool completed, String? error);
-
-  static void setUp(PrintJobFlutterApi? api, {
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-    {
-      final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobFlutterApi.onComplete$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
-      if (api == null) {
-        pigeonVar_channel.setMessageHandler(null);
-      } else {
-        pigeonVar_channel.setMessageHandler((Object? message) async {
-          final List<Object?> args = message! as List<Object?>;
-          final bool arg_completed = args[0]! as bool;
-          final String? arg_error = args[1] as String?;
-          try {
-            await api.onComplete(arg_completed, arg_error);
-            return wrapResponse(empty: true);
-          } on PlatformException catch (e) {
-            return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
-          }
-        });
-      }
-    }
-  }
-}
-
-class WebStorageManagerHostApi {
-  /// Constructor for [WebStorageManagerHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  WebStorageManagerHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<List<WebStorageDataRecord>> fetchDataRecords(List<String> dataTypes) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebStorageManagerHostApi.fetchDataRecords$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[dataTypes]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return (pigeonVar_replyValue! as List<Object?>).cast<WebStorageDataRecord>();
-  }
-
-  Future<void> removeDataFor(List<String> dataTypes, List<String> displayNames) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebStorageManagerHostApi.removeDataFor$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[dataTypes, displayNames]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> removeDataModifiedSince(List<String> dataTypes, int timestampMilliseconds) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebStorageManagerHostApi.removeDataModifiedSince$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[dataTypes, timestampMilliseconds]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-}
-
-class CookieManagerHostApi {
-  /// Constructor for [CookieManagerHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  CookieManagerHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<bool> setCookie(CookieWriteRequest request) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.setCookie$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[request]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<List<WebViewCookie>> getCookies(String url) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.getCookies$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return (pigeonVar_replyValue! as List<Object?>).cast<WebViewCookie>();
-  }
-
-  Future<List<WebViewCookie>> getAllCookies() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.getAllCookies$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return (pigeonVar_replyValue! as List<Object?>).cast<WebViewCookie>();
-  }
-
-  Future<bool> deleteCookie(String url, String name, String path, String? domain) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.deleteCookie$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url, name, path, domain]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<bool> deleteCookies(String url, String path, String? domain) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.deleteCookies$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url, path, domain]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-
-  Future<bool> deleteAllCookies() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.deleteAllCookies$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return pigeonVar_replyValue! as bool;
-  }
-}
-
-class HttpAuthCredentialDatabaseHostApi {
-  /// Constructor for [HttpAuthCredentialDatabaseHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  HttpAuthCredentialDatabaseHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<List<HttpAuthCredentialGroup>> getAllAuthCredentials() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.getAllAuthCredentials$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return (pigeonVar_replyValue! as List<Object?>).cast<HttpAuthCredentialGroup>();
-  }
-
-  Future<List<WebViewAuthCredential>> getHttpAuthCredentials(HttpAuthProtectionSpaceKey space) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.getHttpAuthCredentials$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[space]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
-    return (pigeonVar_replyValue! as List<Object?>).cast<WebViewAuthCredential>();
-  }
-
-  Future<void> setHttpAuthCredential(HttpAuthProtectionSpaceKey space, String username, String password) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.setHttpAuthCredential$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[space, username, password]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> removeHttpAuthCredential(HttpAuthProtectionSpaceKey space, String username, String password) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.removeHttpAuthCredential$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[space, username, password]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> removeHttpAuthCredentials(HttpAuthProtectionSpaceKey space) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.removeHttpAuthCredentials$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[space]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> clearAllAuthCredentials() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.clearAllAuthCredentials$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-}
-
-class ProxyControllerHostApi {
-  /// Constructor for [ProxyControllerHostApi]. The [binaryMessenger] named argument is
-  /// available for dependency injection. If it is left null, the default
-  /// BinaryMessenger will be used which routes to the host platform.
-  ProxyControllerHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
-
-  final BinaryMessenger? pigeonVar_binaryMessenger;
-  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
-
-  final String pigeonVar_messageChannelSuffix;
-
-
-  Future<void> setProxyOverride(List<ProxyOverrideRule> rules) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.ProxyControllerHostApi.setProxyOverride$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[rules]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> clearProxyOverride() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.ProxyControllerHostApi.clearProxyOverride$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[zoomFactor, animated]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
