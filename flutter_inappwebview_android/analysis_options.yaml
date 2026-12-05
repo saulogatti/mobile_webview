@@ -13,6 +13,7 @@ analyzer:
     curly_braces_in_flow_control_structures: ignore
     deprecated_member_use: ignore
     deprecated_member_use_from_same_package: ignore
+    overridden_fields: ignore
     unnecessary_cast: ignore
     unnecessary_import: ignore
   exclude:

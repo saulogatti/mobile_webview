@@ -18,5 +18,6 @@ analyzer:
     unused_element: ignore
     unused_element_parameter: ignore
     dead_null_aware_expression: ignore
+    camel_case_types: ignore
   exclude:
     - build/**
