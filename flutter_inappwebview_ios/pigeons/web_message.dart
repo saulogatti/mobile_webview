@@ -608,7 +608,7 @@ class WebMessageListenerRegistration {
     dartPackageName: 'flutter_inappwebview_ios',
     dartOut: 'lib/src/web_message/web_message_api.g.dart',
     swiftOut: 'ios/flutter_inappwebview_ios/Sources/flutter_inappwebview_ios/InAppWebView/WebMessage/WebMessageApi.g.swift',
-    swiftOptions: SwiftOptions(useFfi: true,)
+    swiftOptions: SwiftOptions(),
   ),
 )
 sealed class WebMessagePayload {}

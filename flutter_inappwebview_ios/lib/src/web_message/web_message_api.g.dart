@@ -6,12 +6,8 @@
 import 'dart:async';
 import 'dart:typed_data' show Float64List, Int32List, Int64List;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
-import 'package:meta/meta.dart' show immutable, internal, protected, visibleForTesting;
-import './web_message_api.g.dart'
-    if (dart.library.ffi) './web_message_api.native_interop.g.dart'
-    as pigeon_native;
+import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
 Object? _extractReplyValueOrThrow(
     List<Object?>? replyList,
@@ -4002,38 +3998,6 @@ class _PigeonCodec extends StandardMessageCodec {
   }
 }
 
-@internal
-const StandardMessageCodec pigeon_WebMessageApimessageCodec = _PigeonCodec();
-const String defaultInstanceName = 'PigeonDefaultClassName32uh4ui3lh445uh4h3l2l455g4y34u';
-
-@internal
-CookieManagerHostApiForNativeInterop? pigeon_getInstance_CookieManagerHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use CookieManagerHostApi instead.',
-  );
-}
-
-
-abstract class CookieManagerHostApiForNativeInterop {
-  /// Returns instance of CookieManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static CookieManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_CookieManagerHostApi(channelName: channelName);
-
-  Future<bool> deleteAllCookies();
-
-  Future<bool> deleteCookie(String url, String name, String path, String? domain);
-
-  Future<bool> deleteCookies(String url, String path, String? domain);
-
-  Future<List<WebViewCookie>> getAllCookies();
-
-  Future<List<WebViewCookie>> getCookies(String url);
-
-  Future<bool> setCookie(CookieWriteRequest request);
-}
-
 class CookieManagerHostApi {
   /// Constructor for [CookieManagerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -4041,54 +4005,17 @@ class CookieManagerHostApi {
   CookieManagerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      CookieManagerHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [CookieManagerHostApi] that requests an instance of
-  /// [CookieManagerHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory CookieManagerHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of CookieManagerHostApi instead.',
-      );
-    }
-    final CookieManagerHostApiForNativeInterop? nativeInteropApi =
-        CookieManagerHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No CookieManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return CookieManagerHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final CookieManagerHostApiForNativeInterop? _nativeInteropApi;
 
   Future<bool> deleteAllCookies() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.deleteAllCookies();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.deleteAllCookies$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4107,9 +4034,6 @@ class CookieManagerHostApi {
   }
 
   Future<bool> deleteCookie(String url, String name, String path, String? domain) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.deleteCookie(url, name, path, domain);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.deleteCookie$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4128,9 +4052,6 @@ class CookieManagerHostApi {
   }
 
   Future<bool> deleteCookies(String url, String path, String? domain) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.deleteCookies(url, path, domain);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.deleteCookies$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4149,9 +4070,6 @@ class CookieManagerHostApi {
   }
 
   Future<List<WebViewCookie>> getAllCookies() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getAllCookies();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.getAllCookies$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4170,9 +4088,6 @@ class CookieManagerHostApi {
   }
 
   Future<List<WebViewCookie>> getCookies(String url) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getCookies(url);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.getCookies$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4191,9 +4106,6 @@ class CookieManagerHostApi {
   }
 
   Future<bool> setCookie(CookieWriteRequest request) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setCookie(request);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.CookieManagerHostApi.setCookie$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4212,66 +4124,6 @@ class CookieManagerHostApi {
   }
 }
 
-@internal
-FindInteractionFlutterApi pigeon_register_FindInteractionFlutterApi(
-  FindInteractionFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use FindInteractionFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_FindInteractionFlutterApi(
-  FindInteractionFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use FindInteractionFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_FindInteractionFlutterApi(
-  FindInteractionFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use FindInteractionFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [FindInteractionFlutterApi] implementations for Native Interop callers.
-final class FindInteractionFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [FindInteractionFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  FindInteractionFlutterApi register(
-    FindInteractionFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_FindInteractionFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    FindInteractionFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_FindInteractionFlutterApi(
-    api,
-    name: name,
-  );
-}
-
-
 abstract class FindInteractionFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
@@ -4282,12 +4134,6 @@ abstract class FindInteractionFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_FindInteractionFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -4313,53 +4159,6 @@ abstract class FindInteractionFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static FindInteractionFlutterApi implement(FindInteractionFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return FindInteractionFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-FindInteractionHostApiForNativeInterop? pigeon_getInstance_FindInteractionHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use FindInteractionHostApi instead.',
-  );
-}
-
-
-abstract class FindInteractionHostApiForNativeInterop {
-  /// Returns instance of FindInteractionHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static FindInteractionHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_FindInteractionHostApi(channelName: channelName);
-
-  Future<void> clearMatches();
-
-  void dismissFindNavigator();
-
-  Future<void> findAll(String? find);
-
-  Future<void> findNext(bool forward);
-
-  FindInteractionSession? getActiveFindSession();
-
-  String? getSearchText();
-
-  bool isFindNavigatorVisible();
-
-  void presentFindNavigator();
-
-  void setSearchText(String? searchText);
-
-  void updateResultCount();
 }
 
 class FindInteractionHostApi {
@@ -4369,54 +4168,17 @@ class FindInteractionHostApi {
   FindInteractionHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      FindInteractionHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [FindInteractionHostApi] that requests an instance of
-  /// [FindInteractionHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory FindInteractionHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of FindInteractionHostApi instead.',
-      );
-    }
-    final FindInteractionHostApiForNativeInterop? nativeInteropApi =
-        FindInteractionHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No FindInteractionHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return FindInteractionHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final FindInteractionHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> clearMatches() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.clearMatches();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.clearMatches$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4434,9 +4196,6 @@ class FindInteractionHostApi {
   }
 
   Future<void> dismissFindNavigator() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.dismissFindNavigator();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.dismissFindNavigator$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4454,9 +4213,6 @@ class FindInteractionHostApi {
   }
 
   Future<void> findAll(String? find) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.findAll(find);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.findAll$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4474,9 +4230,6 @@ class FindInteractionHostApi {
   }
 
   Future<void> findNext(bool forward) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.findNext(forward);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.findNext$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4494,9 +4247,6 @@ class FindInteractionHostApi {
   }
 
   Future<FindInteractionSession?> getActiveFindSession() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getActiveFindSession();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.getActiveFindSession$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4515,9 +4265,6 @@ class FindInteractionHostApi {
   }
 
   Future<String?> getSearchText() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getSearchText();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.getSearchText$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4536,9 +4283,6 @@ class FindInteractionHostApi {
   }
 
   Future<bool> isFindNavigatorVisible() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.isFindNavigatorVisible();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.isFindNavigatorVisible$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4557,9 +4301,6 @@ class FindInteractionHostApi {
   }
 
   Future<void> presentFindNavigator() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.presentFindNavigator();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.presentFindNavigator$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4577,9 +4318,6 @@ class FindInteractionHostApi {
   }
 
   Future<void> setSearchText(String? searchText) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setSearchText(searchText);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.setSearchText$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4597,9 +4335,6 @@ class FindInteractionHostApi {
   }
 
   Future<void> updateResultCount() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.updateResultCount();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.FindInteractionHostApi.updateResultCount$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4617,66 +4352,6 @@ class FindInteractionHostApi {
   }
 }
 
-@internal
-HeadlessWebViewFlutterApi pigeon_register_HeadlessWebViewFlutterApi(
-  HeadlessWebViewFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use HeadlessWebViewFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_HeadlessWebViewFlutterApi(
-  HeadlessWebViewFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use HeadlessWebViewFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_HeadlessWebViewFlutterApi(
-  HeadlessWebViewFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use HeadlessWebViewFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [HeadlessWebViewFlutterApi] implementations for Native Interop callers.
-final class HeadlessWebViewFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [HeadlessWebViewFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  HeadlessWebViewFlutterApi register(
-    HeadlessWebViewFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_HeadlessWebViewFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    HeadlessWebViewFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_HeadlessWebViewFlutterApi(
-    api,
-    name: name,
-  );
-}
-
-
 abstract class HeadlessWebViewFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
@@ -4687,12 +4362,6 @@ abstract class HeadlessWebViewFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_HeadlessWebViewFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -4714,39 +4383,6 @@ abstract class HeadlessWebViewFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static HeadlessWebViewFlutterApi implement(HeadlessWebViewFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return HeadlessWebViewFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-HeadlessWebViewHostApiForNativeInterop? pigeon_getInstance_HeadlessWebViewHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use HeadlessWebViewHostApi instead.',
-  );
-}
-
-
-abstract class HeadlessWebViewHostApiForNativeInterop {
-  /// Returns instance of HeadlessWebViewHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static HeadlessWebViewHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_HeadlessWebViewHostApi(channelName: channelName);
-
-  void dispose();
-
-  HeadlessWebViewSize? getSize();
-
-  void setSize(HeadlessWebViewSize size);
 }
 
 class HeadlessWebViewHostApi {
@@ -4756,54 +4392,17 @@ class HeadlessWebViewHostApi {
   HeadlessWebViewHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      HeadlessWebViewHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [HeadlessWebViewHostApi] that requests an instance of
-  /// [HeadlessWebViewHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory HeadlessWebViewHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of HeadlessWebViewHostApi instead.',
-      );
-    }
-    final HeadlessWebViewHostApiForNativeInterop? nativeInteropApi =
-        HeadlessWebViewHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No HeadlessWebViewHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return HeadlessWebViewHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final HeadlessWebViewHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> dispose() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.dispose();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewHostApi.dispose$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4821,9 +4420,6 @@ class HeadlessWebViewHostApi {
   }
 
   Future<HeadlessWebViewSize?> getSize() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getSize();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewHostApi.getSize$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4842,9 +4438,6 @@ class HeadlessWebViewHostApi {
   }
 
   Future<void> setSize(HeadlessWebViewSize size) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setSize(size);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewHostApi.setSize$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4862,24 +4455,6 @@ class HeadlessWebViewHostApi {
   }
 }
 
-@internal
-HeadlessWebViewManagerHostApiForNativeInterop? pigeon_getInstance_HeadlessWebViewManagerHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use HeadlessWebViewManagerHostApi instead.',
-  );
-}
-
-
-abstract class HeadlessWebViewManagerHostApiForNativeInterop {
-  /// Returns instance of HeadlessWebViewManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static HeadlessWebViewManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_HeadlessWebViewManagerHostApi(channelName: channelName);
-
-  void run(String id, HeadlessWebViewSize initialSize, Map<String, Object?> params);
-}
-
 class HeadlessWebViewManagerHostApi {
   /// Constructor for [HeadlessWebViewManagerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -4887,54 +4462,17 @@ class HeadlessWebViewManagerHostApi {
   HeadlessWebViewManagerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      HeadlessWebViewManagerHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [HeadlessWebViewManagerHostApi] that requests an instance of
-  /// [HeadlessWebViewManagerHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory HeadlessWebViewManagerHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of HeadlessWebViewManagerHostApi instead.',
-      );
-    }
-    final HeadlessWebViewManagerHostApiForNativeInterop? nativeInteropApi =
-        HeadlessWebViewManagerHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No HeadlessWebViewManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return HeadlessWebViewManagerHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final HeadlessWebViewManagerHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> run(String id, HeadlessWebViewSize initialSize, Map<String, Object?> params) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.run(id, initialSize, params);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HeadlessWebViewManagerHostApi.run$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -4952,34 +4490,6 @@ class HeadlessWebViewManagerHostApi {
   }
 }
 
-@internal
-HttpAuthCredentialDatabaseHostApiForNativeInterop? pigeon_getInstance_HttpAuthCredentialDatabaseHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use HttpAuthCredentialDatabaseHostApi instead.',
-  );
-}
-
-
-abstract class HttpAuthCredentialDatabaseHostApiForNativeInterop {
-  /// Returns instance of HttpAuthCredentialDatabaseHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static HttpAuthCredentialDatabaseHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_HttpAuthCredentialDatabaseHostApi(channelName: channelName);
-
-  void clearAllAuthCredentials();
-
-  List<HttpAuthCredentialGroup> getAllAuthCredentials();
-
-  List<WebViewAuthCredential> getHttpAuthCredentials(HttpAuthProtectionSpaceKey space);
-
-  void removeHttpAuthCredential(HttpAuthProtectionSpaceKey space, String username, String password);
-
-  void removeHttpAuthCredentials(HttpAuthProtectionSpaceKey space);
-
-  void setHttpAuthCredential(HttpAuthProtectionSpaceKey space, String username, String password);
-}
-
 class HttpAuthCredentialDatabaseHostApi {
   /// Constructor for [HttpAuthCredentialDatabaseHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -4987,54 +4497,17 @@ class HttpAuthCredentialDatabaseHostApi {
   HttpAuthCredentialDatabaseHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      HttpAuthCredentialDatabaseHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [HttpAuthCredentialDatabaseHostApi] that requests an instance of
-  /// [HttpAuthCredentialDatabaseHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory HttpAuthCredentialDatabaseHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of HttpAuthCredentialDatabaseHostApi instead.',
-      );
-    }
-    final HttpAuthCredentialDatabaseHostApiForNativeInterop? nativeInteropApi =
-        HttpAuthCredentialDatabaseHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No HttpAuthCredentialDatabaseHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return HttpAuthCredentialDatabaseHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final HttpAuthCredentialDatabaseHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> clearAllAuthCredentials() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.clearAllAuthCredentials();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.clearAllAuthCredentials$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5052,9 +4525,6 @@ class HttpAuthCredentialDatabaseHostApi {
   }
 
   Future<List<HttpAuthCredentialGroup>> getAllAuthCredentials() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getAllAuthCredentials();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.getAllAuthCredentials$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5073,9 +4543,6 @@ class HttpAuthCredentialDatabaseHostApi {
   }
 
   Future<List<WebViewAuthCredential>> getHttpAuthCredentials(HttpAuthProtectionSpaceKey space) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getHttpAuthCredentials(space);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.getHttpAuthCredentials$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5094,9 +4561,6 @@ class HttpAuthCredentialDatabaseHostApi {
   }
 
   Future<void> removeHttpAuthCredential(HttpAuthProtectionSpaceKey space, String username, String password) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.removeHttpAuthCredential(space, username, password);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.removeHttpAuthCredential$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5114,9 +4578,6 @@ class HttpAuthCredentialDatabaseHostApi {
   }
 
   Future<void> removeHttpAuthCredentials(HttpAuthProtectionSpaceKey space) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.removeHttpAuthCredentials(space);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.removeHttpAuthCredentials$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5134,9 +4595,6 @@ class HttpAuthCredentialDatabaseHostApi {
   }
 
   Future<void> setHttpAuthCredential(HttpAuthProtectionSpaceKey space, String username, String password) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setHttpAuthCredential(space, username, password);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.HttpAuthCredentialDatabaseHostApi.setHttpAuthCredential$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5154,66 +4612,6 @@ class HttpAuthCredentialDatabaseHostApi {
   }
 }
 
-@internal
-InAppBrowserFlutterApi pigeon_register_InAppBrowserFlutterApi(
-  InAppBrowserFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use InAppBrowserFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_InAppBrowserFlutterApi(
-  InAppBrowserFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use InAppBrowserFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_InAppBrowserFlutterApi(
-  InAppBrowserFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use InAppBrowserFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [InAppBrowserFlutterApi] implementations for Native Interop callers.
-final class InAppBrowserFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [InAppBrowserFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  InAppBrowserFlutterApi register(
-    InAppBrowserFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_InAppBrowserFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    InAppBrowserFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_InAppBrowserFlutterApi(
-    api,
-    name: name,
-  );
-}
-
-
 abstract class InAppBrowserFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
@@ -5228,12 +4626,6 @@ abstract class InAppBrowserFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_InAppBrowserFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -5295,41 +4687,6 @@ abstract class InAppBrowserFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static InAppBrowserFlutterApi implement(InAppBrowserFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return InAppBrowserFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-InAppBrowserHostApiForNativeInterop? pigeon_getInstance_InAppBrowserHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use InAppBrowserHostApi instead.',
-  );
-}
-
-
-abstract class InAppBrowserHostApiForNativeInterop {
-  /// Returns instance of InAppBrowserHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static InAppBrowserHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_InAppBrowserHostApi(channelName: channelName);
-
-  Future<void> close();
-
-  Future<void> hide();
-
-  bool isHidden();
-
-  Future<void> show();
 }
 
 class InAppBrowserHostApi {
@@ -5339,54 +4696,17 @@ class InAppBrowserHostApi {
   InAppBrowserHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      InAppBrowserHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [InAppBrowserHostApi] that requests an instance of
-  /// [InAppBrowserHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory InAppBrowserHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of InAppBrowserHostApi instead.',
-      );
-    }
-    final InAppBrowserHostApiForNativeInterop? nativeInteropApi =
-        InAppBrowserHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No InAppBrowserHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return InAppBrowserHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final InAppBrowserHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> close() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.close();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.close$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5404,9 +4724,6 @@ class InAppBrowserHostApi {
   }
 
   Future<void> hide() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.hide();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.hide$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5424,9 +4741,6 @@ class InAppBrowserHostApi {
   }
 
   Future<bool> isHidden() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.isHidden();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.isHidden$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5445,9 +4759,6 @@ class InAppBrowserHostApi {
   }
 
   Future<void> show() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.show();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserHostApi.show$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5465,26 +4776,6 @@ class InAppBrowserHostApi {
   }
 }
 
-@internal
-InAppBrowserManagerHostApiForNativeInterop? pigeon_getInstance_InAppBrowserManagerHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use InAppBrowserManagerHostApi instead.',
-  );
-}
-
-
-abstract class InAppBrowserManagerHostApiForNativeInterop {
-  /// Returns instance of InAppBrowserManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static InAppBrowserManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_InAppBrowserManagerHostApi(channelName: channelName);
-
-  void open(InAppBrowserOpenRequest request);
-
-  void openWithSystemBrowser(String url);
-}
-
 class InAppBrowserManagerHostApi {
   /// Constructor for [InAppBrowserManagerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -5492,54 +4783,17 @@ class InAppBrowserManagerHostApi {
   InAppBrowserManagerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      InAppBrowserManagerHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [InAppBrowserManagerHostApi] that requests an instance of
-  /// [InAppBrowserManagerHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory InAppBrowserManagerHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of InAppBrowserManagerHostApi instead.',
-      );
-    }
-    final InAppBrowserManagerHostApiForNativeInterop? nativeInteropApi =
-        InAppBrowserManagerHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No InAppBrowserManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return InAppBrowserManagerHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final InAppBrowserManagerHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> open(InAppBrowserOpenRequest request) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.open(request);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserManagerHostApi.open$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5557,9 +4811,6 @@ class InAppBrowserManagerHostApi {
   }
 
   Future<void> openWithSystemBrowser(String url) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.openWithSystemBrowser(url);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.InAppBrowserManagerHostApi.openWithSystemBrowser$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5577,26 +4828,6 @@ class InAppBrowserManagerHostApi {
   }
 }
 
-@internal
-JavaScriptBridgeConfigurationHostApiForNativeInterop? pigeon_getInstance_JavaScriptBridgeConfigurationHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use JavaScriptBridgeConfigurationHostApi instead.',
-  );
-}
-
-
-abstract class JavaScriptBridgeConfigurationHostApiForNativeInterop {
-  /// Returns instance of JavaScriptBridgeConfigurationHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static JavaScriptBridgeConfigurationHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_JavaScriptBridgeConfigurationHostApi(channelName: channelName);
-
-  String getJavaScriptBridgeName();
-
-  void setJavaScriptBridgeName(String bridgeName);
-}
-
 class JavaScriptBridgeConfigurationHostApi {
   /// Constructor for [JavaScriptBridgeConfigurationHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -5604,54 +4835,17 @@ class JavaScriptBridgeConfigurationHostApi {
   JavaScriptBridgeConfigurationHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      JavaScriptBridgeConfigurationHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [JavaScriptBridgeConfigurationHostApi] that requests an instance of
-  /// [JavaScriptBridgeConfigurationHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory JavaScriptBridgeConfigurationHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of JavaScriptBridgeConfigurationHostApi instead.',
-      );
-    }
-    final JavaScriptBridgeConfigurationHostApiForNativeInterop? nativeInteropApi =
-        JavaScriptBridgeConfigurationHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No JavaScriptBridgeConfigurationHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return JavaScriptBridgeConfigurationHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final JavaScriptBridgeConfigurationHostApiForNativeInterop? _nativeInteropApi;
 
   Future<String> getJavaScriptBridgeName() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getJavaScriptBridgeName();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptBridgeConfigurationHostApi.getJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5670,9 +4864,6 @@ class JavaScriptBridgeConfigurationHostApi {
   }
 
   Future<void> setJavaScriptBridgeName(String bridgeName) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setJavaScriptBridgeName(bridgeName);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptBridgeConfigurationHostApi.setJavaScriptBridgeName$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5690,66 +4881,6 @@ class JavaScriptBridgeConfigurationHostApi {
   }
 }
 
-@internal
-JavaScriptBridgeFlutterApi pigeon_register_JavaScriptBridgeFlutterApi(
-  JavaScriptBridgeFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use JavaScriptBridgeFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_JavaScriptBridgeFlutterApi(
-  JavaScriptBridgeFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use JavaScriptBridgeFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_JavaScriptBridgeFlutterApi(
-  JavaScriptBridgeFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use JavaScriptBridgeFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [JavaScriptBridgeFlutterApi] implementations for Native Interop callers.
-final class JavaScriptBridgeFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [JavaScriptBridgeFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  JavaScriptBridgeFlutterApi register(
-    JavaScriptBridgeFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_JavaScriptBridgeFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    JavaScriptBridgeFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_JavaScriptBridgeFlutterApi(
-    api,
-    name: name,
-  );
-}
-
-
 abstract class JavaScriptBridgeFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
@@ -5760,12 +4891,6 @@ abstract class JavaScriptBridgeFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_JavaScriptBridgeFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -5789,47 +4914,6 @@ abstract class JavaScriptBridgeFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static JavaScriptBridgeFlutterApi implement(JavaScriptBridgeFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return JavaScriptBridgeFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-JavaScriptExecutionHostApiForNativeInterop? pigeon_getInstance_JavaScriptExecutionHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use JavaScriptExecutionHostApi instead.',
-  );
-}
-
-
-abstract class JavaScriptExecutionHostApiForNativeInterop {
-  /// Returns instance of JavaScriptExecutionHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static JavaScriptExecutionHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_JavaScriptExecutionHostApi(channelName: channelName);
-
-  void addUserScript(JavaScriptUserScript script);
-
-  Future<JavaScriptExecutionResult?> callAsyncJavaScript(String functionBody, Map<String, Object?> arguments, String? contentWorldName);
-
-  Future<JavaScriptExecutionResult?> evaluateJavascript(String source, String? contentWorldName);
-
-  Future<void> injectJavascriptFileFromUrl(String url, JavaScriptFileAttributes? attributes, String? callbackId);
-
-  void removeAllUserScripts();
-
-  void removeUserScript(JavaScriptUserScriptTime injectionTime, int index);
-
-  void removeUserScriptsByGroupName(String groupName);
 }
 
 class JavaScriptExecutionHostApi {
@@ -5839,54 +4923,17 @@ class JavaScriptExecutionHostApi {
   JavaScriptExecutionHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      JavaScriptExecutionHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [JavaScriptExecutionHostApi] that requests an instance of
-  /// [JavaScriptExecutionHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory JavaScriptExecutionHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of JavaScriptExecutionHostApi instead.',
-      );
-    }
-    final JavaScriptExecutionHostApiForNativeInterop? nativeInteropApi =
-        JavaScriptExecutionHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No JavaScriptExecutionHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return JavaScriptExecutionHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final JavaScriptExecutionHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> addUserScript(JavaScriptUserScript script) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.addUserScript(script);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.addUserScript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5904,9 +4951,6 @@ class JavaScriptExecutionHostApi {
   }
 
   Future<JavaScriptExecutionResult?> callAsyncJavaScript(String functionBody, Map<String, Object?> arguments, String? contentWorldName) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.callAsyncJavaScript(functionBody, arguments, contentWorldName);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.callAsyncJavaScript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5925,9 +4969,6 @@ class JavaScriptExecutionHostApi {
   }
 
   Future<JavaScriptExecutionResult?> evaluateJavascript(String source, String? contentWorldName) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.evaluateJavascript(source, contentWorldName);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.evaluateJavascript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5946,9 +4987,6 @@ class JavaScriptExecutionHostApi {
   }
 
   Future<void> injectJavascriptFileFromUrl(String url, JavaScriptFileAttributes? attributes, String? callbackId) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.injectJavascriptFileFromUrl(url, attributes, callbackId);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.injectJavascriptFileFromUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5966,9 +5004,6 @@ class JavaScriptExecutionHostApi {
   }
 
   Future<void> removeAllUserScripts() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.removeAllUserScripts();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.removeAllUserScripts$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -5986,9 +5021,6 @@ class JavaScriptExecutionHostApi {
   }
 
   Future<void> removeUserScript(JavaScriptUserScriptTime injectionTime, int index) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.removeUserScript(injectionTime, index);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.removeUserScript$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6006,9 +5038,6 @@ class JavaScriptExecutionHostApi {
   }
 
   Future<void> removeUserScriptsByGroupName(String groupName) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.removeUserScriptsByGroupName(groupName);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.JavaScriptExecutionHostApi.removeUserScriptsByGroupName$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6026,66 +5055,6 @@ class JavaScriptExecutionHostApi {
   }
 }
 
-@internal
-PrintJobFlutterApi pigeon_register_PrintJobFlutterApi(
-  PrintJobFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use PrintJobFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_PrintJobFlutterApi(
-  PrintJobFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use PrintJobFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_PrintJobFlutterApi(
-  PrintJobFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use PrintJobFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [PrintJobFlutterApi] implementations for Native Interop callers.
-final class PrintJobFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [PrintJobFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  PrintJobFlutterApi register(
-    PrintJobFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_PrintJobFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    PrintJobFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_PrintJobFlutterApi(
-    api,
-    name: name,
-  );
-}
-
-
 abstract class PrintJobFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
@@ -6096,12 +5065,6 @@ abstract class PrintJobFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_PrintJobFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -6126,39 +5089,6 @@ abstract class PrintJobFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static PrintJobFlutterApi implement(PrintJobFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return PrintJobFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-PrintJobHostApiForNativeInterop? pigeon_getInstance_PrintJobHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use PrintJobHostApi instead.',
-  );
-}
-
-
-abstract class PrintJobHostApiForNativeInterop {
-  /// Returns instance of PrintJobHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static PrintJobHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_PrintJobHostApi(channelName: channelName);
-
-  void dismiss(bool animated);
-
-  void dispose();
-
-  Map<String, Object?>? getInfo();
 }
 
 class PrintJobHostApi {
@@ -6168,54 +5098,17 @@ class PrintJobHostApi {
   PrintJobHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      PrintJobHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [PrintJobHostApi] that requests an instance of
-  /// [PrintJobHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory PrintJobHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of PrintJobHostApi instead.',
-      );
-    }
-    final PrintJobHostApiForNativeInterop? nativeInteropApi =
-        PrintJobHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No PrintJobHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return PrintJobHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final PrintJobHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> dismiss(bool animated) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.dismiss(animated);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobHostApi.dismiss$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6233,9 +5126,6 @@ class PrintJobHostApi {
   }
 
   Future<void> dispose() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.dispose();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobHostApi.dispose$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6253,9 +5143,6 @@ class PrintJobHostApi {
   }
 
   Future<Map<String, Object?>?> getInfo() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getInfo();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PrintJobHostApi.getInfo$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6274,26 +5161,6 @@ class PrintJobHostApi {
   }
 }
 
-@internal
-ProxyControllerHostApiForNativeInterop? pigeon_getInstance_ProxyControllerHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use ProxyControllerHostApi instead.',
-  );
-}
-
-
-abstract class ProxyControllerHostApiForNativeInterop {
-  /// Returns instance of ProxyControllerHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static ProxyControllerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_ProxyControllerHostApi(channelName: channelName);
-
-  void clearProxyOverride();
-
-  void setProxyOverride(List<ProxyOverrideRule> rules);
-}
-
 class ProxyControllerHostApi {
   /// Constructor for [ProxyControllerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -6301,54 +5168,17 @@ class ProxyControllerHostApi {
   ProxyControllerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      ProxyControllerHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [ProxyControllerHostApi] that requests an instance of
-  /// [ProxyControllerHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory ProxyControllerHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of ProxyControllerHostApi instead.',
-      );
-    }
-    final ProxyControllerHostApiForNativeInterop? nativeInteropApi =
-        ProxyControllerHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No ProxyControllerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return ProxyControllerHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final ProxyControllerHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> clearProxyOverride() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.clearProxyOverride();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.ProxyControllerHostApi.clearProxyOverride$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6366,9 +5196,6 @@ class ProxyControllerHostApi {
   }
 
   Future<void> setProxyOverride(List<ProxyOverrideRule> rules) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setProxyOverride(rules);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.ProxyControllerHostApi.setProxyOverride$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6386,66 +5213,6 @@ class ProxyControllerHostApi {
   }
 }
 
-@internal
-PullToRefreshFlutterApi pigeon_register_PullToRefreshFlutterApi(
-  PullToRefreshFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use PullToRefreshFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_PullToRefreshFlutterApi(
-  PullToRefreshFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use PullToRefreshFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_PullToRefreshFlutterApi(
-  PullToRefreshFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use PullToRefreshFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [PullToRefreshFlutterApi] implementations for Native Interop callers.
-final class PullToRefreshFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [PullToRefreshFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  PullToRefreshFlutterApi register(
-    PullToRefreshFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_PullToRefreshFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    PullToRefreshFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_PullToRefreshFlutterApi(
-    api,
-    name: name,
-  );
-}
-
-
 abstract class PullToRefreshFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
@@ -6456,12 +5223,6 @@ abstract class PullToRefreshFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_PullToRefreshFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -6483,47 +5244,6 @@ abstract class PullToRefreshFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static PullToRefreshFlutterApi implement(PullToRefreshFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return PullToRefreshFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-PullToRefreshHostApiForNativeInterop? pigeon_getInstance_PullToRefreshHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use PullToRefreshHostApi instead.',
-  );
-}
-
-
-abstract class PullToRefreshHostApiForNativeInterop {
-  /// Returns instance of PullToRefreshHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static PullToRefreshHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_PullToRefreshHostApi(channelName: channelName);
-
-  bool isEnabled();
-
-  bool isRefreshing();
-
-  void setBackgroundColor(String color);
-
-  void setColor(String color);
-
-  void setEnabled(bool enabled);
-
-  void setRefreshing(bool refreshing);
-
-  void setStyledTitle(Map<String, Object?> attributedTitle);
 }
 
 class PullToRefreshHostApi {
@@ -6533,54 +5253,17 @@ class PullToRefreshHostApi {
   PullToRefreshHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      PullToRefreshHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [PullToRefreshHostApi] that requests an instance of
-  /// [PullToRefreshHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory PullToRefreshHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of PullToRefreshHostApi instead.',
-      );
-    }
-    final PullToRefreshHostApiForNativeInterop? nativeInteropApi =
-        PullToRefreshHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No PullToRefreshHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return PullToRefreshHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final PullToRefreshHostApiForNativeInterop? _nativeInteropApi;
 
   Future<bool> isEnabled() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.isEnabled();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.isEnabled$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6599,9 +5282,6 @@ class PullToRefreshHostApi {
   }
 
   Future<bool> isRefreshing() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.isRefreshing();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.isRefreshing$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6620,9 +5300,6 @@ class PullToRefreshHostApi {
   }
 
   Future<void> setBackgroundColor(String color) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setBackgroundColor(color);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setBackgroundColor$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6640,9 +5317,6 @@ class PullToRefreshHostApi {
   }
 
   Future<void> setColor(String color) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setColor(color);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setColor$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6660,9 +5334,6 @@ class PullToRefreshHostApi {
   }
 
   Future<void> setEnabled(bool enabled) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setEnabled(enabled);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setEnabled$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6680,9 +5351,6 @@ class PullToRefreshHostApi {
   }
 
   Future<void> setRefreshing(bool refreshing) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setRefreshing(refreshing);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setRefreshing$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6700,9 +5368,6 @@ class PullToRefreshHostApi {
   }
 
   Future<void> setStyledTitle(Map<String, Object?> attributedTitle) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setStyledTitle(attributedTitle);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.PullToRefreshHostApi.setStyledTitle$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -6719,66 +5384,6 @@ class PullToRefreshHostApi {
     ;
   }
 }
-
-@internal
-SafariBrowserFlutterApi pigeon_register_SafariBrowserFlutterApi(
-  SafariBrowserFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use SafariBrowserFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_SafariBrowserFlutterApi(
-  SafariBrowserFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use SafariBrowserFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_SafariBrowserFlutterApi(
-  SafariBrowserFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use SafariBrowserFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [SafariBrowserFlutterApi] implementations for Native Interop callers.
-final class SafariBrowserFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [SafariBrowserFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  SafariBrowserFlutterApi register(
-    SafariBrowserFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_SafariBrowserFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    SafariBrowserFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_SafariBrowserFlutterApi(
-    api,
-    name: name,
-  );
-}
-
 
 abstract class SafariBrowserFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -6800,12 +5405,6 @@ abstract class SafariBrowserFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_SafariBrowserFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -6930,35 +5529,6 @@ abstract class SafariBrowserFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static SafariBrowserFlutterApi implement(SafariBrowserFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return SafariBrowserFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-SafariBrowserHostApiForNativeInterop? pigeon_getInstance_SafariBrowserHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use SafariBrowserHostApi instead.',
-  );
-}
-
-
-abstract class SafariBrowserHostApiForNativeInterop {
-  /// Returns instance of SafariBrowserHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static SafariBrowserHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_SafariBrowserHostApi(channelName: channelName);
-
-  Future<void> close();
 }
 
 class SafariBrowserHostApi {
@@ -6968,54 +5538,17 @@ class SafariBrowserHostApi {
   SafariBrowserHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      SafariBrowserHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [SafariBrowserHostApi] that requests an instance of
-  /// [SafariBrowserHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory SafariBrowserHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of SafariBrowserHostApi instead.',
-      );
-    }
-    final SafariBrowserHostApiForNativeInterop? nativeInteropApi =
-        SafariBrowserHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No SafariBrowserHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return SafariBrowserHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final SafariBrowserHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> close() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.close();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserHostApi.close$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7033,32 +5566,6 @@ class SafariBrowserHostApi {
   }
 }
 
-@internal
-SafariBrowserManagerHostApiForNativeInterop? pigeon_getInstance_SafariBrowserManagerHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use SafariBrowserManagerHostApi instead.',
-  );
-}
-
-
-abstract class SafariBrowserManagerHostApiForNativeInterop {
-  /// Returns instance of SafariBrowserManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static SafariBrowserManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_SafariBrowserManagerHostApi(channelName: channelName);
-
-  Future<void> clearWebsiteData();
-
-  void invalidatePrewarmingToken(String tokenId);
-
-  bool isAvailable();
-
-  Future<void> open(SafariBrowserOpenRequest request);
-
-  String prewarmConnections(List<String> urls);
-}
-
 class SafariBrowserManagerHostApi {
   /// Constructor for [SafariBrowserManagerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -7066,54 +5573,17 @@ class SafariBrowserManagerHostApi {
   SafariBrowserManagerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      SafariBrowserManagerHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [SafariBrowserManagerHostApi] that requests an instance of
-  /// [SafariBrowserManagerHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory SafariBrowserManagerHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of SafariBrowserManagerHostApi instead.',
-      );
-    }
-    final SafariBrowserManagerHostApiForNativeInterop? nativeInteropApi =
-        SafariBrowserManagerHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No SafariBrowserManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return SafariBrowserManagerHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final SafariBrowserManagerHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> clearWebsiteData() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.clearWebsiteData();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.clearWebsiteData$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7131,9 +5601,6 @@ class SafariBrowserManagerHostApi {
   }
 
   Future<void> invalidatePrewarmingToken(String tokenId) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.invalidatePrewarmingToken(tokenId);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.invalidatePrewarmingToken$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7151,9 +5618,6 @@ class SafariBrowserManagerHostApi {
   }
 
   Future<bool> isAvailable() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.isAvailable();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.isAvailable$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7172,9 +5636,6 @@ class SafariBrowserManagerHostApi {
   }
 
   Future<void> open(SafariBrowserOpenRequest request) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.open(request);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.open$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7192,9 +5653,6 @@ class SafariBrowserManagerHostApi {
   }
 
   Future<String> prewarmConnections(List<String> urls) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.prewarmConnections(urls);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.SafariBrowserManagerHostApi.prewarmConnections$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7213,66 +5671,6 @@ class SafariBrowserManagerHostApi {
   }
 }
 
-@internal
-WebAuthenticationSessionFlutterApi pigeon_register_WebAuthenticationSessionFlutterApi(
-  WebAuthenticationSessionFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebAuthenticationSessionFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_WebAuthenticationSessionFlutterApi(
-  WebAuthenticationSessionFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebAuthenticationSessionFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_WebAuthenticationSessionFlutterApi(
-  WebAuthenticationSessionFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebAuthenticationSessionFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [WebAuthenticationSessionFlutterApi] implementations for Native Interop callers.
-final class WebAuthenticationSessionFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [WebAuthenticationSessionFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  WebAuthenticationSessionFlutterApi register(
-    WebAuthenticationSessionFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_WebAuthenticationSessionFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    WebAuthenticationSessionFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_WebAuthenticationSessionFlutterApi(
-    api,
-    name: name,
-  );
-}
-
-
 abstract class WebAuthenticationSessionFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
@@ -7283,12 +5681,6 @@ abstract class WebAuthenticationSessionFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_WebAuthenticationSessionFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -7313,41 +5705,6 @@ abstract class WebAuthenticationSessionFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static WebAuthenticationSessionFlutterApi implement(WebAuthenticationSessionFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return WebAuthenticationSessionFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-WebAuthenticationSessionHostApiForNativeInterop? pigeon_getInstance_WebAuthenticationSessionHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebAuthenticationSessionHostApi instead.',
-  );
-}
-
-
-abstract class WebAuthenticationSessionHostApiForNativeInterop {
-  /// Returns instance of WebAuthenticationSessionHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebAuthenticationSessionHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebAuthenticationSessionHostApi(channelName: channelName);
-
-  void cancel();
-
-  bool canStart();
-
-  void dispose();
-
-  bool start();
 }
 
 class WebAuthenticationSessionHostApi {
@@ -7357,54 +5714,17 @@ class WebAuthenticationSessionHostApi {
   WebAuthenticationSessionHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebAuthenticationSessionHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebAuthenticationSessionHostApi] that requests an instance of
-  /// [WebAuthenticationSessionHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebAuthenticationSessionHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebAuthenticationSessionHostApi instead.',
-      );
-    }
-    final WebAuthenticationSessionHostApiForNativeInterop? nativeInteropApi =
-        WebAuthenticationSessionHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebAuthenticationSessionHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebAuthenticationSessionHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebAuthenticationSessionHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> cancel() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.cancel();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.cancel$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7422,9 +5742,6 @@ class WebAuthenticationSessionHostApi {
   }
 
   Future<bool> canStart() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.canStart();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.canStart$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7443,9 +5760,6 @@ class WebAuthenticationSessionHostApi {
   }
 
   Future<void> dispose() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.dispose();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.dispose$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7463,9 +5777,6 @@ class WebAuthenticationSessionHostApi {
   }
 
   Future<bool> start() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.start();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionHostApi.start$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7484,26 +5795,6 @@ class WebAuthenticationSessionHostApi {
   }
 }
 
-@internal
-WebAuthenticationSessionManagerHostApiForNativeInterop? pigeon_getInstance_WebAuthenticationSessionManagerHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebAuthenticationSessionManagerHostApi instead.',
-  );
-}
-
-
-abstract class WebAuthenticationSessionManagerHostApiForNativeInterop {
-  /// Returns instance of WebAuthenticationSessionManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebAuthenticationSessionManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebAuthenticationSessionManagerHostApi(channelName: channelName);
-
-  void create(WebAuthenticationSessionRequest request);
-
-  bool isAvailable();
-}
-
 class WebAuthenticationSessionManagerHostApi {
   /// Constructor for [WebAuthenticationSessionManagerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -7511,54 +5802,17 @@ class WebAuthenticationSessionManagerHostApi {
   WebAuthenticationSessionManagerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebAuthenticationSessionManagerHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebAuthenticationSessionManagerHostApi] that requests an instance of
-  /// [WebAuthenticationSessionManagerHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebAuthenticationSessionManagerHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebAuthenticationSessionManagerHostApi instead.',
-      );
-    }
-    final WebAuthenticationSessionManagerHostApiForNativeInterop? nativeInteropApi =
-        WebAuthenticationSessionManagerHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebAuthenticationSessionManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebAuthenticationSessionManagerHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebAuthenticationSessionManagerHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> create(WebAuthenticationSessionRequest request) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.create(request);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionManagerHostApi.create$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7576,9 +5830,6 @@ class WebAuthenticationSessionManagerHostApi {
   }
 
   Future<bool> isAvailable() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.isAvailable();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebAuthenticationSessionManagerHostApi.isAvailable$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7597,66 +5848,6 @@ class WebAuthenticationSessionManagerHostApi {
   }
 }
 
-@internal
-WebMessageFlutterApi pigeon_register_WebMessageFlutterApi(
-  WebMessageFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebMessageFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_WebMessageFlutterApi(
-  WebMessageFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebMessageFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_WebMessageFlutterApi(
-  WebMessageFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebMessageFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [WebMessageFlutterApi] implementations for Native Interop callers.
-final class WebMessageFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [WebMessageFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  WebMessageFlutterApi register(
-    WebMessageFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_WebMessageFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    WebMessageFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_WebMessageFlutterApi(
-    api,
-    name: name,
-  );
-}
-
-
 abstract class WebMessageFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
@@ -7667,12 +5858,6 @@ abstract class WebMessageFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_WebMessageFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -7697,39 +5882,6 @@ abstract class WebMessageFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static WebMessageFlutterApi implement(WebMessageFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return WebMessageFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-WebMessageHostApiForNativeInterop? pigeon_getInstance_WebMessageHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebMessageHostApi instead.',
-  );
-}
-
-
-abstract class WebMessageHostApiForNativeInterop {
-  /// Returns instance of WebMessageHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebMessageHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebMessageHostApi(channelName: channelName);
-
-  void addWebMessageListener(WebMessageListenerRegistration registration);
-
-  Future<String?> createWebMessageChannel();
-
-  Future<void> postWebMessage(WebMessageData message, String? targetOrigin);
 }
 
 class WebMessageHostApi {
@@ -7739,54 +5891,17 @@ class WebMessageHostApi {
   WebMessageHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebMessageHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebMessageHostApi] that requests an instance of
-  /// [WebMessageHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebMessageHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebMessageHostApi instead.',
-      );
-    }
-    final WebMessageHostApiForNativeInterop? nativeInteropApi =
-        WebMessageHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebMessageHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebMessageHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebMessageHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> addWebMessageListener(WebMessageListenerRegistration registration) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.addWebMessageListener(registration);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageHostApi.addWebMessageListener$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7804,9 +5919,6 @@ class WebMessageHostApi {
   }
 
   Future<String?> createWebMessageChannel() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.createWebMessageChannel();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageHostApi.createWebMessageChannel$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7825,9 +5937,6 @@ class WebMessageHostApi {
   }
 
   Future<void> postWebMessage(WebMessageData message, String? targetOrigin) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.postWebMessage(message, targetOrigin);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageHostApi.postWebMessage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -7845,66 +5954,6 @@ class WebMessageHostApi {
   }
 }
 
-@internal
-WebMessageListenerFlutterApi pigeon_register_WebMessageListenerFlutterApi(
-  WebMessageListenerFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebMessageListenerFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_WebMessageListenerFlutterApi(
-  WebMessageListenerFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebMessageListenerFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_WebMessageListenerFlutterApi(
-  WebMessageListenerFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebMessageListenerFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [WebMessageListenerFlutterApi] implementations for Native Interop callers.
-final class WebMessageListenerFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [WebMessageListenerFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  WebMessageListenerFlutterApi register(
-    WebMessageListenerFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_WebMessageListenerFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    WebMessageListenerFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_WebMessageListenerFlutterApi(
-    api,
-    name: name,
-  );
-}
-
-
 abstract class WebMessageListenerFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
@@ -7915,12 +5964,6 @@ abstract class WebMessageListenerFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_WebMessageListenerFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -7947,35 +5990,6 @@ abstract class WebMessageListenerFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static WebMessageListenerFlutterApi implement(WebMessageListenerFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return WebMessageListenerFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-WebMessageListenerHostApiForNativeInterop? pigeon_getInstance_WebMessageListenerHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebMessageListenerHostApi instead.',
-  );
-}
-
-
-abstract class WebMessageListenerHostApiForNativeInterop {
-  /// Returns instance of WebMessageListenerHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebMessageListenerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebMessageListenerHostApi(channelName: channelName);
-
-  Future<void> postReply(String? replyTarget, WebMessagePayload payload);
 }
 
 class WebMessageListenerHostApi {
@@ -7985,54 +5999,17 @@ class WebMessageListenerHostApi {
   WebMessageListenerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebMessageListenerHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebMessageListenerHostApi] that requests an instance of
-  /// [WebMessageListenerHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebMessageListenerHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebMessageListenerHostApi instead.',
-      );
-    }
-    final WebMessageListenerHostApiForNativeInterop? nativeInteropApi =
-        WebMessageListenerHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebMessageListenerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebMessageListenerHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebMessageListenerHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> postReply(String? replyTarget, WebMessagePayload payload) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.postReply(replyTarget, payload);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessageListenerHostApi.postReply$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8050,28 +6027,6 @@ class WebMessageListenerHostApi {
   }
 }
 
-@internal
-WebMessagePortHostApiForNativeInterop? pigeon_getInstance_WebMessagePortHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebMessagePortHostApi instead.',
-  );
-}
-
-
-abstract class WebMessagePortHostApiForNativeInterop {
-  /// Returns instance of WebMessagePortHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebMessagePortHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebMessagePortHostApi(channelName: channelName);
-
-  Future<void> close(int index);
-
-  Future<void> postMessage(int index, WebMessageData message);
-
-  Future<void> setWebMessageCallback(int index);
-}
-
 class WebMessagePortHostApi {
   /// Constructor for [WebMessagePortHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -8079,54 +6034,17 @@ class WebMessagePortHostApi {
   WebMessagePortHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebMessagePortHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebMessagePortHostApi] that requests an instance of
-  /// [WebMessagePortHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebMessagePortHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebMessagePortHostApi instead.',
-      );
-    }
-    final WebMessagePortHostApiForNativeInterop? nativeInteropApi =
-        WebMessagePortHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebMessagePortHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebMessagePortHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebMessagePortHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> close(int index) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.close(index);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessagePortHostApi.close$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8144,9 +6062,6 @@ class WebMessagePortHostApi {
   }
 
   Future<void> postMessage(int index, WebMessageData message) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.postMessage(index, message);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessagePortHostApi.postMessage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8164,9 +6079,6 @@ class WebMessagePortHostApi {
   }
 
   Future<void> setWebMessageCallback(int index) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setWebMessageCallback(index);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebMessagePortHostApi.setWebMessageCallback$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8184,28 +6096,6 @@ class WebMessagePortHostApi {
   }
 }
 
-@internal
-WebStorageManagerHostApiForNativeInterop? pigeon_getInstance_WebStorageManagerHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebStorageManagerHostApi instead.',
-  );
-}
-
-
-abstract class WebStorageManagerHostApiForNativeInterop {
-  /// Returns instance of WebStorageManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebStorageManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebStorageManagerHostApi(channelName: channelName);
-
-  Future<List<WebStorageDataRecord>> fetchDataRecords(List<String> dataTypes);
-
-  Future<void> removeDataFor(List<String> dataTypes, List<String> displayNames);
-
-  Future<void> removeDataModifiedSince(List<String> dataTypes, int timestampMilliseconds);
-}
-
 class WebStorageManagerHostApi {
   /// Constructor for [WebStorageManagerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -8213,54 +6103,17 @@ class WebStorageManagerHostApi {
   WebStorageManagerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebStorageManagerHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebStorageManagerHostApi] that requests an instance of
-  /// [WebStorageManagerHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebStorageManagerHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebStorageManagerHostApi instead.',
-      );
-    }
-    final WebStorageManagerHostApiForNativeInterop? nativeInteropApi =
-        WebStorageManagerHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebStorageManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebStorageManagerHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebStorageManagerHostApiForNativeInterop? _nativeInteropApi;
 
   Future<List<WebStorageDataRecord>> fetchDataRecords(List<String> dataTypes) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.fetchDataRecords(dataTypes);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebStorageManagerHostApi.fetchDataRecords$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8279,9 +6132,6 @@ class WebStorageManagerHostApi {
   }
 
   Future<void> removeDataFor(List<String> dataTypes, List<String> displayNames) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.removeDataFor(dataTypes, displayNames);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebStorageManagerHostApi.removeDataFor$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8299,9 +6149,6 @@ class WebStorageManagerHostApi {
   }
 
   Future<void> removeDataModifiedSince(List<String> dataTypes, int timestampMilliseconds) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.removeDataModifiedSince(dataTypes, timestampMilliseconds);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebStorageManagerHostApi.removeDataModifiedSince$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8319,30 +6166,6 @@ class WebStorageManagerHostApi {
   }
 }
 
-@internal
-WebViewConfigurationHostApiForNativeInterop? pigeon_getInstance_WebViewConfigurationHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewConfigurationHostApi instead.',
-  );
-}
-
-
-abstract class WebViewConfigurationHostApiForNativeInterop {
-  /// Returns instance of WebViewConfigurationHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebViewConfigurationHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebViewConfigurationHostApi(channelName: channelName);
-
-  Map<String, Object?>? getSettings();
-
-  void injectCSSCode(String source);
-
-  void injectCSSFileFromUrl(String urlFile, CSSLinkAttributes? attributes);
-
-  void setSettings(Map<String, Object?> settings);
-}
-
 class WebViewConfigurationHostApi {
   /// Constructor for [WebViewConfigurationHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -8350,54 +6173,17 @@ class WebViewConfigurationHostApi {
   WebViewConfigurationHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebViewConfigurationHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebViewConfigurationHostApi] that requests an instance of
-  /// [WebViewConfigurationHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebViewConfigurationHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebViewConfigurationHostApi instead.',
-      );
-    }
-    final WebViewConfigurationHostApiForNativeInterop? nativeInteropApi =
-        WebViewConfigurationHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebViewConfigurationHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebViewConfigurationHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebViewConfigurationHostApiForNativeInterop? _nativeInteropApi;
 
   Future<Map<String, Object?>?> getSettings() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getSettings();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewConfigurationHostApi.getSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8416,9 +6202,6 @@ class WebViewConfigurationHostApi {
   }
 
   Future<void> injectCSSCode(String source) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.injectCSSCode(source);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewConfigurationHostApi.injectCSSCode$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8436,9 +6219,6 @@ class WebViewConfigurationHostApi {
   }
 
   Future<void> injectCSSFileFromUrl(String urlFile, CSSLinkAttributes? attributes) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.injectCSSFileFromUrl(urlFile, attributes);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewConfigurationHostApi.injectCSSFileFromUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8456,9 +6236,6 @@ class WebViewConfigurationHostApi {
   }
 
   Future<void> setSettings(Map<String, Object?> settings) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setSettings(settings);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewConfigurationHostApi.setSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8476,30 +6253,6 @@ class WebViewConfigurationHostApi {
   }
 }
 
-@internal
-WebViewManagerHostApiForNativeInterop? pigeon_getInstance_WebViewManagerHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewManagerHostApi instead.',
-  );
-}
-
-
-abstract class WebViewManagerHostApiForNativeInterop {
-  /// Returns instance of WebViewManagerHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebViewManagerHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebViewManagerHostApi(channelName: channelName);
-
-  Future<void> clearAllCache(bool includeDiskFiles);
-
-  void disposeKeepAlive(String keepAliveId);
-
-  Future<String?> getDefaultUserAgent();
-
-  bool handlesURLScheme(String urlScheme);
-}
-
 class WebViewManagerHostApi {
   /// Constructor for [WebViewManagerHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -8507,54 +6260,17 @@ class WebViewManagerHostApi {
   WebViewManagerHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebViewManagerHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebViewManagerHostApi] that requests an instance of
-  /// [WebViewManagerHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebViewManagerHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebViewManagerHostApi instead.',
-      );
-    }
-    final WebViewManagerHostApiForNativeInterop? nativeInteropApi =
-        WebViewManagerHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebViewManagerHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebViewManagerHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebViewManagerHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> clearAllCache(bool includeDiskFiles) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.clearAllCache(includeDiskFiles);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.clearAllCache$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8572,9 +6288,6 @@ class WebViewManagerHostApi {
   }
 
   Future<void> disposeKeepAlive(String keepAliveId) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.disposeKeepAlive(keepAliveId);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.disposeKeepAlive$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8592,9 +6305,6 @@ class WebViewManagerHostApi {
   }
 
   Future<String?> getDefaultUserAgent() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getDefaultUserAgent();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.getDefaultUserAgent$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8613,9 +6323,6 @@ class WebViewManagerHostApi {
   }
 
   Future<bool> handlesURLScheme(String urlScheme) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.handlesURLScheme(urlScheme);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewManagerHostApi.handlesURLScheme$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -8633,66 +6340,6 @@ class WebViewManagerHostApi {
     return pigeonVar_replyValue! as bool;
   }
 }
-
-@internal
-WebViewNavigationFlutterApi pigeon_register_WebViewNavigationFlutterApi(
-  WebViewNavigationFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewNavigationFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_WebViewNavigationFlutterApi(
-  WebViewNavigationFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewNavigationFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_WebViewNavigationFlutterApi(
-  WebViewNavigationFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewNavigationFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [WebViewNavigationFlutterApi] implementations for Native Interop callers.
-final class WebViewNavigationFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [WebViewNavigationFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  WebViewNavigationFlutterApi register(
-    WebViewNavigationFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_WebViewNavigationFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    WebViewNavigationFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_WebViewNavigationFlutterApi(
-    api,
-    name: name,
-  );
-}
-
 
 abstract class WebViewNavigationFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -8720,12 +6367,6 @@ abstract class WebViewNavigationFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_WebViewNavigationFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -8917,77 +6558,6 @@ abstract class WebViewNavigationFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static WebViewNavigationFlutterApi implement(WebViewNavigationFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return WebViewNavigationFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-WebViewNavigationHostApiForNativeInterop? pigeon_getInstance_WebViewNavigationHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewNavigationHostApi instead.',
-  );
-}
-
-
-abstract class WebViewNavigationHostApiForNativeInterop {
-  /// Returns instance of WebViewNavigationHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebViewNavigationHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebViewNavigationHostApi(channelName: channelName);
-
-  bool canGoBack();
-
-  bool canGoBackOrForward(int steps);
-
-  bool canGoForward();
-
-  WebViewHistorySnapshot? getCopyBackForwardList();
-
-  String? getOriginalUrl();
-
-  int? getProgress();
-
-  String? getTitle();
-
-  String? getUrl();
-
-  void goBack();
-
-  void goBackOrForward(int steps);
-
-  void goForward();
-
-  bool isLoading();
-
-  void loadData(String data, String mimeType, String encoding, String baseUrl, String? allowingReadAccessTo);
-
-  void loadFile(String assetFilePath);
-
-  void loadSimulatedRequest(WebViewNavigationRequest request, Uint8List data, WebViewSimulatedResponse? response);
-
-  void loadUrl(WebViewNavigationRequest request, String? allowingReadAccessTo);
-
-  void postUrl(String url, Uint8List postData);
-
-  void reload();
-
-  void reloadFromOrigin();
-
-  bool restoreState(Uint8List? state);
-
-  Uint8List? saveState();
-
-  void stopLoading();
 }
 
 class WebViewNavigationHostApi {
@@ -8997,54 +6567,17 @@ class WebViewNavigationHostApi {
   WebViewNavigationHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebViewNavigationHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebViewNavigationHostApi] that requests an instance of
-  /// [WebViewNavigationHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebViewNavigationHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebViewNavigationHostApi instead.',
-      );
-    }
-    final WebViewNavigationHostApiForNativeInterop? nativeInteropApi =
-        WebViewNavigationHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebViewNavigationHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebViewNavigationHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebViewNavigationHostApiForNativeInterop? _nativeInteropApi;
 
   Future<bool> canGoBack() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.canGoBack();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.canGoBack$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9063,9 +6596,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<bool> canGoBackOrForward(int steps) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.canGoBackOrForward(steps);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.canGoBackOrForward$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9084,9 +6614,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<bool> canGoForward() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.canGoForward();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.canGoForward$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9105,9 +6632,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<WebViewHistorySnapshot?> getCopyBackForwardList() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getCopyBackForwardList();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getCopyBackForwardList$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9126,9 +6650,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<String?> getOriginalUrl() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getOriginalUrl();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getOriginalUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9147,9 +6668,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<int?> getProgress() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getProgress();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getProgress$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9168,9 +6686,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<String?> getTitle() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getTitle();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getTitle$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9189,9 +6704,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<String?> getUrl() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getUrl();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.getUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9210,9 +6722,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> goBack() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.goBack();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.goBack$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9230,9 +6739,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> goBackOrForward(int steps) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.goBackOrForward(steps);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.goBackOrForward$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9250,9 +6756,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> goForward() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.goForward();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.goForward$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9270,9 +6773,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<bool> isLoading() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.isLoading();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.isLoading$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9291,9 +6791,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> loadData(String data, String mimeType, String encoding, String baseUrl, String? allowingReadAccessTo) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.loadData(data, mimeType, encoding, baseUrl, allowingReadAccessTo);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadData$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9311,9 +6808,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> loadFile(String assetFilePath) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.loadFile(assetFilePath);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadFile$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9331,9 +6825,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> loadSimulatedRequest(WebViewNavigationRequest request, Uint8List data, WebViewSimulatedResponse? response) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.loadSimulatedRequest(request, data, response);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadSimulatedRequest$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9351,9 +6842,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> loadUrl(WebViewNavigationRequest request, String? allowingReadAccessTo) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.loadUrl(request, allowingReadAccessTo);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.loadUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9371,9 +6859,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> postUrl(String url, Uint8List postData) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.postUrl(url, postData);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.postUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9391,9 +6876,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> reload() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.reload();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.reload$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9411,9 +6893,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> reloadFromOrigin() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.reloadFromOrigin();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.reloadFromOrigin$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9431,9 +6910,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<bool> restoreState(Uint8List? state) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.restoreState(state);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.restoreState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9452,9 +6928,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<Uint8List?> saveState() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.saveState();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.saveState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9473,9 +6946,6 @@ class WebViewNavigationHostApi {
   }
 
   Future<void> stopLoading() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.stopLoading();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewNavigationHostApi.stopLoading$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9493,80 +6963,6 @@ class WebViewNavigationHostApi {
   }
 }
 
-@internal
-WebViewOperationsHostApiForNativeInterop? pigeon_getInstance_WebViewOperationsHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewOperationsHostApi instead.',
-  );
-}
-
-
-abstract class WebViewOperationsHostApiForNativeInterop {
-  /// Returns instance of WebViewOperationsHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebViewOperationsHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebViewOperationsHostApi(channelName: channelName);
-
-  void clearFocus();
-
-  Future<void> closeAllMediaPresentations();
-
-  Future<Uint8List?> createPdf(Map<String, Object?>? configuration);
-
-  Future<Uint8List?> createWebArchiveData();
-
-  int? getCameraCaptureState();
-
-  Uint8List? getCertificate();
-
-  Future<WebViewHitTestResult?> getHitTestResult();
-
-  String? getMetaThemeColor();
-
-  int? getMicrophoneCaptureState();
-
-  Future<String?> getSelectedText();
-
-  bool hasOnlySecureContent();
-
-  void hideInputMethod();
-
-  bool isInFullscreen();
-
-  Future<bool> isSecureContext();
-
-  Future<void> pauseAllMediaPlayback();
-
-  void pauseTimers();
-
-  String? printCurrentPage(Map<String, Object?>? settings);
-
-  bool? requestFocus();
-
-  Future<WebViewFocusNode?> requestFocusNodeHref();
-
-  Future<WebViewImageReference?> requestImageRef();
-
-  Future<int?> requestMediaPlaybackState();
-
-  void resumeTimers();
-
-  Future<String?> saveWebArchive(String filePath, bool autoname);
-
-  Future<void> setAllMediaPlaybackSuspended(bool suspended);
-
-  Future<void> setCameraCaptureState(int state);
-
-  void setContextMenu(Map<String, Object?>? contextMenu);
-
-  void setInputMethodEnabled(bool enabled);
-
-  Future<void> setMicrophoneCaptureState(int state);
-
-  Future<Uint8List?> takeScreenshot(Map<String, Object?>? configuration);
-}
-
 class WebViewOperationsHostApi {
   /// Constructor for [WebViewOperationsHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -9574,54 +6970,17 @@ class WebViewOperationsHostApi {
   WebViewOperationsHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebViewOperationsHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebViewOperationsHostApi] that requests an instance of
-  /// [WebViewOperationsHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebViewOperationsHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebViewOperationsHostApi instead.',
-      );
-    }
-    final WebViewOperationsHostApiForNativeInterop? nativeInteropApi =
-        WebViewOperationsHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebViewOperationsHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebViewOperationsHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebViewOperationsHostApiForNativeInterop? _nativeInteropApi;
 
   Future<void> clearFocus() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.clearFocus();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.clearFocus$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9639,9 +6998,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<void> closeAllMediaPresentations() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.closeAllMediaPresentations();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.closeAllMediaPresentations$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9659,9 +7015,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<Uint8List?> createPdf(Map<String, Object?>? configuration) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.createPdf(configuration);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.createPdf$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9680,9 +7033,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<Uint8List?> createWebArchiveData() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.createWebArchiveData();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.createWebArchiveData$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9701,9 +7051,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<int?> getCameraCaptureState() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getCameraCaptureState();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getCameraCaptureState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9722,9 +7069,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<Uint8List?> getCertificate() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getCertificate();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getCertificate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9743,9 +7087,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<WebViewHitTestResult?> getHitTestResult() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getHitTestResult();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getHitTestResult$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9764,9 +7105,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<String?> getMetaThemeColor() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getMetaThemeColor();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getMetaThemeColor$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9785,9 +7123,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<int?> getMicrophoneCaptureState() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getMicrophoneCaptureState();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getMicrophoneCaptureState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9806,9 +7141,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<String?> getSelectedText() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getSelectedText();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.getSelectedText$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9827,9 +7159,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<bool> hasOnlySecureContent() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.hasOnlySecureContent();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.hasOnlySecureContent$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9848,9 +7177,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<void> hideInputMethod() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.hideInputMethod();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.hideInputMethod$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9868,9 +7194,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<bool> isInFullscreen() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.isInFullscreen();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.isInFullscreen$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9889,9 +7212,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<bool> isSecureContext() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.isSecureContext();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.isSecureContext$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9910,9 +7230,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<void> pauseAllMediaPlayback() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.pauseAllMediaPlayback();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.pauseAllMediaPlayback$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9930,9 +7247,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<void> pauseTimers() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.pauseTimers();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.pauseTimers$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9950,9 +7264,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<String?> printCurrentPage(Map<String, Object?>? settings) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.printCurrentPage(settings);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.printCurrentPage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9971,9 +7282,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<bool?> requestFocus() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.requestFocus();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestFocus$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -9992,9 +7300,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<WebViewFocusNode?> requestFocusNodeHref() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.requestFocusNodeHref();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestFocusNodeHref$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10013,9 +7318,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<WebViewImageReference?> requestImageRef() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.requestImageRef();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestImageRef$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10034,9 +7336,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<int?> requestMediaPlaybackState() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.requestMediaPlaybackState();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.requestMediaPlaybackState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10055,9 +7354,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<void> resumeTimers() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.resumeTimers();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.resumeTimers$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10075,9 +7371,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<String?> saveWebArchive(String filePath, bool autoname) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.saveWebArchive(filePath, autoname);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.saveWebArchive$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10096,9 +7389,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<void> setAllMediaPlaybackSuspended(bool suspended) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setAllMediaPlaybackSuspended(suspended);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setAllMediaPlaybackSuspended$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10116,9 +7406,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<void> setCameraCaptureState(int state) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setCameraCaptureState(state);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setCameraCaptureState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10136,9 +7423,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<void> setContextMenu(Map<String, Object?>? contextMenu) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setContextMenu(contextMenu);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setContextMenu$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10156,9 +7440,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<void> setInputMethodEnabled(bool enabled) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setInputMethodEnabled(enabled);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setInputMethodEnabled$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10176,9 +7457,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<void> setMicrophoneCaptureState(int state) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.setMicrophoneCaptureState(state);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.setMicrophoneCaptureState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10196,9 +7474,6 @@ class WebViewOperationsHostApi {
   }
 
   Future<Uint8List?> takeScreenshot(Map<String, Object?>? configuration) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.takeScreenshot(configuration);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewOperationsHostApi.takeScreenshot$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -10216,66 +7491,6 @@ class WebViewOperationsHostApi {
     return pigeonVar_replyValue as Uint8List?;
   }
 }
-
-@internal
-WebViewSecurityFlutterApi pigeon_register_WebViewSecurityFlutterApi(
-  WebViewSecurityFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewSecurityFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_WebViewSecurityFlutterApi(
-  WebViewSecurityFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewSecurityFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_WebViewSecurityFlutterApi(
-  WebViewSecurityFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewSecurityFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [WebViewSecurityFlutterApi] implementations for Native Interop callers.
-final class WebViewSecurityFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [WebViewSecurityFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  WebViewSecurityFlutterApi register(
-    WebViewSecurityFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_WebViewSecurityFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    WebViewSecurityFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_WebViewSecurityFlutterApi(
-    api,
-    name: name,
-  );
-}
-
 
 abstract class WebViewSecurityFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -10299,12 +7514,6 @@ abstract class WebViewSecurityFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_WebViewSecurityFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -10456,78 +7665,7 @@ abstract class WebViewSecurityFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static WebViewSecurityFlutterApi implement(WebViewSecurityFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return WebViewSecurityFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
 }
-
-@internal
-WebViewUiFlutterApi pigeon_register_WebViewUiFlutterApi(
-  WebViewUiFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewUiFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_WebViewUiFlutterApi(
-  WebViewUiFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewUiFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_WebViewUiFlutterApi(
-  WebViewUiFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewUiFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [WebViewUiFlutterApi] implementations for Native Interop callers.
-final class WebViewUiFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [WebViewUiFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  WebViewUiFlutterApi register(
-    WebViewUiFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_WebViewUiFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    WebViewUiFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_WebViewUiFlutterApi(
-    api,
-    name: name,
-  );
-}
-
 
 abstract class WebViewUiFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -10571,12 +7709,6 @@ abstract class WebViewUiFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_WebViewUiFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -10931,78 +8063,7 @@ abstract class WebViewUiFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static WebViewUiFlutterApi implement(WebViewUiFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return WebViewUiFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
 }
-
-@internal
-WebViewViewportFlutterApi pigeon_register_WebViewViewportFlutterApi(
-  WebViewViewportFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewViewportFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_unregister_WebViewViewportFlutterApi(
-  WebViewViewportFlutterApi api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewViewportFlutterApi.setUp instead.',
-  );
-}
-
-@internal
-void pigeon_set_up_WebViewViewportFlutterApi(
-  WebViewViewportFlutterApi? api, {
-  String name = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewViewportFlutterApi.setUp instead.',
-  );
-}
-
-/// Registers [WebViewViewportFlutterApi] implementations for Native Interop callers.
-final class WebViewViewportFlutterApiRegistrar {
-  /// Registers [api] under [name] (or the default instance when [name] is
-  /// omitted) and returns [api].
-  ///
-  /// The registration is tied to this isolate's engine, so native code looking
-  /// up the instance for that engine receives [api]. Unlike [WebViewViewportFlutterApi.setUp],
-  /// this does not replace earlier registrations from this isolate.
-  WebViewViewportFlutterApi register(
-    WebViewViewportFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_register_WebViewViewportFlutterApi(
-    api,
-    name: name,
-  );
-
-  /// Removes [api], registered from this isolate under [name] (or the default
-  /// instance when [name] is omitted), leaving other registrations in place.
-  ///
-  /// Instances are matched by identity. Does nothing if [api] is not registered.
-  void unregister(
-    WebViewViewportFlutterApi api, {
-    String name = defaultInstanceName,
-  }) => pigeon_native.pigeon_unregister_WebViewViewportFlutterApi(
-    api,
-    name: name,
-  );
-}
-
 
 abstract class WebViewViewportFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -11020,12 +8081,6 @@ abstract class WebViewViewportFlutterApi {
     String messageChannelSuffix = '',
   }) 
 {
-    if (!kIsWeb) {
-      pigeon_native.pigeon_set_up_WebViewViewportFlutterApi(
-        api,
-        name: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-      );
-    }
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -11120,53 +8175,6 @@ abstract class WebViewViewportFlutterApi {
       }
     }
   }
-
-  /// Registers [api] for Native Interop callers under [name], or the default
-  /// instance when [name] is omitted or empty, and returns [api].
-  static WebViewViewportFlutterApi implement(WebViewViewportFlutterApi api, {
-    String name = defaultInstanceName,
-  }) {
-    return WebViewViewportFlutterApiRegistrar().register(
-      api,
-      name: name.isEmpty ? defaultInstanceName : name,
-    );
-  }
-}
-
-@internal
-WebViewViewportHostApiForNativeInterop? pigeon_getInstance_WebViewViewportHostApi({
-  String channelName = defaultInstanceName,
-}) {
-  throw UnsupportedError(
-    'Native Interop is not supported on this platform. Use WebViewViewportHostApi instead.',
-  );
-}
-
-
-abstract class WebViewViewportHostApiForNativeInterop {
-  /// Returns instance of WebViewViewportHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static WebViewViewportHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_WebViewViewportHostApi(channelName: channelName);
-
-  bool canScrollHorizontally();
-
-  bool canScrollVertically();
-
-  int? getContentHeight();
-
-  int? getContentWidth();
-
-  int? getScrollX();
-
-  int? getScrollY();
-
-  double? getZoomScale();
-
-  void scrollBy(int x, int y, bool animated);
-
-  void scrollTo(int x, int y, bool animated);
-
-  void zoomBy(double zoomFactor, bool animated);
 }
 
 class WebViewViewportHostApi {
@@ -11176,54 +8184,17 @@ class WebViewViewportHostApi {
   WebViewViewportHostApi({
       BinaryMessenger? binaryMessenger, 
       String messageChannelSuffix = '', 
-      WebViewViewportHostApiForNativeInterop? nativeInteropApi,
-  })
+      })
       : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
-
-  /// Creates an instance of [WebViewViewportHostApi] that requests an instance of
-  /// [WebViewViewportHostApiForNativeInterop] from the host platform with a matching instance name
-  /// to [messageChannelSuffix] or the default instance.
-  ///
-  /// Throws [ArgumentError] if no matching instance can be found.
-  factory WebViewViewportHostApi.createWithNativeInteropApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) {
-    if (kIsWeb) {
-      throw UnsupportedError(
-        'Native Interop is not supported on this platform. Use the default constructor of WebViewViewportHostApi instead.',
-      );
-    }
-    final WebViewViewportHostApiForNativeInterop? nativeInteropApi =
-        WebViewViewportHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
-    if (nativeInteropApi == null) {
-      throw ArgumentError(
-        'No WebViewViewportHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
-      );
-    }
-    return WebViewViewportHostApi(
-      binaryMessenger: binaryMessenger,
-      messageChannelSuffix: messageChannelSuffix,
-      nativeInteropApi: nativeInteropApi,
-    );
-  }
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-  final WebViewViewportHostApiForNativeInterop? _nativeInteropApi;
 
   Future<bool> canScrollHorizontally() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.canScrollHorizontally();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.canScrollHorizontally$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -11242,9 +8213,6 @@ class WebViewViewportHostApi {
   }
 
   Future<bool> canScrollVertically() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.canScrollVertically();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.canScrollVertically$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -11263,9 +8231,6 @@ class WebViewViewportHostApi {
   }
 
   Future<int?> getContentHeight() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getContentHeight();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getContentHeight$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -11284,9 +8249,6 @@ class WebViewViewportHostApi {
   }
 
   Future<int?> getContentWidth() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getContentWidth();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getContentWidth$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -11305,9 +8267,6 @@ class WebViewViewportHostApi {
   }
 
   Future<int?> getScrollX() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getScrollX();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getScrollX$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -11326,9 +8285,6 @@ class WebViewViewportHostApi {
   }
 
   Future<int?> getScrollY() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getScrollY();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getScrollY$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -11347,9 +8303,6 @@ class WebViewViewportHostApi {
   }
 
   Future<double?> getZoomScale() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getZoomScale();
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.getZoomScale$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -11368,9 +8321,6 @@ class WebViewViewportHostApi {
   }
 
   Future<void> scrollBy(int x, int y, bool animated) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.scrollBy(x, y, animated);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.scrollBy$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -11388,9 +8338,6 @@ class WebViewViewportHostApi {
   }
 
   Future<void> scrollTo(int x, int y, bool animated) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.scrollTo(x, y, animated);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.scrollTo$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
@@ -11408,9 +8355,6 @@ class WebViewViewportHostApi {
   }
 
   Future<void> zoomBy(double zoomFactor, bool animated) async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.zoomBy(zoomFactor, animated);
-    }
     final pigeonVar_channelName = 'dev.flutter.pigeon.flutter_inappwebview_ios.WebViewViewportHostApi.zoomBy$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,

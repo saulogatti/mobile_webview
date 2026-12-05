@@ -1,36 +1,31 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_inappwebview_example/models/test_configuration.dart';
 import 'package:flutter_inappwebview_example/providers/event_log_provider.dart';
+import 'package:flutter_inappwebview_example/providers/network_monitor.dart';
 import 'package:flutter_inappwebview_example/providers/settings_manager.dart';
 import 'package:flutter_inappwebview_example/providers/test_runner.dart';
-import 'package:flutter_inappwebview_example/providers/network_monitor.dart';
-import 'package:flutter_inappwebview_example/models/test_configuration.dart';
-import 'package:flutter_inappwebview_example/screens/platform_info_screen.dart';
-import 'package:flutter_inappwebview_example/screens/webview_tester_screen.dart';
-import 'package:flutter_inappwebview_example/screens/settings_editor_screen.dart';
-import 'package:flutter_inappwebview_example/screens/storage/cookie_manager_screen.dart';
-import 'package:flutter_inappwebview_example/screens/storage/web_storage_screen.dart';
-import 'package:flutter_inappwebview_example/screens/storage/http_auth_screen.dart';
-import 'package:flutter_inappwebview_example/screens/browsers/inapp_browser_screen.dart';
-import 'package:flutter_inappwebview_example/screens/browsers/chrome_safari_browser_screen.dart';
-import 'package:flutter_inappwebview_example/screens/browsers/headless_webview_screen.dart';
 import 'package:flutter_inappwebview_example/screens/advanced/controllers_screen.dart';
 import 'package:flutter_inappwebview_example/screens/advanced/service_controllers_screen.dart';
 import 'package:flutter_inappwebview_example/screens/advanced/static_methods_screen.dart';
-import 'package:flutter_inappwebview_example/screens/support_matrix/support_matrix_screen.dart';
+import 'package:flutter_inappwebview_example/screens/browsers/chrome_safari_browser_screen.dart';
+import 'package:flutter_inappwebview_example/screens/browsers/headless_webview_screen.dart';
+import 'package:flutter_inappwebview_example/screens/browsers/inapp_browser_screen.dart';
+import 'package:flutter_inappwebview_example/screens/platform_info_screen.dart';
+import 'package:flutter_inappwebview_example/screens/settings_editor_screen.dart';
+import 'package:flutter_inappwebview_example/screens/storage/cookie_manager_screen.dart';
+import 'package:flutter_inappwebview_example/screens/storage/http_auth_screen.dart';
+import 'package:flutter_inappwebview_example/screens/storage/web_storage_screen.dart';
 import 'package:flutter_inappwebview_example/screens/support_matrix/platform_comparison_screen.dart';
-import 'package:flutter_inappwebview_example/screens/test_automation/test_runner_screen.dart';
+import 'package:flutter_inappwebview_example/screens/support_matrix/support_matrix_screen.dart';
 import 'package:flutter_inappwebview_example/screens/test_automation/test_configuration_screen.dart';
+import 'package:flutter_inappwebview_example/screens/test_automation/test_runner_screen.dart';
+import 'package:flutter_inappwebview_example/screens/webview_tester_screen.dart';
 import 'package:flutter_inappwebview_example/utils/test_registry.dart';
-
-// import 'package:path_provider/path_provider.dart';
-// import 'package:permission_handler/permission_handler.dart';
-
-final localhostServer = InAppLocalhostServer(documentRoot: 'assets');
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 Future main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -60,31 +55,26 @@ Future main() async {
   );
 }
 
+// import 'package:path_provider/path_provider.dart';
+// import 'package:permission_handler/permission_handler.dart';
+
+final localhostServer = InAppLocalhostServer(documentRoot: 'assets');
+
 class MyApp extends StatefulWidget {
+  final SettingsManager settingsManager;
+
+  final TestConfigurationManager testConfigManager;
   const MyApp({
     super.key,
     required this.settingsManager,
     required this.testConfigManager,
   });
 
-  final SettingsManager settingsManager;
-  final TestConfigurationManager testConfigManager;
-
   @override
-  _MyAppState createState() => _MyAppState();
+  State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     // Wrap the app with providers for Phase 1
@@ -98,6 +88,16 @@ class _MyAppState extends State<MyApp> {
       ],
       child: _buildMaterialApp(),
     );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
   }
 
   Widget _buildMaterialApp() {

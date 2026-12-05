@@ -1,5 +1,4 @@
 {
-  "originHash" : "5a2205538ebdf8324c3509376d87ca8ce83f7c31ff44d82704521ad0b8a075e4",
   "pins" : [
     {
       "identity" : "swift-collections",
@@ -11,5 +10,5 @@
       }
     }
   ],
-  "version" : 3
+  "version" : 2
 }

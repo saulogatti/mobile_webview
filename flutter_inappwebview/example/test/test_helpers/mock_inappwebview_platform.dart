@@ -555,7 +555,6 @@ class MockPlatformProcessGlobalConfig extends PlatformProcessGlobalConfig
     TargetPlatform? platform,
   }) => true;
 
-  @override
   Future<void> setDataDirectorySuffix({required String suffix}) async {}
 }
 
@@ -819,6 +818,7 @@ class MockPlatformChromeSafariBrowser extends PlatformChromeSafariBrowser
 
   @override
   void dispose() {
+    super.dispose();
     eventHandler = null;
   }
 }
