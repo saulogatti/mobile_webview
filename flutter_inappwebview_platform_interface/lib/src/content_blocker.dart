@@ -1,3 +1,6 @@
+// Modified by Saulo Gatti in 2026: changed from the original
+// flutter_inappwebview source (Apache-2.0). See NOTICE.
+
 import 'types/main.dart';
 
 ///Class that represents a set of rules to use block content in the browser window.

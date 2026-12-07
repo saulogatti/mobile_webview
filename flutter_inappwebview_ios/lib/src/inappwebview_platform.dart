@@ -1,3 +1,6 @@
+// Modified by Saulo Gatti in 2026: changed from the original
+// flutter_inappwebview source (Apache-2.0). See NOTICE.
+
 import 'package:flutter_inappwebview_ios/src/chrome_safari_browser/chrome_safari_browser.dart';
 import 'package:flutter_inappwebview_ios/src/cookie_manager.dart';
 import 'package:flutter_inappwebview_ios/src/find_interaction/main.dart';

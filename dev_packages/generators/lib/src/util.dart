@@ -1,3 +1,6 @@
+// Modified by Saulo Gatti in 2026: changed from the original
+// flutter_inappwebview source (Apache-2.0). See NOTICE.
+
 import 'package:analyzer/dart/constant/value.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/nullability_suffix.dart';
