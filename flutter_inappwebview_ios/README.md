@@ -1,6 +1,7 @@
 # flutter\_inappwebview\_ios
 
-The Apple iOS WKWebView implementation of [`flutter_inappwebview`](https://pub.dev/packages/flutter_inappwebview).
+The Apple iOS WKWebView implementation of [`flutter_inappwebview`](../flutter_inappwebview), in
+this mobile-only fork. See the [repository README](../README.md) for installation and credits.
 
 ## Usage
 

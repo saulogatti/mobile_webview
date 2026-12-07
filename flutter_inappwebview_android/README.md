@@ -1,6 +1,7 @@
 # flutter\_inappwebview\_android
 
-The Android WebView implementation of [`flutter_inappwebview`](https://pub.dev/packages/flutter_inappwebview).
+The Android WebView implementation of [`flutter_inappwebview`](../flutter_inappwebview), in
+this mobile-only fork. See the [repository README](../README.md) for installation and credits.
 
 ## Usage
 

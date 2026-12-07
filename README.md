@@ -23,7 +23,23 @@ window, for **Android** and **iOS**.
 | [`flutter_inappwebview_android`](flutter_inappwebview_android) | Android implementation |
 | [`flutter_inappwebview_ios`](flutter_inappwebview_ios) | iOS implementation |
 
-The packages are not published on pub.dev (`publish_to: none`). Depend on them by path or Git.
+## Installation
+
+The packages are not published on pub.dev (`publish_to: none`). Depend on the app-facing package
+through Git; it pulls the platform interface and the Android and iOS implementations from this
+same repository:
+
+```yaml
+dependencies:
+  flutter_inappwebview:
+    git:
+      url: https://github.com/saulogatti/mobile_webview.git
+      path: flutter_inappwebview
+      ref: main # better: a tag or a commit hash, so updates are deliberate
+```
+
+Do not also depend on `flutter_inappwebview` from pub.dev: it is the original plugin, with the
+same package names.
 
 ## Requirements
 
