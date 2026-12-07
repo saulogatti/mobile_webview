@@ -1,3 +1,6 @@
+// Modified by Saulo Gatti in 2026: changed from the original
+// flutter_inappwebview source (Apache-2.0). See NOTICE.
+
 export 'action_mode_menu_item.dart'
     show ActionModeMenuItem, AndroidActionModeMenuItem;
 export 'ajax_request.dart' show AjaxRequest;

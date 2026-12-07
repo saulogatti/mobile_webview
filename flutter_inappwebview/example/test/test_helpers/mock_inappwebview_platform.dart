@@ -1,3 +1,6 @@
+// Modified by Saulo Gatti in 2026: changed from the original
+// flutter_inappwebview source (Apache-2.0). See NOTICE.
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_inappwebview_platform_interface/flutter_inappwebview_platform_interface.dart';

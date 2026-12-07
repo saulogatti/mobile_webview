@@ -1,3 +1,6 @@
+// Modified by Saulo Gatti in 2026: changed from the original
+// flutter_inappwebview source (Apache-2.0). See NOTICE.
+
 export 'inappwebview_platform.dart';
 export 'types/main.dart';
 export 'in_app_webview/main.dart';
