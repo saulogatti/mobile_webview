@@ -3,6 +3,8 @@
 - Removed macOS, Windows, Linux and Web: dropped `flutter_inappwebview_macos` from the plugin
   platforms and the workspace, and removed the `macos`, `linux`, `windows` and `web` folders of
   the example app.
+- `InAppWebView` no longer wraps the web view in a fixed 500x500 box with a black border: it takes
+  the constraints of its parent, so the app sizes and decorates it where it is placed.
 - **Breaking:** removed the Windows/Linux-only APIs `WebViewEnvironment`, `WebViewEnvironmentSettings`,
   `WebNotificationController`, the `webViewEnvironment` parameter of `InAppWebView`,
   `HeadlessInAppWebView`, `InAppBrowser` and `CookieManager.instance()`,

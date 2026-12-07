@@ -517,18 +517,11 @@ class InAppWebView extends StatefulWidget {
 }
 
 class _InAppWebViewState extends State<InAppWebView> {
+  // No size or decoration of its own: the web view takes the constraints of
+  // its parent, so the app sizes it (SizedBox, Expanded) and decorates it
+  // (DecoratedBox, ClipRRect) where it is placed.
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 500,
-      height: 500,
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.black, width: 2.0),
-        borderRadius: BorderRadius.circular(8.0),
-      ),
-      child: widget.platform.build(context),
-    );
-  }
+  Widget build(BuildContext context) => widget.platform.build(context);
 
   @override
   void dispose() {
