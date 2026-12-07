@@ -48,6 +48,9 @@ void main() {
           .map((detail) => detail.exceptionAsString())
           .join('\n');
       errors.clear();
+      // Restore the handler before failing: a TestFailure thrown while the
+      // override is active makes the binding assert and the test hang.
+      FlutterError.onError = previousOnError;
       fail('Unexpected Flutter errors detected in $label:\n$messages');
     }
 

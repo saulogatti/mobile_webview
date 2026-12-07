@@ -26,7 +26,7 @@ void main() {
       await tester.pumpWidget(createWidget());
 
       expect(find.text('No events logged yet'), findsOneWidget);
-      expect(find.byType(ListView), findsNothing);
+      expect(find.byType(SliverList), findsNothing);
     });
 
     testWidgets('displays events in list', (tester) async {
@@ -42,7 +42,8 @@ void main() {
       await tester.pump();
 
       expect(find.text('Page loaded'), findsOneWidget);
-      expect(find.byType(ListView), findsOneWidget);
+      // The console renders events as a SliverList under a sticky header.
+      expect(find.byType(SliverList), findsOneWidget);
     });
 
     testWidgets('shows clear button in header', (tester) async {
@@ -218,7 +219,7 @@ void main() {
       );
 
       final decoration = container.decoration as BoxDecoration;
-      expect(decoration.color, Colors.red.shade50);
+      expect(decoration.color, Colors.red.shade100);
     });
   });
 }

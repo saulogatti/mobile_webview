@@ -19,7 +19,11 @@ void main() {
         ),
       );
 
-      expect(find.textContaining('Method Tester'), findsOneWidget);
+      // The header is the search field; its hint shows the method count.
+      expect(
+        find.textContaining(RegExp(r'^Search \d+ methods')),
+        findsOneWidget,
+      );
       expect(find.byType(TextField), findsOneWidget);
       expect(
         find.textContaining('WebView controller not available'),
