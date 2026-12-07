@@ -1,9 +1,12 @@
-## Unreleased (mobile-only fork)
+## 1.0.0-beta.2
+
+- `InAppWebView` no longer wraps the web view in a fixed 500x500 box with a black border: it takes
+
+## 1.0.0-beta.1
 
 - Removed macOS, Windows, Linux and Web: dropped `flutter_inappwebview_macos` from the plugin
   platforms and the workspace, and removed the `macos`, `linux`, `windows` and `web` folders of
   the example app.
-- `InAppWebView` no longer wraps the web view in a fixed 500x500 box with a black border: it takes
   the constraints of its parent, so the app sizes and decorates it where it is placed.
 - **Breaking:** removed the Windows/Linux-only APIs `WebViewEnvironment`, `WebViewEnvironmentSettings`,
   `WebNotificationController`, the `webViewEnvironment` parameter of `InAppWebView`,
@@ -52,6 +55,7 @@
 - Minimum Flutter SDK `>=3.32.0`
 
 #### Platform Interface
+
 - Updated `flutter_inappwebview_internal_annotations` dependency from `^1.2.0` to `^1.3.0`
 - Added `isClassSupported`, `isPropertySupported`, `isMethodSupported` static methods for all main classes, such as `PlatformInAppWebViewController`, `InAppWebViewSettings`, `PlatformInAppBrowser`, etc., in order to check if a class, property, or method is supported by the platform at runtime
 - Added `isSupported` method to all custom enum classes
@@ -63,6 +67,7 @@
 - Deprecated `onReceivedIcon` in favor of `onFaviconChanged`
 
 #### Android Platform
+
 - Updated native dependencies:
   - implementation from `'androidx.webkit:webkit:1.12.0'` to `'androidx.webkit:webkit:1.14.0'`
   - implementation from `'androidx.browser:browser:1.8.0'` to `'androidx.browser:browser:1.9.0'`
@@ -83,6 +88,7 @@
 - Merged "fix #2484, Remove not-empty assert for Cookie.value" [#2486](https://github.com/pichillilorenzo/flutter_inappwebview/pull/2486) (thanks to [laishere](https://github.com/laishere))
 
 #### macOS and iOS Platforms
+
 - Implemented `saveState`, `restoreState` InAppWebViewController methods
 - Implemented `PlatformProxyController` class
 - Add Swift Package Manager support [#2409](https://github.com/pichillilorenzo/flutter_inappwebview/issues/2409)
@@ -98,6 +104,7 @@
 - Merged "Fix gesture recognition delay prevention for latest Flutter versions" [#2538](https://github.com/pichillilorenzo/flutter_inappwebview/pull/2538) (thanks to [muccy-timeware](https://github.com/muccy-timeware))
 
 ### Windows
+
 - Updated Microsoft.Web.WebView2 SDK version from `1.0.2849.39` to `1.0.3650.58`
 - Implemented `getFrameId`, `getFavicon`, `showSaveAsUI`, `getMemoryUsageTargetLevel`, `setMemoryUsageTargetLevel` InAppWebViewController method
 - Added support for `onEnterFullscreen`, `onExitFullscreen`, `onContentLoading`, `onDOMContentLoaded`,  `onLaunchingExternalUriScheme`, `onFaviconChanged`, `onNotificationReceived`, `onSaveAsUIShowing`, `onSaveFileSecurityCheckStarting`, `onScreenCaptureStarting` WebView events.
@@ -109,6 +116,7 @@
 - Merged "Prevent Unpredictable Close On Windows" [#2543](https://github.com/pichillilorenzo/flutter_inappwebview/pull/2543) (thanks to [momadvisor](https://github.com/momadvisor))
 
 ### Web
+
 - Updated `onCreateWindow` WebView event
 - Implemented `onCloseWindow`, `onCallJsHandler` WebView events
 - Implemented `addJavaScriptHandler`, `removeJavaScriptHandler`, `hasJavaScriptHandler`, `addUserScript`, `addUserScripts`, `removeUserScript`, `removeUserScriptsByGroupName`, `removeUserScripts`, `hasUserScript` InAppWebViewController methods
@@ -117,6 +125,7 @@
 - Merged "fix #2484, Remove not-empty assert for Cookie.value" [#2486](https://github.com/pichillilorenzo/flutter_inappwebview/pull/2486) (thanks to [laishere](https://github.com/laishere))
 
 ### Linux
+
 - Initial implementation
 
 ## 6.2.0-beta.2
@@ -132,6 +141,7 @@
 - Fixed missing return type for `InAppWebViewController.getJavaScriptBridgeName` static method
 
 #### Platform Interface
+
 - Updated `flutter_inappwebview_internal_annotations` dependency from `^1.1.1` to `^1.2.0`
 - Updated `fromMap` static method and `toMap` method implementations
 - Updated all WebView events with return type `Future` to type `FutureOr` in order to not force the usage of `async` keyword
@@ -145,6 +155,7 @@
 - Fixed missing PrintJobOrientation android values
 
 #### Android Platform
+
 - Implemented `hideInputMethod`, `showInputMethod` InAppWebViewController methods
 - Implemented `isUserInteractionEnabled`, `alpha` properties of `InAppWebViewSettings`
 - Merged "Show / Hide / Disable / Enable soft Keyboard Input (Android & iOS)" [#2408](https://github.com/pichillilorenzo/flutter_inappwebview/pull/2408) (thanks to [Mecharyry](https://github.com/Mecharyry))
@@ -154,15 +165,18 @@
 - Fixed "callHandler method is not injected into InAppBrowser" [#1973](https://github.com/pichillilorenzo/flutter_inappwebview/issues/1973)
 
 #### iOS Platform
+
 - Implemented `setInputMethodEnabled`, `hideInputMethod` InAppWebViewController methods
 - Implemented `isUserInteractionEnabled`, `alpha` properties of `InAppWebViewSettings`
 - Merged "Show / Hide / Disable / Enable soft Keyboard Input (Android & iOS)" [#2408](https://github.com/pichillilorenzo/flutter_inappwebview/pull/2408) (thanks to [Mecharyry](https://github.com/Mecharyry))
 - Fixed "In iOS version 17.2, when moving the input focus in a WebView, an unknown area appears at the top of the screen." [#1947](https://github.com/pichillilorenzo/flutter_inappwebview/issues/1947)
 
 #### macOS Platform
+
 - Implemented `alpha` property of `InAppWebViewSettings`
 
 #### Windows Platform
+
 - Updated Microsoft.Web.WebView2 SDK version from `1.0.2792.45` to `1.0.2849.39`
 - Implemented `disableDefaultErrorPage`, `statusBarEnabled`, `browserAcceleratorKeysEnabled`, `generalAutofillEnabled`, `passwordAutosaveEnabled`, `isPinchZoomEnabled`, `allowsBackForwardNavigationGestures`, `hiddenPdfToolbarItems`, `reputationCheckingRequired`, `nonClientRegionSupportEnabled` properties of `InAppWebViewSettings`
 - Implemented `isInterfaceSupported`, `getProcessInfos`, `getFailureReportFolderPath` WebViewEnvironment methods
@@ -190,6 +204,7 @@
 Implemented security features to better manage access to the native javascript bridge.
 
 #### Platform Interface
+
 - Updated static `fromMap` implementation for some classes
 - Updated `kJavaScriptHandlerForbiddenNames` list
 - Added `PlatformInAppLocalhostServer.onData` parameter to set a custom on data server callback
@@ -204,6 +219,7 @@ Implemented security features to better manage access to the native javascript b
 - Fixed X509Certificate PEM base64 decoding
 
 #### Android Platform
+
 - Added `InAppWebViewController.enableSlowWholeDocumentDraw` static method
 - Added `CookieManager.flush` method
 - Added support for `UserScript.forMainFrameOnly` parameter
@@ -218,6 +234,7 @@ Implemented security features to better manage access to the native javascript b
 - Merged "[Android] allow sync navigation requests using a regular expression" [#2008](https://github.com/pichillilorenzo/flutter_inappwebview/pull/2008) (thanks to [lyb5834](https://github.com/lyb5834))
 
 #### macOS and iOS Platforms
+
 - Implemented `requestFocus` WebView method
 - Updated ConsoleLogJS internal PluginScript to main-frame only as using it on non-main frames could cause issues such as [#1738](https://github.com/pichillilorenzo/flutter_inappwebview/issues/1738)
 - Moved `WKUserContentController` initialization on `preWKWebViewConfiguration` to fix possible `undefined is not an object (evaluating 'window.webkit.messageHandlers')` javascript error
@@ -228,6 +245,7 @@ Implemented security features to better manage access to the native javascript b
 - macOS: Implemented workaround for "[macOS] Copy Shortcut does not work if TextField outside of WebView has focus" [#2380](https://github.com/pichillilorenzo/flutter_inappwebview/issues/2380)
 
 #### Windows Platform
+
 - Updated `scrollMultiplier` default value from 6 to 1
 - Added support for `UserScript.allowedOriginRules` and `UserScript.forMainFrameOnly` parameters
 - Implemented `onReceivedHttpAuthRequest`, `onReceivedClientCertRequest`, `onReceivedServerTrustAuthRequest`, `onRenderProcessGone`, `onRenderProcessUnresponsive`, `onWebContentProcessDidTerminate`, `onProcessFailed` WebView events
@@ -236,6 +254,7 @@ Implemented security features to better manage access to the native javascript b
 - Fixed "Error in transparentBackground handling in Windows" [#2391](https://github.com/pichillilorenzo/flutter_inappwebview/issues/2391)
 
 #### Web Platform
+
 - Merged "[web] support iframe role and aria-hidden attributes" [2293](https://github.com/pichillilorenzo/flutter_inappwebview/pull/2293) (thanks to [p-mazhnik](https://github.com/p-mazhnik))
 - Fixed 'Type 'int' is not a subtype of type 'JSValue' in type cast' when compiling/running using WASM
 
@@ -245,6 +264,7 @@ Implemented security features to better manage access to the native javascript b
   - `flutter_inappwebview_windows`: `^0.5.0` -> `^0.6.0`
 
 #### Windows Platform
+
 - Updated code to support multiple flutter windows
 - Fixed `InAppWebViewController.callAsyncJavaScript` not working with JSON objects
 - Fixed `onLoadResourceWithCustomScheme` WebView event called every time
@@ -260,9 +280,11 @@ Implemented security features to better manage access to the native javascript b
   - `flutter_inappwebview_windows`: `^0.4.0` -> `^0.5.0`
 
 #### Android Platform
+
 - Removed webview/plugin_scripts_js/ConsoleLogJS.java file, use native WebChromeClient.onConsoleMessage instead
 
 #### Windows Platform
+
 - Implemented `shouldInterceptRequest`, `onLoadResourceWithCustomScheme` WebView events
 
 ## 6.1.3
@@ -276,7 +298,8 @@ Implemented security features to better manage access to the native javascript b
   - `flutter_inappwebview_windows`: `^0.3.0` -> `^0.4.0`
 
 #### Windows Platform
-  - Updated `shouldOverrideUrlLoading` implementation using the Chrome DevTools Protocol API Fetch.requestPaused event
+
+- Updated `shouldOverrideUrlLoading` implementation using the Chrome DevTools Protocol API Fetch.requestPaused event
 
 ## 6.1.2
 
@@ -371,7 +394,7 @@ Implemented security features to better manage access to the native javascript b
 ## 6.0.0-beta.31
 
 - Updated minimum platform interface and implementation versions
-- Fixed events not called on `InAppBrowser` and `ChromeSafariBrowser` opening same instance multiple times 
+- Fixed events not called on `InAppBrowser` and `ChromeSafariBrowser` opening same instance multiple times
 
 ## 6.0.0-beta.30
 
@@ -480,7 +503,7 @@ Implemented security features to better manage access to the native javascript b
 
 ## 6.0.0-beta.20
 
-- Using Android `WebViewClientCompat` for Chromium-based WebView if the WebView package major version is >= 73 (https://bugs.chromium.org/p/chromium/issues/detail?id=925887)
+- Using Android `WebViewClientCompat` for Chromium-based WebView if the WebView package major version is >= 73 (<https://bugs.chromium.org/p/chromium/issues/detail?id=925887>)
 - Updated code docs
 - Fixed "Unexpected addWebMessageListener behaviour" [#1422](https://github.com/pichillilorenzo/flutter_inappwebview/issues/1422)
 
@@ -496,7 +519,7 @@ Implemented security features to better manage access to the native javascript b
 
 ## 6.0.0-beta.17
 
-- Replaced `Uri.encodeFull` with `Uri.encodeComponent` to load html data correctly on Web platform 
+- Replaced `Uri.encodeFull` with `Uri.encodeComponent` to load html data correctly on Web platform
 
 ## 6.0.0-beta.16
 
@@ -618,7 +641,7 @@ Implemented security features to better manage access to the native javascript b
 ## 6.0.0-beta.2
 
 - Fixed web example
-- Fixed export library 
+- Fixed export library
 
 ## 6.0.0-beta.1
 
@@ -828,7 +851,7 @@ Implemented security features to better manage access to the native javascript b
 
 ## 5.4.1+1
 
-- Fixed Android default context menu over custom context menu on API Level 31+ 
+- Fixed Android default context menu over custom context menu on API Level 31+
 
 ## 5.4.1
 
@@ -1272,7 +1295,7 @@ Implemented security features to better manage access to the native javascript b
 
 ### BREAKING CHANGES
 
-- Updated `shouldOverrideUrlLoading` event: 
+- Updated `shouldOverrideUrlLoading` event:
   - the `url` parameter has been moved inside an instance of `ShouldOverrideUrlLoadingRequest` class
   - it has a return type `ShouldOverrideUrlLoadingAction` to allow or cancel navigation instead of cancel every time the request
 - Renamed `onTargetBlank` to `onCreateWindow`
@@ -1280,7 +1303,7 @@ Implemented security features to better manage access to the native javascript b
 - Making methods available only for the specific platform more explicit: moved all the webview's controller methods for Android inside `controller.android` and all the webview's controller methods for iOS inside `controller.ios`
 - Making events available only for the specific platform more explicit:
   - Renamed `onSafeBrowsingHit` to `androidOnSafeBrowsingHit`
-  - Renamed `onGeolocationPermissionsShowPrompt` to `androidOnGeolocationPermissionsShowPrompt` 
+  - Renamed `onGeolocationPermissionsShowPrompt` to `androidOnGeolocationPermissionsShowPrompt`
   - Renamed `onPermissionRequest` to `androidOnPermissionRequest`  
 - Updated attribute names for `InAppWebViewWidgetOptions`, `InAppBrowserClassOptions` and `ChromeSafariBrowserClassOptions` classes
 - Renamed and updated `onNavigationStateChange` to `onUpdateVisitedHistory`
@@ -1337,12 +1360,13 @@ Implemented security features to better manage access to the native javascript b
 - Added `clearCache`, `scrollTo`, `scrollBy`, `getHtml`, `injectJavascriptFileFromAsset` and `injectCSSFileFromAsset` methods method
 - Added `HttpAuthCredentialDatabase` class
 - Added `onReceivedServerTrustAuthRequest` and `onReceivedClientCertRequest` events to manage SSL requests
-- Added `onFindResultReceived` event, `findAllAsync`, `findNext` and `clearMatches` methods 
+- Added `onFindResultReceived` event, `findAllAsync`, `findNext` and `clearMatches` methods
 - Added `shouldInterceptAjaxRequest`, `onAjaxReadyStateChange`, `onAjaxProgress` and `shouldInterceptFetchRequest` events with `useShouldInterceptAjaxRequest` and `useShouldInterceptFetchRequest` webview options
 - Added `onNavigationStateChange` and `onLoadHttpError` events
-- Fun: added `getTRexRunnerHtml` and `getTRexRunnerCss` methods to get html (with javascript) and css to recreate the Chromium's t-rex runner game 
+- Fun: added `getTRexRunnerHtml` and `getTRexRunnerCss` methods to get html (with javascript) and css to recreate the Chromium's t-rex runner game
 
 ### BREAKING CHANGES
+
 - Deleted `WebResourceRequest` class
 - Updated `WebResourceResponse` class
 - Updated `ConsoleMessage` class
@@ -1408,13 +1432,14 @@ Implemented security features to better manage access to the native javascript b
 ## 1.0.0
 
 Breaking changes:
+
 - Fixed [Flutter AndroidX compatibility](https://flutter.dev/docs/development/packages-and-plugins/androidx-compatibility), the latest version that doesn't use `AndroidX` is `0.6.0` (thanks to [juicycleff](https://github.com/juicycleff)).
 
 ## 0.6.0
 
 - added support for **iOS** inline native WebView integrated in the flutter widget tree
 - updated example folder (thanks to [marquesinijatinha](https://github.com/marquesinijatinha))
-- Fixed bug where passing null to expiresDate failed (thanks to [Sense545](https://github.com/Sense545)) 
+- Fixed bug where passing null to expiresDate failed (thanks to [Sense545](https://github.com/Sense545))
 - Fixed iOS error: encode resourceURL (thanks to [igtm](https://github.com/igtm))
 - Fixed iOS error: Double value cannot be converted to Int because the result would be greater than Int.max in 32-bit devices (thanks to [huzhiren](https://github.com/huzhiren))
 - Fixed iOS error: problem in ChromeSafariBrowser (thanks to [marquesinijatinha](https://github.com/marquesinijatinha))
