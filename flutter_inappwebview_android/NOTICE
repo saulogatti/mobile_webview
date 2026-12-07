@@ -1,0 +1,22 @@
+mobile_webview
+Copyright 2026 Saulo Gatti
+
+This product is a modified version of flutter_inappwebview
+(https://github.com/pichillilorenzo/flutter_inappwebview),
+Copyright 2023 Lorenzo Pichilli and contributors,
+licensed under the Apache License, Version 2.0.
+
+Modifications made by Saulo Gatti, starting in December 2026:
+  - Removed the macOS, Windows, Linux and Web implementations and the
+    members that only existed for them; Android and iOS remain.
+  - Moved the native communication from generic method channels to typed
+    Pigeon APIs (Android, with iOS in progress).
+  - Updated the Dart, Flutter, Gradle and Xcode build configuration.
+Source files changed from the original carry a notice saying so.
+
+Some files contain code originally licensed to the Apache Software
+Foundation (ASF) under the Apache License, Version 2.0, and code
+Copyright The Chromium Authors; their original notices are kept.
+
+This product is not affiliated with or endorsed by Lorenzo Pichilli or
+the flutter_inappwebview project.
